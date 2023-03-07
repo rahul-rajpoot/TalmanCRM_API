@@ -1,0 +1,171 @@
+﻿using BusinessTeir.Framework.Utils;
+using DAOTier.ListEnvelopes;
+using DAOTier.ListHelpers;
+using EntityModel.Models;
+using Microsoft.EntityFrameworkCore;
+using NodaTime;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BusinessTeir.BusinessObjects
+{
+    public class SupportIssueManager : RootManager
+    {
+        public SupportIssueManager(SignedInUserPrivilege signedInUserPrivilege)
+        {
+            this._signedInUserPrivilege = signedInUserPrivilege;
+        }
+
+        public SupportIssueListEnvelope GetListEnvelope(SupportIssueListHelper listHelper)
+        {
+            if (listHelper == null)
+            {
+                listHelper = new SupportIssueListHelper();
+            }
+            return GetSupportIssueRepository().GetListEnvelope(listHelper);
+        }
+
+        public Supportissue Get(int recno)
+        {
+            Supportissue supportissue = GetSupportIssueRepository().Get(recno);
+            if (supportissue != null)
+            {
+                
+                Login login = _ctx.Logins.Where(x => x.Recno == supportissue.Loggedby).FirstOrDefault();
+                if (login != null)
+                {
+                    supportissue.LogBy = login.Name;
+                }
+            }
+            return supportissue;
+        }
+        public void Create(Supportissue supportissue)
+        {
+            if (supportissue.Recno == 0)
+            {
+                supportissue.Loggedby = this._signedInUserPrivilege.recno;
+                supportissue.Loggedon = LocalDateTime.FromDateTime(DateTime.Now);
+            }
+            if (supportissue.Recno > 0)
+            {
+                this.Update(supportissue);
+                return;
+            }
+            GetSupportIssueRepository().Create(supportissue);
+        }
+
+        public void Update(Supportissue supportissue)
+        {
+            GetSupportIssueRepository().Update(supportissue);
+        }
+
+        public List<SupportNote> GetIssueNotesList(string orderBy, long supportRecno)
+        {
+            List<SupportNote> supportnotelist = GetSupportIssueRepository().GetIssueNotesByRecNo(orderBy, supportRecno);
+            return supportnotelist;
+        }
+
+        public void supportNote(SupportNote supportNote)
+        {
+            SupportIssueTimelineLog supportIssueTimelineLog = new SupportIssueTimelineLog();
+            supportIssueTimelineLog.MasterRecNo = (long)supportNote.SupportRecno;
+            supportIssueTimelineLog.SubmasterRecNo = supportNote.RecNo;
+            supportIssueTimelineLog.SubmasterName = null;
+            supportIssueTimelineLog.ActionType = 1;
+            supportIssueTimelineLog.ActionTypeName = "Note added";
+            supportIssueTimelineLog.Description = null;
+            supportIssueTimelineLog.CreationDate= LocalDateTime.FromDateTime(DateTime.Now);
+
+            supportNote.CreationDate = SystemClock.Instance.GetCurrentInstant();
+            supportNote.CreatedBy = this._signedInUserPrivilege.name;
+            supportNote.Note = supportNote.Note.Replace("\n", "<Br>");
+            if (supportNote.RecNo > 0)
+            {
+                SupportNote dbSupportNote = GetSupportIssueRepository().GetNoteByRecNo(supportNote.RecNo);
+
+                supportIssueTimelineLog.ActionType = 2;
+                supportIssueTimelineLog.ActionTypeName = "Note updated";
+                if (dbSupportNote != null)
+                {
+                    if (!string.IsNullOrEmpty(dbSupportNote.Title) && dbSupportNote.Title != supportNote.Title)
+                    {
+                        supportIssueTimelineLog.Description = string.IsNullOrEmpty(supportIssueTimelineLog.Description) ? supportNote.Title : supportIssueTimelineLog.Description + "<br/>" + supportNote.Title;
+                    }
+                    if (!string.IsNullOrEmpty(dbSupportNote.Note) && dbSupportNote.Note != supportNote.Note)
+                    {
+                        supportIssueTimelineLog.Description = string.IsNullOrEmpty(supportIssueTimelineLog.Description) ? supportNote.Note : supportIssueTimelineLog.Description + "<br/>" + supportNote.Note;
+                    }
+                    if (string.IsNullOrEmpty(dbSupportNote.Title))
+                    {
+                        supportIssueTimelineLog.Description = string.IsNullOrEmpty(supportIssueTimelineLog.Description) ? supportNote.Title : supportIssueTimelineLog.Description + "<br/>" + supportNote.Title;
+                    }
+                    supportNote.CreationDate = dbSupportNote.CreationDate;
+
+                }
+                GetSupportIssueRepository().UpdateIssueNotes(supportNote);
+            }
+            else
+            {
+                supportNote.CreationDate = SystemClock.Instance.GetCurrentInstant();
+                GetSupportIssueRepository().CreateIssueNotes(supportNote);
+                supportIssueTimelineLog.SubmasterRecNo = supportNote.RecNo;
+                supportIssueTimelineLog.Description = string.IsNullOrEmpty(supportNote.Note) ? null : supportNote.Note;
+            }
+            if (!string.IsNullOrEmpty(supportIssueTimelineLog.Description))
+            {
+                GetSupportIssueRepository().CreateTimeLineLog(supportIssueTimelineLog);
+            }
+        }
+
+        public void DeleteIssueNotesByRecNo(int recNo)
+        {
+            SupportIssueTimelineLog supportIssueTimelineLog = new SupportIssueTimelineLog();
+            SupportNote dbInstance = GetSupportIssueRepository().GetNoteByRecNo(recNo);
+            supportIssueTimelineLog.MasterRecNo = (long)dbInstance.SupportRecno;
+            supportIssueTimelineLog.SubmasterRecNo = dbInstance.RecNo;
+            supportIssueTimelineLog.SubmasterName = null;
+            supportIssueTimelineLog.ActionType = 3;
+            supportIssueTimelineLog.ActionTypeName = "Note deleted";
+            supportIssueTimelineLog.Description = dbInstance.Note;
+            supportIssueTimelineLog.CreationDate = LocalDateTime.FromDateTime(DateTime.Now);
+
+            GetSupportIssueRepository().CreateTimeLineLog(supportIssueTimelineLog);
+            GetSupportIssueRepository().DeleteIssueNotesByRecNo(recNo);
+        }
+
+        public List<SupportIssueTimelineLog> GetIssueTimeLineLogList(long masterRecNo, long subMasterRecNo)
+        {
+            List<SupportIssueTimelineLog> supportIssueTimelineLog = GetSupportIssueRepository().GetIssueimeLineLogListByIssueId(masterRecNo, subMasterRecNo);
+            return supportIssueTimelineLog;
+
+        }
+
+        public void changeSupportIssueStatus(int recno, string status)
+        {
+            Supportissue supportissue = GetSupportIssueRepository().Get(recno);
+            SupportIssueTimelineLog supportIssueTimelineLog = new SupportIssueTimelineLog();
+            supportIssueTimelineLog.MasterRecNo  = (long)supportissue.Recno;
+            supportIssueTimelineLog.SubmasterRecNo = 0;
+            supportIssueTimelineLog.SubmasterName  = null;
+            supportIssueTimelineLog.ActionType = 4;
+            supportIssueTimelineLog.ActionTypeName = "Status Updated";
+            supportIssueTimelineLog.CreationDate = LocalDateTime.FromDateTime(DateTime.Now);
+            string action = null;
+            if (status == "REOPE")
+            {
+                action = "Re-Open";
+            }
+            if (status == "RES")
+            {
+                action = "Resolved";
+            }
+            supportIssueTimelineLog.Description = action;
+
+            GetSupportIssueRepository().CreateTimeLineLog(supportIssueTimelineLog);
+            GetSupportIssueRepository().changeIssueStatus(recno, status);
+        }
+    }
+}

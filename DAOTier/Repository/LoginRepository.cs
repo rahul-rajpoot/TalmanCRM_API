@@ -1,0 +1,116 @@
+﻿using DAOTeir.Framework.Utils;
+using DAOTier.Exceptions;
+using DAOTier.ListEnvelopes;
+using DAOTier.ListHelpers;
+using EntityModel.Models;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DAOTier.Repository
+{
+    public class LoginRepository
+    {
+        private localdbContext _ctx;
+
+        public LoginRepository(localdbContext ctx)
+        {
+            this._ctx = ctx;
+        }
+        public LoginListEnvelope GetListEnvelope(LoginListHelper listHelper)
+
+        {
+            var query = GetQueryCriterion(listHelper);
+            int totalRecordCount = query.Count();
+            List<Login> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+            return new LoginListEnvelope(totalRecordCount, list);
+        }
+        public IQueryable<Login> GetQueryCriterion(LoginListHelper listHelper)
+        {
+            IQueryable<Login> query = this._ctx.Logins;
+            var predicate = PredicateBuilder.True<Login>();
+
+            if (listHelper.Recno>0)
+            {
+                predicate = predicate.And(p => p.Recno.Equals(listHelper.Recno));
+            }
+            if (!String.IsNullOrEmpty(listHelper.Name))
+            {
+                predicate = predicate.And(p => p.Name.Contains(listHelper.Name));
+            }
+            
+            if (!String.IsNullOrEmpty(listHelper.QuickSearch))
+            {
+                predicate = predicate.And(p => p.Recno.Equals(listHelper.QuickSearch.ToLower()));
+            }
+            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Recno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
+            return query;
+        }
+        public Login Get(int recNo)
+        {
+            return this._ctx.Logins.FirstOrDefault(x => x.Recno== recNo);
+        }
+        public Login GetLogin(string loginId, string password)
+        {
+            return this._ctx.Logins.FirstOrDefault(x => x.Loginid.Equals(loginId) && x.Password.Equals(password));
+        }
+
+        public Login GetByAuthToken(string authToken)
+        {
+            return this._ctx.Logins.FirstOrDefault(x => x.AuthToken == authToken);
+        }
+        public void UpdateAuthToken(int loginid, string authToken)
+        {
+            string query = string.Format("UPDATE Login SET auth_token='{0}' WHERE recno='{1}'", authToken, loginid);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
+        }
+        public void Create(Login login)
+
+        {
+            Login Login_dbInstance = this._ctx.Logins.FirstOrDefault(x => x.Recno.Equals(login.Recno));
+            if (Login_dbInstance != null)
+            {
+                throw new Exception("Problem while creating User");
+            }
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    if (Login_dbInstance == null)
+                    {
+                        this._ctx.Logins.Add(login);
+                    }
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw new ErrorMessageException(String.Format("Problem while creating User. Error: {0}", ex.Message));
+                }
+            }
+        }
+
+        public void Update(Login login)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    this._ctx.Logins.Update(login);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw new ErrorMessageException(String.Format("Problem while Editing User. Error: {0}", ex.Message));
+                }
+            }
+        }
+    }
+}

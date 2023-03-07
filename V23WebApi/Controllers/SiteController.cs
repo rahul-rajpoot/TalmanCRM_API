@@ -1,0 +1,53 @@
+﻿using DAOTier.ListEnvelopes;
+using DAOTier.ListHelpers;
+using EntityModel.Models;
+using Microsoft.AspNetCore.Mvc;
+
+namespace MediflexWebApi.Controllers
+{
+    [Route("Mediflex23/Api/site/")]
+    [ApiController]
+    public class SiteController : RootApiController
+    {
+        [HttpGet("list")]
+        public SiteListEnvelope SiteList([FromQuery] SiteListHelper listHelper)  // paging needed
+        {
+            SiteListEnvelope envelope = this._btx.GetSiteManager().GetListEnvelope(listHelper);
+            return envelope;
+        }
+        [HttpGet("{siteId}")]
+        public Site GetSiteByRecno(string siteId)
+        {
+            return this._btx.GetSiteManager().Get(siteId);
+        }
+        [HttpPost("CreateSite")]
+        public void CreateSite([FromBody] Site site)
+        {
+            this._btx.GetSiteManager().Create(site);
+        }
+
+        [HttpPost("UpdateSite")]
+        public void UpdateSite([FromBody] Site site)
+        {
+            this._btx.GetSiteManager().Update(site);
+        }
+        [HttpPost("ChangeInActive")]
+        public void ChangeInActive([FromBody] Site site)
+        {
+            this._btx.GetSiteManager().ChangeInActive(site);
+        }
+
+        [HttpPost]
+        [Route("ChangeStatus/{siteId}/{status}")]
+        public void ChangeStatus(string siteId, int status)
+        {
+            this._btx.GetSiteManager().ChangeStatus(siteId, status);
+        }
+
+        [HttpPost("ChangeCreateSite")]
+        public void ChangeCreateSite([FromBody] Site site)
+        {
+            this._btx.GetSiteManager().ChangeCreateSite(site);
+        }
+    }
+}

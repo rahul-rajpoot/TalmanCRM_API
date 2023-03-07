@@ -1,0 +1,17 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
+using NodaTime;
+
+namespace EntityModel.Models
+{
+    public partial class SmsSummary
+    {
+        [NotMapped]
+        public string? FileContent { get; set; }
+        [NotMapped]
+        public DateTime FormattedBillingDateFrom { get; set; }
+        [NotMapped]
+        public DateTime FormattedBillingDateTo { get; set; }
+    }
+}

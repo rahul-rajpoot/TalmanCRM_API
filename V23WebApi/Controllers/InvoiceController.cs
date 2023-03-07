@@ -1,0 +1,36 @@
+﻿using DAOTier.ListEnvelopes;
+using DAOTier.ListHelpers;
+using EntityModel.Models;
+using Microsoft.AspNetCore.Mvc;
+using MediflexWebApi.Controllers;
+
+namespace MediflexWebApi.Controllers
+{
+    [Route("Mediflex23/Api/invoice/")]
+    [ApiController]
+    public class InvoiceController : RootApiController
+    {
+        [HttpGet("list")]
+        public InvoiceListEnvelope InvoiceList([FromQuery] InvoiceListHelper listHelper)  // paging needed
+        {
+            InvoiceListEnvelope envelope = this._btx.GetInvoiceManager().GetListEnvelope(listHelper);
+            return envelope;
+        }
+        [HttpGet("{invoicenumber}")]
+        public Invoice GetInvoiceByInvoiceNumber(string invoicenumber)
+        {
+            return this._btx.GetInvoiceManager().Get(invoicenumber);
+        }
+        [HttpPost("CreateInvoice")]
+        public void CreateInvoice([FromBody] Invoice invoice)
+        {
+            this._btx.GetInvoiceManager().Create(invoice);
+        }
+
+        [HttpPost("UpdateInvoice")]
+        public void UpdateInvoice([FromBody] Invoice invoice)
+        {
+            this._btx.GetInvoiceManager().Update(invoice);
+        }
+    }
+}

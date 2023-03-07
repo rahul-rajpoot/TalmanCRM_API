@@ -1,0 +1,100 @@
+﻿using BusinessTeir.Framework.Utils;
+using DAOTier.Exceptions;
+using DAOTier.ListEnvelopes;
+using DAOTier.ListHelpers;
+using EntityModel.Models;
+using NodaTime;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BusinessTeir.BusinessObjects
+{
+    public class SmsSummaryManager : RootManager
+    {
+        public SmsSummaryManager(SignedInUserPrivilege signedInUserPrivilege)
+        {
+            this._signedInUserPrivilege = signedInUserPrivilege;
+        }
+
+
+        public SmsSummaryListEnvelope GetListEnvelope(SmsSummaryListHelper listHelper)
+        {
+            if (listHelper == null)
+            {
+                listHelper = new SmsSummaryListHelper();
+            }
+            return GetSmsSummaryRepository().GetListEnvelope(listHelper);
+        }
+
+        public SmsSummary Get(int recNo)
+        {
+            return GetSmsSummaryRepository().Get(recNo);
+        }
+
+        public void Create(SmsSummary smsSummary)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    GetSmsSummaryRepository().Create(smsSummary);
+                    transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw new ErrorMessageException(String.Format("Problem while creating Invoice. Error: {0}", ex.Message));
+                }
+            }
+        }
+
+        public void Update(SmsSummary smsSummary)
+        {
+
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    GetSmsSummaryRepository().Update(smsSummary);
+                    transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw new ErrorMessageException(String.Format("Problem while Editing Invoice. Error: {0}", ex.Message));
+                }
+            }
+        }
+        public void ImportSMSSummary(SmsSummary smsSummary)
+        {
+            string filePath = "temp/FileBodyForImport.csv";
+
+            string[] lines = File.ReadAllLines(Path.GetFullPath(filePath));
+            foreach (var line in lines)
+            {
+                string[] tokens = line.Split(',');
+                if (tokens[2] !="outbound")
+                {
+                    string[] temSiteId = tokens[0].Split('-');
+                    SmsSummary smsSummarys = new SmsSummary()
+                    {
+                        RecNo = 0,
+                        AccountName = tokens[0],
+                        Account = tokens[1],
+                        Outbound = Convert.ToInt32(tokens[2]),
+                        Inbound = Convert.ToInt32(tokens[3]),
+                        Units = Convert.ToInt32(tokens[4]),
+                        SiteId= temSiteId[1].ToUpper().Replace(" ",""),
+                        BillingDateFrom = LocalDateTime.FromDateTime(smsSummary.FormattedBillingDateFrom),
+                        BillingDateTo = LocalDateTime.FromDateTime(smsSummary.FormattedBillingDateTo),
+                        ImportDate = LocalDateTime.FromDateTime(DateTime.Now)
+                    };
+                    GetSmsSummaryRepository().Create(smsSummarys);
+                }
+            }
+        }
+    }
+}

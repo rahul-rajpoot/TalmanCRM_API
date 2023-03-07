@@ -1,0 +1,228 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="BusinessObjects\BtoMain.cs" />
+    <Compile Remove="BusinessObjects\CarrierDriverManager.cs" />
+    <Compile Remove="BusinessObjects\CdmmfstrManager.cs" />
+    <Compile Remove="BusinessObjects\CdmmkpirManager.cs" />
+    <Compile Remove="BusinessObjects\ConsignmentLegArticleManager.cs" />
+    <Compile Remove="BusinessObjects\ConsignmentLegHistoryManager.cs" />
+    <Compile Remove="BusinessObjects\ConsignmentLegManager.cs" />
+    <Compile Remove="BusinessObjects\ConsignmentLegTaskManager.cs" />
+    <Compile Remove="BusinessObjects\ContainerManager.cs" />
+    <Compile Remove="BusinessObjects\ContainerRecordManager.cs" />
+    <Compile Remove="BusinessObjects\ContainerSizeManager.cs" />
+    <Compile Remove="BusinessObjects\ContainerTypeManager.cs" />
+    <Compile Remove="BusinessObjects\D4rbankrManager.cs" />
+    <Compile Remove="BusinessObjects\D4rcshbeManager.cs" />
+    <Compile Remove="BusinessObjects\DangerousGoodsManager.cs" />
+    <Compile Remove="BusinessObjects\DangerousGoodsPackingGroupManager.cs" />
+    <Compile Remove="BusinessObjects\DangerousGoodsSubClassManager.cs" />
+    <Compile Remove="BusinessObjects\FolstmtdManager.cs" />
+    <Compile Remove="BusinessObjects\FolstmteManager.cs" />
+    <Compile Remove="BusinessObjects\GeofenceManager.cs" />
+    <Compile Remove="BusinessObjects\GeofencevehicleManager.cs" />
+    <Compile Remove="BusinessObjects\IgtljeventrManager.cs" />
+    
+    <Compile Remove="BusinessObjects\IgtlrcddManager.cs" />
+    <Compile Remove="BusinessObjects\IgtlrcdsManager.cs" />
+    <Compile Remove="BusinessObjects\IgtlrcdtManager.cs" />
+    <Compile Remove="BusinessObjects\IgtlrctdManager.cs" />
+    <Compile Remove="BusinessObjects\IgtlrCteManager.cs" />
+    <Compile Remove="BusinessObjects\IgtlrCtsManager.cs" />
+    <Compile Remove="BusinessObjects\IgtlrddsManager.cs" />
+    <Compile Remove="BusinessObjects\IgtSchedjlManager.cs" />
+    <Compile Remove="BusinessObjects\IgtSchedjManager.cs" />
+    <Compile Remove="BusinessObjects\IgtuSrlogManager.cs" />
+    <Compile Remove="BusinessObjects\IgvmFueleManager.cs" />
+    <Compile Remove="BusinessObjects\IgvmFuelrManager.cs" />
+    <Compile Remove="BusinessObjects\IgvmvCheckdManager.cs" />
+    <Compile Remove="BusinessObjects\IgvmvCheckeManager.cs" />
+    <Compile Remove="BusinessObjects\IgvmvCitemrManager.cs" />
+    <Compile Remove="BusinessObjects\IgwmTipslManager.cs" />
+    <Compile Remove="BusinessObjects\IgwmTipsrManager.cs" />
+    <Compile Remove="BusinessObjects\IgwmtipvdManager.cs" />
+    <Compile Remove="BusinessObjects\IgwmtipveManager.cs" />
+    <Compile Remove="BusinessObjects\IgwsBookeManager.cs" />
+    <Compile Remove="BusinessObjects\IgwscCustlManager.cs" />
+    <Compile Remove="BusinessObjects\IgwscDefdManager.cs" />
+    <Compile Remove="BusinessObjects\IgwscDefeManager.cs" />
+    <Compile Remove="BusinessObjects\IgwScjslManager.cs" />
+    <Compile Remove="BusinessObjects\IgwscSublManager.cs" />
+    <Compile Remove="BusinessObjects\IgwsCustJslManager.cs" />
+    <Compile Remove="BusinessObjects\IgwscwhlManager.cs" />
+    <Compile Remove="BusinessObjects\IgwslogeManager.cs" />
+    <Compile Remove="BusinessObjects\IgwsreposeManager.cs" />
+    <Compile Remove="BusinessObjects\IgxxacceManager.cs" />
+    <Compile Remove="BusinessObjects\IgxxeventeManager.cs" />
+    <Compile Remove="BusinessObjects\IgxxgroleManager.cs" />
+    <Compile Remove="BusinessObjects\IgxxgropeManager.cs" />
+    <Compile Remove="BusinessObjects\IgxxgroplManager.cs" />
+    <Compile Remove="BusinessObjects\IgxxlimeManager.cs" />
+    <Compile Remove="BusinessObjects\IgxxuroleManager.cs" />
+    <Compile Remove="BusinessObjects\ItgalertSettingManager.cs" />
+    <Compile Remove="BusinessObjects\ItgallocruleManager.cs" />
+    <Compile Remove="BusinessObjects\ItgapikeyManager.cs" />
+    <Compile Remove="BusinessObjects\ItgapikeyUrlsManager.cs" />
+    <Compile Remove="BusinessObjects\ItgapilogManager.cs" />
+    <Compile Remove="BusinessObjects\ItgbincodeManager.cs" />
+    <Compile Remove="BusinessObjects\ItgcashodManager.cs" />
+    <Compile Remove="BusinessObjects\ItgcubiscanfileManager.cs" />
+    <Compile Remove="BusinessObjects\ItgcubiscanManager.cs" />
+    <Compile Remove="BusinessObjects\ItgcuispriManager.cs" />
+    <!--<Compile Remove="BusinessObjects\ItgcustissuetypeManager.cs" />-->
+    <Compile Remove="BusinessObjects\ItgdiaryentriesManager.cs" />
+    <Compile Remove="BusinessObjects\ItgdiarysetupManager.cs" />
+    <Compile Remove="BusinessObjects\ItgemailruleManager.cs" />
+    <Compile Remove="BusinessObjects\ItgeocoderManager.cs" />
+    <Compile Remove="BusinessObjects\ItglabeleManager.cs" />
+    <Compile Remove="BusinessObjects\ItgnogolocManager.cs" />
+    <Compile Remove="BusinessObjects\ItgpairrManager.cs" />
+    <Compile Remove="BusinessObjects\ItgprodwhManager.cs" />
+    <Compile Remove="BusinessObjects\ItgpubholsManager.cs" />
+    <Compile Remove="BusinessObjects\ItgrevsplitManager.cs" />
+    <Compile Remove="BusinessObjects\ItgrfbloodManager.cs" />
+    <Compile Remove="BusinessObjects\ItgRfidatgManager.cs" />
+    <Compile Remove="BusinessObjects\ItgRfidDevManager.cs" />
+    <Compile Remove="BusinessObjects\ItgrFidKeycManager.cs" />
+    <Compile Remove="BusinessObjects\ItgrFidLogManager.cs" />
+    <Compile Remove="BusinessObjects\ItgrFidtagManager.cs" />
+    <Compile Remove="BusinessObjects\ItgTemprlogManager.cs" />
+    <Compile Remove="BusinessObjects\ItGunitManager.cs" />
+    <Compile Remove="BusinessObjects\ItgWelcomeManager.cs" />
+    <Compile Remove="BusinessObjects\ItgwhZoneManager.cs" />
+    <Compile Remove="BusinessObjects\ItmtAllocManager.cs" />
+    <Compile Remove="BusinessObjects\JobTrackingIntegrationReferenceManager.cs" />
+    <Compile Remove="BusinessObjects\OxCarearManager.cs" />
+    <Compile Remove="BusinessObjects\OxcBurbrManager.cs" />
+    <Compile Remove="BusinessObjects\OxcChrgeManager.cs" />
+    <Compile Remove="BusinessObjects\OxccntrcManager.cs" />
+    <Compile Remove="BusinessObjects\OxcconndManager.cs" />
+    <Compile Remove="BusinessObjects\OxcconneIntegrationReferenceManager.cs" />
+    <Compile Remove="BusinessObjects\OxcconnsManager.cs" />
+    <Compile Remove="BusinessObjects\OxccorteManager.cs" />
+    <Compile Remove="BusinessObjects\OxccqrqdManager.cs" />
+    <Compile Remove="BusinessObjects\OxccqrqManager.cs" />
+    <Compile Remove="BusinessObjects\OxccruneManager.cs" />
+    <Compile Remove="BusinessObjects\OxccsubrManager.cs" />
+    <Compile Remove="BusinessObjects\OxccubedManager.cs" />
+    <Compile Remove="BusinessObjects\OxcflctrManager.cs" />
+    <Compile Remove="BusinessObjects\OxcflrteManager.cs" />
+    <Compile Remove="BusinessObjects\OxchlctrManager.cs" />
+    <Compile Remove="BusinessObjects\OxchlrtdManager.cs" />
+    <Compile Remove="BusinessObjects\OxchlrteManager.cs" />
+    <Compile Remove="BusinessObjects\OxcitemclrManager.cs" />
+    <Compile Remove="BusinessObjects\OxcmfstsManager.cs" />
+    <Compile Remove="BusinessObjects\OxcmfudrManager.cs" />
+    <Compile Remove="BusinessObjects\OxcmglddManager.cs" />
+    <Compile Remove="BusinessObjects\OxcmiscdManager.cs" />
+    <Compile Remove="BusinessObjects\OxcmrevdManager.cs" />
+    <Compile Remove="BusinessObjects\OxcmtimeManager.cs" />
+    <Compile Remove="BusinessObjects\OxcordrdManager.cs" />
+    <Compile Remove="BusinessObjects\OxcordreManager.cs" />
+    <Compile Remove="BusinessObjects\OxcpdeprManager.cs" />
+    <Compile Remove="BusinessObjects\OxcpostrManager.cs" />
+    <Compile Remove="BusinessObjects\OxcpritrManager.cs" />
+    <Compile Remove="BusinessObjects\OxcpuprunManager.cs" />
+    <Compile Remove="BusinessObjects\OxcquotsManager.cs" />
+    <Compile Remove="BusinessObjects\OxcqurtdManager.cs" />
+    <Compile Remove="BusinessObjects\OxcqurteManager.cs" />
+    <Compile Remove="BusinessObjects\OxcRccatManager.cs" />
+    <Compile Remove="BusinessObjects\OxcRlevdManager.cs" />
+    <Compile Remove="BusinessObjects\OxcRoutdManager.cs" />
+    <Compile Remove="BusinessObjects\OxcscrtdManager.cs" />
+    <Compile Remove="BusinessObjects\OxcscrteManager.cs" />
+    <Compile Remove="BusinessObjects\OxcsendrManager.cs" />
+    <Compile Remove="BusinessObjects\OxcshrteManager.cs" />
+    <Compile Remove="BusinessObjects\OxcstagrManager.cs" />
+    <Compile Remove="BusinessObjects\OxcstrtdManager.cs" />
+    <Compile Remove="BusinessObjects\OxcstrteManager.cs" />
+    <Compile Remove="BusinessObjects\OxctimerManager.cs" />
+    <Compile Remove="BusinessObjects\OxcTownrManager.cs" />
+    <Compile Remove="BusinessObjects\OxcUdrqdManager.cs" />
+    <Compile Remove="BusinessObjects\OxcUdrqManager.cs" />
+    <Compile Remove="BusinessObjects\OxcUdtldManager.cs" />
+    <Compile Remove="BusinessObjects\OxcZonerManager.cs" />
+    <Compile Remove="BusinessObjects\OxIcimgeManager.cs" />
+    <Compile Remove="BusinessObjects\OxpFlpceManager.cs" />
+    <Compile Remove="BusinessObjects\OxrCasheManager.cs" />
+    <Compile Remove="BusinessObjects\OxrCashrManager.cs" />
+    <Compile Remove="BusinessObjects\OxrcrearManager.cs" />
+    <Compile Remove="BusinessObjects\OxrcredeManager.cs" />
+    <Compile Remove="BusinessObjects\OxrcshsdManager.cs" />
+    <Compile Remove="BusinessObjects\OxrflpcrManager.cs" />
+    <Compile Remove="BusinessObjects\OxrpmtyrManager.cs" />
+    <Compile Remove="BusinessObjects\OxrpostrManager.cs" />
+    <Compile Remove="BusinessObjects\OxrstatdManager.cs" />
+    <Compile Remove="BusinessObjects\OxrstateManager.cs" />
+    <Compile Remove="BusinessObjects\OxrstdsdManager.cs" />
+    <Compile Remove="BusinessObjects\OxrstinrManager.cs" />
+    <Compile Remove="BusinessObjects\OxrstwarManager.cs" />
+    <Compile Remove="BusinessObjects\OxslocarManager.cs" />
+    <Compile Remove="BusinessObjects\OxvdeporManager.cs" />
+    <Compile Remove="BusinessObjects\OxvehclrManager.cs" />
+    <Compile Remove="BusinessObjects\OxwactvdManager.cs" />
+    <Compile Remove="BusinessObjects\OxwCadjdManager.cs" />
+    <Compile Remove="BusinessObjects\OxwcadjeManager.cs" />
+    <Compile Remove="BusinessObjects\OxwcadjrManager.cs" />
+    <Compile Remove="BusinessObjects\OxwcntrcManager.cs" />
+    <Compile Remove="BusinessObjects\OxwcntrsManager.cs" />
+    <Compile Remove="BusinessObjects\OxwlocarManager.cs" />
+    <Compile Remove="BusinessObjects\OxwordallocManager.cs" />
+    <Compile Remove="BusinessObjects\OxwordreManager.cs" />
+    <Compile Remove="BusinessObjects\OxwSerialManager.cs" />
+    <Compile Remove="BusinessObjects\OxwShipdManager.cs" />
+    <Compile Remove="BusinessObjects\OxwSrateManager.cs" />
+    <Compile Remove="BusinessObjects\OxwStktakManager.cs" />
+    <Compile Remove="BusinessObjects\OxwUdtldManager.cs" />
+    <Compile Remove="BusinessObjects\OxwUrterManager.cs" />
+    <Compile Remove="BusinessObjects\OxwWhserManager.cs" />
+    <Compile Remove="BusinessObjects\OxxChateManager.cs" />
+    <Compile Remove="BusinessObjects\OxxCrysdManager.cs" />
+    <Compile Remove="BusinessObjects\OxxMpdaeManager.cs" />
+    <Compile Remove="BusinessObjects\OxxMsimeManager.cs" />
+    <Compile Remove="BusinessObjects\OxxMusreManager.cs" />
+    <Compile Remove="BusinessObjects\StGactvdManager.cs" />
+    <Compile Remove="BusinessObjects\StpInvcdManager.cs" />
+    <Compile Remove="BusinessObjects\StpInvceManager.cs" />
+    <Compile Remove="BusinessObjects\StpTermrManager.cs" />
+    <Compile Remove="BusinessObjects\StpVendrManager.cs" />
+    <Compile Remove="BusinessObjects\StrActvdManager.cs" />
+    <Compile Remove="BusinessObjects\StrCasheManager.cs" />
+    <Compile Remove="BusinessObjects\StrcntrcManager.cs" />
+    <Compile Remove="BusinessObjects\StrCulogoManager.cs" />
+    <Compile Remove="BusinessObjects\StrCutcManager.cs" />
+    <Compile Remove="BusinessObjects\StrInvcdManager.cs" />
+    <Compile Remove="BusinessObjects\StrOpendManager.cs" />
+    <Compile Remove="BusinessObjects\StrTranrManager.cs" />
+    <Compile Remove="BusinessObjects\StxCntrcManager.cs" />
+    <Compile Remove="BusinessObjects\StxNotedManager.cs" />
+    <Compile Remove="BusinessObjects\StxTranrManager.cs" />
+    <Compile Remove="BusinessObjects\SysSmartConNoteHisManager.cs" />
+    <Compile Remove="BusinessObjects\SysSmartConNoteManager.cs" />
+    <Compile Remove="BusinessObjects\SysSmartFileManager.cs" />
+    <Compile Remove="BusinessObjects\ThirdPartyEventSubscriptionManager.cs" />
+    <Compile Remove="BusinessObjects\VesselScheduleManager.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="log4net" Version="2.0.15" />
+    <PackageReference Include="Microsoft.ReportingServices.ReportViewerControl.WebForms" Version="140.1000.523" />
+    <PackageReference Include="Microsoft.ReportViewer.Common" Version="10.0.40219.1" />
+    <PackageReference Include="Microsoft.ReportViewer.WebForms" Version="10.0.40219.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+    <PackageReference Include="ReportViewerCore.NETCore" Version="15.1.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DAOTier\DAOTier.csproj" />
+    <ProjectReference Include="..\EntityModel\EntityModel.csproj" />
+  </ItemGroup>
+
+</Project>

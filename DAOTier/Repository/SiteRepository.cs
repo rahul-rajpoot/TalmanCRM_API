@@ -1,0 +1,93 @@
+﻿using DAOTeir.Framework.Utils;
+using DAOTier.ListEnvelopes;
+using DAOTier.ListHelpers;
+using EntityModel.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace DAOTier.Repository
+{
+    public class SiteRepository
+    {
+        private localdbContext _ctx;
+
+        public SiteRepository(localdbContext ctx)
+        {
+            this._ctx = ctx;
+        }
+
+        public SiteListEnvelope GetListEnvelope(SiteListHelper listHelper)
+
+        {
+            var query = GetQueryCriterion(listHelper);
+            int totalRecordCount = query.Count();
+            List<Site> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+            return new SiteListEnvelope(totalRecordCount, list);
+        }
+        public IQueryable<Site> GetQueryCriterion(SiteListHelper listHelper)
+        {
+            IQueryable<Site> query = this._ctx.Sites;
+            var predicate = PredicateBuilder.True<Site>();
+
+            if (!String.IsNullOrEmpty(listHelper.SiteId))
+            {
+                predicate = predicate.And(p => p.SiteId.Contains(listHelper.SiteId));
+            }
+            if (!String.IsNullOrEmpty(listHelper.Company))
+            {
+                predicate = predicate.And(p => p.Company.Contains(listHelper.Company));
+            }
+            if (!String.IsNullOrEmpty(listHelper.PracticeName))
+            {
+                predicate = predicate.And(p => p.PracticeName.Contains(listHelper.PracticeName));
+            }
+            if (!String.IsNullOrEmpty(listHelper.FirstName))
+            {
+                predicate = predicate.And(p => p.FirstName.Contains(listHelper.FirstName));
+            }
+            if (!String.IsNullOrEmpty(listHelper.LastName))
+            {
+                predicate = predicate.And(p => p.LastName.Contains(listHelper.LastName));
+            }
+            if (listHelper.Status>0)
+            {
+                predicate = predicate.And(p => p.Status==listHelper.Status);
+            }
+
+            if (!String.IsNullOrEmpty(listHelper.QuickSearch))
+            {
+                predicate = predicate.And(p =>  p.SiteId.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.FirstName.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.LastName.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.Company.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.PracticeName.ToLower().StartsWith(listHelper.QuickSearch.ToLower()));
+            }
+            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "SiteId" : listHelper.orderByParam, listHelper.isSortOrderDescending);
+            return query;
+        }
+        public Site Get(string siteId)
+        {
+            return this._ctx.Sites.FirstOrDefault(x => x.SiteId == siteId);
+        }
+        public void Create(Site site)
+        {
+           this._ctx.Sites.Add(site);
+           this._ctx.SaveChanges();
+        }
+
+        public void Update(Site site)
+        {
+            this._ctx.Sites.Update(site);
+            this._ctx.SaveChanges();
+        }
+
+        public void ChangeStatus(string siteId, int status)
+        {
+            string query = String.Format("UPDATE site SET status={1} WHERE site_id={0}", siteId, status);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
+        }
+
+        public void ChangeInActive(Site site)
+        {
+            string query = String.Format("UPDATE site SET status={1} , deactivation_reason='{2}', deactivation_date='{3}' WHERE site_id={0}", site.SiteId, site.Status,site.DeactivationReason,DateTime.Now);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
+            }
+        }
+    }

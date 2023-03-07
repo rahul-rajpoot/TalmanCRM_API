@@ -1,0 +1,84 @@
+﻿using DAOTeir.Framework.Utils;
+using DAOTier.Exceptions;
+using DAOTier.ListEnvelopes;
+using DAOTier.ListHelpers;
+using EntityModel.Models;
+
+namespace DAOTier.Repository
+{
+    public class ItemRepository
+    {
+        private localdbContext _ctx;
+
+        public ItemRepository(localdbContext ctx)
+        {
+            this._ctx = ctx;
+        }
+
+        public ItemListEnvelope GetListEnvelope(ItemListHelper listHelper)
+
+        {
+            var query = GetQueryCriterion(listHelper);
+            int totalRecordCount = query.Count();
+            List<Item> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+            return new ItemListEnvelope(totalRecordCount, list);
+        }
+        public IQueryable<Item> GetQueryCriterion(ItemListHelper listHelper)
+        {
+            IQueryable<Item> query = this._ctx.Items;
+            var predicate = PredicateBuilder.True<Item>();
+
+            if (listHelper.Recno > 0)
+            {
+                predicate = predicate.And(p => p.Recno.Equals(listHelper.Recno));
+            }
+
+            if (!String.IsNullOrEmpty(listHelper.QuickSearch))
+            {
+                predicate = predicate.And(p => p.Recno.Equals(listHelper.QuickSearch.ToLower()));
+            }
+            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Recno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
+            return query;
+        }
+        public Item Get(int recNo)
+        {
+            return this._ctx.Items.FirstOrDefault(x => x.Recno == recNo);
+        }
+        public void Create(Item item)
+
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    this._ctx.Items.Add(item);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw new ErrorMessageException(String.Format("Problem while creating Item. Error: {0}", ex.Message));
+                }
+            }
+        }
+
+        public void Update(Item item)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    this._ctx.Items.Update(item);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw new ErrorMessageException(String.Format("Problem while Editing Item. Error: {0}", ex.Message));
+                }
+            }
+        }
+    }
+}

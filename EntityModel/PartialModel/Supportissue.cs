@@ -1,0 +1,14 @@
+﻿using System;
+using System.Collections.Generic;
+using NodaTime;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace EntityModel.Models
+{
+    public partial class Supportissue
+    {
+        [NotMapped]
+        public string? LogBy { get; set; }
+        
+    }
+}

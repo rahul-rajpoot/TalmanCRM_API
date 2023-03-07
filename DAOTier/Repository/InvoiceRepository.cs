@@ -1,0 +1,64 @@
+﻿using DAOTeir.Framework.Utils;
+using DAOTier.Exceptions;
+using DAOTier.ListEnvelopes;
+using DAOTier.ListHelpers;
+using EntityModel.Models;
+
+namespace DAOTier.Repository
+{
+    public class InvoiceRepository
+    {
+        private localdbContext _ctx;
+
+        public InvoiceRepository(localdbContext ctx)
+        {
+            this._ctx = ctx;
+        }
+
+        public InvoiceListEnvelope GetListEnvelope(InvoiceListHelper listHelper)
+
+        {
+            var query = GetQueryCriterion(listHelper);
+            int totalRecordCount = query.Count();
+            List<Invoice> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+            return new InvoiceListEnvelope(totalRecordCount, list);
+        }
+        public IQueryable<Invoice> GetQueryCriterion(InvoiceListHelper listHelper)
+        {
+            IQueryable<Invoice> query = this._ctx.Invoices;
+            var predicate = PredicateBuilder.True<Invoice>();
+
+            if (!String.IsNullOrEmpty(listHelper.Invoicenumber))
+            {
+                predicate = predicate.And(p => p.Invoicenumber.Equals(listHelper.Invoicenumber));
+            }
+            if (!String.IsNullOrEmpty(listHelper.SiteId))
+            {
+                predicate = predicate.And(p => p.SiteId.Equals(listHelper.SiteId));
+            }
+
+            if (!String.IsNullOrEmpty(listHelper.QuickSearch))
+            {
+                predicate = predicate.And(p => p.Invoicenumber.Equals(listHelper.QuickSearch.ToLower()));
+            }
+            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Invoicenumber" : listHelper.orderByParam, listHelper.isSortOrderDescending);
+            return query;
+        }
+        public Invoice Get(string invoicenumber)
+        {
+            return this._ctx.Invoices.FirstOrDefault(x => x.Invoicenumber == invoicenumber);
+        }
+
+        public void Create(Invoice invoice)
+        {
+            this._ctx.Invoices.Add(invoice);
+            this._ctx.SaveChanges();
+        }
+
+        public void Update(Invoice invoice)
+        {
+            this._ctx.Invoices.Update(invoice);
+            this._ctx.SaveChanges();
+        }
+    }
+}

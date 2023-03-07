@@ -1,0 +1,265 @@
+﻿using BusinessTeir.Framework.Utils;
+using DAOTier.Exceptions;
+using DAOTier.ListEnvelopes;
+using DAOTier.ListHelpers;
+using EntityModel.Models;
+using Microsoft.EntityFrameworkCore;
+using NodaTime;
+
+namespace BusinessTeir.BusinessObjects
+{
+    public class SiteManager : RootManager
+    {
+        public SiteManager(SignedInUserPrivilege signedInUserPrivilege)
+        {
+            this._signedInUserPrivilege = signedInUserPrivilege;
+        }
+
+        public SiteListEnvelope GetListEnvelope(SiteListHelper listHelper)
+        {
+            if (listHelper == null)
+            {
+                listHelper = new SiteListHelper();
+            }
+            return GetSiteRepository().GetListEnvelope(listHelper);
+        }
+
+        public Site Get(string siteId)
+        {
+            return GetSiteRepository().Get(siteId);
+        }
+        public void Create(Site site)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = String.Format("SELECT * FROM Setting where site_id =(Select Max(site_id) from Setting)");
+                    Setting setting = this._ctx.Settings.FromSqlRaw(query).FirstOrDefault();
+                    if (site.SiteId == null)
+                    {
+                        site.SiteId = setting.NextSiteId;
+                    }
+                    Setting setting1 = new Setting();
+                    string incrementedSiteId = setting.NextSiteId.Substring(0, setting.NextSiteId.Length - 1) + (Convert.ToInt32(setting.NextSiteId.Substring(setting.NextSiteId.Length - 1, 1)) + 1);
+                    setting1.NextSiteId = incrementedSiteId;
+                    setting1.NextInvoicenumber = "";
+                    GetSettingRepository().Create(setting1);
+                    if (site.formattedMediflexSetupDate != null)
+                    {
+                        site.MediflexSetupDate = LocalDateTime.FromDateTime(site.formattedMediflexSetupDate);
+                    }
+                    if (site.formattedBillingMaintenanceExpiry != null)
+                    {
+                        site.BillingMaintenanceExpiry = LocalDateTime.FromDateTime(site.formattedBillingMaintenanceExpiry);
+                    }
+                    if (site.formattedClinicalSubscriptionStartDate != null)
+                    {
+                        site.ClinicalSubscriptionStartDate = LocalDateTime.FromDateTime(site.formattedClinicalSubscriptionStartDate);
+                    }
+                    if (site.formattedClinicalSubscriptionExpiry != null)
+                    {
+                        site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime(site.formattedClinicalSubscriptionExpiry);
+                    }
+                    site.Lastupdatedate = LocalDateTime.FromDateTime(DateTime.Now);
+                    GetSiteRepository().Create(site);
+                    transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw new ErrorMessageException(String.Format("Problem while creating Site. Error: {0}", ex.Message));
+                }
+            }
+        }
+
+        public void Update(Site site)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    if (site.formattedMediflexSetupDate != null)
+                    {
+                        site.MediflexSetupDate = LocalDateTime.FromDateTime(site.formattedMediflexSetupDate);
+                    }
+                    if (site.formattedBillingMaintenanceExpiry != null)
+                    {
+                        site.BillingMaintenanceExpiry = LocalDateTime.FromDateTime(site.formattedBillingMaintenanceExpiry);
+                    }
+                    if (site.formattedClinicalSubscriptionStartDate != null)
+                    {
+                        site.ClinicalSubscriptionStartDate = LocalDateTime.FromDateTime(site.formattedClinicalSubscriptionStartDate);
+                    }
+                    if (site.formattedClinicalSubscriptionExpiry != null)
+                    {
+                        site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime(site.formattedClinicalSubscriptionExpiry);
+                    }
+                    site.Lastupdatedate = LocalDateTime.FromDateTime(DateTime.Now);
+                    GetSiteRepository().Update(site);
+                    transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw new ErrorMessageException(String.Format("Problem while Editing Site. Error: {0}", ex.Message));
+                }
+            }
+        }
+
+        public void ChangeStatus(string siteId, int status)
+        {
+            using (var dbContextTransaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    GetSiteRepository().ChangeStatus(siteId, status);
+                    dbContextTransaction.Commit();
+                }
+                catch (Exception)
+                {
+                    dbContextTransaction.Rollback();
+                    throw new Exception("Problem while update Site status.");
+                }
+            }
+        }
+        public void ChangeInActive(Site site)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    GetSiteRepository().ChangeInActive(site);
+                    this.InactiveChangeLog(site);
+                    transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw new ErrorMessageException(String.Format("Problem while Updating Status of Site. Error: {0}", ex.Message));
+                }
+            }
+        }
+
+        private void InactiveChangeLog(Site site)
+        {
+            Sitechangelog sitechangelog = new Sitechangelog();
+            sitechangelog.SiteId = (site.SiteId);
+            sitechangelog.ChangeFor = " ";
+            sitechangelog.ChangeType = "Inactive";
+            sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+            sitechangelog.Activityperformedby = this._signedInUserPrivilege.recno;
+            sitechangelog.PreviousValue = "Active";
+            sitechangelog.NewValue = "Inactive";
+            GetSiteChangeLogRepository().Create(sitechangelog);
+        }
+
+        public void ChangeCreateSite(Site site)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    if (site.formattedMediflexSetupDate != null)
+                    {
+                        site.MediflexSetupDate = LocalDateTime.FromDateTime(site.formattedMediflexSetupDate);
+                    }
+                    if (site.formattedBillingMaintenanceExpiry != null)
+                    {
+                        site.BillingMaintenanceExpiry = LocalDateTime.FromDateTime(site.formattedBillingMaintenanceExpiry);
+                    }
+                    if (site.formattedClinicalSubscriptionStartDate != null)
+                    {
+                        site.ClinicalSubscriptionStartDate = LocalDateTime.FromDateTime(site.formattedClinicalSubscriptionStartDate);
+                    }
+                    if (site.formattedClinicalSubscriptionExpiry != null)
+                    {
+                        site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime(site.formattedClinicalSubscriptionExpiry);
+                    }
+                    Site siteChangeLicense = this._ctx.Sites.AsNoTracking().FirstOrDefault(x => x.SiteId == site.SiteId);
+                    if (siteChangeLicense.BillingLicenseCount != site.BillingLicenseCount)
+                    {
+                        Sitechangelog sitechangelog = new Sitechangelog();
+                        sitechangelog.SiteId = (site.SiteId);
+                        sitechangelog.ChangeFor = "Mediflex Core";
+                        sitechangelog.ChangeType = "License Count Change";
+                        sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.recno;
+                        sitechangelog.PreviousValue = (siteChangeLicense.BillingLicenseCount).ToString();
+                        sitechangelog.NewValue = (site.BillingLicenseCount).ToString();
+                        GetSiteChangeLogRepository().Create(sitechangelog);
+                    }
+                    if (siteChangeLicense.BillingMaintenanceFeePerlicenseExtax != site.BillingMaintenanceFeePerlicenseExtax)
+                    {
+                        Sitechangelog sitechangelog = new Sitechangelog();
+                        sitechangelog.SiteId = (site.SiteId);
+                        sitechangelog.ChangeFor = "Mediflex Core";
+                        sitechangelog.ChangeType = "Fee Change";
+                        sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.recno;
+                        sitechangelog.PreviousValue = (siteChangeLicense.BillingMaintenanceFeePerlicenseExtax).ToString();
+                        sitechangelog.NewValue = (site.BillingMaintenanceFeePerlicenseExtax).ToString();
+                        GetSiteChangeLogRepository().Create(sitechangelog);
+                    }
+                    if (siteChangeLicense.BillingMaintenanceExpiry != site.BillingMaintenanceExpiry)
+                    {
+                        Sitechangelog sitechangelog = new Sitechangelog();
+                        sitechangelog.SiteId = (site.SiteId);
+                        sitechangelog.ChangeFor = "Mediflex Core";
+                        sitechangelog.ChangeType = "Expiry Renewal";
+                        sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.recno;
+                        sitechangelog.PreviousValue = (siteChangeLicense.BillingMaintenanceExpiry).ToString();
+                        sitechangelog.NewValue = (site.BillingMaintenanceExpiry).ToString();
+                        GetSiteChangeLogRepository().Create(sitechangelog);
+                    }
+                    if (siteChangeLicense.ClinicalLicenseCount != site.ClinicalLicenseCount)
+                    {
+                        Sitechangelog sitechangelog = new Sitechangelog();
+                        sitechangelog.SiteId = (site.SiteId);
+                        sitechangelog.ChangeFor = "Clinical";
+                        sitechangelog.ChangeType = "License Count Change";
+                        sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.recno;
+                        sitechangelog.PreviousValue = (siteChangeLicense.ClinicalLicenseCount).ToString();
+                        sitechangelog.NewValue = (site.ClinicalLicenseCount).ToString();
+                        GetSiteChangeLogRepository().Create(sitechangelog);
+                    }
+                    if (siteChangeLicense.ClinicalSubscriptionFeePerlicenseExtax != site.ClinicalSubscriptionFeePerlicenseExtax)
+                    {
+                        Sitechangelog sitechangelog = new Sitechangelog();
+                        sitechangelog.SiteId = (site.SiteId);
+                        sitechangelog.ChangeFor = "Clinical";
+                        sitechangelog.ChangeType = "Fee Change";
+                        sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.recno;
+                        sitechangelog.PreviousValue = (siteChangeLicense.ClinicalSubscriptionFeePerlicenseExtax).ToString();
+                        sitechangelog.NewValue = (site.ClinicalSubscriptionFeePerlicenseExtax).ToString();
+                        GetSiteChangeLogRepository().Create(sitechangelog);
+                    }
+                    if (siteChangeLicense.ClinicalSubscriptionExpiry != site.ClinicalSubscriptionExpiry)
+                    {
+                        Sitechangelog sitechangelog = new Sitechangelog();
+                        sitechangelog.SiteId = (site.SiteId);
+                        sitechangelog.ChangeFor = "Clinical";
+                        sitechangelog.ChangeType = "Expiry Renewal";
+                        sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.recno;
+                        sitechangelog.PreviousValue = (siteChangeLicense.ClinicalSubscriptionExpiry).ToString();
+                        sitechangelog.NewValue = (site.ClinicalSubscriptionExpiry).ToString();
+                        GetSiteChangeLogRepository().Create(sitechangelog);
+                    }
+                    site.Lastupdatedate = LocalDateTime.FromDateTime(DateTime.Now);
+
+                    GetSiteRepository().Update(site);
+                    transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw new ErrorMessageException(String.Format("Problem while Editing Site for Change License. Error: {0}", ex.Message));
+                }
+            }
+        }
+    }
+}
