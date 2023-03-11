@@ -45,7 +45,6 @@ namespace DAOTier.Repository
             return this._ctx.Items.FirstOrDefault(x => x.Recno == recNo);
         }
         public void Create(Item item)
-
         {
             using (var transaction = this._ctx.Database.BeginTransaction())
             {

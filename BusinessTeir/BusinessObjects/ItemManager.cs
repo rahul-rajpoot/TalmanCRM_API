@@ -31,6 +31,11 @@ namespace BusinessTeir.BusinessObjects
         }
         public void Create(Item item)
         {
+            if (item.Recno > 0)
+            {
+                this.Update(item);
+                return;
+            }
             GetItemRepository().Create(item);
         }
         public void Update(Item item)

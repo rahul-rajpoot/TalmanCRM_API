@@ -21,5 +21,11 @@ namespace MediflexWebApi.Controllers
         {
             return this._btx.GetItemManager().Get(recNo);
         }
+
+        [HttpPost("Create")]
+        public void CreateItem([FromBody] Item item)
+        {
+            this._btx.GetItemManager().Create(item);
+        }
     }
 }

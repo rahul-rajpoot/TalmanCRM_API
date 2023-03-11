@@ -3,6 +3,7 @@ using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAOTier.Repository
 {
@@ -16,11 +17,18 @@ namespace DAOTier.Repository
         }
 
         public InvoiceItemListEnvelope GetListEnvelope(InvoiceItemListHelper listHelper)
-
         {
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<Invoiceitem> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+            foreach (Invoiceitem lists in list)
+            {
+                List<Item> item = this._ctx.Items.Where(x => x.Code.Equals(lists.Itemcode)).ToList();
+                foreach (var items in item)
+                {
+                    lists.ItemName = items.Name;
+                }
+            }
             return new InvoiceItemListEnvelope(totalRecordCount, list);
         }
         public IQueryable<Invoiceitem> GetQueryCriterion(InvoiceItemListHelper listHelper)
@@ -31,6 +39,10 @@ namespace DAOTier.Repository
             if (listHelper.Recno > 0)
             {
                 predicate = predicate.And(p => p.Recno.Equals(listHelper.Recno));
+            }
+            if (!String.IsNullOrEmpty(listHelper.Invoicenumber))
+            {
+                predicate = predicate.And(p => p.Invoicenumber.Contains(listHelper.Invoicenumber));
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
@@ -45,40 +57,15 @@ namespace DAOTier.Repository
         }
 
         public void Create(Invoiceitem invoiceitem)
-
         {
-            using (var transaction = this._ctx.Database.BeginTransaction())
-            {
-                try
-                {
-                   this._ctx.Invoiceitems.Add(invoiceitem);
-                    this._ctx.SaveChanges();
-                    transaction.Commit();
-                }
-                catch (Exception ex)
-                {
-                    transaction.Rollback();
-                    throw new ErrorMessageException(String.Format("Problem while creating Invoice Item. Error: {0}", ex.Message));
-                }
-            }
+           this._ctx.Invoiceitems.Add(invoiceitem);
+           this._ctx.SaveChanges();
         }
 
         public void Update(Invoiceitem invoiceitem)
         {
-            using (var transaction = this._ctx.Database.BeginTransaction())
-            {
-                try
-                {
-                    this._ctx.Invoiceitems.Update(invoiceitem);
-                    this._ctx.SaveChanges();
-                    transaction.Commit();
-                }
-                catch (Exception ex)
-                {
-                    transaction.Rollback();
-                    throw new ErrorMessageException(String.Format("Problem while Editing  Invoice Item. Error: {0}", ex.Message));
-                }
-            }
+            this._ctx.Invoiceitems.Update(invoiceitem);
+            this._ctx.SaveChanges();
         }
     }
 }

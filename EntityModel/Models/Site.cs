@@ -27,7 +27,7 @@ namespace EntityModel.Models
         public LocalDateTime? MediflexSetupDate { get; set; }
         public BitArray? Gstapplicable { get; set; }
         public int BillingLicenseCount { get; set; }
-        public LocalDateTime BillingMaintenanceExpiry { get; set; }
+        public LocalDateTime? BillingMaintenanceExpiry { get; set; }
         public decimal BillingMaintenanceFeeExtax { get; set; }
         public LocalDateTime? ClinicalSubscriptionStartDate { get; set; }
         public int? ClinicalLicenseCount { get; set; }

@@ -3,11 +3,8 @@ using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
+using NodaTime;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -30,7 +27,18 @@ namespace BusinessTeir.BusinessObjects
 
         public Invoice Get(string invoicenumber)
         {
-            return GetInvoiceRepository().Get(invoicenumber);
+            Invoice invoice = GetInvoiceRepository().Get(invoicenumber);
+            List<Invoiceitem> invoiceitem = this._ctx.Invoiceitems.Where(x => x.Invoicenumber == invoicenumber).ToList();
+            if (invoiceitem.Count != 0)
+            {
+                invoice.invoiceItemList = invoiceitem;
+            }
+            Site site = _ctx.Sites.Where(x => x.SiteId == invoice.SiteId).FirstOrDefault();
+            if (site != null)
+            {
+                invoice.AccountName = site.Company;
+            }
+            return invoice;
         }
 
         public void Create(Invoice invoice)
@@ -39,7 +47,51 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    string query = String.Format("SELECT * FROM Setting where next_invoicenumber =(Select Max(next_invoicenumber) from Setting)");
+                    Setting setting = this._ctx.Settings.FromSqlRaw(query).FirstOrDefault();
+                    string addInvoice = setting.InvoicenumberPrefix + setting.NextInvoicenumber;
+                    if (invoice.Invoicenumber == null)
+                    {
+                        invoice.Invoicenumber = addInvoice;
+                    }
+                    Setting setting1 = new Setting();
+                    string increNextInvoiceNumber = setting.NextInvoicenumber.Substring(0, setting.NextInvoicenumber.Length - 1) + (Convert.ToInt32(setting.NextInvoicenumber.Substring(setting.NextInvoicenumber.Length - 1, 1)) + 1);
+                    setting1.NextInvoicenumber = increNextInvoiceNumber;
+                    setting1.NextSiteId = "";
+                    setting1.InvoicenumberPrefix = setting.InvoicenumberPrefix;
+                    GetSettingRepository().Create(setting1);
+
+                    if (invoice.FormattedInvoicedate != null)
+                    {
+                        invoice.Invoicedate = LocalDateTime.FromDateTime(invoice.FormattedInvoicedate);
+                    }
+                    if (invoice.FormattedDuedate != null)
+                    {
+                        invoice.Duedate = LocalDateTime.FromDateTime(invoice.FormattedDuedate);
+                    }
+                    invoice.Issuedate = LocalDateTime.FromDateTime(DateTime.Now);
+                    invoice.Status = 0;
+                    invoice.Currency = "$";
+                    invoice.BillEmail= " ";
                     GetInvoiceRepository().Create(invoice);
+                    if (invoice.invoiceItemList != null)
+                    {
+                        foreach (Invoiceitem invoiceitem in invoice.invoiceItemList)
+                        {
+                            Invoiceitem invoiceitem1= new Invoiceitem();
+                            if (invoiceitem.Itemcode != null)
+                            {
+                                invoiceitem1.Invoicenumber = invoice.Invoicenumber;
+                                invoiceitem1.Linetype = invoiceitem.Linetype;
+                                invoiceitem1.Itemcode = invoiceitem.Itemcode;
+                                invoiceitem1.Itemdescription = invoiceitem.Itemdescription;
+                                invoiceitem1.Unitpriceextax= invoiceitem.Unitpriceextax;
+                                invoiceitem1.Quantity= invoiceitem.Quantity;
+                                invoiceitem1.Linetotalextax = invoiceitem.Linetotalextax;
+                                GetInvoiceItemRepository().Create(invoiceitem1);
+                            }
+                        }
+                    }
                     transaction.Commit();
                 }
                 catch (Exception ex)
@@ -52,12 +104,44 @@ namespace BusinessTeir.BusinessObjects
 
         public void Update(Invoice invoice)
         {
-
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
                 {
+                    if (invoice.FormattedInvoicedate != null)
+                    {
+                        invoice.Invoicedate = LocalDateTime.FromDateTime(invoice.FormattedInvoicedate);
+                    }
+                    if (invoice.FormattedDuedate != null)
+                    {
+                        invoice.Duedate = LocalDateTime.FromDateTime(invoice.FormattedDuedate);
+                    }
+                    invoice.Issuedate = LocalDateTime.FromDateTime(DateTime.Now);
+                    invoice.Status = 0;
+                    invoice.Currency = "$";
+                    invoice.BillEmail = " ";
                     GetInvoiceRepository().Update(invoice);
+                   /* if (invoice.invoiceItemList != null)
+                    {
+                        this._ctx.Database.ExecuteSqlRaw(string.Format("delete from invoiceitem where  invoicenumber in ( " + invoice.Invoicenumber + " )"));
+                        this._ctx.SaveChanges();
+                        foreach (Invoiceitem invoiceitem in invoice.invoiceItemList)
+                        {
+                            Invoiceitem invoiceitem1 = new Invoiceitem();
+                            if (invoiceitem.Itemcode != null)
+                            {
+                                invoiceitem1.Invoicenumber = invoice.Invoicenumber;
+                                invoiceitem1.Linetype = invoiceitem.Linetype;
+                                invoiceitem1.Itemcode = invoiceitem.Itemcode;
+                                invoiceitem1.Itemdescription = invoiceitem.Itemdescription;
+                                invoiceitem1.Unitpriceextax = invoiceitem.Unitpriceextax;
+                                invoiceitem1.Quantity = invoiceitem.Quantity;
+                                invoiceitem1.Linetotalextax = invoiceitem.Linetotalextax;
+                                GetInvoiceItemRepository().Create(invoiceitem1);
+                            }
+                        }
+                    }*/
+
                     transaction.Commit();
                 }
                 catch (Exception ex)

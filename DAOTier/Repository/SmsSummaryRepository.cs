@@ -3,6 +3,7 @@ using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAOTier.Repository
 {
@@ -21,6 +22,14 @@ namespace DAOTier.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<SmsSummary> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+            foreach (SmsSummary lists in list)
+            {
+                List<Invoice> item = this._ctx.Invoices.Where(x => x.Invoicenumber.Equals(lists.InvoiceNumber)).ToList();
+                foreach (var items in item)
+                {
+                    lists.InvoiceDate = items.Invoicedate;
+                }
+            }
             return new SmsSummaryListEnvelope(totalRecordCount, list);
         }
         public IQueryable<SmsSummary> GetQueryCriterion(SmsSummaryListHelper listHelper)

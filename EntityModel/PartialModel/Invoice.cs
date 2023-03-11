@@ -1,0 +1,19 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
+using NodaTime;
+
+namespace EntityModel.Models
+{
+    public partial class Invoice
+    {
+        [NotMapped]
+        public List<Invoiceitem> invoiceItemList { get; set; }
+        [NotMapped]
+        public DateTime FormattedInvoicedate { get; set; }
+        [NotMapped]
+        public DateTime FormattedDuedate { get; set; }
+        [NotMapped]
+        public string AccountName { get; set; }
+    }
+}

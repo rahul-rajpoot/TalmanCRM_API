@@ -34,7 +34,7 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                    string query = String.Format("SELECT * FROM Setting where site_id =(Select Max(site_id) from Setting)");
+                    string query = String.Format("SELECT * FROM Setting where next_site_id =(Select Max(next_site_id) from Setting)");
                     Setting setting = this._ctx.Settings.FromSqlRaw(query).FirstOrDefault();
                     if (site.SiteId == null)
                     {

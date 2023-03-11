@@ -16,7 +16,6 @@ namespace DAOTier.Repository
         }
 
         public InvoiceListEnvelope GetListEnvelope(InvoiceListHelper listHelper)
-
         {
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();

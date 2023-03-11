@@ -13,5 +13,7 @@ namespace EntityModel.Models
         public DateTime FormattedBillingDateFrom { get; set; }
         [NotMapped]
         public DateTime FormattedBillingDateTo { get; set; }
+        [NotMapped]
+        public LocalDateTime InvoiceDate { get; set; }
     }
 }
