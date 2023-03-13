@@ -76,6 +76,8 @@ namespace BusinessTeir.BusinessObjects
                     GetInvoiceRepository().Create(invoice);
                     if (invoice.invoiceItemList != null)
                     {
+                        this._ctx.Database.ExecuteSqlRaw(string.Format("delete from invoiceitem where  invoicenumber ='{0}'", invoice.Invoicenumber));
+                        this._ctx.SaveChanges();
                         foreach (Invoiceitem invoiceitem in invoice.invoiceItemList)
                         {
                             Invoiceitem invoiceitem1= new Invoiceitem();
@@ -121,9 +123,9 @@ namespace BusinessTeir.BusinessObjects
                     invoice.Currency = "$";
                     invoice.BillEmail = " ";
                     GetInvoiceRepository().Update(invoice);
-                   /* if (invoice.invoiceItemList != null)
+                    if (invoice.invoiceItemList != null)
                     {
-                        this._ctx.Database.ExecuteSqlRaw(string.Format("delete from invoiceitem where  invoicenumber in ( " + invoice.Invoicenumber + " )"));
+                        this._ctx.Database.ExecuteSqlRaw(string.Format("delete from invoiceitem where  invoicenumber ='{0}'", invoice.Invoicenumber ));
                         this._ctx.SaveChanges();
                         foreach (Invoiceitem invoiceitem in invoice.invoiceItemList)
                         {
@@ -140,7 +142,7 @@ namespace BusinessTeir.BusinessObjects
                                 GetInvoiceItemRepository().Create(invoiceitem1);
                             }
                         }
-                    }*/
+                    }
 
                     transaction.Commit();
                 }
