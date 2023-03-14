@@ -4,7 +4,9 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json.Linq;
 using NodaTime;
+using System.Collections;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -61,6 +63,13 @@ namespace BusinessTeir.BusinessObjects
                     {
                         site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime(site.formattedClinicalSubscriptionExpiry);
                     }
+                   /* if (site.GstBit != null)
+                    {
+                        if (site.GstBit == "1")
+                        { site.Gstapplicable = new BitArray(1); }
+                        else
+                        { site.Gstapplicable = new BitArray(0); }
+                    }*/
                     site.Lastupdatedate = LocalDateTime.FromDateTime(DateTime.Now);
                     GetSiteRepository().Create(site);
                     transaction.Commit();

@@ -19,5 +19,8 @@ namespace EntityModel.Models
         public DateTime formattedClinicalSubscriptionStartDate { get; set; }
         [NotMapped]
         public DateTime formattedClinicalSubscriptionExpiry { get; set; }
+        [NotMapped]
+        public string GstBit { get; set; }
+
     }
 }
