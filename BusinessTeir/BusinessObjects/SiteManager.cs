@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json.Linq;
 using NodaTime;
 using System.Collections;
+using System.Text.RegularExpressions;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -43,13 +44,24 @@ namespace BusinessTeir.BusinessObjects
                         site.SiteId = setting.NextSiteId;
                     }
                     Setting setting1 = new Setting();
-                    string incrementedSiteId = setting.NextSiteId.Substring(0, setting.NextSiteId.Length - 1) + (Convert.ToInt32(setting.NextSiteId.Substring(setting.NextSiteId.Length - 1, 1)) + 1);
-                    setting1.NextSiteId = incrementedSiteId;
+                    string input = setting.NextSiteId;
+                    string pattern = @"\d+";
+                    Match match = Regex.Match(input, pattern);
+                    if (match.Success)
+                    {
+                        int num = int.Parse(match.Value);
+                        num++;
+                        string newNum = num.ToString("D5");
+                        string output = Regex.Replace(input, pattern, newNum);
+                        Console.WriteLine(output);
+                        setting1.NextSiteId = output;
+                    }
+                    
                     setting1.NextInvoicenumber = "";
                     GetSettingRepository().Create(setting1);
                     if (site.formattedMediflexSetupDate != null)
                     {
-                        site.MediflexSetupDate = LocalDateTime.FromDateTime(site.formattedMediflexSetupDate);
+                        //site.MediflexSetupDate = site.formattedMediflexSetupDate = site.formattedMediflexSetupDate == "01-01-2001 00:00:00" ? null :(LocalDateTime.FromDateTime(site.formattedMediflexSetupDate));
                     }
                     if (site.formattedBillingMaintenanceExpiry != null)
                     {
@@ -104,6 +116,13 @@ namespace BusinessTeir.BusinessObjects
                     {
                         site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime(site.formattedClinicalSubscriptionExpiry);
                     }
+                   /* if (site.GstBit != null)
+                    {
+                        if (site.GstBit == "1")
+                        { site.Gstapplicable = new BitArray(1); }
+                        else
+                        { site.Gstapplicable = new BitArray(0); }
+                    }*/
                     site.Lastupdatedate = LocalDateTime.FromDateTime(DateTime.Now);
                     GetSiteRepository().Update(site);
                     transaction.Commit();

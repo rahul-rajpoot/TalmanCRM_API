@@ -5,6 +5,7 @@ using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
 using NodaTime;
+using System.Text.RegularExpressions;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -49,14 +50,26 @@ namespace BusinessTeir.BusinessObjects
                 {
                     string query = String.Format("SELECT * FROM Setting where next_invoicenumber =(Select Max(next_invoicenumber) from Setting)");
                     Setting setting = this._ctx.Settings.FromSqlRaw(query).FirstOrDefault();
-                    string addInvoice = setting.InvoicenumberPrefix + setting.NextInvoicenumber;
+                    string addNextInvoice = setting.InvoicenumberPrefix + setting.NextInvoicenumber;
                     if (invoice.Invoicenumber == null)
                     {
-                        invoice.Invoicenumber = addInvoice;
+                        invoice.Invoicenumber = addNextInvoice;
                     }
                     Setting setting1 = new Setting();
-                    string increNextInvoiceNumber = setting.NextInvoicenumber.Substring(0, setting.NextInvoicenumber.Length - 1) + (Convert.ToInt32(setting.NextInvoicenumber.Substring(setting.NextInvoicenumber.Length - 1, 1)) + 1);
-                    setting1.NextInvoicenumber = increNextInvoiceNumber;
+                    /*string increNextInvoiceNumber = setting.NextInvoicenumber.Substring(0, setting.NextInvoicenumber.Length - 1) + (Convert.ToInt32(setting.NextInvoicenumber.Substring(setting.NextInvoicenumber.Length - 1, 1)) + 1);
+                    setting1.NextInvoicenumber = increNextInvoiceNumber;*/
+                    string input = setting.NextInvoicenumber;
+                    string pattern = @"\d+";
+                    Match match = Regex.Match(input, pattern);
+                    if (match.Success)
+                    {
+                        int num = int.Parse(match.Value);
+                        num++;
+                        string newNum = num.ToString("D4");
+                        string output = Regex.Replace(input, pattern, newNum);
+                        Console.WriteLine(output);
+                        setting1.NextInvoicenumber = output;
+                    }
                     setting1.NextSiteId = "";
                     setting1.InvoicenumberPrefix = setting.InvoicenumberPrefix;
                     GetSettingRepository().Create(setting1);
