@@ -32,10 +32,22 @@ namespace DAOTier.Repository
             {
                 predicate = predicate.And(p => p.Recno.Equals(listHelper.Recno));
             }
+            if (!String.IsNullOrEmpty(listHelper.Code))
+            {
+                predicate = predicate.And(p => p.Code.Equals(listHelper.Code));
+            }
+            if (!String.IsNullOrEmpty(listHelper.Name))
+            {
+                predicate = predicate.And(p => p.Name.Equals(listHelper.Name));
+            }
+            if (listHelper.Status>=0)
+            {
+                predicate = predicate.And(p => p.Status.Equals(listHelper.Status));
+            }
 
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.Recno.Equals(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.Code.StartsWith(listHelper.QuickSearch.ToLower()) || p.Name.StartsWith(listHelper.QuickSearch.ToLower()) || p.Status.Equals(listHelper.QuickSearch));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Recno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
