@@ -363,9 +363,7 @@ namespace EntityModel.Models
                     .HasMaxLength(50)
                     .HasColumnName("first_name");
 
-                entity.Property(e => e.Gstapplicable)
-                    .HasColumnType("bit(1)")
-                    .HasColumnName("gstapplicable");
+                entity.Property(e => e.Gstapplicable).HasColumnName("gstapplicable");
 
                 entity.Property(e => e.LastName)
                     .HasMaxLength(50)

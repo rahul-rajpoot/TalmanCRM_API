@@ -61,7 +61,7 @@ namespace BusinessTeir.BusinessObjects
                     GetSettingRepository().Create(setting1);
                     if (site.formattedMediflexSetupDate != null)
                     {
-                        //site.MediflexSetupDate = site.formattedMediflexSetupDate = site.formattedMediflexSetupDate == "01-01-2001 00:00:00" ? null :(LocalDateTime.FromDateTime(site.formattedMediflexSetupDate));
+                        site.MediflexSetupDate = LocalDateTime.FromDateTime(site.formattedMediflexSetupDate);
                     }
                     if (site.formattedBillingMaintenanceExpiry != null)
                     {
@@ -75,13 +75,6 @@ namespace BusinessTeir.BusinessObjects
                     {
                         site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime(site.formattedClinicalSubscriptionExpiry);
                     }
-                   /* if (site.GstBit != null)
-                    {
-                        if (site.GstBit == "1")
-                        { site.Gstapplicable = new BitArray(1); }
-                        else
-                        { site.Gstapplicable = new BitArray(0); }
-                    }*/
                     site.Lastupdatedate = LocalDateTime.FromDateTime(DateTime.Now);
                     GetSiteRepository().Create(site);
                     transaction.Commit();
@@ -116,13 +109,6 @@ namespace BusinessTeir.BusinessObjects
                     {
                         site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime(site.formattedClinicalSubscriptionExpiry);
                     }
-                   /* if (site.GstBit != null)
-                    {
-                        if (site.GstBit == "1")
-                        { site.Gstapplicable = new BitArray(1); }
-                        else
-                        { site.Gstapplicable = new BitArray(0); }
-                    }*/
                     site.Lastupdatedate = LocalDateTime.FromDateTime(DateTime.Now);
                     GetSiteRepository().Update(site);
                     transaction.Commit();

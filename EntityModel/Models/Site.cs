@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections;
 using NodaTime;
 
 namespace EntityModel.Models
@@ -25,9 +24,8 @@ namespace EntityModel.Models
         public string Phone { get; set; } = null!;
         public string? MediflexVersion { get; set; }
         public LocalDateTime? MediflexSetupDate { get; set; }
-        public BitArray? Gstapplicable { get; set; }
         public int BillingLicenseCount { get; set; }
-        public LocalDateTime? BillingMaintenanceExpiry { get; set; }
+        public LocalDateTime BillingMaintenanceExpiry { get; set; }
         public decimal BillingMaintenanceFeeExtax { get; set; }
         public LocalDateTime? ClinicalSubscriptionStartDate { get; set; }
         public int? ClinicalLicenseCount { get; set; }
@@ -40,5 +38,6 @@ namespace EntityModel.Models
         public LocalDateTime Lastupdatedate { get; set; }
         public decimal? BillingMaintenanceFeePerlicenseExtax { get; set; }
         public decimal? ClinicalSubscriptionFeePerlicenseExtax { get; set; }
+        public int? Gstapplicable { get; set; }
     }
 }
