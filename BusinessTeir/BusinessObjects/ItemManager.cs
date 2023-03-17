@@ -42,5 +42,10 @@ namespace BusinessTeir.BusinessObjects
         {
             GetItemRepository().Update(item);
         }
+
+        public void DeleteItem(int recno)
+        {
+            GetItemRepository().DeleteItem(recno);
+        }
     }
 }

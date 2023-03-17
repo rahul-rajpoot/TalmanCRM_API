@@ -27,5 +27,10 @@ namespace MediflexWebApi.Controllers
         {
             this._btx.GetItemManager().Create(item);
         }
+        [HttpPost("DeleteItem/{recno}")]
+        public void DeleteItem(int recno)
+        {
+            this._btx.GetItemManager().DeleteItem(recno);
+        }
     }
 }

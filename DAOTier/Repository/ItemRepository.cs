@@ -3,6 +3,7 @@ using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAOTier.Repository
 {
@@ -85,6 +86,13 @@ namespace DAOTier.Repository
                     throw new ErrorMessageException(String.Format("Problem while Editing Item. Error: {0}", ex.Message));
                 }
             }
+        }
+
+        public void DeleteItem(int recno)
+        {
+            string query = string.Format("delete from item where recno={0}", recno);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
         }
     }
 }
