@@ -174,5 +174,12 @@ namespace DAOTier.Repository
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }
+
+        public void DeleteSiteSupport(int recno)
+        {
+            string query = string.Format("delete from supportissue where recno={0}", recno);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
+        }
     }
 }

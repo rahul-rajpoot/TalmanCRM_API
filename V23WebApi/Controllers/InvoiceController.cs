@@ -32,5 +32,11 @@ namespace MediflexWebApi.Controllers
         {
             this._btx.GetInvoiceManager().Update(invoice);
         }
+
+        [HttpPost("DeleteSiteInvoice/{invoicenumber}")]
+        public void DeleteSiteInvoice(string invoicenumber)
+        {
+            this._btx.GetInvoiceManager().DeleteSiteInvoice(invoicenumber);
+        }
     }
 }

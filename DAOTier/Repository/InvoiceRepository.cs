@@ -3,6 +3,7 @@ using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAOTier.Repository
 {
@@ -62,6 +63,13 @@ namespace DAOTier.Repository
         public void Update(Invoice invoice)
         {
             this._ctx.Invoices.Update(invoice);
+            this._ctx.SaveChanges();
+        }
+
+        public void DeleteSiteInvoice(string invoicenumber)
+        {
+            string query = string.Format("delete from invoice where invoicenumber='{0}'", invoicenumber);
+            this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }
     }

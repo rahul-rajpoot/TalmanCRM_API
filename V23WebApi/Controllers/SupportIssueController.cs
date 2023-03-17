@@ -58,5 +58,11 @@ namespace MediflexWebApi.Controllers
         {
             this._btx.GetSupportIssueManager().changeSupportIssueStatus(recno, status);
         }
+
+        [HttpPost("DeleteSiteSupport/{recno}")]
+        public void DeleteSiteSupport(int recno)
+        {
+            this._btx.GetSupportIssueManager().DeleteSiteSupport(recno);
+        }
     }
 }

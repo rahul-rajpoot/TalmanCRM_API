@@ -167,5 +167,10 @@ namespace BusinessTeir.BusinessObjects
             GetSupportIssueRepository().CreateTimeLineLog(supportIssueTimelineLog);
             GetSupportIssueRepository().changeIssueStatus(recno, status);
         }
+
+        public void DeleteSiteSupport(int recno)
+        {
+            GetSupportIssueRepository().DeleteSiteSupport(recno);
+        }
     }
 }

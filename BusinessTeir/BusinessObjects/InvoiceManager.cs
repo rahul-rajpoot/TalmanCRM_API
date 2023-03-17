@@ -166,5 +166,10 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
+
+        public void DeleteSiteInvoice(string invoicenumber)
+        {
+            GetInvoiceRepository().DeleteSiteInvoice(invoicenumber);
+        }
     }
 }
