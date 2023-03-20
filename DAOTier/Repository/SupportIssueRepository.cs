@@ -84,6 +84,8 @@ namespace DAOTier.Repository
             {
                 try
                 {
+                    Supportissue supportissue1 = _ctx.Supportissues.AsNoTracking().Where(x => x.Recno == supportissue.Recno).FirstOrDefault();
+                    supportissue.Loggedon = supportissue1.Loggedon;
                     this._ctx.Supportissues.Update(supportissue);
                     this._ctx.SaveChanges();
                     transaction.Commit();

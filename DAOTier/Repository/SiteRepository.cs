@@ -78,14 +78,14 @@ namespace DAOTier.Repository
 
         public void ChangeStatus(string siteId, int status)
         {
-            string query = String.Format("UPDATE site SET status={1} WHERE site_id={0}", siteId, status);
+            string query = String.Format("UPDATE site SET status={1} WHERE site_id='{0}'", siteId, status);
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }
 
         public void ChangeInActive(Site site)
         {
-            string query = String.Format("UPDATE site SET status={1} , deactivation_reason='{2}', deactivation_date='{3}' WHERE site_id={0}", site.SiteId, site.Status,site.DeactivationReason,DateTime.Now);
+            string query = String.Format("UPDATE site SET status={1} , deactivation_reason='{2}', deactivation_date='{3}' WHERE site_id='{0}'", site.SiteId, site.Status,site.DeactivationReason,DateTime.Now);
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
             }
