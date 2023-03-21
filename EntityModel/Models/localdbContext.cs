@@ -27,6 +27,7 @@ namespace EntityModel.Models
         public virtual DbSet<Sitechangelog> Sitechangelogs { get; set; } = null!;
         public virtual DbSet<Sitecontactdetail> Sitecontactdetails { get; set; } = null!;
         public virtual DbSet<SmsSummary> SmsSummaries { get; set; } = null!;
+        public virtual DbSet<State> States { get; set; } = null!;
         public virtual DbSet<SupportIssueTimelineLog> SupportIssueTimelineLogs { get; set; } = null!;
         public virtual DbSet<SupportNote> SupportNotes { get; set; } = null!;
         public virtual DbSet<Supportissue> Supportissues { get; set; } = null!;
@@ -554,6 +555,25 @@ namespace EntityModel.Models
                 entity.Property(e => e.SiteId).HasColumnName("site_id");
 
                 entity.Property(e => e.Units).HasColumnName("units");
+            });
+
+            modelBuilder.Entity<State>(entity =>
+            {
+                entity.ToTable("state");
+
+                entity.Property(e => e.Id).HasColumnName("id");
+
+                entity.Property(e => e.Country).HasColumnName("country");
+
+                entity.Property(e => e.Depot).HasColumnName("depot");
+
+                entity.Property(e => e.LocCode).HasColumnName("loc_code");
+
+                entity.Property(e => e.Postcode).HasColumnName("postcode");
+
+                entity.Property(e => e.State1).HasColumnName("state");
+
+                entity.Property(e => e.Suburb).HasColumnName("suburb");
             });
 
             modelBuilder.Entity<SupportIssueTimelineLog>(entity =>

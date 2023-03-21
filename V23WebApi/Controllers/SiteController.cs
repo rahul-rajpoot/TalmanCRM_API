@@ -49,5 +49,12 @@ namespace MediflexWebApi.Controllers
         {
             this._btx.GetSiteManager().ChangeCreateSite(site);
         }
+
+        [HttpGet("State/list")]
+        public StateListEnvelope StatetList()
+        {
+            StateListEnvelope envelope = this._btx.GetStateManager().GetDropdownList();
+            return envelope;
+        }
     }
 }

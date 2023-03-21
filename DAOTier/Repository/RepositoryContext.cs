@@ -65,5 +65,9 @@ namespace DAOTeir.Repository
         {
             return new SmsSummaryRepository(this._ctx);
         }
+        public StateRepository GetStateRepository()
+        {
+            return new StateRepository(this._ctx);
+        }
     }
 }

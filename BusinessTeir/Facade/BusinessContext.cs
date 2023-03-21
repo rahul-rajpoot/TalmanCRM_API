@@ -60,6 +60,10 @@ namespace Business.Facade
         {
             return new SmsSummaryManager(this._signedInUserPrivilege);
         }
+        public StateManager GetStateManager()
+        {
+            return new StateManager(this._signedInUserPrivilege);
+        }
 
     }
 }
