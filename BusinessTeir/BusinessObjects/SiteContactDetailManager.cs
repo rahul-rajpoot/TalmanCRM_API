@@ -52,13 +52,13 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetSiteContactDetailRepository().GetAllSiteBySiteId(siteId);
         }
-        public void ChangeStatus(int recNo, int status)
+        public void ChangeStatus(string siteId, int status)
         {
             using (var dbContextTransaction = this._ctx.Database.BeginTransaction())
             {
                 try
                 {
-                    GetSiteContactDetailRepository().ChangeStatus(recNo, status);
+                    GetSiteContactDetailRepository().ChangeStatus(siteId, status);
                     dbContextTransaction.Commit();
                 }
                 catch (Exception)
@@ -68,11 +68,11 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
-        public void ChangeMainContact(int recNo)
+        public void ChangeMainContact(string siteId)
         {
-            Sitecontactdetail contact = GetSiteContactDetailRepository().Get(recNo);
+            Sitecontactdetail contact = GetSiteContactDetailRepository().GetSiteId(siteId);
             GetSiteContactDetailRepository().UpdateMainContactByCustomerRecNo(contact.SiteId);
-            GetSiteContactDetailRepository().UpdateMainContact(recNo);
+            GetSiteContactDetailRepository().UpdateMainContact(siteId);
         }
 
     }

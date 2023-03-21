@@ -104,9 +104,9 @@ namespace DAOTier.Repository
             var list = this._ctx.Sitecontactdetails.FromSqlRaw<Sitecontactdetail>(String.Format("SELECT * FROM sitecontactdetail where site_id='{0}' order by recNo desc", siteId));
             return list.ToList();
         }
-        public void ChangeStatus(int recNo, int status)
+        public void ChangeStatus(string siteId, int status)
         {
-            string query = String.Format("UPDATE sitecontactdetail SET status={1} WHERE recNo={0}", recNo, status);
+            string query = String.Format("UPDATE sitecontactdetail SET status={1} WHERE site_id='{0}'", siteId, status);
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }
@@ -116,9 +116,9 @@ namespace DAOTier.Repository
             this._ctx.SaveChanges();
         }
 
-        public void UpdateMainContact(int recNo)
+        public void UpdateMainContact(string siteId)
         {
-            this._ctx.Database.ExecuteSqlRaw(String.Format("UPDATE sitecontactdetail SET Isprimarycontact=true WHERE recNo={0}", recNo));
+            this._ctx.Database.ExecuteSqlRaw(String.Format("UPDATE sitecontactdetail SET Isprimarycontact=true WHERE site_id='{0}'", siteId));
             this._ctx.SaveChanges();
         }
     }
