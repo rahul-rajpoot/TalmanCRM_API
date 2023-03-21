@@ -48,9 +48,17 @@ namespace DAOTier.Repository
             {
                 predicate = predicate.And(p => p.LastName.Contains(listHelper.LastName));
             }
-            if (listHelper.Status>0)
+            if (listHelper.Status>=0)
             {
-                predicate = predicate.And(p => p.Status==listHelper.Status);
+                if(listHelper.Status==1) {
+                    predicate = predicate.And(p => (p.Status == listHelper.Status || p.Status == 0));
+
+                }
+                if (listHelper.Status==3)
+                {
+                    predicate = predicate.And(p => p.Status == listHelper.Status ||p.Status == 1 || p.Status==0);
+
+                }
             }
 
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
