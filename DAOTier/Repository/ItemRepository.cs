@@ -31,7 +31,7 @@ namespace DAOTier.Repository
 
             if (listHelper.Recno > 0)
             {
-                predicate = predicate.And(p => p.Recno.Equals(listHelper.Recno));
+                predicate = predicate.And(p => p.Recno==listHelper.Recno);
             }
             if (!String.IsNullOrEmpty(listHelper.Code))
             {
@@ -40,6 +40,10 @@ namespace DAOTier.Repository
             if (!String.IsNullOrEmpty(listHelper.Name))
             {
                 predicate = predicate.And(p => p.Name.Equals(listHelper.Name));
+            }
+            if (listHelper.Status > 0)
+            {
+                predicate = predicate.And(p => p.Status==listHelper.Status);
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
