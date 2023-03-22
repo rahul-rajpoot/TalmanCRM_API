@@ -16,5 +16,6 @@ namespace EntityModel.Models
         public LocalDateTime? Remmitanceclaimedon { get; set; }
         public string? Comments { get; set; }
         public string? Referencenumber { get; set; }
+        public string? InvoiceNumber { get; set; }
     }
 }

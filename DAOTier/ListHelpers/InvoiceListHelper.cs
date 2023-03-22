@@ -36,6 +36,7 @@ namespace DAOTier.ListHelpers
         public int? Thsimportflag { get; set; }
         public string? Thsimportmessage { get; set; }
         public LocalDateTime? Thsimportdate { get; set; }
+        public string? PurchageOrderNo { get; set; }
         public string? QuickSearch { get; set; }
     }
 }

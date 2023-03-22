@@ -21,14 +21,14 @@ namespace DAOTier.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<Invoiceitem> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
-            foreach (Invoiceitem lists in list)
+            /*foreach (Invoiceitem lists in list)
             {
                 List<Item> item = this._ctx.Items.Where(x => x.Code.Equals(lists.Itemcode)).ToList();
                 foreach (var items in item)
                 {
                     lists.ItemName = items.Name;
                 }
-            }
+            }*/
             return new InvoiceItemListEnvelope(totalRecordCount, list);
         }
         public IQueryable<Invoiceitem> GetQueryCriterion(InvoiceItemListHelper listHelper)

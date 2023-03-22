@@ -5,6 +5,7 @@ using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
 using NodaTime;
+
 using System.Text.RegularExpressions;
 
 namespace BusinessTeir.BusinessObjects
@@ -35,6 +36,7 @@ namespace BusinessTeir.BusinessObjects
                 invoice.invoiceItemList = invoiceitem;
             }
             Site site = _ctx.Sites.Where(x => x.SiteId == invoice.SiteId).FirstOrDefault();
+
             if (site != null)
             {
                 invoice.AccountName = site.Company;
@@ -56,8 +58,6 @@ namespace BusinessTeir.BusinessObjects
                         invoice.Invoicenumber = addNextInvoice;
                     }
                     Setting setting1 = new Setting();
-                    /*string increNextInvoiceNumber = setting.NextInvoicenumber.Substring(0, setting.NextInvoicenumber.Length - 1) + (Convert.ToInt32(setting.NextInvoicenumber.Substring(setting.NextInvoicenumber.Length - 1, 1)) + 1);
-                    setting1.NextInvoicenumber = increNextInvoiceNumber;*/
                     string input = setting.NextInvoicenumber;
                     string pattern = @"\d+";
                     Match match = Regex.Match(input, pattern);
@@ -170,6 +170,53 @@ namespace BusinessTeir.BusinessObjects
         public void DeleteSiteInvoice(string invoicenumber)
         {
             GetInvoiceRepository().DeleteSiteInvoice(invoicenumber);
+        }
+
+        public void CreatePayment(Payment payment)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    payment.Paymentdate = LocalDateTime.FromDateTime(payment.FormattedPaymentDate);
+                    payment.Paidstatusrecordedby = null;
+                    payment.Paidstatusrecordedon= null;
+                    payment.Remmitanceclaimedby= this._signedInUserPrivilege.recno;
+                    payment.Remmitanceclaimedon= LocalDateTime.FromDateTime(DateTime.Now);
+                    payment.Referencenumber = null;
+                    GetPaymentRepository().Create(payment);
+
+                    if (payment.Recno != 0)
+                    {
+                        InvoicePayment invoicePayment = new InvoicePayment();
+                        invoicePayment.PaymentRecno = payment.Recno;
+                        invoicePayment.Invoicenumber = payment.InvoiceNumber;
+                        invoicePayment.Amount = payment.Amount;
+                        invoicePayment.Appliedby = payment.Remmitanceclaimedby;
+                        invoicePayment.DateApplied = payment.Remmitanceclaimedon;
+                        GetInvoicePaymentRepository().Create(invoicePayment);
+
+                        Invoice invoice = this._ctx.Invoices.AsNoTracking().FirstOrDefault(x => x.Invoicenumber == payment.InvoiceNumber);
+                        invoice.Paidamount = invoice.Paidamount + payment.Amount;
+                        if(invoice.Invoicetotalinclgst == invoice.Paidamount)
+                        {
+                            invoice.Status = 1;
+                        }
+                        else
+                        {
+                            invoice.Status = 0;
+                        }
+                        GetInvoiceRepository().UpdateInvoiceForPayment(invoice);
+                    }
+                   
+                    transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw new ErrorMessageException(String.Format("Problem while creating Payment. Error: {0}", ex.Message));
+                }
+            }
         }
     }
 }

@@ -72,5 +72,12 @@ namespace DAOTier.Repository
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }
+
+        public void UpdateInvoiceForPayment(Invoice invoice)
+        {
+            string query = string.Format("update invoice set paidamount={1}, status = {2} where invoicenumber='{0}'", invoice.Invoicenumber, invoice.Paidamount, invoice.Status);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
+        }
     }
 }

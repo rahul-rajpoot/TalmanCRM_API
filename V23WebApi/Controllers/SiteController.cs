@@ -21,9 +21,10 @@ namespace MediflexWebApi.Controllers
             return this._btx.GetSiteManager().Get(siteId);
         }
         [HttpPost("CreateSite")]
-        public void CreateSite([FromBody] Site site)
+        public Site CreateSite([FromBody] Site site)
         {
             this._btx.GetSiteManager().Create(site);
+            return site;
         }
 
         [HttpPost("UpdateSite")]

@@ -44,40 +44,15 @@ namespace DAOTier.Repository
             return this._ctx.Payments.FirstOrDefault(x => x.Recno == recNo);
         }
         public void Create(Payment payment)
-
         {
-            using (var transaction = this._ctx.Database.BeginTransaction())
-            {
-                try
-                {
-                    this._ctx.Payments.Add(payment);
-                    this._ctx.SaveChanges();
-                    transaction.Commit();
-                }
-                catch (Exception ex)
-                {
-                    transaction.Rollback();
-                    throw new ErrorMessageException(String.Format("Problem while creating Payment. Error: {0}", ex.Message));
-                }
-            }
+            this._ctx.Payments.Add(payment);
+            this._ctx.SaveChanges();
         }
 
         public void Update(Payment payment)
         {
-            using (var transaction = this._ctx.Database.BeginTransaction())
-            {
-                try
-                {
-                    this._ctx.Payments.Update(payment);
-                    this._ctx.SaveChanges();
-                    transaction.Commit();
-                }
-                catch (Exception ex)
-                {
-                    transaction.Rollback();
-                    throw new ErrorMessageException(String.Format("Problem while Editing Payment. Error: {0}", ex.Message));
-                }
-            }
+            this._ctx.Payments.Update(payment);
+            this._ctx.SaveChanges();
         }
     }
 }

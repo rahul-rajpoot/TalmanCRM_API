@@ -44,22 +44,9 @@ namespace DAOTier.Repository
             return this._ctx.InvoicePayments.FirstOrDefault(x => x.Recno == recNo);
         }
         public void Create(InvoicePayment invoicePayment)
-
         {
-            using (var transaction = this._ctx.Database.BeginTransaction())
-            {
-                try
-                {
-                    this._ctx.InvoicePayments.Add(invoicePayment);
-                    this._ctx.SaveChanges();
-                    transaction.Commit();
-                }
-                catch (Exception ex)
-                {
-                    transaction.Rollback();
-                    throw new ErrorMessageException(String.Format("Problem while creating Invoice Payment. Error: {0}", ex.Message));
-                }
-            }
+            this._ctx.InvoicePayments.Add(invoicePayment);
+            this._ctx.SaveChanges();
         }
 
         public void Update(InvoicePayment invoicePayment)
