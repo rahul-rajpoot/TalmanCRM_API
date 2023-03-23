@@ -10,7 +10,6 @@ namespace MediflexWebApi.Controllers
     public class SiteController : RootApiController
     {
         [HttpGet("list")]
-
         public SiteListEnvelope SiteList([FromQuery] SiteListHelper listHelper)  // paging needed
         {
             SiteListEnvelope envelope = this._btx.GetSiteManager().GetListEnvelope(listHelper);
