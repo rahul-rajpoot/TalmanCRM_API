@@ -16,12 +16,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DAOTier", "DAOTier\DAOTier.
 		{13E038E2-5EAB-4BA1-BCAD-7F61D761CEB6} = {13E038E2-5EAB-4BA1-BCAD-7F61D761CEB6}
 	EndProjectSection
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MediflexWebApi", "V23WebApi\MediflexWebApi.csproj", "{F0835EE0-6448-47AA-8C89-8733D7C1A26B}"
-	ProjectSection(ProjectDependencies) = postProject
-		{4B5DCBAC-C0C7-4636-A04C-862CAC9D0B49} = {4B5DCBAC-C0C7-4636-A04C-862CAC9D0B49}
-	EndProjectSection
-EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WorkerService", "WorkerService\WorkerService.csproj", "{F5C6D04A-8BE2-4BFE-9EBC-A2F494DAB80C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MediflexWebApi", "MediflexWebApi\MediflexWebApi.csproj", "{617FE03D-32BA-45AD-99A3-92AD7CC7208E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -41,14 +38,14 @@ Global
 		{A27BCD39-A96C-4B85-BED3-1EED5A51DC9C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A27BCD39-A96C-4B85-BED3-1EED5A51DC9C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A27BCD39-A96C-4B85-BED3-1EED5A51DC9C}.Release|Any CPU.Build.0 = Release|Any CPU
-		{F0835EE0-6448-47AA-8C89-8733D7C1A26B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{F0835EE0-6448-47AA-8C89-8733D7C1A26B}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{F0835EE0-6448-47AA-8C89-8733D7C1A26B}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{F0835EE0-6448-47AA-8C89-8733D7C1A26B}.Release|Any CPU.Build.0 = Release|Any CPU
 		{F5C6D04A-8BE2-4BFE-9EBC-A2F494DAB80C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{F5C6D04A-8BE2-4BFE-9EBC-A2F494DAB80C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F5C6D04A-8BE2-4BFE-9EBC-A2F494DAB80C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F5C6D04A-8BE2-4BFE-9EBC-A2F494DAB80C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{617FE03D-32BA-45AD-99A3-92AD7CC7208E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{617FE03D-32BA-45AD-99A3-92AD7CC7208E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{617FE03D-32BA-45AD-99A3-92AD7CC7208E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{617FE03D-32BA-45AD-99A3-92AD7CC7208E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

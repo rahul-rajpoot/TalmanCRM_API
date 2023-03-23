@@ -38,7 +38,7 @@ namespace EntityModel.Models
             if (!optionsBuilder.IsConfigured)
             {
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see http://go.microsoft.com/fwlink/?LinkId=723263.
-                optionsBuilder.UseNpgsql("Server=localhost; Database=Mediflex_Billing; User Id=postgres; Password=12345678;", x => x
+                optionsBuilder.UseNpgsql("Server=localhost; Database=Mediflex_DB; User Id=postgres; Password=12345678;", x => x
                     .UseNodaTime()
                     .UseNetTopologySuite());
             }
