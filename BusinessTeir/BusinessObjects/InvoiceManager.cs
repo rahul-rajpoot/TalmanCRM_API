@@ -132,7 +132,16 @@ namespace BusinessTeir.BusinessObjects
                         invoice.Duedate = LocalDateTime.FromDateTime(invoice.FormattedDuedate);
                     }
                     invoice.Issuedate = LocalDateTime.FromDateTime(DateTime.Now);
-                    invoice.Status = 0;
+
+                    if (invoice.Invoicetotalinclgst == invoice.Paidamount)
+                    {
+                        invoice.Status = 1;
+                    }
+                    else
+                    {
+                        invoice.Status = 0;
+                    }
+                    
                     invoice.Currency = "$";
                     invoice.BillEmail = " ";
                     GetInvoiceRepository().Update(invoice);

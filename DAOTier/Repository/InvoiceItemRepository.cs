@@ -67,5 +67,10 @@ namespace DAOTier.Repository
             this._ctx.Invoiceitems.Update(invoiceitem);
             this._ctx.SaveChanges();
         }
+
+        public InvoiceItemListEnvelope GetInvoiceItemList()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

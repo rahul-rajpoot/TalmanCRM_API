@@ -39,5 +39,10 @@ namespace BusinessTeir.BusinessObjects
         {
             GetInvoiceItemRepository().Update(invoiceitem);
         }
+
+        public InvoiceItemListEnvelope GetInvoiceItemList()
+        {
+            return GetInvoiceItemRepository().GetInvoiceItemList();
+        }
     }
 }
