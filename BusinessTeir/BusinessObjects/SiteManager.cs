@@ -61,19 +61,19 @@ namespace BusinessTeir.BusinessObjects
                     GetSettingRepository().Create(setting1);
                     if (site.formattedMediflexSetupDate != null)
                     {
-                        site.MediflexSetupDate = LocalDateTime.FromDateTime(site.formattedMediflexSetupDate);
+                        site.MediflexSetupDate = LocalDateTime.FromDateTime((DateTime)site.formattedMediflexSetupDate);
                     }
                     if (site.formattedBillingMaintenanceExpiry != null)
                     {
-                        site.BillingMaintenanceExpiry = LocalDateTime.FromDateTime(site.formattedBillingMaintenanceExpiry);
+                        site.BillingMaintenanceExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedBillingMaintenanceExpiry);
                     }
                     if (site.formattedClinicalSubscriptionStartDate != null)
                     {
-                        site.ClinicalSubscriptionStartDate = LocalDateTime.FromDateTime(site.formattedClinicalSubscriptionStartDate);
+                        site.ClinicalSubscriptionStartDate = LocalDateTime.FromDateTime((DateTime)site.formattedClinicalSubscriptionStartDate);
                     }
                     if (site.formattedClinicalSubscriptionExpiry != null)
                     {
-                        site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime(site.formattedClinicalSubscriptionExpiry);
+                        site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedClinicalSubscriptionExpiry);
                     }
                     site.Lastupdatedate = LocalDateTime.FromDateTime(DateTime.Now);
                     GetSiteRepository().Create(site);
@@ -95,19 +95,19 @@ namespace BusinessTeir.BusinessObjects
                 {
                     if (site.formattedMediflexSetupDate != null)
                     {
-                        site.MediflexSetupDate = LocalDateTime.FromDateTime(site.formattedMediflexSetupDate);
+                        site.MediflexSetupDate = LocalDateTime.FromDateTime((DateTime)site.formattedMediflexSetupDate);
                     }
                     if (site.formattedBillingMaintenanceExpiry != null)
                     {
-                        site.BillingMaintenanceExpiry = LocalDateTime.FromDateTime(site.formattedBillingMaintenanceExpiry);
+                        site.BillingMaintenanceExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedBillingMaintenanceExpiry);
                     }
                     if (site.formattedClinicalSubscriptionStartDate != null)
                     {
-                        site.ClinicalSubscriptionStartDate = LocalDateTime.FromDateTime(site.formattedClinicalSubscriptionStartDate);
+                        site.ClinicalSubscriptionStartDate = LocalDateTime.FromDateTime((DateTime)site.formattedClinicalSubscriptionStartDate);
                     }
                     if (site.formattedClinicalSubscriptionExpiry != null)
                     {
-                        site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime(site.formattedClinicalSubscriptionExpiry);
+                        site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedClinicalSubscriptionExpiry);
                     }
                     site.Lastupdatedate = LocalDateTime.FromDateTime(DateTime.Now);
                     GetSiteRepository().Update(site);
@@ -176,19 +176,19 @@ namespace BusinessTeir.BusinessObjects
                 {
                     if (site.formattedMediflexSetupDate != null)
                     {
-                        site.MediflexSetupDate = LocalDateTime.FromDateTime(site.formattedMediflexSetupDate);
+                        site.MediflexSetupDate = LocalDateTime.FromDateTime((DateTime)site.formattedMediflexSetupDate);
                     }
                     if (site.formattedBillingMaintenanceExpiry != null)
                     {
-                        site.BillingMaintenanceExpiry = LocalDateTime.FromDateTime(site.formattedBillingMaintenanceExpiry);
+                        site.BillingMaintenanceExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedBillingMaintenanceExpiry);
                     }
                     if (site.formattedClinicalSubscriptionStartDate != null)
                     {
-                        site.ClinicalSubscriptionStartDate = LocalDateTime.FromDateTime(site.formattedClinicalSubscriptionStartDate);
+                        site.ClinicalSubscriptionStartDate = LocalDateTime.FromDateTime((DateTime)site.formattedClinicalSubscriptionStartDate);
                     }
                     if (site.formattedClinicalSubscriptionExpiry != null)
                     {
-                        site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime(site.formattedClinicalSubscriptionExpiry);
+                        site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedClinicalSubscriptionExpiry);
                     }
                     Site siteChangeLicense = this._ctx.Sites.AsNoTracking().FirstOrDefault(x => x.SiteId == site.SiteId);
                     if (siteChangeLicense.BillingLicenseCount != site.BillingLicenseCount)

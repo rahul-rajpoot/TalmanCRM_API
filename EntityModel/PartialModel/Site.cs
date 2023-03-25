@@ -12,13 +12,13 @@ namespace EntityModel.Models
         [NotMapped]
         public decimal? ClinicalSubscriptionGST { get; set; }
         [NotMapped]
-        public DateTime formattedMediflexSetupDate { get; set; }
+        public DateTime? formattedMediflexSetupDate { get; set; }
         [NotMapped]
-        public DateTime formattedBillingMaintenanceExpiry { get; set; }
+        public DateTime? formattedBillingMaintenanceExpiry { get; set; }
         [NotMapped]
-        public DateTime formattedClinicalSubscriptionStartDate { get; set; }
+        public DateTime? formattedClinicalSubscriptionStartDate { get; set; }
         [NotMapped]
-        public DateTime formattedClinicalSubscriptionExpiry { get; set; }
+        public DateTime? formattedClinicalSubscriptionExpiry { get; set; }
         [NotMapped]
         public string GstBit { get; set; }
 
