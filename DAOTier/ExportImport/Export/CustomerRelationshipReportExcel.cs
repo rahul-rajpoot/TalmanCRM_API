@@ -58,39 +58,39 @@ namespace Edi.DataAccessLayer
             return _memoryStream.ToArray();
         }
 
-        public void ReportAction(string recNo)
+        public void ReportAction(string invoicenumber)
         {
             _document.NewPage();
-            iTextSharp.text.Font myFont1 = FontFactory.GetFont("Arial", 12, iTextSharp.text.Font.BOLD, new iTextSharp.text.BaseColor(255, 255, 255));
+            //iTextSharp.text.Font myFont1 = FontFactory.GetFont("Arial", 12, iTextSharp.text.Font.BOLD, new iTextSharp.text.BaseColor(255, 255, 255));
 
-            PdfPCell cellTest1 = new PdfPCell(new Phrase("Item", myFont1));
-            PdfPCell cellTest2 = new PdfPCell(new Phrase("Who", myFont1));
-            PdfPCell cellTest3 = new PdfPCell(new Phrase("What", myFont1));
-            PdfPCell cellTest4 = new PdfPCell(new Phrase("When", myFont1));
-            PdfPCell cellTest5 = new PdfPCell(new Phrase("Status", myFont1));
-            cellTest1.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
-            cellTest2.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
-            cellTest3.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
-            cellTest4.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
-            cellTest5.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+            //PdfPCell cellTest1 = new PdfPCell(new Phrase("Item", myFont1));
+            //PdfPCell cellTest2 = new PdfPCell(new Phrase("Who", myFont1));
+            //PdfPCell cellTest3 = new PdfPCell(new Phrase("What", myFont1));
+            //PdfPCell cellTest4 = new PdfPCell(new Phrase("When", myFont1));
+            //PdfPCell cellTest5 = new PdfPCell(new Phrase("Status", myFont1));
+            //cellTest1.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+            //cellTest2.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+            //cellTest3.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+            //cellTest4.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+            //cellTest5.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
 
-            cellTest1.BackgroundColor = new BaseColor(238, 29, 37);
-            cellTest2.BackgroundColor = new BaseColor(238, 29, 37);
-            cellTest3.BackgroundColor = new BaseColor(238, 29, 37);
-            cellTest4.BackgroundColor = new BaseColor(238, 29, 37);
-            cellTest5.BackgroundColor = new BaseColor(238, 29, 37);
+            //cellTest1.BackgroundColor = new BaseColor(238, 29, 37);
+            //cellTest2.BackgroundColor = new BaseColor(238, 29, 37);
+            //cellTest3.BackgroundColor = new BaseColor(238, 29, 37);
+            //cellTest4.BackgroundColor = new BaseColor(238, 29, 37);
+            //cellTest5.BackgroundColor = new BaseColor(238, 29, 37);
 
-            cellTest1.MinimumHeight = 30f;
-            cellTest2.MinimumHeight = 30f;
-            cellTest3.MinimumHeight = 30f;
-            cellTest4.MinimumHeight = 30f;
-            cellTest5.MinimumHeight = 30f;
+            //cellTest1.MinimumHeight = 30f;
+            //cellTest2.MinimumHeight = 30f;
+            //cellTest3.MinimumHeight = 30f;
+            //cellTest4.MinimumHeight = 30f;
+            //cellTest5.MinimumHeight = 30f;
 
-            _pdfTable.AddCell(cellTest1);
-            _pdfTable.AddCell(cellTest2);
-            _pdfTable.AddCell(cellTest3);
-            _pdfTable.AddCell(cellTest4);
-            _pdfTable.AddCell(cellTest5);
+            //_pdfTable.AddCell(cellTest1);
+            //_pdfTable.AddCell(cellTest2);
+            //_pdfTable.AddCell(cellTest3);
+            //_pdfTable.AddCell(cellTest4);
+            //_pdfTable.AddCell(cellTest5);
 
             iTextSharp.text.Font myFont = FontFactory.GetFont("Arial", 12, iTextSharp.text.Font.BOLD, new iTextSharp.text.BaseColor(0, 0, 0));
             _document.Add(new Paragraph("Invoice Details\r\n\n", myFont));
