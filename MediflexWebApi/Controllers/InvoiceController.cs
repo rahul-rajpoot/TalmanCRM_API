@@ -45,5 +45,20 @@ namespace MediflexWebApi.Controllers
             this._btx.GetInvoiceManager().CreatePayment(payment);
         }
 
+        [HttpGet]
+        [Route("ExportDriver/{invoicenumber}")]
+        public ActionResult ExportDriver(string invoicenumber)
+        {
+            byte[] bytes = this._btx.GetInvoiceManager().GetInvoiceReport(invoicenumber);
+            string filePath = "temp/FileBodyForDownload.txt";
+            System.IO.File.WriteAllBytes(Path.GetFullPath(filePath), bytes);
+            byte[] bytes1 = (byte[])System.IO.File.ReadAllBytes(Path.GetFullPath(filePath));
+            return File(
+            bytes1,
+            "application/pdf",
+            invoicenumber + ".pdf");
+
+        }
     }
+
 }

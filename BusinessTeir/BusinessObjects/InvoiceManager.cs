@@ -2,12 +2,12 @@
 using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
+using Edi.DataAccessLayer;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
 using NodaTime;
 
 using System.Text.RegularExpressions;
-
 namespace BusinessTeir.BusinessObjects
 {
     public class InvoiceManager : RootManager
@@ -226,6 +226,11 @@ namespace BusinessTeir.BusinessObjects
                     throw new ErrorMessageException(String.Format("Problem while creating Payment. Error: {0}", ex.Message));
                 }
             }
+        }
+
+        public byte[] GetInvoiceReport(string invoicenumber)
+        {
+            return new CustomerRelationshipReportExcel(this._ctx).ExecuteInvoicePdf(invoicenumber);
         }
     }
 }
