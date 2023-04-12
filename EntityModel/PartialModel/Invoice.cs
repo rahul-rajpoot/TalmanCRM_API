@@ -17,5 +17,7 @@ namespace EntityModel.Models
         public string AccountName { get; set; }
         [NotMapped]
         public List<Payment> paymentList { get; set; }
+        [NotMapped]
+        public decimal Outstandamount { get; set; }
     }
 }

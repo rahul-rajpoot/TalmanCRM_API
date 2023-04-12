@@ -21,8 +21,10 @@ namespace DAOTier.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<Invoice> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+            
             foreach (Invoice invoice in list)
             {
+                invoice.Outstandamount = invoice.Invoicetotalinclgst - invoice.Paidamount;
                 List<Invoiceitem> invoiceitem = this._ctx.Invoiceitems.Where(x => x.Invoicenumber == invoice.Invoicenumber).ToList();
                     invoice.invoiceItemList= invoiceitem;
             }
