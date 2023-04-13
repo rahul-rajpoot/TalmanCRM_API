@@ -30,7 +30,10 @@ namespace Edi.DataAccessLayer
         public PdfPTable _pdfPaymentTable = new PdfPTable(5);
         public PdfPTable _pdfSubtotalTable = new PdfPTable(3);
         public PdfPTable _pdfTotalTable = new PdfPTable(3);
-       
+        public PdfPTable _pdfAddressTable = new PdfPTable(4);
+        public PdfPTable _pdfCompAddressTable = new PdfPTable(2);
+        public PdfPTable _pdfBankDetailTable = new PdfPTable(3);
+
 
         public PdfPCell _pdfPCell;
         public PdfPCell _pdfMinutesPCell;
@@ -55,14 +58,20 @@ namespace Edi.DataAccessLayer
             _pdfPaymentTable.WidthPercentage = 100;
             _pdfSubtotalTable.WidthPercentage = 100;
             _pdfTotalTable.WidthPercentage = 100;
-         
+            _pdfAddressTable.WidthPercentage = 100;
+            _pdfCompAddressTable.WidthPercentage = 100;
+            _pdfBankDetailTable.WidthPercentage = 100;
+
 
             _pdfTable.SetWidths(new float[] {50f, 17f, 20f });
             _pdfItemTable.SetWidths(new float[] {50f, 11f, 11f, 11f, 11f });
             _pdfPaymentTable.SetWidths(new float[] { 20f, 70f, 1f, 22f, 22f });
             _pdfSubtotalTable.SetWidths(new float[] {67f, 22f, 22f });
             _pdfTotalTable.SetWidths(new float[] { 67f, 22f, 22f });
-           
+            _pdfAddressTable.SetWidths(new float[] { 50f, 50f, 22f, 40f });
+            _pdfCompAddressTable.SetWidths(new float[] { 70f, 44f });
+            _pdfBankDetailTable.SetWidths(new float[] { 50f, 22f, 40f });
+
 
             iTextSharp.text.Font myFont = FontFactory.GetFont("Arial", 9, iTextSharp.text.Font.BOLD, new iTextSharp.text.BaseColor(0, 0, 0));
             iTextSharp.text.Font myFont1 = FontFactory.GetFont("Arial", 9, iTextSharp.text.Font.NORMAL, new iTextSharp.text.BaseColor(0, 0, 0));
@@ -96,7 +105,7 @@ namespace Edi.DataAccessLayer
             this.ReportAction(data);
             this.ReportItems(data);
             this.InvoiceAmount(data);
-                this.InvoiceAddress(data);
+            this.InvoiceAddress(data);
             _document.Close();
             return _memoryStream.ToArray();
         }
@@ -299,22 +308,14 @@ namespace Edi.DataAccessLayer
             cellTest3.MinimumHeight = 25f;
             _pdfPaymentTable.AddCell(cellTest3);
 
-            if (invoice.Invoicegst != null)
-            {
+           
                 PdfPCell cellTest4 = new PdfPCell(new Phrase("$ "+ invoice.Invoicegst, myFont1));
                 cellTest4.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
                 cellTest4.BorderWidth = 0;
                 cellTest4.MinimumHeight = 25f;
                 _pdfPaymentTable.AddCell(cellTest4);
-            }
-            else
-            {
-                PdfPCell cellTest4 = new PdfPCell(new Phrase(" ", myFont1));
-                cellTest4.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
-                cellTest4.BorderWidth = 0;
-                cellTest4.MinimumHeight = 25f;
-                _pdfPaymentTable.AddCell(cellTest4);
-            }
+        
+           
             PdfPCell cellTest9 = new PdfPCell(new Phrase("Thanks for your payment ", myFont2));
             cellTest9.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
             cellTest9.BorderWidth = 0;
@@ -385,16 +386,71 @@ namespace Edi.DataAccessLayer
         {
             iTextSharp.text.Font myFont = FontFactory.GetFont("Arial", 8, iTextSharp.text.Font.BOLD, new iTextSharp.text.BaseColor(0, 0, 0));
             iTextSharp.text.Font myFont1 = FontFactory.GetFont("Arial", 11, iTextSharp.text.Font.NORMAL, new iTextSharp.text.BaseColor(0, 0, 0));
-            iTextSharp.text.Font myFont2 = FontFactory.GetFont("Calibri", 11, iTextSharp.text.Font.BOLD, new iTextSharp.text.BaseColor(0, 0, 0));
+            iTextSharp.text.Font myFont2 = FontFactory.GetFont("Calibri", 10, iTextSharp.text.Font.BOLD, new iTextSharp.text.BaseColor(0, 0, 0));
             Invoice invoice = _ctx.Invoices.Where(x => x.Invoicenumber == invoicenumber).FirstOrDefault();
 
             var paragraph = new Paragraph("\n\n", myFont1);
             paragraph.Alignment = Element.ALIGN_LEFT;
             _document.Add(paragraph);
 
+            PdfPCell cellTest1 = new PdfPCell(new Phrase("Payment/Direct Deposit to: ", myFont2));
+            cellTest1.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+            cellTest1.BorderWidth = 0;
+            cellTest1.MinimumHeight = 25f;
+            _pdfAddressTable.AddCell(cellTest1);
+            
+                PdfPCell cellTest2 = new PdfPCell(new Phrase("", myFont2));
+                cellTest2.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                cellTest2.MinimumHeight = 25f;
+                cellTest2.BorderColor = BaseColor.Black;
+                cellTest2.BorderWidth = 0;
+            _pdfAddressTable.AddCell(cellTest2);
+          
+            PdfPCell cellTest3 = new PdfPCell(new Phrase("From: ", myFont1));
+            cellTest3.BorderWidth = 0;
+            cellTest3.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+            cellTest3.MinimumHeight = 25f;
+            _pdfAddressTable.AddCell(cellTest3);
 
 
+            PdfPCell cellTest4 = new PdfPCell(new Phrase("$ ", myFont1));
+            cellTest4.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
+            cellTest4.BorderWidth = 0;
+            cellTest4.MinimumHeight = 25f;
+            _pdfAddressTable.AddCell(cellTest4);
 
+            PdfPCell cellTest5 = new PdfPCell(new Phrase("Ozdocs International Pty Ltd\r\nUnit 4, 7 Packard Avenue Castle Hill NSW 2154 ", myFont2));
+            cellTest5.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+            cellTest5.BorderWidth = 0;
+            cellTest5.MinimumHeight = 25f;
+            _pdfCompAddressTable.AddCell(cellTest5);
+
+            PdfPCell cellTest7 = new PdfPCell(new Phrase("From: ", myFont1));
+            cellTest7.BorderWidth = 0;
+            cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+            cellTest7.MinimumHeight = 25f;
+            _pdfCompAddressTable.AddCell(cellTest7);
+
+
+            PdfPCell cellTest8 = new PdfPCell(new Phrase("Bank Details: ", myFont2));
+            cellTest8.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+            cellTest8.BorderWidth = 0;
+            cellTest8.MinimumHeight = 25f;
+            _pdfBankDetailTable.AddCell(cellTest8);
+            PdfPCell cellTest9 = new PdfPCell(new Phrase("\nInvoice No. ", myFont2));
+            cellTest9.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+            cellTest9.BorderWidth = 0;
+            cellTest9.MinimumHeight = 25f;
+            _pdfBankDetailTable.AddCell(cellTest9);
+            PdfPCell cellTest10 = new PdfPCell(new Phrase(" ", myFont1));
+            cellTest10.BorderWidth = 0;
+            cellTest10.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+            cellTest10.MinimumHeight = 25f;
+            _pdfBankDetailTable.AddCell(cellTest10);
+
+            _document.Add(_pdfAddressTable);
+            _document.Add(_pdfCompAddressTable);
+            _document.Add(_pdfBankDetailTable);
 
         }
 

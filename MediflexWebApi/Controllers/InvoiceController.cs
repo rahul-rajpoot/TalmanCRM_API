@@ -10,6 +10,13 @@ namespace MediflexWebApi.Controllers
     [ApiController]
     public class InvoiceController : RootApiController
     {
+        private readonly ILogger<InvoiceController> _logger;
+
+        public InvoiceController(ILogger<InvoiceController> logger)
+        {
+            _logger = logger;
+
+        }
         [HttpGet("list")]
         public InvoiceListEnvelope InvoiceList([FromQuery] InvoiceListHelper listHelper)  // paging needed
         {
@@ -45,19 +52,20 @@ namespace MediflexWebApi.Controllers
             this._btx.GetInvoiceManager().CreatePayment(payment);
         }
 
-        [HttpGet]
         [Route("ExportDriver/{invoicenumber}")]
-        public ActionResult ExportDriver(string invoicenumber)
+        public byte[] ExportDriver(string invoicenumber)
         {
-            byte[] bytes = this._btx.GetInvoiceManager().GetInvoiceReport(invoicenumber);
-            string filePath = "temp/FileBodyForDownload.txt";
-            System.IO.File.WriteAllBytes(Path.GetFullPath(filePath), bytes);
-            byte[] bytes1 = (byte[])System.IO.File.ReadAllBytes(Path.GetFullPath(filePath));
-            return File(
-            bytes1,
-            "application/pdf",
-            invoicenumber + ".pdf");
-
+            try
+            {
+                byte[] bytes = this._btx.GetInvoiceManager().GetInvoiceReport(invoicenumber);
+                return bytes;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(String.Format("Exception occured while Printing qoutes Data - Message: {0}", ex.Message + DateTime.Now));
+                _logger.LogError(String.Format("Exception occured while Printing qoutes Data - StackTrace: {0}", ex.StackTrace + DateTime.Now));
+            }
+            return null;
         }
     }
 
