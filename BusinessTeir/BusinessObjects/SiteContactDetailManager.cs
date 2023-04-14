@@ -68,11 +68,11 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
-        public void ChangeMainContact(string siteId)
+        public void ChangeMainContact(int recno)
         {
-            Sitecontactdetail contact = GetSiteContactDetailRepository().GetSiteId(siteId);
+            Sitecontactdetail contact = GetSiteContactDetailRepository().Get(recno);
             GetSiteContactDetailRepository().UpdateMainContactByCustomerRecNo(contact.SiteId);
-            GetSiteContactDetailRepository().UpdateMainContact(siteId);
+            GetSiteContactDetailRepository().UpdateMainContact(recno);
         }
 
     }

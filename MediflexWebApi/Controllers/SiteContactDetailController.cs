@@ -37,10 +37,10 @@ namespace MediflexWebApi.Controllers
         }
 
         [HttpPost]
-        [Route("ChangeMainContact/{siteId}")]
-        public void ChangeMainContact(string siteId)
+        [Route("ChangeMainContact/{recno}")]
+        public void ChangeMainContact(int recno)
         {
-            this._btx.GetSiteContactDetailManager().ChangeMainContact(siteId);
+            this._btx.GetSiteContactDetailManager().ChangeMainContact(recno);
         }
 
         [HttpGet]

@@ -110,15 +110,15 @@ namespace DAOTier.Repository
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }
-        public void UpdateMainContactByCustomerRecNo(string recNo)
+        public void UpdateMainContactByCustomerRecNo(string siteId)
         {
-            this._ctx.Database.ExecuteSqlRaw(String.Format("UPDATE sitecontactdetail SET Isprimarycontact=false WHERE site_id='{0}'", recNo));
+            this._ctx.Database.ExecuteSqlRaw(String.Format("UPDATE sitecontactdetail SET isprimarycontact=false WHERE site_id='{0}'", siteId));
             this._ctx.SaveChanges();
         }
 
-        public void UpdateMainContact(string siteId)
+        public void UpdateMainContact(int recno)
         {
-            this._ctx.Database.ExecuteSqlRaw(String.Format("UPDATE sitecontactdetail SET Isprimarycontact=true WHERE site_id='{0}'", siteId));
+            this._ctx.Database.ExecuteSqlRaw(String.Format("UPDATE sitecontactdetail SET isprimarycontact=true WHERE recno='{0}'", recno));
             this._ctx.SaveChanges();
         }
     }
