@@ -65,7 +65,7 @@ namespace DAOTier.Repository
             {
                 predicate = predicate.And(p =>  p.SiteId.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.FirstName.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.LastName.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.Company.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.PracticeName.ToLower().StartsWith(listHelper.QuickSearch.ToLower()));
             }
-            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "SiteId" : listHelper.orderByParam, listHelper.isSortOrderDescending);
+            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Company" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
         }
         public Site Get(string siteId)

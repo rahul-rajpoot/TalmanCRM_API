@@ -39,5 +39,8 @@ namespace EntityModel.Models
         public decimal? BillingMaintenanceFeePerlicenseExtax { get; set; }
         public decimal? ClinicalSubscriptionFeePerlicenseExtax { get; set; }
         public int? Gstapplicable { get; set; }
+        public long VdfLicense { get; set; }
+        public long? VdfSerialNo { get; set; }
+        public string? VdfLicenseKey { get; set; }
     }
 }
