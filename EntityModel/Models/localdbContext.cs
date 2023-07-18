@@ -366,15 +366,7 @@ namespace EntityModel.Models
                     .HasMaxLength(70)
                     .HasColumnName("deactivation_reason");
 
-                entity.Property(e => e.FirstName)
-                    .HasMaxLength(50)
-                    .HasColumnName("first_name");
-
                 entity.Property(e => e.Gstapplicable).HasColumnName("gstapplicable");
-
-                entity.Property(e => e.LastName)
-                    .HasMaxLength(50)
-                    .HasColumnName("last_name");
 
                 entity.Property(e => e.Lastupdatedate).HasColumnName("lastupdatedate");
 
@@ -389,10 +381,6 @@ namespace EntityModel.Models
                     .HasColumnName("notes");
 
                 entity.Property(e => e.PaymentTermsIndays).HasColumnName("payment_terms_indays");
-
-                entity.Property(e => e.Phone)
-                    .HasMaxLength(30)
-                    .HasColumnName("phone");
 
                 entity.Property(e => e.Postcode)
                     .HasMaxLength(9)
@@ -413,6 +401,8 @@ namespace EntityModel.Models
                 entity.Property(e => e.Status).HasColumnName("status");
 
                 entity.Property(e => e.VdfLicense).HasColumnName("vdf_license");
+
+                entity.Property(e => e.VdfLicenseExpiry).HasColumnName("vdf_license_expiry");
 
                 entity.Property(e => e.VdfLicenseKey).HasColumnName("vdf_license_key");
 

@@ -12,8 +12,6 @@ namespace DAOTier.ListHelpers
     public class SiteListHelper : ListHelper
     {
         public string SiteId { get; set; }
-        public string FirstName { get; set; }
-        public string LastName { get; set; }
         public string PracticeName { get; set; }
         public string Company { get; set; }
         public string? Abn { get; set; }
@@ -26,7 +24,6 @@ namespace DAOTier.ListHelpers
         public string Country { get; set; }
         public string BillEmail { get; set; }
         public string PracticeEmail { get; set; }
-        public string Phone { get; set; }
         public string? MediflexVersion { get; set; }
         public LocalDateTime? MediflexSetupDate { get; set; }
         public BitArray Gstapplicable { get; set; }

@@ -7,8 +7,6 @@ namespace EntityModel.Models
     public partial class Site
     {
         public string SiteId { get; set; } = null!;
-        public string FirstName { get; set; } = null!;
-        public string LastName { get; set; } = null!;
         public string PracticeName { get; set; } = null!;
         public string Company { get; set; } = null!;
         public string? Abn { get; set; }
@@ -21,7 +19,6 @@ namespace EntityModel.Models
         public string? Country { get; set; }
         public string BillEmail { get; set; } = null!;
         public string PracticeEmail { get; set; } = null!;
-        public string Phone { get; set; } = null!;
         public string? MediflexVersion { get; set; }
         public LocalDateTime? MediflexSetupDate { get; set; }
         public int BillingLicenseCount { get; set; }
@@ -42,5 +39,6 @@ namespace EntityModel.Models
         public long VdfLicense { get; set; }
         public long? VdfSerialNo { get; set; }
         public string? VdfLicenseKey { get; set; }
+        public LocalDateTime? VdfLicenseExpiry { get; set; }
     }
 }

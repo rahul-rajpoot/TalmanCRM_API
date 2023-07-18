@@ -80,15 +80,15 @@ namespace Edi.DataAccessLayer
 
             var paragraph3 = new Paragraph("\n\r\n\n\n");
             _document.Add(paragraph3);
-            var paragraph = new Paragraph(site.FirstName+" "+ site.LastName, myFont);
-            paragraph.Alignment = Element.ALIGN_LEFT;
+           // var paragraph = new Paragraph(site.FirstName+" "+ site.LastName, myFont);
+           /* paragraph.Alignment = Element.ALIGN_LEFT;
             var paragraph1 = new Paragraph(site.AddressLine1+", "+site.AddressLine2+"\n"+site.City +" "+ site.State+"\n"+site.Country+site.Postcode
-                , myFont1);
-            paragraph.Alignment = Element.ALIGN_LEFT;
+                , myFont1);*/
+            /*paragraph.Alignment = Element.ALIGN_LEFT;
             paragraph1.Alignment = Element.ALIGN_LEFT;
 
             _document.Add(paragraph);
-            _document.Add(paragraph1);
+            _document.Add(paragraph1);*/
 
             string path = null;
             string filePath = "C:/inetpub/wwwroot/Mediflex_Template/Mediflex_Logo.png";
