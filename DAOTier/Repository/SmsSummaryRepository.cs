@@ -29,6 +29,8 @@ namespace DAOTier.Repository
                 {
                     lists.InvoiceDate = items.Invoicedate;
                 }
+                var accountName=lists.AccountName.Split("-");
+                lists.accountNameWithoutSiteId = accountName[0];
             }
             return new SmsSummaryListEnvelope(totalRecordCount, list);
         }

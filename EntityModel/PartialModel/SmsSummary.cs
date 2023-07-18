@@ -8,6 +8,8 @@ namespace EntityModel.Models
     public partial class SmsSummary
     {
         [NotMapped]
+        public string  accountNameWithoutSiteId { get; set; }
+        [NotMapped]
         public string? FileContent { get; set; }
         [NotMapped]
         public DateTime FormattedBillingDateFrom { get; set; }

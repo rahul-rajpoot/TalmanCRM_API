@@ -14,8 +14,7 @@ namespace EntityModel.Models
         public int? Units { get; set; }
         public string? SiteId { get; set; }
         public string? InvoiceNumber { get; set; }
-        public LocalDateTime BillingDateFrom { get; set; }
-        public LocalDateTime BillingDateTo { get; set; }
         public LocalDateTime ImportDate { get; set; }
+        public string BillingMonth { get; set; } = null!;
     }
 }

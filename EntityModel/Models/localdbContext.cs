@@ -366,11 +366,9 @@ namespace EntityModel.Models
                     .HasMaxLength(70)
                     .HasColumnName("deactivation_reason");
 
-                entity.Property(e => e.FirstName).HasColumnName("first_name");
-
                 entity.Property(e => e.Gstapplicable).HasColumnName("gstapplicable");
 
-                entity.Property(e => e.LastName).HasColumnName("last_name");
+              
 
                 entity.Property(e => e.Lastupdatedate).HasColumnName("lastupdatedate");
 
@@ -386,7 +384,7 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.PaymentTermsIndays).HasColumnName("payment_terms_indays");
 
-                entity.Property(e => e.Phone).HasColumnName("phone");
+             
 
                 entity.Property(e => e.Postcode)
                     .HasMaxLength(9)
@@ -550,9 +548,9 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.AccountName).HasColumnName("account_name");
 
-                entity.Property(e => e.BillingDateFrom).HasColumnName("billing_date_from");
-
-                entity.Property(e => e.BillingDateTo).HasColumnName("billing_date_to");
+                entity.Property(e => e.BillingMonth)
+                    .HasColumnName("billing_month")
+                    .HasDefaultValueSql("(2 / 2023)");
 
                 entity.Property(e => e.ImportDate).HasColumnName("import_date");
 
