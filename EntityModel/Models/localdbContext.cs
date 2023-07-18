@@ -38,7 +38,7 @@ namespace EntityModel.Models
             if (!optionsBuilder.IsConfigured)
             {
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see http://go.microsoft.com/fwlink/?LinkId=723263.
-                optionsBuilder.UseNpgsql("Server=localhost; Database=Mediflex_Billing; User Id=postgres; Password=12345678;", x => x
+                optionsBuilder.UseNpgsql("Server=aws-dotnet-dev-db.omnix.com.au; Database=Mediflex_Billing; User Id=postgres; Password=boknaai1;", x => x
                     .UseNodaTime()
                     .UseNetTopologySuite());
             }
@@ -366,7 +366,11 @@ namespace EntityModel.Models
                     .HasMaxLength(70)
                     .HasColumnName("deactivation_reason");
 
+                entity.Property(e => e.FirstName).HasColumnName("first_name");
+
                 entity.Property(e => e.Gstapplicable).HasColumnName("gstapplicable");
+
+                entity.Property(e => e.LastName).HasColumnName("last_name");
 
                 entity.Property(e => e.Lastupdatedate).HasColumnName("lastupdatedate");
 
@@ -381,6 +385,8 @@ namespace EntityModel.Models
                     .HasColumnName("notes");
 
                 entity.Property(e => e.PaymentTermsIndays).HasColumnName("payment_terms_indays");
+
+                entity.Property(e => e.Phone).HasColumnName("phone");
 
                 entity.Property(e => e.Postcode)
                     .HasMaxLength(9)

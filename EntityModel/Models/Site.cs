@@ -40,5 +40,8 @@ namespace EntityModel.Models
         public long? VdfSerialNo { get; set; }
         public string? VdfLicenseKey { get; set; }
         public LocalDateTime? VdfLicenseExpiry { get; set; }
+        public string? FirstName { get; set; }
+        public string? LastName { get; set; }
+        public string? Phone { get; set; }
     }
 }
