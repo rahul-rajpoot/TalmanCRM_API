@@ -368,9 +368,7 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.Gstapplicable).HasColumnName("gstapplicable");
 
-              
-
-                entity.Property(e => e.Lastupdatedate).HasColumnName("lastupdatedate");
+               entity.Property(e => e.Lastupdatedate).HasColumnName("lastupdatedate");
 
                 entity.Property(e => e.MediflexSetupDate).HasColumnName("mediflex_setup_date");
 
@@ -383,8 +381,6 @@ namespace EntityModel.Models
                     .HasColumnName("notes");
 
                 entity.Property(e => e.PaymentTermsIndays).HasColumnName("payment_terms_indays");
-
-             
 
                 entity.Property(e => e.Postcode)
                     .HasMaxLength(9)
