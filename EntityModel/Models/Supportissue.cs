@@ -21,5 +21,6 @@ namespace EntityModel.Models
         public int Totalbillabletime { get; set; }
         public string? Resolution { get; set; }
         public string? Subject { get; set; }
+        public string? Assigned { get; set; }
     }
 }

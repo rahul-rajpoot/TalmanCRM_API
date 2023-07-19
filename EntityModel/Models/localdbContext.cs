@@ -368,7 +368,7 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.Gstapplicable).HasColumnName("gstapplicable");
 
-               entity.Property(e => e.Lastupdatedate).HasColumnName("lastupdatedate");
+                entity.Property(e => e.Lastupdatedate).HasColumnName("lastupdatedate");
 
                 entity.Property(e => e.MediflexSetupDate).HasColumnName("mediflex_setup_date");
 
@@ -636,6 +636,8 @@ namespace EntityModel.Models
                 entity.ToTable("supportissue");
 
                 entity.Property(e => e.Recno).HasColumnName("recno");
+
+                entity.Property(e => e.Assigned).HasColumnName("assigned");
 
                 entity.Property(e => e.Assignedto).HasColumnName("assignedto");
 
