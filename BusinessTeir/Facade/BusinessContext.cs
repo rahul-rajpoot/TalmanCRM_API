@@ -32,6 +32,10 @@ namespace Business.Facade
         {
             return new ItemManager(this._signedInUserPrivilege);
         }
+        public LoginManager GetLoginManager()
+        {
+            return new LoginManager(this._signedInUserPrivilege);
+        }
         public PaymentManager GetPaymentManager()
         {
             return new PaymentManager(this._signedInUserPrivilege);

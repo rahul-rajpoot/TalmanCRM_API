@@ -62,6 +62,10 @@ namespace DAOTier.Repository
         {
             return this._ctx.Logins.FirstOrDefault(x => x.AuthToken == authToken);
         }
+        public List<Login> GetUserList()
+        {
+            return this._ctx.Logins.OrderBy(x=>x.Name).ToList();
+        }
         public void UpdateAuthToken(int loginid, string authToken)
         {
             string query = string.Format("UPDATE Login SET auth_token='{0}' WHERE recno='{1}'", authToken, loginid);

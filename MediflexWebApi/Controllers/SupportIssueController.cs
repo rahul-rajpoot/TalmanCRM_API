@@ -64,5 +64,11 @@ namespace MediflexWebApi.Controllers
         {
             this._btx.GetSupportIssueManager().DeleteSiteSupport(recno);
         }
+        [HttpGet]
+        [Route("GetUserList/")]
+        public List<Login> GetUserList()
+        {
+            return this._btx.GetLoginManager().GetUserList();
+        }
     }
 }
