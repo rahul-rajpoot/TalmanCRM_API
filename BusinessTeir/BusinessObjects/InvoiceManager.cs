@@ -230,7 +230,7 @@ namespace BusinessTeir.BusinessObjects
 
         public byte[] GetInvoiceReport(string invoicenumber)
         {
-            return new CustomerRelationshipReportExcel(this._ctx).ExecuteInvoicePdf(invoicenumber);
+            return new InvoiceReport(this._ctx).ExecuteInvoicePdf(invoicenumber);
         }
     }
 }
