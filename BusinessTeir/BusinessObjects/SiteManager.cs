@@ -59,6 +59,10 @@ namespace BusinessTeir.BusinessObjects
                     
                     setting1.NextInvoicenumber = "";
                     GetSettingRepository().Create(setting1);
+                    if (site.formattedVdfLicenseExpiry != null)
+                    {
+                        site.VdfLicenseExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedVdfLicenseExpiry);
+                    }
                     if (site.formattedMediflexSetupDate != null)
                     {
                         site.MediflexSetupDate = LocalDateTime.FromDateTime((DateTime)site.formattedMediflexSetupDate);

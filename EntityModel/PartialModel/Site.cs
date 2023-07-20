@@ -12,6 +12,8 @@ namespace EntityModel.Models
         [NotMapped]
         public decimal? ClinicalSubscriptionGST { get; set; }
         [NotMapped]
+        public DateTime? formattedVdfLicenseExpiry { get; set; }
+        [NotMapped]
         public DateTime? formattedMediflexSetupDate { get; set; }
         [NotMapped]
         public DateTime? formattedBillingMaintenanceExpiry { get; set; }
