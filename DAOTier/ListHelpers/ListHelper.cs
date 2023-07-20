@@ -21,6 +21,7 @@ namespace DAOTeir.ListHelpers
         public int startRowNo { get; set; }
         public string restrictionType { get; set; }
         public List<string> restrictions { get; set; }
+        public string advancedFilters { get; set; }
 
         public int pageSize
         {

@@ -2,8 +2,12 @@
 using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
+using DAOTier.UtilDtos;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
+using NodaTime;
+using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace DAOTier.Repository
 {
@@ -36,6 +40,7 @@ namespace DAOTier.Repository
         }
         public IQueryable<SmsSummary> GetQueryCriterion(SmsSummaryListHelper listHelper)
         {
+            this.SetAdvancedGridFilters(listHelper);
             IQueryable<SmsSummary> query = this._ctx.SmsSummaries;
             var predicate = PredicateBuilder.True<SmsSummary>();
 
@@ -55,12 +60,59 @@ namespace DAOTier.Repository
             {
                 predicate = predicate.And(p => p.Account.Contains(listHelper.Account));
             }
+            if (!String.IsNullOrEmpty(listHelper.BillingMonth))
+            {
+                predicate = predicate.And(p => p.BillingMonth.Contains(listHelper.BillingMonth));
+            }
+            if (listHelper.ImportDate!=null)
+            {
+                predicate = predicate.And(p => p.ImportDate==(listHelper.ImportDate));
+            }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
                 predicate = predicate.And(p => p.RecNo.Equals(listHelper.QuickSearch.ToLower()) || p.AccountName.ToLower().StartsWith(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "recNo" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
+        }
+        private void SetAdvancedGridFilters(SmsSummaryListHelper listHelper)
+        {
+            if (string.IsNullOrEmpty(listHelper.advancedFilters)) return;
+
+            List<GridFilter> filters = new List<GridFilter>();
+
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("[", "");
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
+
+
+            foreach (Match match in Regex.Matches(listHelper.advancedFilters, @"\{[^}]+\}"))
+            {
+                if (match.Value.StartsWith("{"))
+                {
+                    string param = match.Value.Trim().Replace("{", "").Replace("}", "").Replace("(", "").Replace(")", "");
+                    string[] tokens = param.Split(',');
+                    if (tokens.Length < 2) continue;
+                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+                }
+            }
+
+            foreach (GridFilter filter in filters)
+            {
+                switch (filter.property)
+                {
+                    case "siteId":
+                        listHelper.SiteId = filter.value=="null"?null: filter.value;
+                        break;
+                    case "billingMonth":
+                        listHelper.BillingMonth = filter.value == "null" ? null : filter.value;
+                        break;
+                    case "importDate":
+                        listHelper.ImportDate = filter.value == "null" ? null :LocalDateTime.FromDateTime(Convert.ToDateTime(filter.value));
+                        break;
+                    default:
+                        break;
+                }
+            }
         }
         public SmsSummary Get(int recNo)
         {

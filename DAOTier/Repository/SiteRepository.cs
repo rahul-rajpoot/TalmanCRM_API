@@ -1,8 +1,10 @@
 ﻿using DAOTeir.Framework.Utils;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
+using DAOTier.UtilDtos;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
+using System.Text.RegularExpressions;
 
 namespace DAOTier.Repository
 {
@@ -60,6 +62,7 @@ namespace DAOTier.Repository
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Company" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
         }
+        
         public Site Get(string siteId)
         {
             return this._ctx.Sites.FirstOrDefault(x => x.SiteId == siteId);

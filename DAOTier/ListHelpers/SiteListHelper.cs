@@ -40,5 +40,6 @@ namespace DAOTier.ListHelpers
         public int PaymentTermsIndays { get; set; }
         public LocalDateTime Lastupdatedate { get; set; }
         public string? QuickSearch { get; set; }
+        public string? BillingMonth { get; set; }    
     }
 }
