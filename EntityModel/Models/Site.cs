@@ -18,7 +18,6 @@ namespace EntityModel.Models
         public string Postcode { get; set; } = null!;
         public string? Country { get; set; }
         public string BillEmail { get; set; } = null!;
-        public string PracticeEmail { get; set; } = null!;
         public string? MediflexVersion { get; set; }
         public LocalDateTime? MediflexSetupDate { get; set; }
         public int BillingLicenseCount { get; set; }
@@ -40,5 +39,6 @@ namespace EntityModel.Models
         public long? VdfSerialNo { get; set; }
         public string? VdfLicenseKey { get; set; }
         public LocalDateTime? VdfLicenseExpiry { get; set; }
+        public string? PracticeEmail { get; set; }
     }
 }
