@@ -21,6 +21,7 @@ namespace EntityModel.Models
         public virtual DbSet<Invoiceitem> Invoiceitems { get; set; } = null!;
         public virtual DbSet<Item> Items { get; set; } = null!;
         public virtual DbSet<Login> Logins { get; set; } = null!;
+        public virtual DbSet<OnlineBooking> OnlineBookings { get; set; } = null!;
         public virtual DbSet<Payment> Payments { get; set; } = null!;
         public virtual DbSet<Setting> Settings { get; set; } = null!;
         public virtual DbSet<Site> Sites { get; set; } = null!;
@@ -238,6 +239,26 @@ namespace EntityModel.Models
                 entity.Property(e => e.Securityrole).HasColumnName("securityrole");
 
                 entity.Property(e => e.Status).HasColumnName("status");
+            });
+
+            modelBuilder.Entity<OnlineBooking>(entity =>
+            {
+                entity.HasKey(e => e.RecNo)
+                    .HasName("online_booking_pkey");
+
+                entity.ToTable("online_booking");
+
+                entity.Property(e => e.RecNo).HasColumnName("rec_no");
+
+                entity.Property(e => e.BillingMonth).HasColumnName("billing_month");
+
+                entity.Property(e => e.Count).HasColumnName("count");
+
+                entity.Property(e => e.ImportDate).HasColumnName("import_date");
+
+                entity.Property(e => e.IsInvoice).HasColumnName("is_invoice");
+
+                entity.Property(e => e.SiteId).HasColumnName("site_id");
             });
 
             modelBuilder.Entity<Payment>(entity =>
