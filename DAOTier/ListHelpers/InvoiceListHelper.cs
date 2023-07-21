@@ -13,10 +13,10 @@ namespace DAOTier.ListHelpers
     {
         public string Invoicenumber { get; set; }
         public LocalDateTime Issuedate { get; set; }
-        public LocalDateTime Invoicedate { get; set; }
-        public LocalDateTime Duedate { get; set; }
+        public LocalDateTime? Invoicedate { get; set; }
+        public LocalDateTime? Duedate { get; set; }
         public string SiteId { get; set; }
-        public int Status { get; set; }
+        public int? Status { get; set; }
         public string Currency { get; set; }
         public decimal Invoicetotalexgst { get; set; }
         public decimal Invoicegst { get; set; }

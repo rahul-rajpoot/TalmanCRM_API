@@ -68,6 +68,9 @@ namespace Business.Facade
         {
             return new StateManager(this._signedInUserPrivilege);
         }
-
+        public EmailtemplateManager GetEmailtemplateManager()
+        {
+            return new EmailtemplateManager(this._signedInUserPrivilege);
+        }
     }
 }

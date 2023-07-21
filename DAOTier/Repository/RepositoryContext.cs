@@ -69,5 +69,9 @@ namespace DAOTeir.Repository
         {
             return new StateRepository(this._ctx);
         }
+        public EmailtemplateRepository GetEmailtemplateRepository()
+        {
+            return new EmailtemplateRepository(this._ctx);
+        }
     }
 }

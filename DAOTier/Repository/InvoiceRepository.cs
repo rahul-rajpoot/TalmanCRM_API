@@ -2,8 +2,11 @@
 using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
+using DAOTier.UtilDtos;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
+using NodaTime;
+using System.Text.RegularExpressions;
 
 namespace DAOTier.Repository
 {
@@ -32,6 +35,7 @@ namespace DAOTier.Repository
         }
         public IQueryable<Invoice> GetQueryCriterion(InvoiceListHelper listHelper)
         {
+            this.SetAdvancedGridFilters(listHelper);
             IQueryable<Invoice> query = this._ctx.Invoices;
             var predicate = PredicateBuilder.True<Invoice>();
 
@@ -43,12 +47,23 @@ namespace DAOTier.Repository
             {
                 predicate = predicate.And(p => p.SiteId.Equals(listHelper.SiteId));
             }
-
+            if (listHelper.Status != null)
+            {
+                predicate = predicate.And(p => p.Status == listHelper.Status);
+            }
+            if (listHelper.Invoicedate != null)
+            {
+                predicate = predicate.And(p => p.Invoicedate == listHelper.Invoicedate);
+            }
+            if (listHelper.Duedate != null)
+            {
+                predicate = predicate.And(p => p.Duedate == listHelper.Duedate);
+            }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
                 predicate = predicate.And(p => p.Invoicenumber.StartsWith(listHelper.QuickSearch.ToUpper()));
             }
-            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Invoicenumber" : listHelper.orderByParam, listHelper.isSortOrderDescending);
+            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Invoicedate" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
         }
         public Invoice Get(string invoicenumber)
@@ -80,6 +95,52 @@ namespace DAOTier.Repository
             string query = string.Format("update invoice set paidamount={1}, status = {2} where invoicenumber='{0}'", invoice.Invoicenumber, invoice.Paidamount, invoice.Status);
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
+        }
+
+        private void SetAdvancedGridFilters(InvoiceListHelper listHelper)
+        {
+            if (string.IsNullOrEmpty(listHelper.advancedFilters)) return;
+
+            List<GridFilter> filters = new List<GridFilter>();
+
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("[", "");
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
+
+
+            foreach (Match match in Regex.Matches(listHelper.advancedFilters, @"\{[^}]+\}"))
+            {
+                if (match.Value.StartsWith("{"))
+                {
+                    string param = match.Value.Trim().Replace("{", "").Replace("}", "").Replace("(", "").Replace(")", "");
+                    string[] tokens = param.Split(',');
+                    if (tokens.Length < 2) continue;
+                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+                }
+            }
+
+            foreach (GridFilter filter in filters)
+            {
+                switch (filter.property)
+                {
+                    case "siteId":
+                        listHelper.SiteId = filter.value == "null" ? null : filter.value;
+                        break;
+                    case "invoiceNumber":
+                        listHelper.Invoicenumber = filter.value == "null" ? null : filter.value;
+                        break;
+                    case "status":
+                        listHelper.Status = filter.value == "PAID" ? 1 : 0;
+                        break;
+                    case "invoiceDate":
+                        listHelper.Invoicedate = filter.value == "null" ? null : LocalDateTime.FromDateTime(Convert.ToDateTime(filter.value));
+                        break;
+                    case "dueDate":
+                        listHelper.Duedate = filter.value == "null" ? null : LocalDateTime.FromDateTime(Convert.ToDateTime(filter.value));
+                        break;
+                    default:
+                        break;
+                }
+            }
         }
     }
 }
