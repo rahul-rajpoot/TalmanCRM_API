@@ -16,6 +16,10 @@ namespace EntityModel.Models
         {
         }
 
+        public virtual DbSet<Emailqueue> Emailqueues { get; set; } = null!;
+        public virtual DbSet<EmailqueueAttachment> EmailqueueAttachments { get; set; } = null!;
+        public virtual DbSet<Emailtemplate> Emailtemplates { get; set; } = null!;
+        public virtual DbSet<EmailtemplateVariable> EmailtemplateVariables { get; set; } = null!;
         public virtual DbSet<Invoice> Invoices { get; set; } = null!;
         public virtual DbSet<InvoicePayment> InvoicePayments { get; set; } = null!;
         public virtual DbSet<Invoiceitem> Invoiceitems { get; set; } = null!;
@@ -47,6 +51,142 @@ namespace EntityModel.Models
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<Emailqueue>(entity =>
+            {
+                entity.ToTable("emailqueue");
+
+                entity.Property(e => e.Id).HasColumnName("id");
+
+                entity.Property(e => e.BccEmail)
+                    .HasMaxLength(200)
+                    .HasColumnName("bcc_email")
+                    .HasDefaultValueSql("NULL::character varying");
+
+                entity.Property(e => e.Body).HasColumnName("body");
+
+                entity.Property(e => e.CcEmail)
+                    .HasMaxLength(200)
+                    .HasColumnName("cc_email")
+                    .HasDefaultValueSql("NULL::character varying");
+
+                entity.Property(e => e.CreatedBy).HasColumnName("created_by");
+
+                entity.Property(e => e.FromEmail)
+                    .HasMaxLength(50)
+                    .HasColumnName("from_email")
+                    .HasDefaultValueSql("NULL::character varying");
+
+                entity.Property(e => e.FromName)
+                    .HasMaxLength(50)
+                    .HasColumnName("from_name")
+                    .HasDefaultValueSql("NULL::character varying");
+
+                entity.Property(e => e.IsHtmlContent)
+                    .HasColumnName("is_html_content")
+                    .HasDefaultValueSql("'0'::smallint");
+
+                entity.Property(e => e.LastFailTime).HasColumnName("last_fail_time");
+
+                entity.Property(e => e.QueueTime).HasColumnName("queue_time");
+
+                entity.Property(e => e.ReplyTo)
+                    .HasMaxLength(50)
+                    .HasColumnName("reply_to")
+                    .HasDefaultValueSql("NULL::character varying");
+
+                entity.Property(e => e.SentFailCount).HasColumnName("sent_fail_count");
+
+                entity.Property(e => e.SentFailedError)
+                    .HasMaxLength(250)
+                    .HasColumnName("sent_failed_error")
+                    .HasDefaultValueSql("NULL::character varying");
+
+                entity.Property(e => e.SentTime).HasColumnName("sent_time");
+
+                entity.Property(e => e.Status).HasColumnName("status");
+
+                entity.Property(e => e.Subject)
+                    .HasMaxLength(300)
+                    .HasColumnName("subject");
+
+                entity.Property(e => e.TemplateId).HasColumnName("template_id");
+
+                entity.Property(e => e.TemplateType).HasColumnName("template_type");
+
+                entity.Property(e => e.ToEmail)
+                    .HasMaxLength(200)
+                    .HasColumnName("to_email");
+            });
+
+            modelBuilder.Entity<EmailqueueAttachment>(entity =>
+            {
+                entity.ToTable("emailqueue_attachment");
+
+                entity.Property(e => e.Id).HasColumnName("id");
+
+                entity.Property(e => e.AttachmentContent).HasColumnName("attachment_content");
+
+                entity.Property(e => e.AttachmentName)
+                    .HasMaxLength(200)
+                    .HasColumnName("attachment_name");
+
+                entity.Property(e => e.EmailqueueId).HasColumnName("emailqueue_id");
+            });
+
+            modelBuilder.Entity<Emailtemplate>(entity =>
+            {
+                entity.ToTable("emailtemplate");
+
+                entity.Property(e => e.Id).HasColumnName("id");
+
+                entity.Property(e => e.BccEmail).HasColumnName("bcc_email");
+
+                entity.Property(e => e.CcEmail).HasColumnName("cc_email");
+
+                entity.Property(e => e.Content).HasColumnName("content");
+
+                entity.Property(e => e.CreatedBy).HasColumnName("created_by");
+
+                entity.Property(e => e.CreatedDate).HasColumnName("created_date");
+
+                entity.Property(e => e.IsDefault)
+                    .HasColumnName("is_default")
+                    .HasDefaultValueSql("'0'::smallint");
+
+                entity.Property(e => e.IsEnable)
+                    .HasColumnName("is_enable")
+                    .HasDefaultValueSql("'1'::smallint");
+
+                entity.Property(e => e.LastUpdated).HasColumnName("last_updated");
+
+                entity.Property(e => e.LastUpdatedBy).HasColumnName("last_updated_by");
+
+                entity.Property(e => e.Name).HasColumnName("name");
+
+                entity.Property(e => e.Subject).HasColumnName("subject");
+
+                entity.Property(e => e.TemplateType).HasColumnName("template_type");
+
+                entity.Property(e => e.ToEmail).HasColumnName("to_email");
+            });
+
+            modelBuilder.Entity<EmailtemplateVariable>(entity =>
+            {
+                entity.ToTable("emailtemplate_variable");
+
+                entity.Property(e => e.Id).HasColumnName("id");
+
+                entity.Property(e => e.DefaultValue).HasColumnName("default_value");
+
+                entity.Property(e => e.IsEnable)
+                    .HasColumnName("is_enable")
+                    .HasDefaultValueSql("'1'::smallint");
+
+                entity.Property(e => e.Name).HasColumnName("name");
+
+                entity.Property(e => e.TemplateType).HasColumnName("template_type");
+            });
+
             modelBuilder.Entity<Invoice>(entity =>
             {
                 entity.HasKey(e => e.Invoicenumber)
