@@ -89,8 +89,8 @@ namespace BusinessTeir.BusinessObjects
                     tokens[4] = tokens[4].Trim('"', '\'', ' ');
                     if (tokens[2] != "outbound")
                     {
-                        string[] temSiteId = tokens[0].Split('-');
-                        Site site= siteList.Where(x => x.Company.Equals(temSiteId[0])).FirstOrDefault();
+                        string[] Companysite = tokens[0].Split(" -");;
+                        Site site= siteList.Where(x => x.Company.Equals(Companysite[0])).FirstOrDefault();
                         SmsSummary smsSummarys = new SmsSummary()
                         {
                             RecNo = 0,

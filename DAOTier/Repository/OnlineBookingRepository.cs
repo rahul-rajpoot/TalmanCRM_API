@@ -55,20 +55,8 @@ namespace DAOTier.Repository
         }
         public void Create(OnlineBooking onlineBooking)
         {
-            using (var transaction = this._ctx.Database.BeginTransaction())
-            {
-                try
-                {
-                    this._ctx.OnlineBookings.Add(onlineBooking);
-                    this._ctx.SaveChanges();
-                    transaction.Commit();
-                }
-                catch (Exception ex)
-                {
-                    transaction.Rollback();
-                    throw new ErrorMessageException(String.Format("Problem while creating OnlineBooking. Error: {0}", ex.Message));
-                }
-            }
+            this._ctx.OnlineBookings.Add(onlineBooking);
+            this._ctx.SaveChanges();
         }
 
         public void Update(OnlineBooking onlineBooking)
@@ -93,7 +81,7 @@ namespace DAOTier.Repository
             OnlineBooking onlineBooking = this._ctx.OnlineBookings.FirstOrDefault(x => x.BillingMonth.Equals(BillingMonth));
             if (onlineBooking == null)
             {
-                onlineBooking =new OnlineBooking();
+                onlineBooking = new OnlineBooking();
                 onlineBooking.isBillingMonthAvial = "No";
             }
             else

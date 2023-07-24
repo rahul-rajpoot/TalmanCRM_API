@@ -135,6 +135,7 @@ namespace DAOTier.Repository
             SmsSummary smsSummary= this._ctx.SmsSummaries.FirstOrDefault(x => x.BillingMonth.Equals(BillingMonth));
             if (smsSummary == null)
             {
+                smsSummary= new SmsSummary();
                 smsSummary.isBillingMonthAvial = "No";
             }
             else

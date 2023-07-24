@@ -1,4 +1,5 @@
 ﻿using BusinessTeir.Framework.Utils;
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -32,11 +33,24 @@ namespace BusinessTeir.BusinessObjects
         }
         public void Create(OnlineBooking onlineBooking)
         {
-            foreach (var item in onlineBooking.onlineBookingList)
+            using (var transaction = this._ctx.Database.BeginTransaction())
             {
-                item.BillingMonth=onlineBooking.BillingMonth;
-                item.ImportDate = LocalDateTime.FromDateTime(DateTime.Now);
-                GetOnlineBookingRepository().Create(item);
+                try
+                {
+                    foreach (var item in onlineBooking.onlineBookingList)
+                    {
+                        item.BillingMonth = onlineBooking.BillingMonth;
+                        item.ImportDate = LocalDateTime.FromDateTime(DateTime.Now);
+                        GetOnlineBookingRepository().Create(item);
+                    }
+                    transaction.Commit();
+                }
+
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw new ErrorMessageException(String.Format("Problem while creating OnlineBooking. Error: {0}", ex.Message));
+                }
             }
 
         }
