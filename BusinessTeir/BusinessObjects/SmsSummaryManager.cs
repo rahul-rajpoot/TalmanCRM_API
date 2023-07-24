@@ -68,10 +68,14 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
+        public SmsSummary BillingMonthValidate(string BillingMonth)
+        {
+            return GetSmsSummaryRepository().BillingMonthValidate(BillingMonth);
+        }
         public void ImportSMSSummary(SmsSummary smsSummary)
         {
             string filePath = "temp/FileBodyForImport.csv";
-
+            List<Site>siteList=this._ctx.Sites.ToList();
             string[] lines = File.ReadAllLines(Path.GetFullPath(filePath));
             foreach (var line in lines)
             {
@@ -86,6 +90,7 @@ namespace BusinessTeir.BusinessObjects
                     if (tokens[2] != "outbound")
                     {
                         string[] temSiteId = tokens[0].Split('-');
+                        Site site= siteList.Where(x => x.Company.Equals(temSiteId[0])).FirstOrDefault();
                         SmsSummary smsSummarys = new SmsSummary()
                         {
                             RecNo = 0,
@@ -94,7 +99,7 @@ namespace BusinessTeir.BusinessObjects
                             Outbound = Convert.ToInt32(tokens[2]),
                             Inbound = Convert.ToInt32(tokens[3]),
                             Units = Convert.ToInt32(tokens[4]),
-                            SiteId = temSiteId[1].ToUpper().Replace(" ", ""),
+                            SiteId = site==null?null:site.SiteId,
                             BillingMonth = smsSummary.BillingMonth,
                             ImportDate = LocalDateTime.FromDateTime(DateTime.Now)
                         };

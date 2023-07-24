@@ -66,7 +66,7 @@ namespace DAOTier.Repository
             }
             if (listHelper.ImportDate!=null)
             {
-                predicate = predicate.And(p => p.ImportDate==(listHelper.ImportDate));
+                predicate = predicate.And(p => p.ImportDate>= LocalDateTime.FromDateTime(Convert.ToDateTime(listHelper.ImportDate))&& p.ImportDate< LocalDateTime.FromDateTime(Convert.ToDateTime(listHelper.ImportDate).AddDays(1)));
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
@@ -107,7 +107,7 @@ namespace DAOTier.Repository
                         listHelper.BillingMonth = filter.value == "null" ? null : filter.value;
                         break;
                     case "importDate":
-                        listHelper.ImportDate = filter.value == "null" ? null :LocalDateTime.FromDateTime(Convert.ToDateTime(filter.value));
+                        listHelper.ImportDate = filter.value == "null" ? null :filter.value;
                         break;
                     default:
                         break;
@@ -129,6 +129,19 @@ namespace DAOTier.Repository
         {
             this._ctx.SmsSummaries.Update(smsSummary);
             this._ctx.SaveChanges();
+        }
+        public SmsSummary BillingMonthValidate(string BillingMonth)
+        {
+            SmsSummary smsSummary= this._ctx.SmsSummaries.FirstOrDefault(x => x.BillingMonth.Equals(BillingMonth));
+            if (smsSummary == null)
+            {
+                smsSummary.isBillingMonthAvial = "No";
+            }
+            else
+            {
+                smsSummary.isBillingMonthAvial = "Yes";
+            }
+            return smsSummary;
         }
     }
 }

@@ -32,7 +32,11 @@ namespace MediflexWebApi.Controllers
         {
             this._btx.GetSmsSummaryManager().Update(smsSummary);
         }
-
+        [HttpGet("BillingMonthValidate/{billingMonth}")]
+        public SmsSummary BillingMonthValidate(string BillingMonth)
+        {
+            return this._btx.GetSmsSummaryManager().BillingMonthValidate(BillingMonth);
+        }
         [HttpPost]
         [Route("importSMSSummary")]
         public void ImportSMSSummary([FromBody] SmsSummary smsSummary)

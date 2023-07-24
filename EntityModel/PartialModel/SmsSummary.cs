@@ -17,5 +17,7 @@ namespace EntityModel.Models
         public DateTime FormattedBillingDateTo { get; set; }
         [NotMapped]
         public LocalDateTime InvoiceDate { get; set; }
+        [NotMapped]
+        public string? isBillingMonthAvial { get; set; }
     }
 }

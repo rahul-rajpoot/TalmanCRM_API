@@ -41,6 +41,10 @@ namespace DAOTeir.Repository
         {
             return new PaymentRepository(this._ctx);
         }
+        public OnlineBookingRepository GetOnlineBookingRepository()
+        {
+            return new OnlineBookingRepository(this._ctx);
+        }
         public SettingRepository GetSettingRepository()
         {
             return new SettingRepository(this._ctx);
