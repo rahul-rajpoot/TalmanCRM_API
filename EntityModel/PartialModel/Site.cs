@@ -23,6 +23,10 @@ namespace EntityModel.Models
         public DateTime? formattedClinicalSubscriptionExpiry { get; set; }
         [NotMapped]
         public string GstBit { get; set; }
-
+        [NotMapped]
+        public string companyWithSiteId
+        {
+            get { return string.Format("{0} ({1})", this.Company, this.SiteId); }
+        }
     }
 }

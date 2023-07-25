@@ -39,7 +39,7 @@ namespace BusinessTeir.BusinessObjects
 
             if (site != null)
             {
-                invoice.AccountName = site.Company;
+                invoice.AccountName = site.companyWithSiteId;
             }
             return invoice;
         }
