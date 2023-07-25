@@ -129,7 +129,14 @@ namespace DAOTier.Repository
                         listHelper.Invoicenumber = filter.value == "null" ? null : filter.value;
                         break;
                     case "status":
-                        listHelper.Status = filter.value == "PAID" ? 1 : 0;
+                        if(filter.value == "PAID")
+                        {
+                            listHelper.Status = 1;
+                        }
+                        if (filter.value == "UNPAID")
+                        {
+                            listHelper.Status = 0;
+                        }
                         break;
                     case "invoiceDate":
                         listHelper.Invoicedate = filter.value == "null" ? null : LocalDateTime.FromDateTime(Convert.ToDateTime(filter.value));

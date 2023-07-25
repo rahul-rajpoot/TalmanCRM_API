@@ -88,7 +88,7 @@ namespace BusinessTeir.BusinessObjects
 
             Dictionary<string, object> paramsDict = new Dictionary<string, object>();
             paramsDict.Add("site", string.IsNullOrEmpty(site.Company) ? "" : site.Company);
-            paramsDict.Add("purchageorderno", string.IsNullOrEmpty(invoice.PurchageOrderNo) ? "" : invoice.PurchageOrderNo);
+            //paramsDict.Add("purchageorderno", string.IsNullOrEmpty(invoice.PurchageOrderNo) ? "" : invoice.PurchageOrderNo);
 
             //emailqueue.Body = Template.Parse(emailqueue.Body).Render(Hash.FromDictionary(paramsDict));
 
