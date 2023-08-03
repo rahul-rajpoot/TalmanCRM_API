@@ -75,10 +75,10 @@ namespace Edi.DataAccessLayer
             headerAddressTable.TotalWidth = 560; 
 
             _pdfTable.SetWidths(new float[] {50f, 8f, 17f });
-            _pdfItemTable.SetWidths(new float[] {1f,49f, 11f, 11f, 11f, 11f });
+            _pdfItemTable.SetWidths(new float[] {1f,55f, 9f, 9f, 9f, 11f });
             _pdfPaymentTable.SetWidths(new float[] { 15f, 80f, 1f, 22f, 22f });
-            _pdfSubtotalTable.SetWidths(new float[] {67f, 22f, 22f });
-            _pdfTotalTable.SetWidths(new float[] { 67f, 22f, 22f });
+            _pdfSubtotalTable.SetWidths(new float[] {67f, 31.5f, 22f });
+            _pdfTotalTable.SetWidths(new float[] { 67f, 31.5f, 22f });
             _pdfCompAddressTable.SetWidths(new float[] { 70f, 44f });
             _pdfBankDetailTable.SetWidths(new float[] { 67f, 18f, 22f,2f });
             taxInvoiceTable.SetWidths(new float[] { 100 });
@@ -91,11 +91,11 @@ namespace Edi.DataAccessLayer
            try
             {
                 string path = null;
-                string filePath = "C:/inetpub/wwwroot/Mediflex_Template/Mediflex_Logo.png";
+                string filePath = "C:/inetpub/wwwroot/Mediflex_Template/1.png";
                 path = filePath;
                 string imgCombine = System.IO.Path.Combine(filePath);
                 Image img = Image.GetInstance(imgCombine);
-                img.SetAbsolutePosition(300, 730);
+                img.SetAbsolutePosition(325, 740);
                 _document.Add(img);
 
                 // Draw the border
@@ -292,6 +292,7 @@ namespace Edi.DataAccessLayer
             cellTest6.BorderWidth = 0;
             cellTest6.MinimumHeight = 20f;
             _pdfSubtotalTable.AddCell(cellTest6);
+
             PdfPCell cellTest7 = new PdfPCell(new Phrase(" Subtotal (ex GST)", myFont1));
             cellTest7.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
             cellTest7.MinimumHeight = 20f;
@@ -345,7 +346,7 @@ namespace Edi.DataAccessLayer
             cellTest5.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
             _pdfPaymentTable.AddCell(cellTest5);
 
-            PdfPCell cellTest3 = new PdfPCell(new Phrase("        GST ", myFont1));
+            PdfPCell cellTest3 = new PdfPCell(new Phrase("              GST ", myFont1));
             cellTest3.BorderWidth = 0;
             cellTest3.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
             cellTest3.MinimumHeight = 20f;
