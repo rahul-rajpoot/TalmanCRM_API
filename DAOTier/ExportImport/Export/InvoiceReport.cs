@@ -352,10 +352,10 @@ namespace Edi.DataAccessLayer
             cellTest3.MinimumHeight = 20f;
             _pdfPaymentTable.AddCell(cellTest3);
 
-                PdfPCell cellTest4 = new PdfPCell(new Phrase("$"+ invoice.Invoicegst + "  ", myFont1));
-                cellTest4.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
-                cellTest4.BorderWidth = 0;
-                cellTest4.MinimumHeight = 20f;
+            PdfPCell cellTest4 = new PdfPCell(new Phrase("$"+ invoice.Invoicegst + "  ", myFont1));
+            cellTest4.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
+            cellTest4.BorderWidth = 0;
+            cellTest4.MinimumHeight = 20f;
             _pdfPaymentTable.AddCell(cellTest4);
 
             PdfPCell cellTest9 = new PdfPCell(new Phrase("  Thanks for your payment ", myFont2));
@@ -443,7 +443,7 @@ namespace Edi.DataAccessLayer
             cellTest5.MinimumHeight = 25f;
             _pdfCompAddressTable.AddCell(cellTest5);
 
-            PdfPCell cellTest7 = new PdfPCell(new Phrase("From:\n\n" + site.AddressLine1 + ", " + site.AddressLine2 + "\n" + site.City + " " + site.State + "\n" + site.Country + site.Postcode, myFont1));
+            PdfPCell cellTest7 = new PdfPCell(new Phrase("From:\n\n" + site.AddressLine1 + ", " + site.AddressLine2 + "\n" + site.City + ", " + site.State + "\n" + site.Country+", " + site.Postcode, myFont1));
             cellTest7.BorderWidth = 0;
             cellTest7.PaddingTop = 6;
             cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
@@ -499,29 +499,29 @@ namespace Edi.DataAccessLayer
             cellTest17.BorderWidth = 0;
             _pdfBankDetailTable.AddCell(cellTest17);
 
-            PdfPCell cellTest14 = new PdfPCell(new Phrase(" ", myFont2));
-            cellTest14.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
-            cellTest14.BorderWidth = 0;
-            cellTest14.MinimumHeight = 5f;
-            _pdfBankDetailTable.AddCell(cellTest14);
+            //PdfPCell cellTest14 = new PdfPCell(new Phrase(" ", myFont2));
+            //cellTest14.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+            //cellTest14.BorderWidth = 0;
+            //cellTest14.MinimumHeight = 5f;
+            //_pdfBankDetailTable.AddCell(cellTest14);
 
-            PdfPCell cellTest15 = new PdfPCell(new Phrase(" ", myFont));
-            cellTest15.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
-            cellTest15.BorderWidth = 0;
-            cellTest15.MinimumHeight = 5f;
-            _pdfBankDetailTable.AddCell(cellTest15);
+            //PdfPCell cellTest15 = new PdfPCell(new Phrase(" ", myFont));
+            //cellTest15.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+            //cellTest15.BorderWidth = 0;
+            //cellTest15.MinimumHeight = 5f;
+            //_pdfBankDetailTable.AddCell(cellTest15);
 
-            PdfPCell cellTest16 = new PdfPCell(new Phrase(" ", myFont1));
-            cellTest16.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
-            cellTest16.BorderWidth = 0;
-            cellTest16.MinimumHeight = 5f;
-            _pdfBankDetailTable.AddCell(cellTest16);
+            //PdfPCell cellTest16 = new PdfPCell(new Phrase(" ", myFont1));
+            //cellTest16.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+            //cellTest16.BorderWidth = 0;
+            //cellTest16.MinimumHeight = 5f;
+            //_pdfBankDetailTable.AddCell(cellTest16);
 
-            PdfPCell cellTest18 = new PdfPCell(new Phrase(" ", myFont1));
-            cellTest18.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
-            cellTest18.BorderWidth = 0;
-            cellTest18.MinimumHeight = 5f;
-            _pdfBankDetailTable.AddCell(cellTest18);
+            //PdfPCell cellTest18 = new PdfPCell(new Phrase(" ", myFont1));
+            //cellTest18.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+            //cellTest18.BorderWidth = 0;
+            //cellTest18.MinimumHeight = 5f;
+            //_pdfBankDetailTable.AddCell(cellTest18);
             _pdfBankDetailTable.WriteSelectedRows(0, -1, 19, 110.5f, writer.DirectContent);
         }
 
