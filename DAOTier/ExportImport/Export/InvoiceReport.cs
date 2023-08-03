@@ -91,7 +91,7 @@ namespace Edi.DataAccessLayer
            try
             {
                 string path = null;
-                string filePath = "C:/inetpub/wwwroot/Mediflex_Template/1.png";
+                string filePath = "C:/inetpub/wwwroot/Mediflex_Template/Mediflex_Logo.png";
                 path = filePath;
                 string imgCombine = System.IO.Path.Combine(filePath);
                 Image img = Image.GetInstance(imgCombine);
