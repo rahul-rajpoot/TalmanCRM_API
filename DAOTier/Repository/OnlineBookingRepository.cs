@@ -51,7 +51,7 @@ namespace DAOTier.Repository
         }
         public OnlineBooking Get(int recNo)
         {
-            return this._ctx.OnlineBookings.FirstOrDefault(x => x.RecNo == recNo);
+            return this._ctx.OnlineBookings.AsNoTracking().FirstOrDefault(x => x.RecNo == recNo);
         }
         public void Create(OnlineBooking onlineBooking)
         {

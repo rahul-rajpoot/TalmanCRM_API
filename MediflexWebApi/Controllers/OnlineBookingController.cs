@@ -27,6 +27,11 @@ namespace MediflexWebApi.Controllers
         {
             this._btx.GetOnlineBookingManager().Create(onlineBooking);
         }
+        [HttpPost("Update")]
+        public void UpdateOnlineBooking([FromBody] OnlineBooking onlineBooking)
+        {
+            this._btx.GetOnlineBookingManager().Update(onlineBooking);
+        }
         [HttpPost("DeleteOnlineBooking/{recno}")]
         public void DeleteOnlineBooking(int recno)
         {

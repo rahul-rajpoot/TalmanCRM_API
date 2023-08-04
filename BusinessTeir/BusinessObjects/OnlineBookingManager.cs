@@ -56,6 +56,12 @@ namespace BusinessTeir.BusinessObjects
         }
         public void Update(OnlineBooking onlineBooking)
         {
+         OnlineBooking db_onlineBooking  = GetOnlineBookingRepository().Get(onlineBooking.RecNo);
+            if(db_onlineBooking != null)
+            {
+                onlineBooking.ImportDate= db_onlineBooking.ImportDate;
+            }
+
             GetOnlineBookingRepository().Update(onlineBooking);
         }
 
