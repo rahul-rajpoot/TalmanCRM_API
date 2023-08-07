@@ -66,7 +66,7 @@ namespace DAOTier.Repository
             }
             if (listHelper.ImportDate!=null)
             {
-                predicate = predicate.And(p => p.ImportDate>= LocalDateTime.FromDateTime(Convert.ToDateTime(listHelper.ImportDate))&& p.ImportDate< LocalDateTime.FromDateTime(Convert.ToDateTime(listHelper.ImportDate).AddDays(1)));
+                predicate = predicate.And(p => p.ImportDate >= LocalDateTime.FromDateTime(DateTime.Parse(listHelper.ImportDate)) && p.ImportDate <= LocalDateTime.FromDateTime(DateTime.Parse(listHelper.ImportDate).AddDays(1)));
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {

@@ -53,11 +53,11 @@ namespace DAOTier.Repository
             }
             if (listHelper.Invoicedate != null)
             {
-                predicate = predicate.And(p => p.Invoicedate == listHelper.Invoicedate);
+                predicate = predicate.And(p => p.Invoicedate == LocalDateTime.FromDateTime(DateTime.Parse(listHelper.Invoicedate)));
             }
             if (listHelper.Duedate != null)
             {
-                predicate = predicate.And(p => p.Duedate == listHelper.Duedate);
+                predicate = predicate.And(p => p.Duedate == LocalDateTime.FromDateTime(DateTime.Parse(listHelper.Duedate)));
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
@@ -139,10 +139,10 @@ namespace DAOTier.Repository
                         }
                         break;
                     case "invoiceDate":
-                        listHelper.Invoicedate = filter.value == "null" ? null : LocalDateTime.FromDateTime(DateTime.Parse(filter.value));
+                        listHelper.Invoicedate = filter.value == "null" ? null : filter.value;
                         break;
                     case "dueDate":
-                        listHelper.Duedate = filter.value == "null" ? null : LocalDateTime.FromDateTime(DateTime.Parse(filter.value));
+                        listHelper.Duedate = filter.value == "null" ? null : filter.value;
                         break;
                     default:
                         break;
