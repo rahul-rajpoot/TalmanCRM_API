@@ -139,10 +139,10 @@ namespace DAOTier.Repository
                         }
                         break;
                     case "invoiceDate":
-                        listHelper.Invoicedate = filter.value == "null" ? null : LocalDateTime.FromDateTime(Convert.ToDateTime(filter.value));
+                        listHelper.Invoicedate = filter.value == "null" ? null : LocalDateTime.FromDateTime(DateTime.Parse(filter.value));
                         break;
                     case "dueDate":
-                        listHelper.Duedate = filter.value == "null" ? null : LocalDateTime.FromDateTime(Convert.ToDateTime(filter.value));
+                        listHelper.Duedate = filter.value == "null" ? null : LocalDateTime.FromDateTime(DateTime.Parse(filter.value));
                         break;
                     default:
                         break;
