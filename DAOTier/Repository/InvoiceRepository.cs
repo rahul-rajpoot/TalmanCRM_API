@@ -139,10 +139,27 @@ namespace DAOTier.Repository
                         }
                         break;
                     case "invoiceDate":
-                        listHelper.Invoicedate = filter.value == "null" ? null : filter.value;
+                        if(filter.value == "null") {
+                            listHelper.Invoicedate = null;
+                        }
+                        if (filter.value != "null")
+                        {
+                            DateTime invIncomingDate = DateTime.Parse(filter.value);
+                            var invParseDate = invIncomingDate.ToString("yyyy-MM-dd");
+                            listHelper.Invoicedate = invParseDate;
+                        }
                         break;
                     case "dueDate":
-                        listHelper.Duedate = filter.value == "null" ? null : filter.value;
+                        if (filter.value == "null")
+                        {
+                            listHelper.Duedate = null;
+                        }
+                        if (filter.value != "null")
+                        {
+                            DateTime dueIncomingDate = DateTime.Parse(filter.value);
+                            var dueParseDate = dueIncomingDate.ToString("yyyy-MM-dd");
+                            listHelper.Duedate = dueParseDate;
+                        }
                         break;
                     default:
                         break;

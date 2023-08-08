@@ -107,7 +107,17 @@ namespace DAOTier.Repository
                         listHelper.BillingMonth = filter.value == "null" ? null : filter.value;
                         break;
                     case "importDate":
-                        listHelper.ImportDate = filter.value == "null" ? null :filter.value;
+                        if (filter.value == "null")
+                        {
+                            listHelper.ImportDate = null;
+                        }
+                        if (filter.value != "null")
+                        {
+                            DateTime currentDate = DateTime.Parse(filter.value);
+                            var impDate = currentDate.ToString("yyyy-MM-dd");
+                            listHelper.ImportDate = impDate;
+                        }
+                        
                         break;
                     default:
                         break;
