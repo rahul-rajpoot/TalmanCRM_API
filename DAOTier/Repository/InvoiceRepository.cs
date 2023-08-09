@@ -83,9 +83,9 @@ namespace DAOTier.Repository
             this._ctx.SaveChanges();
         }
 
-        public void DeleteSiteInvoice(string invoicenumber)
+        public void DeleteSiteInvoice(string invoicenumber, int status)
         {
-            string query = string.Format("delete from invoice where invoicenumber='{0}'", invoicenumber);
+            string query = string.Format("UPDATE invoice SET status={1} WHERE invoicenumber='{0}'", invoicenumber, status);
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }

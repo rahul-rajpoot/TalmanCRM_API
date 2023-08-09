@@ -30,6 +30,11 @@ namespace BusinessTeir.BusinessObjects
         public Invoice Get(string invoicenumber)
         {
             Invoice invoice = GetInvoiceRepository().Get(invoicenumber);
+            if(invoice.Invoicenumber!= null)
+            {
+                invoice.viewOutstandamount = invoice.Invoicetotalinclgst - invoice.Paidamount;
+            }
+            
             List<Invoiceitem> invoiceitem = this._ctx.Invoiceitems.Where(x => x.Invoicenumber == invoicenumber).ToList();
             if (invoiceitem.Count != 0)
             {
@@ -176,9 +181,9 @@ namespace BusinessTeir.BusinessObjects
             }
         }
 
-        public void DeleteSiteInvoice(string invoicenumber)
+        public void DeleteSiteInvoice(string invoicenumber, int status)
         {
-            GetInvoiceRepository().DeleteSiteInvoice(invoicenumber);
+            GetInvoiceRepository().DeleteSiteInvoice(invoicenumber, status);
         }
 
         public void CreatePayment(Payment payment)

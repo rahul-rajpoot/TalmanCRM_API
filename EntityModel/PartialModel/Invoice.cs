@@ -19,5 +19,7 @@ namespace EntityModel.Models
         public List<Payment> paymentList { get; set; }
         [NotMapped]
         public decimal Outstandamount { get; set; }
+        [NotMapped]
+        public decimal viewOutstandamount { get; set; }
     }
 }
