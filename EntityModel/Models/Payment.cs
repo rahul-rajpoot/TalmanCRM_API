@@ -17,5 +17,6 @@ namespace EntityModel.Models
         public string? Comments { get; set; }
         public string? Referencenumber { get; set; }
         public string? InvoiceNumber { get; set; }
+        public string? SiteId { get; set; }
     }
 }

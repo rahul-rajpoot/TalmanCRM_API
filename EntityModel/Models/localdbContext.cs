@@ -435,6 +435,10 @@ namespace EntityModel.Models
                 entity.Property(e => e.Remmitanceclaimedby).HasColumnName("remmitanceclaimedby");
 
                 entity.Property(e => e.Remmitanceclaimedon).HasColumnName("remmitanceclaimedon");
+
+                entity.Property(e => e.SiteId)
+                    .HasMaxLength(50)
+                    .HasColumnName("site_id");
             });
 
             modelBuilder.Entity<Setting>(entity =>
