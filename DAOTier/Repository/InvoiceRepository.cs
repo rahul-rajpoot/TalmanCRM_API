@@ -28,8 +28,15 @@ namespace DAOTier.Repository
             foreach (Invoice invoice in list)
             {
                 invoice.Outstandamount = invoice.Invoicetotalinclgst - invoice.Paidamount;
+
                 List<Invoiceitem> invoiceitem = this._ctx.Invoiceitems.Where(x => x.Invoicenumber == invoice.Invoicenumber).ToList();
                     invoice.invoiceItemList= invoiceitem;
+
+                Site site = this._ctx.Sites.Where(x => x.SiteId == invoice.SiteId).FirstOrDefault();
+                if(site != null)
+                {
+                    invoice.namewithsite = site.companyWithSiteId;
+                }
             }
             return new InvoiceListEnvelope(totalRecordCount, list);
         }
