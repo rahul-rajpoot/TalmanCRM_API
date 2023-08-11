@@ -58,6 +58,12 @@ namespace DAOTier.Repository
         public void Create(Sitecontactdetail contact)
 
         {
+            Sitecontactdetail sitecontactdetail = this._ctx.Sitecontactdetails.FirstOrDefault(x => x.SiteId.Equals(contact.SiteId));
+            if (sitecontactdetail == null)
+            {
+                contact.Isprimarycontact = true;
+            }
+            
             Sitecontactdetail Sitecontactdetail_dbInstance = this._ctx.Sitecontactdetails.FirstOrDefault(x => x.Recno.Equals(contact.Recno));
             if (Sitecontactdetail_dbInstance != null)
             {
