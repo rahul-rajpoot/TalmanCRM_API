@@ -30,10 +30,10 @@ namespace MediflexWebApi.Controllers
         }
 
         [HttpPost]
-        [Route("ChangeStatus/{siteId}/{status}")]
-        public void ChangeStatus(string siteId, int status)
+        [Route("ChangeStatus/{recno}/{status}")]
+        public void ChangeStatus(int recno, int status)
         {
-            this._btx.GetSiteContactDetailManager().ChangeStatus(siteId, status);
+            this._btx.GetSiteContactDetailManager().ChangeStatus(recno, status);
         }
 
         [HttpPost]

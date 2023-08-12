@@ -52,13 +52,13 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetSiteContactDetailRepository().GetAllSiteBySiteId(siteId);
         }
-        public void ChangeStatus(string siteId, int status)
+        public void ChangeStatus(int recno, int status)
         {
             using (var dbContextTransaction = this._ctx.Database.BeginTransaction())
             {
                 try
                 {
-                    GetSiteContactDetailRepository().ChangeStatus(siteId, status);
+                    GetSiteContactDetailRepository().ChangeStatus(recno, status);
                     dbContextTransaction.Commit();
                 }
                 catch (Exception)

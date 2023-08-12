@@ -110,9 +110,9 @@ namespace DAOTier.Repository
             var list = this._ctx.Sitecontactdetails.FromSqlRaw<Sitecontactdetail>(String.Format("SELECT * FROM sitecontactdetail where site_id='{0}' order by recNo desc", siteId));
             return list.ToList();
         }
-        public void ChangeStatus(string siteId, int status)
+        public void ChangeStatus(int recno, int status)
         {
-            string query = String.Format("UPDATE sitecontactdetail SET status={1} WHERE site_id='{0}'", siteId, status);
+            string query = String.Format("UPDATE sitecontactdetail SET status={1} WHERE recno='{0}'",  recno, status);
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }
