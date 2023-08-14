@@ -414,10 +414,6 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.Comments).HasColumnName("comments");
 
-                entity.Property(e => e.InvoiceNumber)
-                    .HasMaxLength(50)
-                    .HasColumnName("invoice_number");
-
                 entity.Property(e => e.Paidstatusrecordedby).HasColumnName("paidstatusrecordedby");
 
                 entity.Property(e => e.Paidstatusrecordedon).HasColumnName("paidstatusrecordedon");
@@ -431,10 +427,6 @@ namespace EntityModel.Models
                 entity.Property(e => e.Referencenumber)
                     .HasMaxLength(50)
                     .HasColumnName("referencenumber");
-
-                entity.Property(e => e.Remmitanceclaimedby).HasColumnName("remmitanceclaimedby");
-
-                entity.Property(e => e.Remmitanceclaimedon).HasColumnName("remmitanceclaimedon");
 
                 entity.Property(e => e.SiteId)
                     .HasMaxLength(50)
