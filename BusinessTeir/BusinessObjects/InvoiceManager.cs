@@ -195,33 +195,28 @@ namespace BusinessTeir.BusinessObjects
                 {
                     payment.Paymentdate = LocalDateTime.FromDateTime(payment.FormattedPaymentDate);
                     payment.Paidstatusrecordedby = null;
-                    payment.Paidstatusrecordedon= null;
-                    payment.Remmitanceclaimedby= this._signedInUserPrivilege.recno;
-                    payment.Remmitanceclaimedon= LocalDateTime.FromDateTime(DateTime.Now);
+                    payment.Paidstatusrecordedon= null;             
                     payment.Referencenumber = null;
                     GetPaymentRepository().Create(payment);
 
                     if (payment.Recno != 0)
                     {
                         InvoicePayment invoicePayment = new InvoicePayment();
-                        invoicePayment.PaymentRecno = payment.Recno;
-                        invoicePayment.Invoicenumber = payment.InvoiceNumber;
+                        invoicePayment.PaymentRecno = payment.Recno;                    
                         invoicePayment.Amount = payment.Amount;
-                        invoicePayment.Appliedby = payment.Remmitanceclaimedby;
-                        invoicePayment.DateApplied = payment.Remmitanceclaimedon;
                         GetInvoicePaymentRepository().Create(invoicePayment);
 
-                        Invoice invoice = this._ctx.Invoices.AsNoTracking().FirstOrDefault(x => x.Invoicenumber == payment.InvoiceNumber);
-                        invoice.Paidamount = invoice.Paidamount + payment.Amount;
-                        if(invoice.Invoicetotalinclgst == invoice.Paidamount)
-                        {
-                            invoice.Status = 1;
-                        }
-                        else
-                        {
-                            invoice.Status = 0;
-                        }
-                        GetInvoiceRepository().UpdateInvoiceForPayment(invoice);
+                        //Invoice invoice = this._ctx.Invoices.AsNoTracking().FirstOrDefault(x => x.Invoicenumber == payment.InvoiceNumber);
+                        //invoice.Paidamount = invoice.Paidamount + payment.Amount;
+                        //if(invoice.Invoicetotalinclgst == invoice.Paidamount)
+                        //{
+                        //    invoice.Status = 1;
+                        //}
+                        //else
+                        //{
+                        //    invoice.Status = 0;
+                        //}
+                        //GetInvoiceRepository().UpdateInvoiceForPayment(invoice);
                     }
                    
                     transaction.Commit();
