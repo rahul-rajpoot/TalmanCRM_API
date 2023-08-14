@@ -29,9 +29,9 @@ namespace MediflexWebApi.Controllers
             return this._btx.GetInvoiceManager().Get(invoicenumber);
         }
         [HttpPost("CreateInvoice")]
-        public void CreateInvoice([FromBody] Invoice invoice)
+        public Invoice CreateInvoice([FromBody] Invoice invoice)
         {
-            this._btx.GetInvoiceManager().Create(invoice);
+           return  this._btx.GetInvoiceManager().Create(invoice);
         }
 
         [HttpPost("UpdateInvoice")]

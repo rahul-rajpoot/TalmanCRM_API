@@ -49,7 +49,7 @@ namespace BusinessTeir.BusinessObjects
             return invoice;
         }
 
-        public void Create(Invoice invoice)
+        public Invoice Create(Invoice invoice)
         {
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
@@ -119,6 +119,7 @@ namespace BusinessTeir.BusinessObjects
                     transaction.Rollback();
                     throw new ErrorMessageException(String.Format("Problem while creating Invoice. Error: {0}", ex.Message));
                 }
+                return invoice;
             }
         }
 
