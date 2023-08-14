@@ -68,7 +68,7 @@ namespace DAOTier.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.Invoicenumber.StartsWith(listHelper.QuickSearch.ToUpper()));
+                predicate = predicate.And(p => p.Invoicenumber.StartsWith(listHelper.QuickSearch.ToUpper()) || p.SiteId.StartsWith(listHelper.QuickSearch.ToUpper()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Invoicenumber" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
