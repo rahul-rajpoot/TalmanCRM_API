@@ -33,8 +33,7 @@ namespace DAOTier.Repository
                 {
                     lists.InvoiceDate = items.Invoicedate;
                 }
-                var accountName=lists.AccountName.Split("-");
-                lists.accountNameWithoutSiteId = accountName[0];
+                lists.accountNameWithoutSiteId = lists.AccountName == null ? null: lists.AccountName;
             }
             return new SmsSummaryListEnvelope(totalRecordCount, list);
         }

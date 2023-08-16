@@ -89,17 +89,17 @@ namespace BusinessTeir.BusinessObjects
                     tokens[4] = tokens[4].Trim('"', '\'', ' ');
                     if (tokens[2] != "outbound")
                     {
-                        string[] Companysite = tokens[0].Split(" -");;
-                        Site site= siteList.Where(x => x.Company.Equals(Companysite[0])).FirstOrDefault();
+                        string[] Companysite = tokens[0].Split("-");;
+                        Site site= siteList.Where(x => x.SiteId.Equals(Companysite[1].ToUpper().Replace(" ", ""))).FirstOrDefault();
                         SmsSummary smsSummarys = new SmsSummary()
                         {
                             RecNo = 0,
-                            AccountName = tokens[0],
+                            AccountName = site == null ? null: site.Company,
                             Account = tokens[1],
                             Outbound = Convert.ToInt32(tokens[2]),
                             Inbound = Convert.ToInt32(tokens[3]),
                             Units = Convert.ToInt32(tokens[4]),
-                            SiteId = site==null?null:site.SiteId,
+                            SiteId = Companysite[1].ToUpper().Replace(" ", ""),
                             BillingMonth = smsSummary.BillingMonth,
                             ImportDate = LocalDateTime.FromDateTime(DateTime.Now)
                         };
