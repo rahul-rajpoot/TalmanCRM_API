@@ -60,11 +60,11 @@ namespace DAOTier.Repository
             }
             if (listHelper.Invoicedate != null)
             {
-                predicate = predicate.And(p => p.Invoicedate == LocalDateTime.FromDateTime(DateTime.Parse(listHelper.Invoicedate)));
+                predicate = predicate.And(p => p.Invoicedate >= LocalDateTime.FromDateTime(DateTime.Parse(listHelper.Invoicedate)) && p.Invoicedate <= LocalDateTime.FromDateTime(DateTime.Parse(listHelper.Invoicedate).AddDays(1)));
             }
             if (listHelper.Duedate != null)
             {
-                predicate = predicate.And(p => p.Duedate == LocalDateTime.FromDateTime(DateTime.Parse(listHelper.Duedate)));
+                predicate = predicate.And(p => p.Duedate >= LocalDateTime.FromDateTime(DateTime.Parse(listHelper.Duedate)) && p.Invoicedate <= LocalDateTime.FromDateTime(DateTime.Parse(listHelper.Duedate).AddDays(1)));
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
