@@ -70,7 +70,7 @@ namespace DAOTier.Repository
             {
                 predicate = predicate.And(p => p.Invoicenumber.StartsWith(listHelper.QuickSearch.ToUpper()) || p.SiteId.StartsWith(listHelper.QuickSearch.ToUpper()));
             }
-            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Invoicenumber" : listHelper.orderByParam, listHelper.isSortOrderDescending);
+            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Invoicedate" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
         }
         public Invoice Get(string invoicenumber)
@@ -143,6 +143,10 @@ namespace DAOTier.Repository
                         if (filter.value == "UNPAID")
                         {
                             listHelper.Status = 0;
+                        }
+                        if (filter.value == "DELETED")
+                        {
+                            listHelper.Status = 2;
                         }
                         break;
                     case "invoiceDate":
