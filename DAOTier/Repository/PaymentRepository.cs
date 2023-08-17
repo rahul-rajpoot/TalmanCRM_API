@@ -32,6 +32,10 @@ namespace DAOTier.Repository
             {
                 predicate = predicate.And(p => p.Recno.Equals(listHelper.Recno));
             }
+            if (!String.IsNullOrEmpty(listHelper.SiteId))
+            {
+                predicate = predicate.And(p => p.SiteId.Equals(listHelper.SiteId));
+            }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
                 predicate = predicate.And(p => p.Recno.Equals(listHelper.QuickSearch.ToLower()));

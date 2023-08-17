@@ -21,7 +21,7 @@ namespace DAOTier.ListHelpers
         public LocalDateTime? Remmitanceclaimedon { get; set; }
         public string? Comments { get; set; }
         public string? Referencenumber { get; set; }
-        public string? InvoiceNumber { get; set; }
+        public string? SiteId { get; set; }
         public string? QuickSearch { get; set; }
     }
 }
