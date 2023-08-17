@@ -32,15 +32,15 @@ namespace BusinessTeir.BusinessObjects
             Site site = GetSiteRepository().Get(siteId);
             if (site.MediflexDayExtend != 0 && site.MediflexDayExtend != null)
             {
-                site.ExtendNote = "This Site is running on the extension of " + site.MediflexDayExtend + " days for mediflex maintenance license";
+                site.ExtendNote = "This Site is running on the extension of " + site.MediflexDayExtend + " days for mediflex maintenance license.";
             }
             if (site.ClinicalDayExtend != 0 && site.ClinicalDayExtend != null)
             {
-                site.ExtendNote = "This Site is running on the extension of " + site.ClinicalDayExtend + " days for clinical maintenance license";
+                site.ExtendNote = "This Site is running on the extension of " + site.ClinicalDayExtend + " days for clinical maintenance license.";
             }
             if ((site.MediflexDayExtend != 0 && site.MediflexDayExtend != null) && (site.ClinicalDayExtend != 0 && site.ClinicalDayExtend != null))
             {
-                site.ExtendNote = "This Site is running on the extension of " + site.MediflexDayExtend + " days for mediflex maintenance license and " + site.ClinicalDayExtend + " days for clinical maintenance license";
+                site.ExtendNote = "This Site is running on the extension of " + site.MediflexDayExtend + " days for mediflex maintenance license and " + site.ClinicalDayExtend + " days for clinical maintenance license.";
             }
             return site;
         }
