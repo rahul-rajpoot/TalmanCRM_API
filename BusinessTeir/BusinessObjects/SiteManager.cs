@@ -30,17 +30,17 @@ namespace BusinessTeir.BusinessObjects
         public Site Get(string siteId)
         {
             Site site = GetSiteRepository().Get(siteId);
-            if(site.MediflexDayExtend!=0 || site.MediflexDayExtend != null)
+            if (site.MediflexDayExtend != 0 && site.MediflexDayExtend != null)
             {
                 site.ExtendNote = "This Site is running on the extension of " + site.MediflexDayExtend + " days for mediflex maintenance license";
             }
-            if (site.ClinicalDayExtend != 0 || site.ClinicalDayExtend != null)
+            if (site.ClinicalDayExtend != 0 && site.ClinicalDayExtend != null)
             {
                 site.ExtendNote = "This Site is running on the extension of " + site.ClinicalDayExtend + " days for clinical maintenance license";
             }
-            if ((site.MediflexDayExtend != 0 || site.MediflexDayExtend != null) && (site.ClinicalDayExtend != 0 || site.ClinicalDayExtend != null))
+            if ((site.MediflexDayExtend != 0 && site.MediflexDayExtend != null) && (site.ClinicalDayExtend != 0 && site.ClinicalDayExtend != null))
             {
-                site.ExtendNote = "This Site is running on the extension of " + site.MediflexDayExtend + " days for days for mediflex maintenance license and " + site.ClinicalDayExtend + " days for clinical maintenance license";
+                site.ExtendNote = "This Site is running on the extension of " + site.MediflexDayExtend + " days for mediflex maintenance license and " + site.ClinicalDayExtend + " days for clinical maintenance license";
             }
             return site;
         }
@@ -295,34 +295,46 @@ namespace BusinessTeir.BusinessObjects
 
         public void onSaveGrantExtend(Site site)
         {
-            Site siteGrantTemp = this._ctx.Sites.AsNoTracking().FirstOrDefault(x => x.SiteId == site.SiteId);
-            if (siteGrantTemp != null)
+            using (var transaction = this._ctx.Database.BeginTransaction())
             {
-                if (site.MediflexDayExtend != 0)
+                try
                 {
-                    Sitechangelog sitechangelog1 = new Sitechangelog();
-                    sitechangelog1.SiteId = (site.SiteId);
-                    sitechangelog1.ChangeFor = "Mediflex Core";
-                    sitechangelog1.ChangeType = "Grant Temp Extension";
-                    sitechangelog1.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
-                    sitechangelog1.Activityperformedby = this._signedInUserPrivilege.loginId;
-                    sitechangelog1.PreviousValue = (siteGrantTemp.MediflexDayExtend).ToString();
-                    sitechangelog1.NewValue = (site.MediflexDayExtend).ToString();
-                    GetSiteChangeLogRepository().Create(sitechangelog1);
-                    GetSiteRepository().onSaveMediflexExtend(site);
+                    Site siteGrantTemp = this._ctx.Sites.AsNoTracking().FirstOrDefault(x => x.SiteId == site.SiteId);
+                    if (siteGrantTemp != null)
+                    {
+                        if (site.MediflexDayExtend != 0)
+                        {
+                            Sitechangelog sitechangelog1 = new Sitechangelog();
+                            sitechangelog1.SiteId = (site.SiteId);
+                            sitechangelog1.ChangeFor = "Mediflex Core";
+                            sitechangelog1.ChangeType = "Grant Temp Extension";
+                            sitechangelog1.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                            sitechangelog1.Activityperformedby = this._signedInUserPrivilege.loginId;
+                            sitechangelog1.PreviousValue = (siteGrantTemp.MediflexDayExtend).ToString();
+                            sitechangelog1.NewValue = (site.MediflexDayExtend).ToString();
+                            GetSiteChangeLogRepository().Create(sitechangelog1);
+                            GetSiteRepository().onSaveMediflexExtend(site);
+                        }
+                        if (site.ClinicalDayExtend != 0)
+                        {
+                            Sitechangelog sitechangelog1 = new Sitechangelog();
+                            sitechangelog1.SiteId = (site.SiteId);
+                            sitechangelog1.ChangeFor = "Clinical";
+                            sitechangelog1.ChangeType = "Grant Temp Extension";
+                            sitechangelog1.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                            sitechangelog1.Activityperformedby = this._signedInUserPrivilege.loginId;
+                            sitechangelog1.PreviousValue = (siteGrantTemp.ClinicalDayExtend).ToString();
+                            sitechangelog1.NewValue = (site.ClinicalDayExtend).ToString();
+                            GetSiteChangeLogRepository().Create(sitechangelog1);
+                            GetSiteRepository().onSaveClinicalExtend(site);
+                        }
+                    }
+                    transaction.Commit();
                 }
-                if (site.ClinicalDayExtend != 0)
+                catch (Exception ex)
                 {
-                    Sitechangelog sitechangelog1 = new Sitechangelog();
-                    sitechangelog1.SiteId = (site.SiteId);
-                    sitechangelog1.ChangeFor = "Clinical";
-                    sitechangelog1.ChangeType = "Grant Temp Extension";
-                    sitechangelog1.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
-                    sitechangelog1.Activityperformedby = this._signedInUserPrivilege.loginId;
-                    sitechangelog1.PreviousValue = (siteGrantTemp.ClinicalDayExtend).ToString();
-                    sitechangelog1.NewValue = (site.ClinicalDayExtend).ToString();
-                    GetSiteChangeLogRepository().Create(sitechangelog1);
-                    GetSiteRepository().onSaveClinicalExtend(site);
+                    transaction.Rollback();
+                    throw new ErrorMessageException(String.Format("Problem while Editing Site for Change License. Error: {0}", ex.Message));
                 }
             }
         }
