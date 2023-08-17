@@ -12,5 +12,6 @@ namespace EntityModel.Models
         public LocalDateTime? ImportDate { get; set; }
         public int? Count { get; set; }
         public bool? IsInvoice { get; set; }
+        public decimal? Amount { get; set; }
     }
 }

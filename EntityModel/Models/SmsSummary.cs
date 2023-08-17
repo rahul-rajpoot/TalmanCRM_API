@@ -16,5 +16,6 @@ namespace EntityModel.Models
         public string? InvoiceNumber { get; set; }
         public LocalDateTime ImportDate { get; set; }
         public string BillingMonth { get; set; } = null!;
+        public decimal? Amount { get; set; }
     }
 }

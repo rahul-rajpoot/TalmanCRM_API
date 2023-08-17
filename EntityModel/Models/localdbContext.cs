@@ -396,6 +396,8 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.RecNo).HasColumnName("rec_no");
 
+                entity.Property(e => e.Amount).HasColumnName("amount");
+
                 entity.Property(e => e.BillingMonth).HasColumnName("billing_month");
 
                 entity.Property(e => e.Count).HasColumnName("count");
@@ -714,6 +716,8 @@ namespace EntityModel.Models
                 entity.Property(e => e.Account).HasColumnName("account");
 
                 entity.Property(e => e.AccountName).HasColumnName("account_name");
+
+                entity.Property(e => e.Amount).HasColumnName("amount");
 
                 entity.Property(e => e.BillingMonth)
                     .HasColumnName("billing_month")
