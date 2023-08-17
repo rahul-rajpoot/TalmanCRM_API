@@ -282,15 +282,21 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.Recno).HasColumnName("recno");
 
-                entity.Property(e => e.Amount).HasColumnName("amount");
-
                 entity.Property(e => e.Appliedby).HasColumnName("appliedby");
 
                 entity.Property(e => e.DateApplied).HasColumnName("date_applied");
 
+                entity.Property(e => e.InvoiceDate).HasColumnName("invoice_date");
+
+                entity.Property(e => e.InvoiceTotal).HasColumnName("invoice_total");
+
                 entity.Property(e => e.Invoicenumber)
                     .HasMaxLength(31)
                     .HasColumnName("invoicenumber");
+
+                entity.Property(e => e.OutstandigAmount).HasColumnName("outstandig_amount");
+
+                entity.Property(e => e.PaidAmount).HasColumnName("paid_amount");
 
                 entity.Property(e => e.PaymentRecno).HasColumnName("payment_recno");
             });
@@ -414,6 +420,10 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.Comments).HasColumnName("comments");
 
+                entity.Property(e => e.CreditTo).HasColumnName("credit_to");
+
+                entity.Property(e => e.LeftTo).HasColumnName("left_to");
+
                 entity.Property(e => e.Paidstatusrecordedby).HasColumnName("paidstatusrecordedby");
 
                 entity.Property(e => e.Paidstatusrecordedon).HasColumnName("paidstatusrecordedon");
@@ -431,6 +441,10 @@ namespace EntityModel.Models
                 entity.Property(e => e.SiteId)
                     .HasMaxLength(50)
                     .HasColumnName("site_id");
+
+                entity.Property(e => e.Total).HasColumnName("total");
+
+                entity.Property(e => e.TotalAmountPay).HasColumnName("total_amount_pay");
             });
 
             modelBuilder.Entity<Setting>(entity =>

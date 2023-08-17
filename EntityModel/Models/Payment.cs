@@ -15,5 +15,9 @@ namespace EntityModel.Models
         public string? Comments { get; set; }
         public string? Referencenumber { get; set; }
         public string SiteId { get; set; } = null!;
+        public decimal? Total { get; set; }
+        public decimal? TotalAmountPay { get; set; }
+        public decimal? CreditTo { get; set; }
+        public decimal? LeftTo { get; set; }
     }
 }
