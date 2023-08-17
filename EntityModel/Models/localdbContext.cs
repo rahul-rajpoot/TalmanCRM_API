@@ -603,7 +603,9 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.ActionDate).HasColumnName("action_date");
 
-                entity.Property(e => e.Activityperformedby).HasColumnName("activityperformedby");
+                entity.Property(e => e.Activityperformedby)
+                    .HasMaxLength(20)
+                    .HasColumnName("activityperformedby");
 
                 entity.Property(e => e.ChangeFor)
                     .HasMaxLength(50)

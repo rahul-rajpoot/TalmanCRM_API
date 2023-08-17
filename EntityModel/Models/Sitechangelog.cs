@@ -11,7 +11,7 @@ namespace EntityModel.Models
         public string ChangeType { get; set; } = null!;
         public string ChangeFor { get; set; } = null!;
         public LocalDateTime ActionDate { get; set; }
-        public long Activityperformedby { get; set; }
+        public string Activityperformedby { get; set; } = null!;
         public string PreviousValue { get; set; } = null!;
         public string NewValue { get; set; } = null!;
     }
