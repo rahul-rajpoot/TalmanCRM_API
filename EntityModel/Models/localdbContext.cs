@@ -296,7 +296,7 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.OutstandigAmount).HasColumnName("outstandig_amount");
 
-                entity.Property(e => e.PaidAmount).HasColumnName("paid_amount");
+                entity.Property(e => e.PaymentAmount).HasColumnName("payment_amount");
 
                 entity.Property(e => e.PaymentRecno).HasColumnName("payment_recno");
             });
