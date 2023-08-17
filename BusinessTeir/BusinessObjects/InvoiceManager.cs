@@ -203,7 +203,7 @@ namespace BusinessTeir.BusinessObjects
                     {
                         InvoicePayment invoicePayment = new InvoicePayment();
                         invoicePayment.PaymentRecno = payment.Recno;                    
-                        invoicePayment.PaidAmount = payment.Amount;
+                        invoicePayment.PaymentAmount = payment.Amount;
                         GetInvoicePaymentRepository().Create(invoicePayment);
 
                         //Invoice invoice = this._ctx.Invoices.AsNoTracking().FirstOrDefault(x => x.Invoicenumber == payment.InvoiceNumber);

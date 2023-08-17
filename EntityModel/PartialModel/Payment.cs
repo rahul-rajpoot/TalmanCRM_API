@@ -9,5 +9,7 @@ namespace EntityModel.Models
     {
         [NotMapped]
         public DateTime FormattedPaymentDate { get; set; }
+        [NotMapped]
+        public List<Invoice> invoiceItemList { get; set; }
     }
 }

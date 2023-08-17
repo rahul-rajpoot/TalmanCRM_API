@@ -31,7 +31,22 @@ namespace BusinessTeir.BusinessObjects
             return GetPaymentRepository().Get(recno);
         }
         public void Create(Payment payment)
-        {
+        {            
+            if (payment.invoiceItemList != null)
+            {
+                foreach (var item in payment.invoiceItemList) 
+                {
+                    decimal? totalPayAmount = payment.TotalAmountPay;                
+                    InvoicePayment invoicePayment = new InvoicePayment();
+                    invoicePayment.Recno = 0;
+                    invoicePayment.PaymentRecno = payment.Recno;                  
+                    invoicePayment.PaymentAmount = item.paymentAmount;
+                    invoicePayment.InvoiceDate = item.Invoicedate;
+                    invoicePayment.OutstandigAmount = item.Outstandamount;
+                    invoicePayment.InvoiceTotal = item.Invoicetotalexgst;
+                    GetInvoicePaymentRepository().Create(invoicePayment);
+                }
+            }
             GetPaymentRepository().Create(payment);
         }
 

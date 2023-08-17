@@ -23,5 +23,7 @@ namespace EntityModel.Models
         public decimal viewOutstandamount { get; set; }
         [NotMapped]
         public string? namewithsite { get; set; }
+        [NotMapped]
+        public decimal paymentAmount { get; set; }
     }
 }

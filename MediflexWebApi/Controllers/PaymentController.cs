@@ -21,5 +21,11 @@ namespace MediflexWebApi.Controllers
         {
             return this._btx.GetPaymentManager().Get(recNo);
         }
+        [HttpPost("CreatePayment")]
+        public Payment CreatePayment([FromBody] Payment payment)
+        {
+            this._btx.GetPaymentManager().Create(payment);
+            return payment;
+        }
     }
 }
