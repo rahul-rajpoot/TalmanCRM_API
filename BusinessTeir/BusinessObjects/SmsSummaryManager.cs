@@ -74,37 +74,49 @@ namespace BusinessTeir.BusinessObjects
         }
         public void ImportSMSSummary(SmsSummary smsSummary)
         {
-            string filePath = "temp/FileBodyForImport.csv";
-            List<Site>siteList=this._ctx.Sites.ToList();
-            string[] lines = File.ReadAllLines(Path.GetFullPath(filePath));
-            foreach (var line in lines)
+            using (var transaction = this._ctx.Database.BeginTransaction())
             {
-                string[] tokens = line.Split(',');
-                if (tokens.Length > 3)
+                try
                 {
-                    tokens[0] = tokens[0].Trim('"', '\'', ' ');
-                    tokens[1] = tokens[1].Trim('"', '\'', ' ');
-                    tokens[2] = tokens[2].Trim('"', '\'', ' ');
-                    tokens[3] = tokens[3].Trim('"', '\'', ' ');
-                    tokens[4] = tokens[4].Trim('"', '\'', ' ');
-                    if (tokens[2] != "outbound")
+                    string filePath = "temp/FileBodyForImport.csv";
+                    List<Site> siteList = this._ctx.Sites.ToList();
+                    string[] lines = File.ReadAllLines(Path.GetFullPath(filePath));
+                    foreach (var line in lines)
                     {
-                        string[] Companysite = tokens[0].Split("-");;
-                        Site site= siteList.Where(x => x.SiteId.Equals(Companysite[1].ToUpper().Replace(" ", ""))).FirstOrDefault();
-                        SmsSummary smsSummarys = new SmsSummary()
+                        string[] tokens = line.Split(',');
+                        if (tokens.Length > 3)
                         {
-                            RecNo = 0,
-                            AccountName = site == null ? null: site.Company,
-                            Account = tokens[1],
-                            Outbound = Convert.ToInt32(tokens[2]),
-                            Inbound = Convert.ToInt32(tokens[3]),
-                            Units = Convert.ToInt32(tokens[4]),
-                            SiteId = Companysite[1].ToUpper().Replace(" ", ""),
-                            BillingMonth = smsSummary.BillingMonth,
-                            ImportDate = LocalDateTime.FromDateTime(DateTime.Now)
-                        };
-                        GetSmsSummaryRepository().Create(smsSummarys);
+                            tokens[0] = tokens[0].Trim('"', '\'', ' ');
+                            tokens[1] = tokens[1].Trim('"', '\'', ' ');
+                            tokens[2] = tokens[2].Trim('"', '\'', ' ');
+                            tokens[3] = tokens[3].Trim('"', '\'', ' ');
+                            tokens[4] = tokens[4].Trim('"', '\'', ' ');
+                            if (tokens[2] != "outbound")
+                            {
+                                string[] Companysite = tokens[0].Split("-"); ;
+                                Site site = siteList.Where(x => x.SiteId.Equals(Companysite[1].ToUpper().Replace(" ", ""))).FirstOrDefault();
+                                SmsSummary smsSummarys = new SmsSummary()
+                                {
+                                    RecNo = 0,
+                                    AccountName = site == null ? null : site.Company,
+                                    Account = tokens[1],
+                                    Outbound = Convert.ToInt32(tokens[2]),
+                                    Inbound = Convert.ToInt32(tokens[3]),
+                                    Units = Convert.ToInt32(tokens[4]),
+                                    SiteId = Companysite[1].ToUpper().Replace(" ", ""),
+                                    BillingMonth = smsSummary.BillingMonth,
+                                    ImportDate = LocalDateTime.FromDateTime(DateTime.Now)
+                                };
+                                GetSmsSummaryRepository().Create(smsSummarys);
+                            }
+                        }
                     }
+                    transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw new ErrorMessageException(String.Format("Problem while importing sms summary csv file. Error: {0}", ex.Message));
                 }
             }
         }
