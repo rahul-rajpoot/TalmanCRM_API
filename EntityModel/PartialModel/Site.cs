@@ -28,5 +28,7 @@ namespace EntityModel.Models
         {
             get { return string.Format("{0} ({1})", this.Company, this.SiteId); }
         }
+        [NotMapped]
+        public string? ExtendNote { get; set; }
     }
 }

@@ -29,7 +29,20 @@ namespace BusinessTeir.BusinessObjects
 
         public Site Get(string siteId)
         {
-            return GetSiteRepository().Get(siteId);
+            Site site = GetSiteRepository().Get(siteId);
+            if(site.MediflexDayExtend!=0 || site.MediflexDayExtend != null)
+            {
+                site.ExtendNote = "This Site is running on the extension of " + site.MediflexDayExtend + " days for mediflex maintenance license";
+            }
+            if (site.ClinicalDayExtend != 0 || site.ClinicalDayExtend != null)
+            {
+                site.ExtendNote = "This Site is running on the extension of " + site.ClinicalDayExtend + " days for clinical maintenance license";
+            }
+            if ((site.MediflexDayExtend != 0 || site.MediflexDayExtend != null) && (site.ClinicalDayExtend != 0 || site.ClinicalDayExtend != null))
+            {
+                site.ExtendNote = "This Site is running on the extension of " + site.MediflexDayExtend + " days for days for mediflex maintenance license and " + site.ClinicalDayExtend + " days for clinical maintenance license";
+            }
+            return site;
         }
         public void Create(Site site)
         {
@@ -56,7 +69,7 @@ namespace BusinessTeir.BusinessObjects
                         Console.WriteLine(output);
                         setting1.NextSiteId = output;
                     }
-                    
+
                     setting1.NextInvoicenumber = "";
                     GetSettingRepository().Create(setting1);
                     if (site.formattedVdfLicenseExpiry != null)
@@ -166,7 +179,7 @@ namespace BusinessTeir.BusinessObjects
             sitechangelog.ChangeFor = " ";
             sitechangelog.ChangeType = "Inactive";
             sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
-            sitechangelog.Activityperformedby = this._signedInUserPrivilege.recno;
+            sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
             sitechangelog.PreviousValue = "Active";
             sitechangelog.NewValue = "Inactive";
             GetSiteChangeLogRepository().Create(sitechangelog);
@@ -202,7 +215,7 @@ namespace BusinessTeir.BusinessObjects
                         sitechangelog.ChangeFor = "Mediflex Core";
                         sitechangelog.ChangeType = "License Count Change";
                         sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
-                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.recno;
+                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
                         sitechangelog.PreviousValue = (siteChangeLicense.BillingLicenseCount).ToString();
                         sitechangelog.NewValue = (site.BillingLicenseCount).ToString();
                         GetSiteChangeLogRepository().Create(sitechangelog);
@@ -214,7 +227,7 @@ namespace BusinessTeir.BusinessObjects
                         sitechangelog.ChangeFor = "Mediflex Core";
                         sitechangelog.ChangeType = "Fee Change";
                         sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
-                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.recno;
+                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
                         sitechangelog.PreviousValue = (siteChangeLicense.BillingMaintenanceFeePerlicenseExtax).ToString();
                         sitechangelog.NewValue = (site.BillingMaintenanceFeePerlicenseExtax).ToString();
                         GetSiteChangeLogRepository().Create(sitechangelog);
@@ -226,7 +239,7 @@ namespace BusinessTeir.BusinessObjects
                         sitechangelog.ChangeFor = "Mediflex Core";
                         sitechangelog.ChangeType = "Expiry Renewal";
                         sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
-                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.recno;
+                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
                         sitechangelog.PreviousValue = (siteChangeLicense.BillingMaintenanceExpiry).ToString();
                         sitechangelog.NewValue = (site.BillingMaintenanceExpiry).ToString();
                         GetSiteChangeLogRepository().Create(sitechangelog);
@@ -238,7 +251,7 @@ namespace BusinessTeir.BusinessObjects
                         sitechangelog.ChangeFor = "Clinical";
                         sitechangelog.ChangeType = "License Count Change";
                         sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
-                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.recno;
+                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
                         sitechangelog.PreviousValue = (siteChangeLicense.ClinicalLicenseCount).ToString();
                         sitechangelog.NewValue = (site.ClinicalLicenseCount).ToString();
                         GetSiteChangeLogRepository().Create(sitechangelog);
@@ -250,7 +263,7 @@ namespace BusinessTeir.BusinessObjects
                         sitechangelog.ChangeFor = "Clinical";
                         sitechangelog.ChangeType = "Fee Change";
                         sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
-                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.recno;
+                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
                         sitechangelog.PreviousValue = (siteChangeLicense.ClinicalSubscriptionFeePerlicenseExtax).ToString();
                         sitechangelog.NewValue = (site.ClinicalSubscriptionFeePerlicenseExtax).ToString();
                         GetSiteChangeLogRepository().Create(sitechangelog);
@@ -262,7 +275,7 @@ namespace BusinessTeir.BusinessObjects
                         sitechangelog.ChangeFor = "Clinical";
                         sitechangelog.ChangeType = "Expiry Renewal";
                         sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
-                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.recno;
+                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
                         sitechangelog.PreviousValue = (siteChangeLicense.ClinicalSubscriptionExpiry).ToString();
                         sitechangelog.NewValue = (site.ClinicalSubscriptionExpiry).ToString();
                         GetSiteChangeLogRepository().Create(sitechangelog);
@@ -276,6 +289,40 @@ namespace BusinessTeir.BusinessObjects
                 {
                     transaction.Rollback();
                     throw new ErrorMessageException(String.Format("Problem while Editing Site for Change License. Error: {0}", ex.Message));
+                }
+            }
+        }
+
+        public void onSaveGrantExtend(Site site)
+        {
+            Site siteGrantTemp = this._ctx.Sites.AsNoTracking().FirstOrDefault(x => x.SiteId == site.SiteId);
+            if (siteGrantTemp != null)
+            {
+                if (site.MediflexDayExtend != 0)
+                {
+                    Sitechangelog sitechangelog1 = new Sitechangelog();
+                    sitechangelog1.SiteId = (site.SiteId);
+                    sitechangelog1.ChangeFor = "Mediflex Core";
+                    sitechangelog1.ChangeType = "Grant Temp Extension";
+                    sitechangelog1.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                    sitechangelog1.Activityperformedby = this._signedInUserPrivilege.loginId;
+                    sitechangelog1.PreviousValue = (siteGrantTemp.MediflexDayExtend).ToString();
+                    sitechangelog1.NewValue = (site.MediflexDayExtend).ToString();
+                    GetSiteChangeLogRepository().Create(sitechangelog1);
+                    GetSiteRepository().onSaveMediflexExtend(site);
+                }
+                if (site.ClinicalDayExtend != 0)
+                {
+                    Sitechangelog sitechangelog1 = new Sitechangelog();
+                    sitechangelog1.SiteId = (site.SiteId);
+                    sitechangelog1.ChangeFor = "Clinical";
+                    sitechangelog1.ChangeType = "Grant Temp Extension";
+                    sitechangelog1.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                    sitechangelog1.Activityperformedby = this._signedInUserPrivilege.loginId;
+                    sitechangelog1.PreviousValue = (siteGrantTemp.ClinicalDayExtend).ToString();
+                    sitechangelog1.NewValue = (site.ClinicalDayExtend).ToString();
+                    GetSiteChangeLogRepository().Create(sitechangelog1);
+                    GetSiteRepository().onSaveClinicalExtend(site);
                 }
             }
         }

@@ -1,10 +1,8 @@
 ﻿using DAOTeir.Framework.Utils;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
-using DAOTier.UtilDtos;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
-using System.Text.RegularExpressions;
 
 namespace DAOTier.Repository
 {
@@ -42,35 +40,36 @@ namespace DAOTier.Repository
             {
                 predicate = predicate.And(p => p.PracticeName.Contains(listHelper.PracticeName));
             }
-            if (listHelper.Status>=0)
+            if (listHelper.Status >= 0)
             {
-                if(listHelper.Status==1) {
+                if (listHelper.Status == 1)
+                {
                     predicate = predicate.And(p => (p.Status == listHelper.Status || p.Status == 0));
 
                 }
-                if (listHelper.Status==3)
+                if (listHelper.Status == 3)
                 {
-                    predicate = predicate.And(p => p.Status == listHelper.Status ||p.Status == 1 || p.Status==0);
+                    predicate = predicate.And(p => p.Status == listHelper.Status || p.Status == 1 || p.Status == 0);
 
                 }
             }
 
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p =>  p.SiteId.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.Company.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.PracticeName.ToLower().StartsWith(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.SiteId.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.Company.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.PracticeName.ToLower().StartsWith(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Company" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
         }
-        
+
         public Site Get(string siteId)
         {
             return this._ctx.Sites.FirstOrDefault(x => x.SiteId == siteId);
         }
         public void Create(Site site)
         {
-           this._ctx.Sites.Add(site);
-           this._ctx.SaveChanges();
+            this._ctx.Sites.Add(site);
+            this._ctx.SaveChanges();
         }
 
         public void Update(Site site)
@@ -88,9 +87,22 @@ namespace DAOTier.Repository
 
         public void ChangeInActive(Site site)
         {
-            string query = String.Format("UPDATE site SET status={1} , deactivation_reason='{2}', deactivation_date='{3}' WHERE site_id='{0}'", site.SiteId, site.Status,site.DeactivationReason,DateTime.Now);
+            string query = String.Format("UPDATE site SET status={1} , deactivation_reason='{2}', deactivation_date='{3}' WHERE site_id='{0}'", site.SiteId, site.Status, site.DeactivationReason, DateTime.Now);
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
-            }
         }
+
+        public void onSaveMediflexExtend(Site site)
+        {
+            string query = String.Format("UPDATE site SET mediflex_day_extend={1}, mediflex_day_reason='{2}', lastupdatedate='{3}' WHERE site_id='{0}'", site.SiteId, site.MediflexDayExtend, site.MediflexDayReason, DateTime.Now);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
+        }
+        public void onSaveClinicalExtend(Site site)
+        {
+            string query = String.Format("UPDATE site SET clinical_day_extend={1}, clinical_day_reason='{1}', lastupdatedate='{3}' WHERE site_id='{0}'", site.SiteId, site.ClinicalDayExtend, site.ClinicalDayReason, DateTime.Now);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
+        }
+    }
     }

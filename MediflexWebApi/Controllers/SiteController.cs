@@ -57,5 +57,11 @@ namespace MediflexWebApi.Controllers
             StateListEnvelope envelope = this._btx.GetStateManager().GetDropdownList();
             return envelope;
         }
+
+        [HttpPost("onSaveGrantExtend")]
+        public void onSaveGrantExtend([FromBody] Site site)
+        {
+            this._btx.GetSiteManager().onSaveGrantExtend(site);
+        }
     }
 }
