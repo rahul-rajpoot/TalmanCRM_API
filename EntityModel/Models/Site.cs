@@ -40,5 +40,9 @@ namespace EntityModel.Models
         public string? VdfLicenseKey { get; set; }
         public LocalDateTime? VdfLicenseExpiry { get; set; }
         public string? PracticeEmail { get; set; }
+        public int? MediflexDayExtend { get; set; }
+        public string? MediflexDayReason { get; set; }
+        public int? ClinicalDayExtend { get; set; }
+        public string? ClinicalDayReason { get; set; }
     }
 }

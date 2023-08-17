@@ -511,6 +511,10 @@ namespace EntityModel.Models
                     .HasMaxLength(100)
                     .HasColumnName("city");
 
+                entity.Property(e => e.ClinicalDayExtend).HasColumnName("clinical_day_extend");
+
+                entity.Property(e => e.ClinicalDayReason).HasColumnName("clinical_day_reason");
+
                 entity.Property(e => e.ClinicalLicenseCount).HasColumnName("clinical_license_count");
 
                 entity.Property(e => e.ClinicalSubscriptionExpiry).HasColumnName("clinical_subscription_expiry");
@@ -542,6 +546,10 @@ namespace EntityModel.Models
                 entity.Property(e => e.Gstapplicable).HasColumnName("gstapplicable");
 
                 entity.Property(e => e.Lastupdatedate).HasColumnName("lastupdatedate");
+
+                entity.Property(e => e.MediflexDayExtend).HasColumnName("mediflex_day_extend");
+
+                entity.Property(e => e.MediflexDayReason).HasColumnName("mediflex_day_reason");
 
                 entity.Property(e => e.MediflexSetupDate).HasColumnName("mediflex_setup_date");
 
