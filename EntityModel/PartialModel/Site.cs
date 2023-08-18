@@ -30,5 +30,8 @@ namespace EntityModel.Models
         }
         [NotMapped]
         public string? ExtendNote { get; set; }
+
+        [NotMapped]
+        public decimal? SmsSummaryOustandingNote { get; set; }
     }
 }

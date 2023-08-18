@@ -42,6 +42,16 @@ namespace BusinessTeir.BusinessObjects
             {
                 site.ExtendNote = "This Site is running on the extension of " + site.MediflexDayExtend + " days for mediflex maintenance license and " + site.ClinicalDayExtend + " days for clinical maintenance license.";
             }
+            List<SmsSummary> summary = this._ctx.SmsSummaries.Where(x => x.SiteId.Equals(site.SiteId) && x.InvoiceNumber == null).ToList();
+            site.SmsSummaryOustandingNote = 0;
+            if (summary.Count > 0)
+            {
+                foreach (SmsSummary summaryItem in summary)
+                {
+
+                    site.SmsSummaryOustandingNote = site.SmsSummaryOustandingNote + summaryItem.Amount == null ? 0 : summaryItem.Amount;
+                }
+            }
             return site;
         }
         public void Create(Site site)
