@@ -195,8 +195,7 @@ namespace BusinessTeir.BusinessObjects
                 {
                     payment.Paymentdate = LocalDateTime.FromDateTime(payment.FormattedPaymentDate);
                     payment.Paidstatusrecordedby = null;
-                    payment.Paidstatusrecordedon= null;             
-                    payment.Referencenumber = null;
+                    payment.Paidstatusrecordedon= null;                               
                     GetPaymentRepository().Create(payment);
 
                     if (payment.Recno != 0)
@@ -208,7 +207,7 @@ namespace BusinessTeir.BusinessObjects
 
                         //Invoice invoice = this._ctx.Invoices.AsNoTracking().FirstOrDefault(x => x.Invoicenumber == payment.InvoiceNumber);
                         //invoice.Paidamount = invoice.Paidamount + payment.Amount;
-                        //if(invoice.Invoicetotalinclgst == invoice.Paidamount)
+                        //if (invoice.Invoicetotalinclgst == invoice.Paidamount)
                         //{
                         //    invoice.Status = 1;
                         //}

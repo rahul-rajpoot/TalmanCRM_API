@@ -57,6 +57,8 @@ namespace BusinessTeir.BusinessObjects
                             invoicePayment.OutstandigAmount = invoice.Outstandingamount;
                             invoicePayment.InvoiceTotal = invoice.Invoicetotalinclgst;
                             invoicePayment.Invoicenumber = item.Invoicenumber;
+                            invoicePayment.DateApplied = LocalDateTime.FromDateTime(DateTime.Now);
+                            invoicePayment.Appliedby = this._signedInUserPrivilege.loginId;
                             GetInvoicePaymentRepository().Create(invoicePayment);
                             GetInvoicePaymentRepository().SaveIvoicePayment(item.paymentAmount, item.Invoicenumber, invoice.Outstandingamount);
                             GetInvoicePaymentRepository().ChangeSiteDate(payment.LeftTo, payment.SiteId, item.Invoicenumber);
