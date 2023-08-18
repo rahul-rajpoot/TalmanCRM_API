@@ -8,15 +8,15 @@ namespace EntityModel.Models
     public partial class Invoice
     {
         [NotMapped]
-        public List<Invoiceitem> invoiceItemList { get; set; }
+        public List<Invoiceitem>? invoiceItemList { get; set; }
         [NotMapped]
         public DateTime FormattedInvoicedate { get; set; }
         [NotMapped]
         public DateTime FormattedDuedate { get; set; }
         [NotMapped]
-        public string AccountName { get; set; }
+        public string? AccountName { get; set; }
         [NotMapped]
-        public List<Payment> paymentList { get; set; }
+        public List<Payment>? paymentList { get; set; }
         [NotMapped]
         public decimal Outstandamount { get; set; }
         [NotMapped]

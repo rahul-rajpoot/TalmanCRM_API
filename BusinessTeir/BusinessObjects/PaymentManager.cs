@@ -1,10 +1,14 @@
 ﻿using BusinessTeir.Framework.Utils;
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using Microsoft.EntityFrameworkCore;
+using NodaTime;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -31,25 +35,44 @@ namespace BusinessTeir.BusinessObjects
             return GetPaymentRepository().Get(recno);
         }
         public void Create(Payment payment)
-        {            
-            if (payment.invoiceItemList != null)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
             {
-                foreach (var item in payment.invoiceItemList) 
+                try
                 {
-                    decimal? totalPayAmount = payment.TotalAmountPay;                
-                    InvoicePayment invoicePayment = new InvoicePayment();
-                    invoicePayment.Recno = 0;
-                    invoicePayment.PaymentRecno = payment.Recno;                  
-                    invoicePayment.PaymentAmount = item.paymentAmount;
-                    invoicePayment.InvoiceDate = item.Invoicedate;
-                    invoicePayment.OutstandigAmount = item.Outstandamount;
-                    invoicePayment.InvoiceTotal = item.Invoicetotalexgst;
-                    GetInvoicePaymentRepository().Create(invoicePayment);
+                    payment.Paymentdate = LocalDateTime.FromDateTime(DateTime.Now);
+                    GetPaymentRepository().Create(payment);
+                    if (payment.invoiceItemList != null)
+                    {
+                        foreach (var item in payment.invoiceItemList)
+                        {
+                            Invoice invoice = this._ctx.Invoices.Where(x => x.Invoicenumber == item.Invoicenumber).FirstOrDefault();
+
+                            decimal? totalPayAmount = payment.TotalAmountPay;
+                            InvoicePayment invoicePayment = new InvoicePayment();
+                            invoicePayment.Recno = 0;
+                            invoicePayment.PaymentRecno = payment.Recno;
+                            invoicePayment.PaymentAmount = item.paymentAmount;
+                            invoicePayment.InvoiceDate = invoice.Invoicedate;
+                            invoicePayment.OutstandigAmount = invoice.Outstandingamount;
+                            invoicePayment.InvoiceTotal = invoice.Invoicetotalinclgst;
+                            invoicePayment.Invoicenumber = item.Invoicenumber;
+                            GetInvoicePaymentRepository().Create(invoicePayment);
+                            GetInvoicePaymentRepository().SaveIvoicePayment(item.paymentAmount, item.Invoicenumber, invoice.Outstandingamount);
+                            GetInvoicePaymentRepository().ChangeSiteDate(payment.LeftTo, payment.SiteId, item.Invoicenumber);
+                        }
+                    }
+                    transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw new ErrorMessageException(String.Format("Problem while Create Payment. Error: {0}", ex.Message));
                 }
             }
-            GetPaymentRepository().Create(payment);
-        }
 
+        }
+       
         public void Update(Payment payment)
         {
             GetPaymentRepository().Update(payment);

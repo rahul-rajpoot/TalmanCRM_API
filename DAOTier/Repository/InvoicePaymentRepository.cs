@@ -3,6 +3,9 @@ using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.VisualBasic;
+using NodaTime;
 
 namespace DAOTier.Repository
 {
@@ -65,6 +68,63 @@ namespace DAOTier.Repository
                     throw new ErrorMessageException(String.Format("Problem while Editing Invoice Payment. Error: {0}", ex.Message));
                 }
             }
+        }
+        public void SaveIvoicePayment(decimal paymentAmount, string Invoicenumber,decimal Outstandamount)
+        {
+            int status = 0;
+            Invoice invoice = this._ctx.Invoices.Where(x => x.Invoicenumber == Invoicenumber).FirstOrDefault();
+            decimal diffrance = 0;
+            diffrance = invoice.Outstandingamount - paymentAmount;
+            if (invoice != null && invoice.Outstandingamount == paymentAmount)
+            {
+                status = 1;
+            }
+            else
+            {
+                status = 0;
+            }
+            if (diffrance >= 0)
+            { 
+                Outstandamount = diffrance;
+            }
+            else 
+            {
+                Outstandamount = diffrance;
+            }
+            string query = String.Format("UPDATE invoice SET paidamount={1},status={2}, outstandingamount={3} WHERE invoicenumber='{0}'", Invoicenumber, paymentAmount, status, diffrance);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
+        }
+        public void ChangeSiteDate(decimal? LeftTo,string SiteId,string Invoicenumber)
+        {
+            Site site = this._ctx.Sites.Where(x => x.SiteId == SiteId).FirstOrDefault();                      
+            List <Invoiceitem>  invoiceitemlist = this._ctx.Invoiceitems.Where(x => x.Invoicenumber == Invoicenumber).ToList();
+            if (LeftTo == 0 || LeftTo == null) { 
+                foreach(var item in invoiceitemlist)
+                {
+                                    
+                    if (item.Itemcode == "70")
+                    {
+                        DateTime inputDueDate =  (Convert.ToDateTime(site.ClinicalSubscriptionExpiry.ToString()));
+                        site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime(inputDueDate.AddYears(1));
+
+                        string query = String.Format("UPDATE site SET clinical_subscription_expiry='{1}' WHERE site_id='{0}'", SiteId, site.ClinicalSubscriptionExpiry);
+                        this._ctx.Database.ExecuteSqlRaw(query);
+                        this._ctx.SaveChanges();
+                    }
+                    if (item.Itemcode == "64")
+                    {
+                        DateTime inputDate = Convert.ToDateTime(site.BillingMaintenanceExpiry.ToString());
+                        site.BillingMaintenanceExpiry = LocalDateTime.FromDateTime(inputDate.AddYears(1));
+
+                        string query = String.Format("UPDATE site SET billing_maintenance_expiry='{1}' WHERE site_id='{0}'", SiteId, site.BillingMaintenanceExpiry);
+                        this._ctx.Database.ExecuteSqlRaw(query);
+                        this._ctx.SaveChanges();
+                    }
+                }
+            }
+
+
         }
     }
 }
