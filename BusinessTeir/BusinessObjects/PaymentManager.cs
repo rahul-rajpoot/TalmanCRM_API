@@ -61,7 +61,7 @@ namespace BusinessTeir.BusinessObjects
                             invoicePayment.Appliedby = this._signedInUserPrivilege.loginId;
                             GetInvoicePaymentRepository().Create(invoicePayment);
                             GetInvoicePaymentRepository().SaveIvoicePayment(item.paymentAmount, item.Invoicenumber, invoice.Outstandingamount);
-                            GetInvoicePaymentRepository().ChangeSiteDate(payment.LeftTo, payment.SiteId, item.Invoicenumber);
+                            GetInvoicePaymentRepository().ChangeSiteDate(payment.LeftTo, payment.SiteId, item.Invoicenumber, this._signedInUserPrivilege.loginId);
                         }
                     }
                     transaction.Commit();

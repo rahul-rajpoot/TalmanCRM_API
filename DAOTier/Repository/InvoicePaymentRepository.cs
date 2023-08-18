@@ -4,7 +4,6 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.VisualBasic;
 using NodaTime;
 
 namespace DAOTier.Repository
@@ -81,7 +80,7 @@ namespace DAOTier.Repository
                 }
             }
         }
-        public void SaveIvoicePayment(decimal paymentAmount, string Invoicenumber,decimal Outstandamount)
+        public void SaveIvoicePayment(decimal paymentAmount, string Invoicenumber, decimal Outstandamount)
         {
             int status = 0;
             Invoice invoice = this._ctx.Invoices.Where(x => x.Invoicenumber == Invoicenumber).FirstOrDefault();
@@ -96,10 +95,10 @@ namespace DAOTier.Repository
                 status = 0;
             }
             if (diffrance >= 0)
-            { 
+            {
                 Outstandamount = diffrance;
             }
-            else 
+            else
             {
                 Outstandamount = diffrance;
             }
@@ -107,21 +106,22 @@ namespace DAOTier.Repository
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }
-        public void ChangeSiteDate(decimal? LeftTo,string SiteId,string Invoicenumber)
+        public void ChangeSiteDate(decimal? LeftTo, string SiteId, string Invoicenumber, string loginId)
         {
-            Site site = this._ctx.Sites.Where(x => x.SiteId == SiteId).FirstOrDefault();                      
-            List <Invoiceitem>  invoiceitemlist = this._ctx.Invoiceitems.Where(x => x.Invoicenumber == Invoicenumber).ToList();
-            if (LeftTo == 0 || LeftTo == null) { 
-                foreach(var item in invoiceitemlist)
+            Site site = this._ctx.Sites.Where(x => x.SiteId == SiteId).FirstOrDefault();
+            List<Invoiceitem> invoiceitemlist = this._ctx.Invoiceitems.Where(x => x.Invoicenumber == Invoicenumber).ToList();
+            if (LeftTo == 0 || LeftTo == null)
+            {
+                foreach (var item in invoiceitemlist)
                 {
-                                    
                     if (item.Itemcode == "70")
                     {
-                        DateTime inputDueDate =  (Convert.ToDateTime(site.ClinicalSubscriptionExpiry.ToString()));
-                        /*if(site.ClinicalDayExtend !=null && site.ClinicalDayExtend != 0)
+                        DateTime inputDueDate = (Convert.ToDateTime(site.ClinicalSubscriptionExpiry.ToString()));
+                        if (site.ClinicalDayExtend != null && site.ClinicalDayExtend != 0)
                         {
                             inputDueDate = inputDueDate.AddDays(-(double)(site.ClinicalDayExtend));
-                        }*/
+                            this.UpdateClinicalDayExtend(SiteId, loginId);
+                        }
                         site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime(inputDueDate.AddYears(1));
 
                         string query = String.Format("UPDATE site SET clinical_subscription_expiry='{1}' WHERE site_id='{0}'", SiteId, site.ClinicalSubscriptionExpiry);
@@ -131,10 +131,11 @@ namespace DAOTier.Repository
                     if (item.Itemcode == "64")
                     {
                         DateTime inputDate = Convert.ToDateTime(site.BillingMaintenanceExpiry.ToString());
-                        /*if (site.MediflexDayExtend != null && site.MediflexDayExtend != 0)
+                        if (site.MediflexDayExtend != null && site.MediflexDayExtend != 0)
                         {
                             inputDate = inputDate.AddDays(-(double)(site.MediflexDayExtend));
-                        }*/
+                            this.UpdateMediflexDayExtend(SiteId, loginId);
+                        }
                         site.BillingMaintenanceExpiry = LocalDateTime.FromDateTime(inputDate.AddYears(1));
 
                         string query = String.Format("UPDATE site SET billing_maintenance_expiry='{1}' WHERE site_id='{0}'", SiteId, site.BillingMaintenanceExpiry);
@@ -143,8 +144,51 @@ namespace DAOTier.Repository
                     }
                 }
             }
+        }
 
+        private void UpdateMediflexDayExtend(string siteId, string loginId)
+        {
+            string query = String.Format("UPDATE site SET mediflex_day_extend={1}, mediflex_day_reason='{2}' WHERE site_id='{0}'", siteId, 0, null);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
 
+            Site siteGrantTemp = this._ctx.Sites.AsNoTracking().FirstOrDefault(x => x.SiteId == siteId);
+            if (siteGrantTemp != null)
+            {
+                Sitechangelog sitechangelog1 = new Sitechangelog();
+                sitechangelog1.SiteId = siteId;
+                sitechangelog1.ChangeFor = "Mediflex Core";
+                sitechangelog1.ChangeType = "Grant Temp Extension";
+                sitechangelog1.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                sitechangelog1.Activityperformedby = loginId;
+                sitechangelog1.PreviousValue = (siteGrantTemp.MediflexDayExtend).ToString();
+                sitechangelog1.NewValue = "0";
+                this._ctx.Sitechangelogs.Add(sitechangelog1);
+                this._ctx.SaveChanges();
+            }
+        }
+
+        private void UpdateClinicalDayExtend(string siteId, string loginId)
+        {
+            string query = String.Format("UPDATE site SET clinical_day_extend={1}, clinical_day_reason='{2}' WHERE site_id='{0}'", siteId, 0, null);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
+
+            Site siteGrantTemp = this._ctx.Sites.AsNoTracking().FirstOrDefault(x => x.SiteId == siteId);
+            if (siteGrantTemp != null)
+            {
+
+                Sitechangelog sitechangelog1 = new Sitechangelog();
+                sitechangelog1.SiteId = siteId;
+                sitechangelog1.ChangeFor = "Clinical";
+                sitechangelog1.ChangeType = "Grant Temp Extension";
+                sitechangelog1.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                sitechangelog1.Activityperformedby = loginId;
+                sitechangelog1.PreviousValue = (siteGrantTemp.ClinicalDayExtend).ToString();
+                sitechangelog1.NewValue = "0";
+                this._ctx.Sitechangelogs.Add(sitechangelog1);
+                this._ctx.SaveChanges();
+            }
         }
     }
 }
