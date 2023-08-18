@@ -404,7 +404,7 @@ namespace Edi.DataAccessLayer
                 else if(invoiceitem.Itemcode == "80")
                 {
                     var date1 = DateTime.Parse(smsSummary.BillingMonth.ToString());
-                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + " ("+ invoiceitem.Quantity + " Messages @ "+invoiceitem.Unitpriceextax+" c per message "+ date1.ToString("MMM yyyy")+")", myFont3));
+                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + " ("+ invoiceitem.Quantity + " Messages @ "+invoiceitem.Unitpriceextax+"c per message "+ date1.ToString("MMM yyyy")+")", myFont3));
                     cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                     cellTest7.BorderWidth = 0;
                     _pdfItemTable1.AddCell(cellTest7);
