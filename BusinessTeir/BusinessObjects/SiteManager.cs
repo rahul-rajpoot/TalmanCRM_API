@@ -120,6 +120,10 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    if (site.formattedVdfLicenseExpiry != null)
+                    {
+                        site.VdfLicenseExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedVdfLicenseExpiry);
+                    }
                     if (site.formattedMediflexSetupDate != null)
                     {
                         site.MediflexSetupDate = LocalDateTime.FromDateTime((DateTime)site.formattedMediflexSetupDate);
@@ -201,6 +205,10 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    if (site.formattedVdfLicenseExpiry != null)
+                    {
+                        site.VdfLicenseExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedVdfLicenseExpiry);
+                    }
                     if (site.formattedMediflexSetupDate != null)
                     {
                         site.MediflexSetupDate = LocalDateTime.FromDateTime((DateTime)site.formattedMediflexSetupDate);
@@ -218,6 +226,54 @@ namespace BusinessTeir.BusinessObjects
                         site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedClinicalSubscriptionExpiry);
                     }
                     Site siteChangeLicense = this._ctx.Sites.AsNoTracking().FirstOrDefault(x => x.SiteId == site.SiteId);
+                    if (siteChangeLicense.VdfLicense != site.VdfLicense)
+                    {
+                        Sitechangelog sitechangelog = new Sitechangelog();
+                        sitechangelog.SiteId = (site.SiteId);
+                        sitechangelog.ChangeFor = "VDF";
+                        sitechangelog.ChangeType = "License Count Change";
+                        sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
+                        sitechangelog.PreviousValue = (siteChangeLicense.VdfLicense).ToString();
+                        sitechangelog.NewValue = (site.VdfLicense).ToString();
+                        GetSiteChangeLogRepository().Create(sitechangelog);
+                    }
+                    if (siteChangeLicense.VdfLicenseKey != site.VdfLicenseKey)
+                    {
+                        Sitechangelog sitechangelog = new Sitechangelog();
+                        sitechangelog.SiteId = (site.SiteId);
+                        sitechangelog.ChangeFor = "VDF";
+                        sitechangelog.ChangeType = "License Key Change";
+                        sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
+                        sitechangelog.PreviousValue = (siteChangeLicense.VdfLicenseKey) == null ? "0" : (siteChangeLicense.VdfLicenseKey).ToString();
+                        sitechangelog.NewValue = (site.VdfLicenseKey).ToString();
+                        GetSiteChangeLogRepository().Create(sitechangelog);
+                    }
+                    if (siteChangeLicense.VdfSerialNo != site.VdfSerialNo)
+                    {
+                        Sitechangelog sitechangelog = new Sitechangelog();
+                        sitechangelog.SiteId = (site.SiteId);
+                        sitechangelog.ChangeFor = "VDF";
+                        sitechangelog.ChangeType = "Serial Number Change";
+                        sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
+                        sitechangelog.PreviousValue = (siteChangeLicense.VdfSerialNo).ToString();
+                        sitechangelog.NewValue = (site.VdfSerialNo).ToString();
+                        GetSiteChangeLogRepository().Create(sitechangelog);
+                    }
+                    if (siteChangeLicense.VdfLicenseExpiry != site.VdfLicenseExpiry)
+                    {
+                        Sitechangelog sitechangelog = new Sitechangelog();
+                        sitechangelog.SiteId = (site.SiteId);
+                        sitechangelog.ChangeFor = "VDF";
+                        sitechangelog.ChangeType = "License Expiry";
+                        sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
+                        sitechangelog.PreviousValue = (siteChangeLicense.VdfLicenseExpiry).ToString();
+                        sitechangelog.NewValue = (site.VdfLicenseExpiry).ToString();
+                        GetSiteChangeLogRepository().Create(sitechangelog);
+                    }
                     if (siteChangeLicense.BillingLicenseCount != site.BillingLicenseCount)
                     {
                         Sitechangelog sitechangelog = new Sitechangelog();
@@ -242,18 +298,6 @@ namespace BusinessTeir.BusinessObjects
                         sitechangelog.NewValue = (site.BillingMaintenanceFeePerlicenseExtax).ToString();
                         GetSiteChangeLogRepository().Create(sitechangelog);
                     }
-                    if (siteChangeLicense.BillingMaintenanceExpiry != site.BillingMaintenanceExpiry)
-                    {
-                        Sitechangelog sitechangelog = new Sitechangelog();
-                        sitechangelog.SiteId = (site.SiteId);
-                        sitechangelog.ChangeFor = "Mediflex Core";
-                        sitechangelog.ChangeType = "Expiry Renewal";
-                        sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
-                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
-                        sitechangelog.PreviousValue = (siteChangeLicense.BillingMaintenanceExpiry).ToString();
-                        sitechangelog.NewValue = (site.BillingMaintenanceExpiry).ToString();
-                        GetSiteChangeLogRepository().Create(sitechangelog);
-                    }
                     if (siteChangeLicense.ClinicalLicenseCount != site.ClinicalLicenseCount)
                     {
                         Sitechangelog sitechangelog = new Sitechangelog();
@@ -276,18 +320,6 @@ namespace BusinessTeir.BusinessObjects
                         sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
                         sitechangelog.PreviousValue = (siteChangeLicense.ClinicalSubscriptionFeePerlicenseExtax).ToString();
                         sitechangelog.NewValue = (site.ClinicalSubscriptionFeePerlicenseExtax).ToString();
-                        GetSiteChangeLogRepository().Create(sitechangelog);
-                    }
-                    if (siteChangeLicense.ClinicalSubscriptionExpiry != site.ClinicalSubscriptionExpiry)
-                    {
-                        Sitechangelog sitechangelog = new Sitechangelog();
-                        sitechangelog.SiteId = (site.SiteId);
-                        sitechangelog.ChangeFor = "Clinical";
-                        sitechangelog.ChangeType = "Expiry Renewal";
-                        sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
-                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
-                        sitechangelog.PreviousValue = (siteChangeLicense.ClinicalSubscriptionExpiry).ToString();
-                        sitechangelog.NewValue = (site.ClinicalSubscriptionExpiry).ToString();
                         GetSiteChangeLogRepository().Create(sitechangelog);
                     }
                     site.Lastupdatedate = LocalDateTime.FromDateTime(DateTime.Now);
