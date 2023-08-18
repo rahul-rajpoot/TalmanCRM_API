@@ -81,6 +81,7 @@ namespace BusinessTeir.BusinessObjects
                     string filePath = "temp/FileBodyForImport.csv";
                     List<Site> siteList = this._ctx.Sites.ToList();
                     string[] lines = File.ReadAllLines(Path.GetFullPath(filePath));
+                    var items = GetItemRepository().GetByCode("80");
                     foreach (var line in lines)
                     {
                         string[] tokens = line.Split(',');
@@ -105,7 +106,8 @@ namespace BusinessTeir.BusinessObjects
                                     Units = Convert.ToInt32(tokens[4]),
                                     SiteId = Companysite[1].ToUpper().Replace(" ", ""),
                                     BillingMonth = smsSummary.BillingMonth,
-                                    ImportDate = LocalDateTime.FromDateTime(DateTime.Now)
+                                    ImportDate = LocalDateTime.FromDateTime(DateTime.Now),
+                                    Amount = Math.Round(Convert.ToInt32(tokens[4]) * items.Unitpriceextax,2)
                                 };
                                 GetSmsSummaryRepository().Create(smsSummarys);
                             }
