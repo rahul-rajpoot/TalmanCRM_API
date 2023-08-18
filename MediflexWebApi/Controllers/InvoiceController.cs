@@ -67,6 +67,21 @@ namespace MediflexWebApi.Controllers
             }
             return null;
         }
+        [Route("getEMailAttachment/{invoicenumber}")]
+        public byte[] GetInvoiceEmailAttachment(string invoicenumber)
+        {
+            try
+            {
+                byte[] bytes = this._btx.GetInvoiceManager().GetInvoiceEmailAttachment(invoicenumber);
+                return bytes;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(String.Format("Exception occured while Printing qoutes Data - Message: {0}", ex.Message + DateTime.Now));
+                _logger.LogError(String.Format("Exception occured while Printing qoutes Data - StackTrace: {0}", ex.StackTrace + DateTime.Now));
+            }
+            return null;
+        }
     }
 
 }

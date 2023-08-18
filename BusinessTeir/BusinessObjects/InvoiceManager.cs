@@ -232,5 +232,10 @@ namespace BusinessTeir.BusinessObjects
         {
             return new InvoiceReport(this._ctx).ExecuteInvoicePdf(invoicenumber);
         }
+        public byte[] GetInvoiceEmailAttachment(string invoicenumber)
+        {
+            return GetInvoiceRepository().GetInvoiceEmailAttachment(invoicenumber);
+        }
+        
     }
 }
