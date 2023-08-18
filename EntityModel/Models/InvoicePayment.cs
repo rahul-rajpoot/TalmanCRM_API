@@ -10,10 +10,10 @@ namespace EntityModel.Models
         public int PaymentRecno { get; set; }
         public string Invoicenumber { get; set; } = null!;
         public LocalDateTime? DateApplied { get; set; }
-        public long? Appliedby { get; set; }
         public decimal? InvoiceTotal { get; set; }
         public decimal? OutstandigAmount { get; set; }
         public LocalDateTime? InvoiceDate { get; set; }
         public decimal? PaymentAmount { get; set; }
+        public string Appliedby { get; set; } = null!;
     }
 }

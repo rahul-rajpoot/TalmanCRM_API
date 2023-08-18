@@ -282,7 +282,10 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.Recno).HasColumnName("recno");
 
-                entity.Property(e => e.Appliedby).HasColumnName("appliedby");
+                entity.Property(e => e.Appliedby)
+                    .HasMaxLength(20)
+                    .HasColumnName("appliedby")
+                    .HasDefaultValueSql("'ADMIN123'::character varying");
 
                 entity.Property(e => e.DateApplied).HasColumnName("date_applied");
 
@@ -435,10 +438,6 @@ namespace EntityModel.Models
                 entity.Property(e => e.Paymentmethod)
                     .HasMaxLength(20)
                     .HasColumnName("paymentmethod");
-
-                entity.Property(e => e.Referencenumber)
-                    .HasMaxLength(50)
-                    .HasColumnName("referencenumber");
 
                 entity.Property(e => e.SiteId)
                     .HasMaxLength(50)
