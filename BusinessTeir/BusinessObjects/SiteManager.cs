@@ -205,8 +205,10 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    Site siteChangeLicense = this._ctx.Sites.AsNoTracking().FirstOrDefault(x => x.SiteId == site.SiteId);
                     if (site.formattedVdfLicenseExpiry != null)
                     {
+
                         site.VdfLicenseExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedVdfLicenseExpiry);
                     }
                     if (site.formattedMediflexSetupDate != null)
@@ -225,7 +227,7 @@ namespace BusinessTeir.BusinessObjects
                     {
                         site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedClinicalSubscriptionExpiry);
                     }
-                    Site siteChangeLicense = this._ctx.Sites.AsNoTracking().FirstOrDefault(x => x.SiteId == site.SiteId);
+                   
                     if (siteChangeLicense.VdfLicense != site.VdfLicense)
                     {
                         Sitechangelog sitechangelog = new Sitechangelog();
@@ -236,6 +238,7 @@ namespace BusinessTeir.BusinessObjects
                         sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
                         sitechangelog.PreviousValue = (siteChangeLicense.VdfLicense).ToString();
                         sitechangelog.NewValue = (site.VdfLicense).ToString();
+                        siteChangeLicense.VdfLicense= site.VdfLicense;
                         GetSiteChangeLogRepository().Create(sitechangelog);
                     }
                     if (siteChangeLicense.VdfLicenseKey != site.VdfLicenseKey)
@@ -248,6 +251,7 @@ namespace BusinessTeir.BusinessObjects
                         sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
                         sitechangelog.PreviousValue = (siteChangeLicense.VdfLicenseKey) == null ? "0" : (siteChangeLicense.VdfLicenseKey).ToString();
                         sitechangelog.NewValue = (site.VdfLicenseKey).ToString();
+                        siteChangeLicense.VdfLicenseKey= site.VdfLicenseKey;
                         GetSiteChangeLogRepository().Create(sitechangelog);
                     }
                     if (siteChangeLicense.VdfSerialNo != site.VdfSerialNo)
@@ -260,6 +264,7 @@ namespace BusinessTeir.BusinessObjects
                         sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
                         sitechangelog.PreviousValue = (siteChangeLicense.VdfSerialNo).ToString();
                         sitechangelog.NewValue = (site.VdfSerialNo).ToString();
+                        siteChangeLicense.VdfSerialNo= site.VdfSerialNo;
                         GetSiteChangeLogRepository().Create(sitechangelog);
                     }
                     if (siteChangeLicense.VdfLicenseExpiry != site.VdfLicenseExpiry)
@@ -272,6 +277,7 @@ namespace BusinessTeir.BusinessObjects
                         sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
                         sitechangelog.PreviousValue = (siteChangeLicense.VdfLicenseExpiry).ToString();
                         sitechangelog.NewValue = (site.VdfLicenseExpiry).ToString();
+                        siteChangeLicense.VdfLicenseExpiry= site.VdfLicenseExpiry;
                         GetSiteChangeLogRepository().Create(sitechangelog);
                     }
                     if (siteChangeLicense.BillingLicenseCount != site.BillingLicenseCount)
@@ -284,6 +290,7 @@ namespace BusinessTeir.BusinessObjects
                         sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
                         sitechangelog.PreviousValue = (siteChangeLicense.BillingLicenseCount).ToString();
                         sitechangelog.NewValue = (site.BillingLicenseCount).ToString();
+                        siteChangeLicense.BillingLicenseCount= site.BillingLicenseCount;
                         GetSiteChangeLogRepository().Create(sitechangelog);
                     }
                     if (siteChangeLicense.BillingMaintenanceFeePerlicenseExtax != site.BillingMaintenanceFeePerlicenseExtax)
@@ -296,6 +303,7 @@ namespace BusinessTeir.BusinessObjects
                         sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
                         sitechangelog.PreviousValue = (siteChangeLicense.BillingMaintenanceFeePerlicenseExtax).ToString();
                         sitechangelog.NewValue = (site.BillingMaintenanceFeePerlicenseExtax).ToString();
+                        siteChangeLicense.BillingMaintenanceFeePerlicenseExtax= site.BillingMaintenanceFeePerlicenseExtax;
                         GetSiteChangeLogRepository().Create(sitechangelog);
                     }
                     if (siteChangeLicense.ClinicalLicenseCount != site.ClinicalLicenseCount)
@@ -308,6 +316,7 @@ namespace BusinessTeir.BusinessObjects
                         sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
                         sitechangelog.PreviousValue = (siteChangeLicense.ClinicalLicenseCount).ToString();
                         sitechangelog.NewValue = (site.ClinicalLicenseCount).ToString();
+                        siteChangeLicense.ClinicalLicenseCount= site.ClinicalLicenseCount;
                         GetSiteChangeLogRepository().Create(sitechangelog);
                     }
                     if (siteChangeLicense.ClinicalSubscriptionFeePerlicenseExtax != site.ClinicalSubscriptionFeePerlicenseExtax)
@@ -320,11 +329,12 @@ namespace BusinessTeir.BusinessObjects
                         sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
                         sitechangelog.PreviousValue = (siteChangeLicense.ClinicalSubscriptionFeePerlicenseExtax).ToString();
                         sitechangelog.NewValue = (site.ClinicalSubscriptionFeePerlicenseExtax).ToString();
+                        siteChangeLicense.ClinicalSubscriptionFeePerlicenseExtax= site.ClinicalSubscriptionFeePerlicenseExtax;
                         GetSiteChangeLogRepository().Create(sitechangelog);
                     }
-                    site.Lastupdatedate = LocalDateTime.FromDateTime(DateTime.Now);
+                    siteChangeLicense.Lastupdatedate = LocalDateTime.FromDateTime(DateTime.Now);
 
-                    GetSiteRepository().Update(site);
+                    GetSiteRepository().Update(siteChangeLicense);
                     transaction.Commit();
                 }
                 catch (Exception ex)

@@ -54,7 +54,7 @@ namespace BusinessTeir.BusinessObjects
                             invoicePayment.PaymentRecno = payment.Recno;
                             invoicePayment.PaymentAmount = item.paymentAmount;
                             invoicePayment.InvoiceDate = invoice.Invoicedate;
-                            invoicePayment.OutstandigAmount = invoice.Outstandingamount;
+                            invoicePayment.OutstandigAmount = invoice.Outstandingamount-item.paymentAmount;
                             invoicePayment.InvoiceTotal = invoice.Invoicetotalinclgst;
                             invoicePayment.Invoicenumber = item.Invoicenumber;
                             invoicePayment.DateApplied = LocalDateTime.FromDateTime(DateTime.Now);

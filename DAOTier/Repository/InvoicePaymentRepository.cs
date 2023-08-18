@@ -24,6 +24,14 @@ namespace DAOTier.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<InvoicePayment> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+            foreach (InvoicePayment invoicePayment in list)
+            {
+                Payment Payment = this._ctx.Payments.Where(x => x.Recno == invoicePayment.PaymentRecno).FirstOrDefault();
+                if (Payment != null)
+                {
+                    invoicePayment.ViewPaymentmethod = Payment.Paymentmethod;
+                }
+            }
             return new InvoicePaymentListEnvelope(totalRecordCount, list);
         }
         public IQueryable<InvoicePayment> GetQueryCriterion(InvoicePaymentListHelper listHelper)
@@ -34,6 +42,10 @@ namespace DAOTier.Repository
             if (listHelper.Recno > 0)
             {
                 predicate = predicate.And(p => p.Recno.Equals(listHelper.Recno));
+            }
+            if (!String.IsNullOrEmpty(listHelper.Invoicenumber))
+            {
+                predicate = predicate.And(p => p.Invoicenumber.Equals(listHelper.Invoicenumber));
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
@@ -106,6 +118,10 @@ namespace DAOTier.Repository
                     if (item.Itemcode == "70")
                     {
                         DateTime inputDueDate =  (Convert.ToDateTime(site.ClinicalSubscriptionExpiry.ToString()));
+                        /*if(site.ClinicalDayExtend !=null && site.ClinicalDayExtend != 0)
+                        {
+                            inputDueDate = inputDueDate.AddDays(-(double)(site.ClinicalDayExtend));
+                        }*/
                         site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime(inputDueDate.AddYears(1));
 
                         string query = String.Format("UPDATE site SET clinical_subscription_expiry='{1}' WHERE site_id='{0}'", SiteId, site.ClinicalSubscriptionExpiry);
@@ -115,6 +131,10 @@ namespace DAOTier.Repository
                     if (item.Itemcode == "64")
                     {
                         DateTime inputDate = Convert.ToDateTime(site.BillingMaintenanceExpiry.ToString());
+                        /*if (site.MediflexDayExtend != null && site.MediflexDayExtend != 0)
+                        {
+                            inputDate = inputDate.AddDays(-(double)(site.MediflexDayExtend));
+                        }*/
                         site.BillingMaintenanceExpiry = LocalDateTime.FromDateTime(inputDate.AddYears(1));
 
                         string query = String.Format("UPDATE site SET billing_maintenance_expiry='{1}' WHERE site_id='{0}'", SiteId, site.BillingMaintenanceExpiry);

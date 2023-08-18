@@ -88,6 +88,7 @@ namespace BusinessTeir.BusinessObjects
                         invoice.Duedate = LocalDateTime.FromDateTime(invoice.FormattedDuedate);
                     }
                     invoice.Issuedate = LocalDateTime.FromDateTime(DateTime.Now);
+                    invoice.Outstandingamount = invoice.Invoicetotalinclgst - invoice.Paidamount;
                     invoice.Status = 0;
                     invoice.Currency = "$";
                     invoice.BillEmail= " ";
@@ -147,7 +148,7 @@ namespace BusinessTeir.BusinessObjects
                     {
                         invoice.Status = 0;
                     }
-                    
+                    invoice.Outstandingamount = invoice.Invoicetotalinclgst - invoice.Paidamount;
                     invoice.Currency = "$";
                     invoice.BillEmail = " ";
                     GetInvoiceRepository().Update(invoice);
