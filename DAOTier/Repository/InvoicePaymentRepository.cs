@@ -65,20 +65,34 @@ namespace DAOTier.Repository
 
         public void Update(InvoicePayment invoicePayment)
         {
-            using (var transaction = this._ctx.Database.BeginTransaction())
+            this._ctx.InvoicePayments.Update(invoicePayment);
+            this._ctx.SaveChanges();
+        }
+        public void SaveIvoicePayment(decimal? paymentAmount, string Invoicenumber, decimal? Outstandamount)
+        {
+            int status = 0;
+            Invoice invoice = this._ctx.Invoices.Where(x => x.Invoicenumber == Invoicenumber).FirstOrDefault();
+            decimal? diffrance = 0;
+            diffrance = invoice.Outstandingamount - paymentAmount;
+            if (invoice != null && invoice.Outstandingamount == paymentAmount)
             {
-                try
-                {
-                    this._ctx.InvoicePayments.Update(invoicePayment);
-                    this._ctx.SaveChanges();
-                    transaction.Commit();
-                }
-                catch (Exception ex)
-                {
-                    transaction.Rollback();
-                    throw new ErrorMessageException(String.Format("Problem while Editing Invoice Payment. Error: {0}", ex.Message));
-                }
+                status = 1;
             }
+            else
+            {
+                status = 0;
+            }
+            if (diffrance >= 0)
+            {
+                Outstandamount = diffrance;
+            }
+            else
+            {
+                Outstandamount = diffrance;
+            }
+            string query = String.Format("UPDATE invoice SET paidamount={1},status={2}, outstandingamount={3} WHERE invoicenumber='{0}'", Invoicenumber, paymentAmount, status, diffrance);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
         }
         public void SaveIvoicePayment(decimal paymentAmount, string Invoicenumber, decimal Outstandamount)
         {

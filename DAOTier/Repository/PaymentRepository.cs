@@ -16,11 +16,23 @@ namespace DAOTier.Repository
         }
 
         public PaymentListEnvelope GetListEnvelope(PaymentListHelper listHelper)
-
         {
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<Payment> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+            List<InvoicePayment> invoicePaymentlist = this._ctx.InvoicePayments.ToList();
+            List<Site> sitelists = this._ctx.Sites.ToList();
+            foreach (var item in list)
+            {
+               if (item != null)
+               {
+                   Site site = sitelists.Where(x => x.SiteId == item.SiteId).FirstOrDefault();
+                    item.companyWithSiteId = site.companyWithSiteId;
+
+                    List<InvoicePayment> invoicePayments = invoicePaymentlist.Where(x=> x.PaymentRecno==item.Recno).ToList();
+                    item.invoicePaymentList = invoicePayments;
+               }
+            }           
             return new PaymentListEnvelope(totalRecordCount, list);
         }
         public IQueryable<Payment> GetQueryCriterion(PaymentListHelper listHelper)

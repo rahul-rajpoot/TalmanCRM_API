@@ -74,10 +74,44 @@ namespace BusinessTeir.BusinessObjects
             }
 
         }
-       
         public void Update(Payment payment)
         {
-            GetPaymentRepository().Update(payment);
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    payment.Paymentdate = LocalDateTime.FromDateTime(DateTime.Now);
+                    GetPaymentRepository().Update(payment);
+                    if (payment.invoicePaymentList != null)
+                    {
+                        foreach (var item in payment.invoicePaymentList)
+                        {
+                            Invoice invoice = this._ctx.Invoices.Where(x => x.Invoicenumber == item.Invoicenumber).FirstOrDefault();
+
+                            decimal? totalPayAmount = payment.TotalAmountPay;
+                            InvoicePayment invoicePayment = new InvoicePayment();
+                            invoicePayment.Recno = item.Recno;
+                            invoicePayment.PaymentRecno = payment.Recno;
+                            invoicePayment.PaymentAmount = item.PaymentAmount;
+                            invoicePayment.InvoiceDate = invoice.Invoicedate;
+                            invoicePayment.OutstandigAmount = invoice.Outstandingamount;
+                            invoicePayment.InvoiceTotal = invoice.Invoicetotalinclgst;
+                            invoicePayment.Invoicenumber = item.Invoicenumber;
+                            invoicePayment.DateApplied = LocalDateTime.FromDateTime(DateTime.Now);
+                            invoicePayment.Appliedby = this._signedInUserPrivilege.loginId;
+                            GetInvoicePaymentRepository().Update(invoicePayment);
+                            GetInvoicePaymentRepository().SaveIvoicePayment(item.PaymentAmount, item.Invoicenumber, invoice.Outstandingamount);
+                            GetInvoicePaymentRepository().ChangeSiteDate(payment.LeftTo, payment.SiteId, item.Invoicenumber, this._signedInUserPrivilege.loginId);
+                        }
+                    }
+                    transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw new ErrorMessageException(String.Format("Problem while Update Payment. Error: {0}", ex.Message));
+                }
+            }
         }
     }
 }
