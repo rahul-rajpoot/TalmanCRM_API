@@ -333,7 +333,10 @@ namespace BusinessTeir.BusinessObjects
                         GetSiteChangeLogRepository().Create(sitechangelog);
                     }
                     siteChangeLicense.Lastupdatedate = LocalDateTime.FromDateTime(DateTime.Now);
-
+                    int? ClinicalLicenseCount = siteChangeLicense.ClinicalLicenseCount == null ? 0 : siteChangeLicense.ClinicalLicenseCount;
+                    decimal? ClinicalSubscriptionFeePerlicenseExtax =siteChangeLicense.ClinicalSubscriptionFeePerlicenseExtax == null ? 0 : siteChangeLicense.ClinicalSubscriptionFeePerlicenseExtax;
+                    siteChangeLicense.BillingMaintenanceFeeExtax=  (siteChangeLicense.BillingLicenseCount==null?0: siteChangeLicense.BillingLicenseCount) * ((decimal)siteChangeLicense.BillingMaintenanceFeePerlicenseExtax==null?0: (decimal)siteChangeLicense.BillingMaintenanceFeePerlicenseExtax);
+                    siteChangeLicense.ClinicalSubscriptionFeeExtax = ClinicalLicenseCount* ClinicalSubscriptionFeePerlicenseExtax;
                     GetSiteRepository().Update(siteChangeLicense);
                     transaction.Commit();
                 }
