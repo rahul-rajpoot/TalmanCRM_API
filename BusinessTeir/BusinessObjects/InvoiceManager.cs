@@ -81,7 +81,7 @@ namespace BusinessTeir.BusinessObjects
 
                     if (invoice.FormattedInvoicedate != null)
                     {
-                        invoice.Invoicedate = LocalDateTime.FromDateTime(invoice.FormattedInvoicedate);
+                        invoice.Invoicedate = new LocalDateTime(invoice.FormattedInvoicedate.Year, invoice.FormattedInvoicedate.Month, invoice.FormattedInvoicedate.Day, DateTime.Now.Hour, DateTime.Now.Minute, DateTime.Now.Second);
                     }
                     if (invoice.FormattedDuedate != null)
                     {
@@ -130,11 +130,16 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                    if (invoice.FormattedInvoicedate != null)
+                    Invoice invoice_db = GetInvoiceRepository().Get(invoice.Invoicenumber);
+                    if (invoice.FormattedInvoicedate.ToString("dd/MM/yyyyy") != Convert.ToDateTime(invoice_db.Invoicedate.ToString()).ToString("dd/MM/yyyyy"))
                     {
-                        invoice.Invoicedate = LocalDateTime.FromDateTime(invoice.FormattedInvoicedate);
+                        invoice.Invoicedate = new LocalDateTime(invoice.FormattedInvoicedate.Year, invoice.FormattedInvoicedate.Month, invoice.FormattedInvoicedate.Day, DateTime.Now.Hour, DateTime.Now.Minute, DateTime.Now.Second);
                     }
-                    if (invoice.FormattedDuedate != null)
+                    if (invoice.FormattedInvoicedate.ToString("dd/MM/yyyyy") == Convert.ToDateTime(invoice_db.Invoicedate.ToString()).ToString("dd/MM/yyyyy"))
+                    {
+                        invoice.Invoicedate = invoice_db.Invoicedate;
+                    }
+                        if (invoice.FormattedDuedate != null)
                     {
                         invoice.Duedate = LocalDateTime.FromDateTime(invoice.FormattedDuedate);
                     }

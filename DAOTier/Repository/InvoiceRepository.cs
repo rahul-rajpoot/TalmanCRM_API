@@ -100,7 +100,7 @@ namespace DAOTier.Repository
         }
         public Invoice Get(string invoicenumber)
         {
-            return this._ctx.Invoices.FirstOrDefault(x => x.Invoicenumber == invoicenumber);
+            return this._ctx.Invoices.AsNoTracking().FirstOrDefault(x => x.Invoicenumber == invoicenumber);
         }
 
         public void Create(Invoice invoice)
