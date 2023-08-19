@@ -15,5 +15,9 @@ namespace EntityModel.Models
         public List<InvoicePayment>? invoicePaymentList { get; set; }
         [NotMapped]
         public string companyWithSiteId { get; set; }
+        [NotMapped]
+        public decimal? LeftTo { get; set; }
+        [NotMapped] 
+        public decimal? CreditTo { get; set; }
     }
 }

@@ -425,10 +425,6 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.Comments).HasColumnName("comments");
 
-                entity.Property(e => e.CreditTo).HasColumnName("credit_to");
-
-                entity.Property(e => e.LeftTo).HasColumnName("left_to");
-
                 entity.Property(e => e.Paidstatusrecordedby).HasColumnName("paidstatusrecordedby");
 
                 entity.Property(e => e.Paidstatusrecordedon).HasColumnName("paidstatusrecordedon");
@@ -536,6 +532,8 @@ namespace EntityModel.Models
                     .HasMaxLength(50)
                     .HasColumnName("country");
 
+                entity.Property(e => e.CreditTo).HasColumnName("credit_to");
+
                 entity.Property(e => e.DeactivationDate).HasColumnName("deactivation_date");
 
                 entity.Property(e => e.DeactivationReason)
@@ -545,6 +543,8 @@ namespace EntityModel.Models
                 entity.Property(e => e.Gstapplicable).HasColumnName("gstapplicable");
 
                 entity.Property(e => e.Lastupdatedate).HasColumnName("lastupdatedate");
+
+                entity.Property(e => e.LeftTo).HasColumnName("left_to");
 
                 entity.Property(e => e.MediflexDayExtend).HasColumnName("mediflex_day_extend");
 

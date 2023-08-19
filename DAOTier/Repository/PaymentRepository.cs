@@ -29,6 +29,8 @@ namespace DAOTier.Repository
                    Site site = sitelists.Where(x => x.SiteId == item.SiteId).FirstOrDefault();
                     if (site != null) {
                         item.companyWithSiteId = site.companyWithSiteId;
+                        item.CreditTo = site.CreditTo;
+                        item.LeftTo = site.LeftTo;
                     }
                     List<InvoicePayment> invoicePayments = invoicePaymentlist.Where(x=> x.PaymentRecno==item.Recno).ToList();
                     item.invoicePaymentList = invoicePayments;

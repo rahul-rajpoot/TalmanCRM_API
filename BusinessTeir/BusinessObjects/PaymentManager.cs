@@ -5,12 +5,6 @@ using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
 using NodaTime;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Policy;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -39,9 +33,10 @@ namespace BusinessTeir.BusinessObjects
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
-                {
+                {             
                     payment.Paymentdate = LocalDateTime.FromDateTime(DateTime.Now);
                     GetPaymentRepository().Create(payment);
+                    Site site = this._ctx.Sites.Where(x => x.SiteId == payment.SiteId).FirstOrDefault();
                     if (payment.invoiceItemList != null)
                     {
                         foreach (var item in payment.invoiceItemList)
@@ -61,7 +56,7 @@ namespace BusinessTeir.BusinessObjects
                             invoicePayment.Appliedby = this._signedInUserPrivilege.loginId;
                             GetInvoicePaymentRepository().Create(invoicePayment);
                             GetInvoicePaymentRepository().SaveIvoicePayment(item.paymentAmount, item.Invoicenumber, invoice.Outstandingamount);
-                            GetInvoicePaymentRepository().ChangeSiteDate(payment.LeftTo, payment.SiteId, item.Invoicenumber, this._signedInUserPrivilege.loginId);
+                            GetInvoicePaymentRepository().ChangeSiteDate(payment.LeftTo, payment.SiteId, item.Invoicenumber, this._signedInUserPrivilege.loginId, payment.CreditTo);
                         }
                     }
                     transaction.Commit();
@@ -82,6 +77,7 @@ namespace BusinessTeir.BusinessObjects
                 {
                     payment.Paymentdate = LocalDateTime.FromDateTime(DateTime.Now);
                     GetPaymentRepository().Update(payment);
+                    Site site = this._ctx.Sites.Where(x => x.SiteId == payment.SiteId).FirstOrDefault();
                     if (payment.invoicePaymentList != null)
                     {
                         foreach (var item in payment.invoicePaymentList)
@@ -101,7 +97,7 @@ namespace BusinessTeir.BusinessObjects
                             invoicePayment.Appliedby = this._signedInUserPrivilege.loginId;
                             GetInvoicePaymentRepository().Update(invoicePayment);
                             GetInvoicePaymentRepository().SaveIvoicePayment(item.PaymentAmount, item.Invoicenumber, invoice.Outstandingamount);
-                            GetInvoicePaymentRepository().ChangeSiteDate(payment.LeftTo, payment.SiteId, item.Invoicenumber, this._signedInUserPrivilege.loginId);
+                            GetInvoicePaymentRepository().ChangeSiteDate(site.LeftTo, payment.SiteId, item.Invoicenumber, this._signedInUserPrivilege.loginId,site.CreditTo);
                         }
                     }
                     transaction.Commit();

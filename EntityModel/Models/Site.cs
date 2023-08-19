@@ -44,5 +44,7 @@ namespace EntityModel.Models
         public string? MediflexDayReason { get; set; }
         public int? ClinicalDayExtend { get; set; }
         public string? ClinicalDayReason { get; set; }
+        public decimal? CreditTo { get; set; }
+        public decimal? LeftTo { get; set; }
     }
 }

@@ -65,8 +65,20 @@ namespace DAOTier.Repository
 
         public void Update(InvoicePayment invoicePayment)
         {
-            this._ctx.InvoicePayments.Update(invoicePayment);
-            this._ctx.SaveChanges();
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    this._ctx.InvoicePayments.Update(invoicePayment);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw new ErrorMessageException(String.Format("Problem while Editing Invoice Payment. Error: {0}", ex.Message));
+                }
+            }
         }
         public void SaveIvoicePayment(decimal? paymentAmount, string Invoicenumber, decimal? Outstandamount)
         {
@@ -94,33 +106,7 @@ namespace DAOTier.Repository
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }
-        public void SaveIvoicePayment(decimal paymentAmount, string Invoicenumber, decimal Outstandamount)
-        {
-            int status = 0;
-            Invoice invoice = this._ctx.Invoices.Where(x => x.Invoicenumber == Invoicenumber).FirstOrDefault();
-            decimal diffrance = 0;
-            diffrance = invoice.Outstandingamount - paymentAmount;
-            if (invoice != null && invoice.Outstandingamount == paymentAmount)
-            {
-                status = 1;
-            }
-            else
-            {
-                status = 0;
-            }
-            if (diffrance >= 0)
-            {
-                Outstandamount = diffrance;
-            }
-            else
-            {
-                Outstandamount = diffrance;
-            }
-            string query = String.Format("UPDATE invoice SET paidamount={1},status={2}, outstandingamount={3} WHERE invoicenumber='{0}'", Invoicenumber, paymentAmount, status, diffrance);
-            this._ctx.Database.ExecuteSqlRaw(query);
-            this._ctx.SaveChanges();
-        }
-        public void ChangeSiteDate(decimal? LeftTo, string SiteId, string Invoicenumber, string loginId)
+        public void ChangeSiteDate(decimal? LeftTo, string SiteId, string Invoicenumber, string loginId, decimal? CreditTo)
         {
             Site site = this._ctx.Sites.Where(x => x.SiteId == SiteId).FirstOrDefault();
             List<Invoiceitem> invoiceitemlist = this._ctx.Invoiceitems.Where(x => x.Invoicenumber == Invoicenumber).ToList();
@@ -156,7 +142,11 @@ namespace DAOTier.Repository
                         this._ctx.Database.ExecuteSqlRaw(query);
                         this._ctx.SaveChanges();
                     }
+                    
                 }
+                string querys = String.Format("UPDATE site SET left_to={1}, credit_to={2} WHERE site_id='{0}'", SiteId, LeftTo, CreditTo);
+                this._ctx.Database.ExecuteSqlRaw(querys);
+                this._ctx.SaveChanges();
             }
         }
 
