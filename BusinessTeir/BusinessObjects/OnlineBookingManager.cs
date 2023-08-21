@@ -98,7 +98,7 @@ namespace BusinessTeir.BusinessObjects
                             RecNo = 0,
                             SiteId = site == null ? null : site.SiteId,
                             Count = 0,
-                            IsInvoice = true,
+                           // IsInvoice = true,
                             BillingMonth = onlineBooking.BillingMonth,
                         };
 
