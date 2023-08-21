@@ -91,7 +91,6 @@ namespace BusinessTeir.BusinessObjects
                     invoice.Outstandingamount = invoice.Invoicetotalinclgst - invoice.Paidamount;
                     invoice.Status = 0;
                     invoice.Currency = "$";
-                    invoice.BillEmail= " ";
                     GetInvoiceRepository().Create(invoice);
                     if (invoice.invoiceItemList != null)
                     {
@@ -155,7 +154,6 @@ namespace BusinessTeir.BusinessObjects
                     }
                     invoice.Outstandingamount = invoice.Invoicetotalinclgst - invoice.Paidamount;
                     invoice.Currency = "$";
-                    invoice.BillEmail = " ";
                     GetInvoiceRepository().Update(invoice);
                     if (invoice.invoiceItemList != null)
                     {
