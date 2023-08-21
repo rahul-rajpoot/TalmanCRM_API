@@ -407,9 +407,13 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.ImportDate).HasColumnName("import_date");
 
-                entity.Property(e => e.IsInvoice).HasColumnName("is_invoice");
+                entity.Property(e => e.Invoice).HasColumnName("invoice");
 
                 entity.Property(e => e.SiteId).HasColumnName("site_id");
+
+                entity.Property(e => e.Status)
+                    .HasColumnName("status")
+                    .HasComment("1.Delete");
             });
 
             modelBuilder.Entity<Payment>(entity =>

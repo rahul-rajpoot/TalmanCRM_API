@@ -11,7 +11,11 @@ namespace EntityModel.Models
         public string? BillingMonth { get; set; }
         public LocalDateTime? ImportDate { get; set; }
         public int? Count { get; set; }
-        public bool? IsInvoice { get; set; }
         public decimal? Amount { get; set; }
+        public int? Status { get; set; }
+        public string? Invoice { get; set; }
+        /// <summary>
+        /// 1.Delete
+        /// </summary>
     }
 }
