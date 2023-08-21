@@ -3,6 +3,7 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
+using NodaTime;
 
 namespace DAOTier.Repository
 {
@@ -94,13 +95,15 @@ namespace DAOTier.Repository
 
         public void onSaveMediflexExtend(Site site)
         {
-            string query = String.Format("UPDATE site SET mediflex_day_extend={1}, mediflex_day_reason='{2}', lastupdatedate='{3}' WHERE site_id='{0}'", site.SiteId, site.MediflexDayExtend, site.MediflexDayReason, DateTime.Now);
+            LocalDateTime newDate = LocalDateTime.FromDateTime(DateTime.Now);
+            string query = String.Format("UPDATE site SET mediflex_day_extend={1}, mediflex_day_reason='{2}', lastupdatedate='{3}' WHERE site_id='{0}'", site.SiteId, site.MediflexDayExtend, site.MediflexDayReason, newDate);
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }
         public void onSaveClinicalExtend(Site site)
         {
-            string query = String.Format("UPDATE site SET clinical_day_extend={1}, clinical_day_reason='{1}', lastupdatedate='{3}' WHERE site_id='{0}'", site.SiteId, site.ClinicalDayExtend, site.ClinicalDayReason, DateTime.Now);
+            LocalDateTime newDate = LocalDateTime.FromDateTime(DateTime.Now);
+            string query = String.Format("UPDATE site SET clinical_day_extend={1}, clinical_day_reason='{1}', lastupdatedate='{3}' WHERE site_id='{0}'", site.SiteId, site.ClinicalDayExtend, site.ClinicalDayReason, newDate);
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }
