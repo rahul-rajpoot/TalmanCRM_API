@@ -85,6 +85,7 @@ namespace DAOTier.Repository
             int status = 0;
             Invoice invoice = this._ctx.Invoices.Where(x => x.Invoicenumber == Invoicenumber).FirstOrDefault();
             decimal? diffrance = 0;
+            decimal? totalPaymentAmount = 0;
             diffrance = invoice.Outstandingamount - paymentAmount;
             if (invoice != null && invoice.Outstandingamount == paymentAmount)
             {
@@ -102,7 +103,8 @@ namespace DAOTier.Repository
             {
                 Outstandamount = diffrance;
             }
-            string query = String.Format("UPDATE invoice SET paidamount={1},status={2}, outstandingamount={3} WHERE invoicenumber='{0}'", Invoicenumber, paymentAmount, status, diffrance);
+            totalPaymentAmount = invoice.Paidamount + paymentAmount;
+            string query = String.Format("UPDATE invoice SET paidamount={1},status={2}, outstandingamount={3} WHERE invoicenumber='{0}'", Invoicenumber, totalPaymentAmount, status, diffrance);
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }
