@@ -29,7 +29,9 @@ namespace EntityModel.Models
             get { return string.Format("{0} ({1})", this.Company, this.SiteId); }
         }
         [NotMapped]
-        public string? ExtendNote { get; set; }
+        public string? ExtendMediflexNote { get; set; }
+        [NotMapped]
+        public string? ExtendClinicalNote { get; set; }
 
         [NotMapped]
         public decimal? SmsSummaryOustandingNote { get; set; }

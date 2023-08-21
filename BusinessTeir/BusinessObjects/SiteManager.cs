@@ -27,18 +27,40 @@ namespace BusinessTeir.BusinessObjects
 
         public Site Get(string siteId)
         {
+            int mediLeftDays = 0;
+            int clinicalLeftDays = 0;
+            DateTime currentDate = DateTime.Now;
             Site site = GetSiteRepository().Get(siteId);
+            List<Sitechangelog> list = this._ctx.Sitechangelogs.Where(x => x.SiteId == siteId && x.ChangeType == "Grant Temp Extension").ToList();
+            if (list.Count>0)
+            {
+                foreach(Sitechangelog sitechangelog in list)
+                {
+                    if (sitechangelog.ChangeFor == "Mediflex Core" && sitechangelog.NewValue != "0" && sitechangelog.NewValue != null)
+                    {
+                        string MediflexDate = (sitechangelog.ActionDate).ToString();
+                        DateTime MediflexParseDate = DateTime.Parse(MediflexDate);
+                        int MediflexDay = int.Parse(sitechangelog.NewValue);
+                        TimeSpan MediflexDiff = MediflexParseDate.AddDays(MediflexDay) - currentDate;
+                        mediLeftDays = (int)(MediflexDiff).TotalDays;
+                    }
+                    if (sitechangelog.ChangeFor == "Clinical" && sitechangelog.NewValue != "0" && sitechangelog.NewValue != null)
+                    {
+                        string ClinicalDate = (sitechangelog.ActionDate).ToString();
+                        DateTime ClinicalParseDate = DateTime.Parse(ClinicalDate);
+                        int ClinicalDay = int.Parse(sitechangelog.NewValue);
+                        TimeSpan ClinicalDiff = ClinicalParseDate.AddDays(ClinicalDay) - currentDate;
+                        clinicalLeftDays = (int)(ClinicalDiff).TotalDays;
+                    }
+                }
+            }
             if (site.MediflexDayExtend != 0 && site.MediflexDayExtend != null)
             {
-                site.ExtendNote = "This Site is running on the extension of " + site.MediflexDayExtend + " days for mediflex maintenance license.";
+                site.ExtendMediflexNote = "Extension provided to this site is " + site.MediflexDayExtend + " days for mediflex maintenance license, " + mediLeftDays + " days left from the extension.";
             }
             if (site.ClinicalDayExtend != 0 && site.ClinicalDayExtend != null)
             {
-                site.ExtendNote = "This Site is running on the extension of " + site.ClinicalDayExtend + " days for clinical maintenance license.";
-            }
-            if ((site.MediflexDayExtend != 0 && site.MediflexDayExtend != null) && (site.ClinicalDayExtend != 0 && site.ClinicalDayExtend != null))
-            {
-                site.ExtendNote = "This Site is running on the extension of " + site.MediflexDayExtend + " days for mediflex maintenance license and " + site.ClinicalDayExtend + " days for clinical maintenance license.";
+                site.ExtendClinicalNote = "Extension provided to this site is " + site.ClinicalDayExtend + " days for clinical license, " + clinicalLeftDays + " days left from the extension."; ;
             }
             List<SmsSummary> summary = this._ctx.SmsSummaries.Where(x => x.SiteId.Equals(site.SiteId) && x.InvoiceNumber == null).ToList();
             site.SmsSummaryOustandingNote = 0;
