@@ -544,6 +544,10 @@ namespace EntityModel.Models
                     .HasMaxLength(70)
                     .HasColumnName("deactivation_reason");
 
+                entity.Property(e => e.ExtensionDateClinical).HasColumnName("extension_date_clinical");
+
+                entity.Property(e => e.ExtensionDateMediflexCore).HasColumnName("extension_date_mediflex_core");
+
                 entity.Property(e => e.Gstapplicable).HasColumnName("gstapplicable");
 
                 entity.Property(e => e.Lastupdatedate).HasColumnName("lastupdatedate");
@@ -582,7 +586,13 @@ namespace EntityModel.Models
                     .HasMaxLength(50)
                     .HasColumnName("state");
 
-                entity.Property(e => e.Status).HasColumnName("status");
+                entity.Property(e => e.Status)
+                    .HasColumnName("status")
+                    .HasComment("0:Setting-up, 1:Active, 3:Inactive, 4:Subcription Cancelled");
+
+                entity.Property(e => e.SubcriptionCancelledDate).HasColumnName("subcription_cancelled_date");
+
+                entity.Property(e => e.SubcriptionCancelledReason).HasColumnName("subcription_cancelled_reason");
 
                 entity.Property(e => e.VdfLicense).HasColumnName("vdf_license");
 

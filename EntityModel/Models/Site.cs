@@ -11,6 +11,9 @@ namespace EntityModel.Models
         public string Company { get; set; } = null!;
         public string? Abn { get; set; }
         public int? Status { get; set; }
+        /// <summary>
+        /// 0:Setting-up, 1:Active, 3:Inactive, 4:Subcription Cancelled
+        /// </summary>
         public string AddressLine1 { get; set; } = null!;
         public string? AddressLine2 { get; set; }
         public string City { get; set; } = null!;
@@ -46,5 +49,9 @@ namespace EntityModel.Models
         public string? ClinicalDayReason { get; set; }
         public decimal? CreditTo { get; set; }
         public decimal? LeftTo { get; set; }
+        public LocalDateTime? SubcriptionCancelledDate { get; set; }
+        public string? SubcriptionCancelledReason { get; set; }
+        public LocalDateTime? ExtensionDateMediflexCore { get; set; }
+        public LocalDateTime? ExtensionDateClinical { get; set; }
     }
 }
