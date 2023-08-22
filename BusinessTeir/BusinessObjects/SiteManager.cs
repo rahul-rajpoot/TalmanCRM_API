@@ -125,6 +125,15 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    Site editSite = this._ctx.Sites.AsNoTracking().FirstOrDefault(x => x.SiteId == site.SiteId);
+                    if (editSite != null)
+                    {
+                        site.DeactivationDate = editSite.DeactivationDate;
+                        site.SubcriptionCancelledDate = editSite.SubcriptionCancelledDate;
+                        site.ExtensionDateMediflexCore = editSite.ExtensionDateMediflexCore;
+                        site.ExtensionDateClinical = editSite.ExtensionDateClinical;
+                    }
+
                     if (site.formattedVdfLicenseExpiry != null)
                     {
                         site.VdfLicenseExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedVdfLicenseExpiry);
@@ -145,6 +154,7 @@ namespace BusinessTeir.BusinessObjects
                     {
                         site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedClinicalSubscriptionExpiry);
                     }
+
                     site.Lastupdatedate = LocalDateTime.FromDateTime(DateTime.Now);
                     GetSiteRepository().Update(site);
                     transaction.Commit();
