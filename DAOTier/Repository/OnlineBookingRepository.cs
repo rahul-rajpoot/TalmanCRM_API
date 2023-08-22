@@ -22,6 +22,14 @@ namespace DAOTier.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<OnlineBooking> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+            foreach (OnlineBooking lists in list)
+            {
+                List<Invoice> item = this._ctx.Invoices.Where(x => x.Invoicenumber.Equals(lists.Invoice)).ToList();
+                foreach (var items in item)
+                {
+                    lists.InvoiceDate = items.Invoicedate;
+                }
+            }
             return new OnlineBookingListEnvelope(totalRecordCount, list);
         }
         public IQueryable<OnlineBooking> GetQueryCriterion(OnlineBookingListHelper listHelper)

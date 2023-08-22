@@ -2,8 +2,10 @@
 using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
+using DAOTier.UtilDtos;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
+using System.Text.RegularExpressions;
 
 namespace DAOTier.Repository
 {
@@ -26,6 +28,7 @@ namespace DAOTier.Repository
         }
         public IQueryable<Item> GetQueryCriterion(ItemListHelper listHelper)
         {
+            this.SetAdvancedGridFilters(listHelper);
             IQueryable<Item> query = this._ctx.Items;
             var predicate = PredicateBuilder.True<Item>();
 
@@ -41,6 +44,10 @@ namespace DAOTier.Repository
             {
                 predicate = predicate.And(p => p.Name.Equals(listHelper.Name));
             }
+            if (!String.IsNullOrEmpty(listHelper.Description))
+            {
+                predicate = predicate.And(p => p.Description.Equals(listHelper.Description));
+            }
             if (listHelper.Status > 0)
             {
                 predicate = predicate.And(p => p.Status==listHelper.Status);
@@ -51,6 +58,55 @@ namespace DAOTier.Repository
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Recno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
+        }
+        private void SetAdvancedGridFilters(ItemListHelper listHelper)
+        {
+            if (string.IsNullOrEmpty(listHelper.advancedFilters)) return;
+
+            List<GridFilter> filters = new List<GridFilter>();
+
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("[", "");
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
+
+
+            foreach (Match match in Regex.Matches(listHelper.advancedFilters, @"\{[^}]+\}"))
+            {
+                if (match.Value.StartsWith("{"))
+                {
+                    string param = match.Value.Trim().Replace("{", "").Replace("}", "").Replace("(", "").Replace(")", "");
+                    string[] tokens = param.Split(',');
+                    if (tokens.Length < 2) continue;
+                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+                }
+            }
+
+            foreach (GridFilter filter in filters)
+            {
+                switch (filter.property)
+                {
+                    case "code":
+                        listHelper.Code = filter.value == "null" ? null : filter.value;
+                        break;
+                    case "name":
+                        listHelper.Name = filter.value == "null" ? null : filter.value;
+                        break;
+                    case "status":
+                        if (filter.value == "Available")
+                        {
+                            listHelper.Status = 1;
+                        }
+                        if (filter.value == "Unavailable")
+                        {
+                            listHelper.Status = 2;
+                        }
+                        break;
+                    case "description":
+                        listHelper.Description = filter.value == "null" ? null : filter.value;
+                        break;
+                    default:
+                        break;
+                }
+            }
         }
         public Item Get(int recNo)
         {

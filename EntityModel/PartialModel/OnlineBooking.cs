@@ -13,5 +13,7 @@ namespace EntityModel.Models
         public string? isBillingMonthAvial { get; set; }
         [NotMapped]
         public List<OnlineBooking> onlineBookingList { get; set; }
+        [NotMapped]
+        public LocalDateTime InvoiceDate { get; set; }
     }
 }
