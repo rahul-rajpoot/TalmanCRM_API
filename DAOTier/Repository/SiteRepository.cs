@@ -45,12 +45,12 @@ namespace DAOTier.Repository
             {
                 if (listHelper.Status == 1)
                 {
-                    predicate = predicate.And(p => (p.Status == listHelper.Status || p.Status == 0));
+                    predicate = predicate.And(p => p.Status == listHelper.Status || p.Status == 0|| p.Status == 4);
 
                 }
                 if (listHelper.Status == 3)
                 {
-                    predicate = predicate.And(p => p.Status == listHelper.Status || p.Status == 1 || p.Status == 0);
+                    predicate = predicate.And(p => p.Status == listHelper.Status || p.Status == 1 || p.Status == 0 || p.Status == 4);
 
                 }
             }
@@ -92,7 +92,12 @@ namespace DAOTier.Repository
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }
-
+        public void CancelSubscription(Site site)
+        {
+            string query = String.Format("UPDATE site SET status={1},subcription_cancelled_reason='{2}',subcription_cancelled_date='{3}' WHERE site_id='{0}'", site.SiteId, 4, site.SubcriptionCancelledReason, DateTime.Now);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
+        }
         public void onSaveMediflexExtend(Site site)
         {
             string query = String.Format("UPDATE site SET mediflex_day_extend={1}, mediflex_day_reason='{2}', lastupdatedate='{3}', extension_date_mediflex_core='{4}' WHERE site_id='{0}'", site.SiteId, site.MediflexDayExtend, site.MediflexDayReason, DateTime.Now, DateTime.Now);

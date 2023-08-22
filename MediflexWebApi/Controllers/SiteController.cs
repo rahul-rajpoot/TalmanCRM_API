@@ -37,7 +37,11 @@ namespace MediflexWebApi.Controllers
         {
             this._btx.GetSiteManager().ChangeInActive(site);
         }
-
+        [HttpPost("cancelSubcription")]
+        public void CancelSubscription([FromBody] Site site)
+        {
+            this._btx.GetSiteManager().CancelSubscription(site);
+        }
         [HttpPost]
         [Route("ChangeStatus/{siteId}/{status}")]
         public void ChangeStatus(string siteId, int status)

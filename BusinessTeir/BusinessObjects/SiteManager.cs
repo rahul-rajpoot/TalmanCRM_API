@@ -173,6 +173,49 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
+        public void CancelSubscription(Site site)
+        {
+            using (var dbContextTransaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    GetSiteRepository().CancelSubscription(site);
+                    Sitechangelog sitechangelog = new Sitechangelog();
+                    sitechangelog.SiteId = (site.SiteId);
+                    sitechangelog.ChangeFor = " ";
+                    sitechangelog.ChangeType = "Subcription Cancelled";
+                    sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                    sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
+                    sitechangelog.PreviousValue = FormattedStatus(site);
+                    sitechangelog.NewValue = "Subcription Cancelled";
+                    GetSiteChangeLogRepository().Create(sitechangelog);
+                    dbContextTransaction.Commit();
+                }
+                catch (Exception)
+                {
+                    dbContextTransaction.Rollback();
+                    throw new Exception("Problem while Cancelled Site subcription.");
+                }
+            }
+        }
+        private string FormattedStatus(Site site)
+        {
+            string ChangeStatus = null;
+            if (site.Status == 0)
+            {
+                ChangeStatus = "Setting-up";
+            }
+            if (site.Status == 1)
+            {
+                ChangeStatus = "Active";
+            }
+            if (site.Status == 3)
+            {
+                ChangeStatus = "Inactive";
+            }
+            return ChangeStatus;
+        }
+
         public void ChangeInActive(Site site)
         {
             using (var transaction = this._ctx.Database.BeginTransaction())
