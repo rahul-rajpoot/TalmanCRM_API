@@ -98,9 +98,9 @@ namespace DAOTier.Repository
             }
             return onlineBooking;
         }
-        public void DeleteOnlineBooking(int recno)
+        public void DeleteOnlineBooking(int recno, int status)
         {
-            string query = string.Format("delete from online_booking where rec_no={0}", recno);
+            string query = string.Format("UPDATE online_booking SET status={1} WHERE rec_no='{0}'", recno, status);
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }

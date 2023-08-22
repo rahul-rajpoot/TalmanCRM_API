@@ -32,10 +32,10 @@ namespace MediflexWebApi.Controllers
         {
             this._btx.GetOnlineBookingManager().Update(onlineBooking);
         }
-        [HttpPost("DeleteOnlineBooking/{recno}")]
-        public void DeleteOnlineBooking(int recno)
+        [HttpPost("DeleteOnlineBooking/{recno}/{status}")]
+        public void DeleteOnlineBooking(int recno, int status)
         {
-            this._btx.GetOnlineBookingManager().DeleteOnlineBooking(recno);
+            this._btx.GetOnlineBookingManager().DeleteOnlineBooking(recno, status);
         }
         [HttpGet("BillingMonthValidate/{billingMonth}")]
         public OnlineBooking BillingMonthValidate(string BillingMonth)

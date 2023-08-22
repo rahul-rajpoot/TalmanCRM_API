@@ -41,6 +41,7 @@ namespace BusinessTeir.BusinessObjects
                     {
                         item.BillingMonth = onlineBooking.BillingMonth;
                         item.ImportDate = LocalDateTime.FromDateTime(DateTime.Now);
+                        item.Status = 0;
                         GetOnlineBookingRepository().Create(item);
                     }
                     transaction.Commit();
@@ -60,14 +61,15 @@ namespace BusinessTeir.BusinessObjects
             if(db_onlineBooking != null)
             {
                 onlineBooking.ImportDate= db_onlineBooking.ImportDate;
+                onlineBooking.Status=db_onlineBooking.Status;
             }
 
             GetOnlineBookingRepository().Update(onlineBooking);
         }
 
-        public void DeleteOnlineBooking(int recno)
+        public void DeleteOnlineBooking(int recno, int status)
         {
-            GetOnlineBookingRepository().DeleteOnlineBooking(recno);
+            GetOnlineBookingRepository().DeleteOnlineBooking(recno, status);
         }
         public OnlineBooking BillingMonthValidate(string BillingMonth)
         {
