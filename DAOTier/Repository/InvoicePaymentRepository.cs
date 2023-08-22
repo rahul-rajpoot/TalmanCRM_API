@@ -83,7 +83,7 @@ namespace DAOTier.Repository
         public void SaveIvoicePayment(decimal? paymentAmount, string Invoicenumber, decimal? Outstandamount)
         {
             int status = 0;
-            Invoice invoice = this._ctx.Invoices.Where(x => x.Invoicenumber == Invoicenumber).FirstOrDefault();
+            Invoice? invoice = this._ctx.Invoices.Where(x => x.Invoicenumber == Invoicenumber).FirstOrDefault();
             decimal? diffrance = 0;
             decimal? totalPaymentAmount = 0;
             diffrance = invoice.Outstandingamount - paymentAmount;
@@ -110,7 +110,7 @@ namespace DAOTier.Repository
         }
         public void ChangeSiteDate(decimal? LeftTo, string SiteId, string Invoicenumber, string loginId, decimal? CreditTo)
         {
-            Site site = this._ctx.Sites.Where(x => x.SiteId == SiteId).FirstOrDefault();
+            Site? site = this._ctx.Sites.Where(x => x.SiteId == SiteId).FirstOrDefault();
             List<Invoiceitem> invoiceitemlist = this._ctx.Invoiceitems.Where(x => x.Invoicenumber == Invoicenumber).ToList();
             if (LeftTo == 0 || LeftTo == null)
             {

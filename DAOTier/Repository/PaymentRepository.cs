@@ -53,7 +53,7 @@ namespace DAOTier.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.Recno.Equals(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.Recno.Equals(listHelper.QuickSearch.ToLower()) || p.SiteId.Equals(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Recno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
