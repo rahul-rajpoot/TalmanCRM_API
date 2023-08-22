@@ -443,6 +443,10 @@ namespace EntityModel.Models
                     .HasMaxLength(50)
                     .HasColumnName("site_id");
 
+                entity.Property(e => e.Status)
+                    .HasColumnName("status")
+                    .HasDefaultValueSql("0");
+
                 entity.Property(e => e.Total).HasColumnName("total");
 
                 entity.Property(e => e.TotalAmountPay).HasColumnName("total_amount_pay");

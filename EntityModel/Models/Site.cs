@@ -10,10 +10,10 @@ namespace EntityModel.Models
         public string PracticeName { get; set; } = null!;
         public string Company { get; set; } = null!;
         public string? Abn { get; set; }
-        public int? Status { get; set; }
         /// <summary>
         /// 0:Setting-up, 1:Active, 3:Inactive, 4:Subcription Cancelled
         /// </summary>
+        public int? Status { get; set; }
         public string AddressLine1 { get; set; } = null!;
         public string? AddressLine2 { get; set; }
         public string City { get; set; } = null!;

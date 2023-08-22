@@ -16,5 +16,6 @@ namespace EntityModel.Models
         public string SiteId { get; set; } = null!;
         public decimal? Total { get; set; }
         public decimal? TotalAmountPay { get; set; }
+        public int? Status { get; set; }
     }
 }
