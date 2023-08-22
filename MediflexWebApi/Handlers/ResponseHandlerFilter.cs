@@ -9,7 +9,7 @@ namespace V6.WebApp.Handlers
     {
         public override void OnActionExecuted(ActionExecutedContext context)
         {
-            if (context.HttpContext.Response == null)
+             if (context.HttpContext.Response == null)
             {
                 throw context.Exception;
             }

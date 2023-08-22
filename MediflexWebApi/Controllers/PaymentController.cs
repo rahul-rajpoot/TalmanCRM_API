@@ -33,5 +33,10 @@ namespace MediflexWebApi.Controllers
             this._btx.GetPaymentManager().Update(payment);
         }
 
+        [HttpPost("DeletePayment/{recno}")]
+        public void DeletePayment(int recno)
+        {
+            this._btx.GetPaymentManager().DeletePayment(recno);
+        }
     }
 }

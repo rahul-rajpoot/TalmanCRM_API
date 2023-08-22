@@ -61,6 +61,8 @@ namespace DAOTier.Repository
                 if(site != null)
                 {
                     invoice.namewithsite = site.companyWithSiteId;
+                    invoice.creditTo = site.CreditTo;
+                    invoice.leftTo = site.LeftTo;
                 }
             }
             return new InvoiceListEnvelope(totalRecordCount, list);

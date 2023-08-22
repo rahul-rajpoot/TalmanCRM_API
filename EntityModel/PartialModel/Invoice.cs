@@ -25,5 +25,9 @@ namespace EntityModel.Models
         public string? namewithsite { get; set; }
         [NotMapped]
         public decimal paymentAmount { get; set; }
+        [NotMapped]
+        public decimal? creditTo { get; set; }
+        [NotMapped]
+        public decimal? leftTo { get; set; }
     }
 }

@@ -109,5 +109,9 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
+        public void DeletePayment(int recno)
+        {
+            GetPaymentRepository().DeletePayment(recno);
+        }
     }
 }
