@@ -2,8 +2,11 @@
 using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
+using DAOTier.UtilDtos;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
+using NodaTime;
+using System.Text.RegularExpressions;
 
 namespace DAOTier.Repository
 {
@@ -34,6 +37,7 @@ namespace DAOTier.Repository
         }
         public IQueryable<OnlineBooking> GetQueryCriterion(OnlineBookingListHelper listHelper)
         {
+            this.SetAdvancedGridFilters(listHelper);
             IQueryable<OnlineBooking> query = this._ctx.OnlineBookings;
             var predicate = PredicateBuilder.True<OnlineBooking>();
 
@@ -49,13 +53,72 @@ namespace DAOTier.Repository
             {
                 predicate = predicate.And(p => p.BillingMonth.Equals(listHelper.BillingMonth));
             }
+            if (!String.IsNullOrEmpty(listHelper.InvoiceNumber))
+            {
+                predicate = predicate.And(p => p.Invoice.Equals(listHelper.InvoiceNumber));
+            }
+            if (listHelper.ImportDate != null)
+            {
+                predicate = predicate.And(p => p.ImportDate >= LocalDateTime.FromDateTime(DateTime.Parse(listHelper.ImportDate)) && p.ImportDate <= LocalDateTime.FromDateTime(DateTime.Parse(listHelper.ImportDate).AddDays(1)));
+            }
 
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.BillingMonth.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.SiteId.ToLower().StartsWith(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.BillingMonth.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.SiteId.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.Invoice.ToLower().StartsWith(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "RecNo" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
+        }
+        private void SetAdvancedGridFilters(OnlineBookingListHelper listHelper)
+        {
+            if (string.IsNullOrEmpty(listHelper.advancedFilters)) return;
+
+            List<GridFilter> filters = new List<GridFilter>();
+
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("[", "");
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
+
+
+            foreach (Match match in Regex.Matches(listHelper.advancedFilters, @"\{[^}]+\}"))
+            {
+                if (match.Value.StartsWith("{"))
+                {
+                    string param = match.Value.Trim().Replace("{", "").Replace("}", "").Replace("(", "").Replace(")", "");
+                    string[] tokens = param.Split(',');
+                    if (tokens.Length < 2) continue;
+                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+                }
+            }
+
+            foreach (GridFilter filter in filters)
+            {
+                switch (filter.property)
+                {
+                    case "siteId":
+                        listHelper.SiteId = filter.value == "null" ? null : filter.value;
+                        break;
+                    case "billingMonth":
+                        listHelper.BillingMonth = filter.value == "null" ? null : filter.value;
+                        break;
+                    case "importDate":
+                        if (filter.value == "null")
+                        {
+                            listHelper.ImportDate = null;
+                        }
+                        if (filter.value != "null")
+                        {
+                            DateTime currentDate = DateTime.Parse(filter.value);
+                            var impDate = currentDate.ToString("yyyy-MM-dd");
+                            listHelper.ImportDate = impDate;
+                        }
+                        break;
+                    case "invoiceNumber":
+                        listHelper.InvoiceNumber = filter.value == "null" ? null : filter.value;
+                        break;
+                    default:
+                        break;
+                }
+            }
         }
         public OnlineBooking Get(int recNo)
         {
