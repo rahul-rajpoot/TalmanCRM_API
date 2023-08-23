@@ -34,7 +34,7 @@ namespace BusinessTeir.BusinessObjects
             if (supportissue != null)
             {
                 
-                Login login = _ctx.Logins.Where(x => x.Recno == supportissue.Loggedby).FirstOrDefault();
+                Login login = _ctx.Logins.Where(x => x.Loginid == supportissue.Loggedby).FirstOrDefault();
                 if (login != null)
                 {
                     supportissue.LogBy = login.Name;
@@ -46,7 +46,7 @@ namespace BusinessTeir.BusinessObjects
         {
             if (supportissue.Recno == 0)
             {
-                supportissue.Loggedby = this._signedInUserPrivilege.recno;
+                supportissue.Loggedby = this._signedInUserPrivilege.loginId;
                 supportissue.Loggedon = LocalDateTime.FromDateTime(DateTime.Now);
             }
             if (supportissue.Recno > 0)
