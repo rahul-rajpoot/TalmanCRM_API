@@ -839,15 +839,17 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.Recno).HasColumnName("recno");
 
-                entity.Property(e => e.Assigned).HasColumnName("assigned");
-
-                entity.Property(e => e.Assignedto).HasColumnName("assignedto");
+                entity.Property(e => e.Assignedto)
+                    .HasMaxLength(100)
+                    .HasColumnName("assignedto");
 
                 entity.Property(e => e.Description).HasColumnName("description");
 
                 entity.Property(e => e.Issuetype).HasColumnName("issuetype");
 
-                entity.Property(e => e.Loggedby).HasColumnName("loggedby");
+                entity.Property(e => e.Loggedby)
+                    .HasMaxLength(100)
+                    .HasColumnName("loggedby");
 
                 entity.Property(e => e.Loggedon).HasColumnName("loggedon");
 

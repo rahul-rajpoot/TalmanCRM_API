@@ -12,8 +12,8 @@ namespace EntityModel.Models
         public int Issuetype { get; set; }
         public int Priority { get; set; }
         public string Reportedby { get; set; } = null!;
-        public long Assignedto { get; set; }
-        public long Loggedby { get; set; }
+        public string Assignedto { get; set; } = null!;
+        public string Loggedby { get; set; } = null!;
         public LocalDateTime Loggedon { get; set; }
         public int Status { get; set; }
         public string? Description { get; set; }
@@ -21,6 +21,5 @@ namespace EntityModel.Models
         public int Totalbillabletime { get; set; }
         public string? Resolution { get; set; }
         public string? Subject { get; set; }
-        public string? Assigned { get; set; }
     }
 }
