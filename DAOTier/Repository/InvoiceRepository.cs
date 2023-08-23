@@ -40,6 +40,7 @@ namespace DAOTier.Repository
         PdfPTable taxInvoiceTable = new PdfPTable(1);
         PdfPTable headerAddressTable = new PdfPTable(1);
         PdfPTable noticeTable = new PdfPTable(2);
+        PdfPTable deleteTable = new PdfPTable(3);
         public PdfPTable _pdfAddressHeader = new PdfPTable(1);
         public PdfPTable _pdfFirstPgInfo = new PdfPTable(1);
         public PdfPTable _pdfFirstPgInfo1 = new PdfPTable(2);
@@ -61,6 +62,8 @@ namespace DAOTier.Repository
                 if(site != null)
                 {
                     invoice.namewithsite = site.companyWithSiteId;
+                    invoice.creditTo = site.CreditTo;
+                    invoice.leftTo = site.LeftTo;
                 }
             }
             return new InvoiceListEnvelope(totalRecordCount, list);
@@ -202,7 +205,7 @@ namespace DAOTier.Repository
                 }
             }
         }
-     
+
 
         #endregion
         public byte[] GetInvoiceEmailAttachment(string data)
@@ -244,6 +247,7 @@ namespace DAOTier.Repository
             taxInvoiceTable.TotalWidth = 511;
             _pdfTable.TotalWidth = 560;
             headerAddressTable.TotalWidth = 560;
+            deleteTable.TotalWidth = 560;
 
             _pdfTable.SetWidths(new float[] { 50f, 8f, 17f });
             _pdfItemTable.SetWidths(new float[] { 1f, 50f, 10f, 13f, 10f, 12f });
@@ -255,18 +259,20 @@ namespace DAOTier.Repository
             _pdfBankDetailTable.SetWidths(new float[] { 49.5f, 16.5f, 26f, 8f });
             taxInvoiceTable.SetWidths(new float[] { 100 });
             headerAddressTable.SetWidths(new float[] { 100 });
+            deleteTable.SetWidths(new float[] { 40, 20, 40 });
             noticeTable.SetWidths(new float[] { 98, 2 });
             _pdfAddressHeader.SetWidths(new float[] { 100 });
             _pdfFirstPgInfo.SetWidths(new float[] { 100 });
             _pdfFirstPgInfo1.SetWidths(new float[] { 35, 50 });
             _pdfFirstPgInfo2.SetWidths(new float[] { 100 });
+
             try
             {
                 string path = null;
                 string filePath = "C:/inetpub/wwwroot/Mediflex_Template/ABOUT.BMP";
                 path = filePath;
                 string imgCombine = System.IO.Path.Combine(filePath);
-                Image img = Image.GetInstance(imgCombine);
+                iTextSharp.text.Image img = iTextSharp.text.Image.GetInstance(imgCombine);
                 img.SetAbsolutePosition(61, 708);
                 _document.Add(img);
             }
@@ -274,6 +280,7 @@ namespace DAOTier.Repository
             {
                 Console.WriteLine("An Exception has occurred : {0}", ex.Message);
             }
+
             #endregion
             this.firstPage(data, writer);
             this.HeaderAddress(data, writer);
@@ -388,6 +395,8 @@ namespace DAOTier.Repository
 
             iTextSharp.text.Font myFont = FontFactory.GetFont("Arial", 9f, iTextSharp.text.Font.NORMAL, new iTextSharp.text.BaseColor(0, 0, 0));
             iTextSharp.text.Font myFont1 = FontFactory.GetFont("Arial", 10.5f, iTextSharp.text.Font.BOLD, new iTextSharp.text.BaseColor(0, 0, 0));
+            iTextSharp.text.Font myFont2 = FontFactory.GetFont("Arial", 9f, iTextSharp.text.Font.BOLD, new iTextSharp.text.BaseColor(255, 0, 0));
+
             Invoice invoice = _ctx.Invoices.Where(x => x.Invoicenumber == invoicenumber).FirstOrDefault();
             EntityModel.Models.Site site = _ctx.Sites.Where(x => x.SiteId == invoice.SiteId).FirstOrDefault();
             if (site != null)
@@ -408,24 +417,40 @@ namespace DAOTier.Repository
             cellTest6.FixedHeight = 13;
             headerAddressTable.AddCell(cellTest6);
 
-            PdfPCell cellTest7 = new PdfPCell(new Phrase("       " + site.AddressLine1 + ", " + site.AddressLine2, myFont));
+            PdfPCell cellTest7 = new PdfPCell(new Phrase("       " + invoice.BillBuildingname, myFont));
             cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
             cellTest7.BorderWidth = 0;
             cellTest7.FixedHeight = 13;
             headerAddressTable.AddCell(cellTest7);
 
-            PdfPCell cellTest8 = new PdfPCell(new Phrase("       " + site.City + " " + site.State, myFont));
+            PdfPCell cellTest8 = new PdfPCell(new Phrase("       " + invoice.BillCity + " " + invoice.BillState + " " + invoice.BillPostcode, myFont));
             cellTest8.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
             cellTest8.BorderWidth = 0;
             cellTest8.FixedHeight = 13;
             headerAddressTable.AddCell(cellTest8);
 
-            PdfPCell cellTest9 = new PdfPCell(new Phrase("       " + site.Country + " " + site.Postcode, myFont));
-            cellTest9.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
-            cellTest9.BorderWidth = 0;
-            cellTest9.FixedHeight = 13;
-            headerAddressTable.AddCell(cellTest9);
+            if (invoice.Status == 2)
+            {
+
+                PdfPCell cellBlank = new PdfPCell(new Phrase(" ", myFont));
+                cellBlank.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                cellBlank.BorderWidth = 0;
+                deleteTable.AddCell(cellBlank);
+
+                PdfPCell cellDelete = new PdfPCell(new Phrase("DELETED", myFont2));
+                cellDelete.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+                cellDelete.BorderColor = new BaseColor(255, 0, 0);
+                deleteTable.AddCell(cellDelete);
+
+                PdfPCell cellBlank2 = new PdfPCell(new Phrase("  ", myFont));
+                cellBlank2.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                cellBlank2.BorderWidth = 0;
+                deleteTable.AddCell(cellBlank2);
+            }
+
             headerAddressTable.WriteSelectedRows(0, -1, 19, 699.5f, writer.DirectContent);
+            deleteTable.WriteSelectedRows(0, -1, 19, 621f, writer.DirectContent);
+
         }
         public void ReportAction(string invoicenumber, PdfWriter writer)
         {
@@ -524,7 +549,6 @@ namespace DAOTier.Repository
             _pdfItemTable.AddCell(cellTest0);
             _pdfItemTable.AddCell(cellTest4);
             List<Invoiceitem> invoiceitems = _ctx.Invoiceitems.Where(x => x.Invoicenumber == invoicenumber).ToList();
-            //EntityModel.Models.Site site = _ctx.Sites.Where(x => x.SiteId == invoice.SiteId).FirstOrDefault();
 
             foreach (Invoiceitem invoiceitem in invoiceitems)
             {
@@ -539,19 +563,19 @@ namespace DAOTier.Repository
 
                 if (invoiceitem.Itemcode == "70")
                 {
-                    var date1 = DateTime.Parse(site.ClinicalSubscriptionStartDate.ToString());
+                    var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(1);
                     var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
 
-                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + ",\nfor the period: " + date1.ToString("dd/MM/yyyy") + " - " + date2.ToString("dd/MM/yyyy"), myFont3));
+                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + " - " + invoiceitem.Quantity + ",\nfor the period: " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
                     cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                     cellTest7.BorderWidth = 0;
                     _pdfItemTable1.AddCell(cellTest7);
                 }
                 else if (invoiceitem.Itemcode == "64")
                 {
-                    var date1 = DateTime.Parse(site.MediflexSetupDate.ToString());
+                    var date1 = DateTime.Parse(site.BillingMaintenanceExpiry.ToString()).AddYears(1);
                     var date2 = DateTime.Parse(site.BillingMaintenanceExpiry.ToString());
-                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + " - " + invoiceitem.Quantity + " Licences Renewal:\nfor the period " + date1.ToString("dd/MM/yyyy") + " - " + date2.ToString("dd/MM/yyyy"), myFont3));
+                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + " - " + invoiceitem.Quantity + " Licences Renewal:\nfor the period " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
                     cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                     cellTest7.BorderWidth = 0;
                     _pdfItemTable1.AddCell(cellTest7);
@@ -564,15 +588,15 @@ namespace DAOTier.Repository
                     cellTest7.BorderWidth = 0;
                     _pdfItemTable1.AddCell(cellTest7);
                 }
-                else if (invoiceitem.Itemcode == "64")
-                {
-                    var date1 = DateTime.Parse(site.MediflexSetupDate.ToString());
-                    var date2 = DateTime.Parse(site.BillingMaintenanceExpiry.ToString());
-                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + " - " + invoiceitem.Quantity + " Licences Renewal:\nfor the period " + date1.ToString("dd/MM/yyyy") + " - " + date2.ToString("dd/MM/yyyy"), myFont3));
-                    cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
-                    cellTest7.BorderWidth = 0;
-                    _pdfItemTable1.AddCell(cellTest7);
-                }
+                //else if(invoiceitem.Itemcode == "64")
+                //{
+                //    var date1 = DateTime.Parse(site.MediflexSetupDate.ToString());
+                //    var date2 = DateTime.Parse(site.BillingMaintenanceExpiry.ToString());
+                //    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + " - "+  invoiceitem.Quantity + " Licences Renewal:\nfor the period "+ date1.ToString("dd/MM/yyyy") + " - " + date2.ToString("dd/MM/yyyy"), myFont3));
+                //    cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                //    cellTest7.BorderWidth = 0;
+                //    _pdfItemTable1.AddCell(cellTest7);
+                //}
                 else
                 {
                     PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription, myFont3));
@@ -586,23 +610,23 @@ namespace DAOTier.Repository
                 cellTest851.BorderWidth = 0;
                 _pdfItemTable1.AddCell(cellTest851);
 
-                decimal? totalPrice = 0;
-                //PdfPCell cellTest9 = new PdfPCell(new Phrase("          $"+ invoiceitem.Unitpriceextax, myFont3));
-                PdfPCell cellTest9 = new PdfPCell(new Phrase(("         $" + Math.Round((double)invoiceitem.Unitpriceextax, 2).ToString()), myFont3));
+                decimal? unitPrice = 0;
+                unitPrice = Convert.ToDecimal(string.Format("{0:0.00}", invoiceitem.Unitpriceextax));
+                PdfPCell cellTest9 = new PdfPCell(new Phrase("          $" + unitPrice, myFont3));
                 cellTest9.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
                 cellTest9.BorderWidth = 0;
                 _pdfItemTable1.AddCell(cellTest9);
 
                 decimal? totalAmt = 0;
-                // PdfPCell cellTest100 = new PdfPCell(new Phrase("    $"+ invoiceitem.Linetotalextax, myFont3));
-                PdfPCell cellTest100 = new PdfPCell(new Phrase(("    $" + Math.Round((double)invoiceitem.Linetotalextax, 2).ToString()), myFont3));
+                PdfPCell cellTest100 = new PdfPCell(new Phrase("    $" + invoiceitem.Linetotalextax, myFont3));
                 cellTest100.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
                 cellTest100.BorderWidth = 0;
                 _pdfItemTable1.AddCell(cellTest100);
 
                 decimal? gstAmt = 0;
-                //PdfPCell cellTest101 = new PdfPCell(new Phrase("$"+ (invoiceitem.Linetotalextax*10)/100, myFont3));
-                PdfPCell cellTest101 = new PdfPCell(new Phrase(("$" + Math.Round((double)invoiceitem.Linetotalextax * 10 / 100, 2).ToString()), myFont3));
+                var totalGst = invoiceitem.Linetotalextax * 10 / 100;
+                gstAmt = Convert.ToDecimal(string.Format("{0:0.00}", totalGst));
+                PdfPCell cellTest101 = new PdfPCell(new Phrase("$" + gstAmt, myFont3));
                 cellTest101.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
                 cellTest101.BorderWidth = 0;
                 _pdfItemTable1.AddCell(cellTest101);
@@ -632,8 +656,9 @@ namespace DAOTier.Repository
             _pdfSubtotalTable.AddCell(cellTest7);
             if (invoice.Invoicetotalexgst != null)
             {
-                //PdfPCell cellTest8 = new PdfPCell(new Phrase("$" + invoice.Invoicetotalexgst+" ", myFont1));
-                PdfPCell cellTest8 = new PdfPCell(new Phrase(("$" + Math.Round((double)invoice.Invoicetotalexgst, 2).ToString()), myFont1));
+                decimal? subTotal = 0;
+                subTotal = Convert.ToDecimal(string.Format("{0:0.00}", invoice.Invoicetotalexgst));
+                PdfPCell cellTest8 = new PdfPCell(new Phrase("$" + subTotal + " ", myFont1));
                 cellTest8.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
                 cellTest8.BorderColor = BaseColor.Black;
                 cellTest8.BorderWidth = 0;
@@ -647,7 +672,6 @@ namespace DAOTier.Repository
                 cellTest8.BorderWidth = 0;
                 _pdfSubtotalTable.AddCell(cellTest8);
             }
-
             PdfPCell cellTest1 = new PdfPCell(new Phrase("  Due Date: ", myFont2));
             cellTest1.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
             cellTest1.BorderWidth = 0;
@@ -679,8 +703,9 @@ namespace DAOTier.Repository
             cellTest3.PaddingTop = 16;
             _pdfPaymentTable.AddCell(cellTest3);
 
-            // PdfPCell cellTest4 = new PdfPCell(new Phrase("$"+ invoice.Invoicegst + "  ", myFont1));
-            PdfPCell cellTest4 = new PdfPCell(new Phrase(("$" + Math.Round((double)invoice.Invoicegst, 2).ToString()), myFont1));
+            decimal? gst = 0;
+            gst = Convert.ToDecimal(string.Format("{0:0.00}", invoice.Invoicegst));
+            PdfPCell cellTest4 = new PdfPCell(new Phrase("$" + gst + "  ", myFont1));
             cellTest4.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
             cellTest4.BorderWidth = 0;
             cellTest4.PaddingTop = 16;
@@ -698,8 +723,9 @@ namespace DAOTier.Repository
             cellTest10.BorderWidth = 0;
             _pdfTotalTable.AddCell(cellTest10);
 
-            //PdfPCell cellTest11 = new PdfPCell(new Phrase("$"+ invoice.Invoicetotalinclgst +"  ", myFont5));
-            PdfPCell cellTest11 = new PdfPCell(new Phrase(("$" + Math.Round((double)invoice.Invoicetotalinclgst, 2).ToString()), myFont5));
+            decimal? totalIncludeGst = 0;
+            totalIncludeGst = Convert.ToDecimal(string.Format("{0:0.00}", invoice.Invoicetotalinclgst));
+            PdfPCell cellTest11 = new PdfPCell(new Phrase("$" + totalIncludeGst + "  ", myFont5));
             cellTest11.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
             cellTest11.PaddingTop = 10f;
             cellTest11.BorderColor = BaseColor.Black;
@@ -718,8 +744,9 @@ namespace DAOTier.Repository
             cellTest13.BorderWidth = 0;
             _pdfTotalTable.AddCell(cellTest13);
 
-            //PdfPCell cellTest14 = new PdfPCell(new Phrase("$"+invoice.Paidamount+"  ", myFont1));
-            PdfPCell cellTest14 = new PdfPCell(new Phrase(("$" + Math.Round((double)invoice.Paidamount, 2).ToString()), myFont1));
+            decimal? paymentCredit = 0;
+            paymentCredit = Convert.ToDecimal(string.Format("{0:0.00}", invoice.Paidamount));
+            PdfPCell cellTest14 = new PdfPCell(new Phrase("$" + paymentCredit + "  ", myFont1));
             cellTest14.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
             cellTest14.PaddingTop = 8f;
             cellTest14.BorderColor = BaseColor.Black;
@@ -738,9 +765,10 @@ namespace DAOTier.Repository
             cellTest16.BorderWidth = 0;
             _pdfTotalTable.AddCell(cellTest16);
 
+            decimal? balDue = 0;
             var balanceDue = invoice.Invoicetotalinclgst - invoice.Paidamount;
-            //PdfPCell cellTest17 = new PdfPCell(new Phrase("$ "+(invoice.Invoicetotalinclgst-invoice.Paidamount), myFont2));
-            PdfPCell cellTest17 = new PdfPCell(new Phrase(("$" + Math.Round((double)balanceDue, 2).ToString()), myFont2));
+            balDue = Convert.ToDecimal(string.Format("{0:0.00}", balanceDue));
+            PdfPCell cellTest17 = new PdfPCell(new Phrase("$ " + balDue, myFont2));
             cellTest17.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
             cellTest17.PaddingTop = 8f;
             cellTest17.BorderColor = BaseColor.Black;
@@ -796,7 +824,7 @@ namespace DAOTier.Repository
             cellTest5.BackgroundColor = new BaseColor(226, 238, 210);
             _pdfCompAddressTable.AddCell(cellTest5);
 
-            PdfPCell cellTest7 = new PdfPCell(new Phrase("            From:\n\n" + "            " + site.AddressLine1 + " " + site.AddressLine2 + "\n" + "            " + site.City + " " + site.State + "\n" + "            " + site.Country + " " + site.Postcode, myFont4));
+            PdfPCell cellTest7 = new PdfPCell(new Phrase("            From:\n\n" + "            " + site.Company + "\n            " + invoice.BillBuildingname + " " + "\n" + "            " + invoice.BillCity + " " + invoice.BillState + " " + invoice.BillPostcode, myFont4));
             cellTest7.BorderWidth = 0;
             cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
             _pdfCompAddressTable.AddCell(cellTest7);
@@ -860,8 +888,8 @@ namespace DAOTier.Repository
             {
                 PdfPCell cellTest13 = new PdfPCell(new Phrase("$ " + invoice.Paidamount, myFont1));
                 cellTest13.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
-                cellTest13.MinimumHeight = 10f;
-                cellTest13.PaddingTop = 10;
+                // cellTest13.MinimumHeight = 10f;
+                // cellTest13.PaddingTop = 10;
                 _pdfBankDetailTable.AddCell(cellTest13);
 
                 PdfPCell cellTest17 = new PdfPCell(new Phrase(" ", myFont1));
@@ -873,8 +901,6 @@ namespace DAOTier.Repository
             }
             _pdfBankDetailTable.WriteSelectedRows(0, -1, 40, 115.5f, writer.DirectContent);
         }
-
-      
     }
     public partial class Footer : PdfPageEventHelper
     {
