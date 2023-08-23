@@ -429,6 +429,11 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.Comments).HasColumnName("comments");
 
+                entity.Property(e => e.Credit)
+                    .HasPrecision(12, 2)
+                    .HasColumnName("credit")
+                    .HasDefaultValueSql("0");
+
                 entity.Property(e => e.Paidstatusrecordedby).HasColumnName("paidstatusrecordedby");
 
                 entity.Property(e => e.Paidstatusrecordedon).HasColumnName("paidstatusrecordedon");
