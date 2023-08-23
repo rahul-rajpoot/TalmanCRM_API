@@ -17,7 +17,5 @@ namespace EntityModel.Models
         public string companyWithSiteId { get; set; }
         [NotMapped]
         public decimal? LeftTo { get; set; }
-        [NotMapped] 
-        public decimal? CreditTo { get; set; }
     }
 }

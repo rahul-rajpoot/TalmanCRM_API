@@ -146,10 +146,11 @@ namespace DAOTier.Repository
                     }
                     
                 }
-                string querys = String.Format("UPDATE site SET left_to={1}, credit_to={2} WHERE site_id='{0}'", SiteId, LeftTo, CreditTo);
-                this._ctx.Database.ExecuteSqlRaw(querys);
-                this._ctx.SaveChanges();
+                
             }
+            string querys = String.Format("UPDATE site SET left_to={1}, credit_to={2} WHERE site_id='{0}'", SiteId, LeftTo, CreditTo);
+            this._ctx.Database.ExecuteSqlRaw(querys);
+            this._ctx.SaveChanges();
         }
 
         private void UpdateMediflexDayExtend(string siteId, string loginId)
