@@ -73,7 +73,7 @@ namespace DAOTier.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.RecNo.Equals(listHelper.QuickSearch.ToLower()) || p.AccountName.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.InvoiceNumber.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.SiteId.ToLower().StartsWith(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.RecNo.Equals(listHelper.QuickSearch.ToLower()) || p.AccountName.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.InvoiceNumber.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.SiteId.ToLower().StartsWith(listHelper.QuickSearch.ToLower())|| p.BillingMonth.ToLower().StartsWith(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "importDate" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
