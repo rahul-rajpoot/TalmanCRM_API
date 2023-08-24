@@ -46,6 +46,7 @@ namespace BusinessTeir.BusinessObjects
         {
             if (supportissue.Recno == 0)
             {
+                supportissue.Summary = " ";
                 supportissue.Loggedby = this._signedInUserPrivilege.loginId;
                 supportissue.Loggedon = LocalDateTime.FromDateTime(DateTime.Now);
             }
