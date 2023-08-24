@@ -31,21 +31,37 @@ namespace BusinessTeir.BusinessObjects
             int clinicalLeftDays = 0;
             DateTime currentDate = DateTime.Now;
             Site site = GetSiteRepository().Get(siteId);
-            if (site.MediflexDayExtend != 0 && site.MediflexDayExtend != null && site.ExtensionDateMediflexCore != null)
+            if (site.MediflexDayExtend != 0 && site.MediflexDayExtend != null && site.BillingMaintenanceExpiry != null)
             {
-                string MediflexDate = (site.ExtensionDateMediflexCore).ToString();
+                string MediflexDate = (site.BillingMaintenanceExpiry).ToString();
                 DateTime MediflexParseDate = DateTime.Parse(MediflexDate);
-                TimeSpan MediflexDiff = MediflexParseDate.AddDays((int)site.MediflexDayExtend) - currentDate;
-                mediLeftDays = (int)(MediflexDiff).TotalDays;
-                site.ExtendMediflexNote = "Extension provided to this site is " + site.MediflexDayExtend + " days for mediflex maintenance license, " + mediLeftDays + " days left from the extension.";
+                string newdate = MediflexParseDate.ToString("dd/MMM/yyyy");
+                if(site.BillingMaintenanceExpiry < LocalDateTime.FromDateTime(currentDate))
+                {
+                    TimeSpan MediflexDiff = MediflexParseDate.AddDays((int)site.MediflexDayExtend) - currentDate;
+                    mediLeftDays = (int)(MediflexDiff).TotalDays;
+                    site.ExtendMediflexNote = "Extension provided to this site is " + site.MediflexDayExtend + " days for mediflex maintenance license from " + newdate + ", "+ mediLeftDays + " days left from the extension.";
+                }
+                else
+                {
+                    site.ExtendMediflexNote = "Extension provided to this site is " + site.MediflexDayExtend + " days for mediflex maintenance license from "+ newdate +".";
+                }
             }
-            if (site.ClinicalDayExtend != 0 && site.ClinicalDayExtend != null && site.ExtensionDateClinical != null)
+            if (site.ClinicalDayExtend != 0 && site.ClinicalDayExtend != null && site.ClinicalSubscriptionExpiry != null)
             {
-                string ClinicalDate = (site.ExtensionDateClinical).ToString();
+                string ClinicalDate = (site.ClinicalSubscriptionExpiry).ToString();
                 DateTime ClinicalParseDate = DateTime.Parse(ClinicalDate);
-                TimeSpan ClinicalDiff = ClinicalParseDate.AddDays((int)site.ClinicalDayExtend) - currentDate;
-                clinicalLeftDays = (int)(ClinicalDiff).TotalDays;
-                site.ExtendClinicalNote = "Extension provided to this site is " + site.ClinicalDayExtend + " days for clinical license, " + clinicalLeftDays + " days left from the extension."; ;
+                string newDate = ClinicalParseDate.ToString("dd/MMM/yyyy");
+                if (site.BillingMaintenanceExpiry < LocalDateTime.FromDateTime(currentDate))
+                {
+                    TimeSpan ClinicalDiff = ClinicalParseDate.AddDays((int)site.ClinicalDayExtend) - currentDate;
+                    clinicalLeftDays = (int)(ClinicalDiff).TotalDays;
+                    site.ExtendClinicalNote = "Extension provided to this site is " + site.ClinicalDayExtend + " days for clinical license from " + newDate +", "+ clinicalLeftDays + " days left from the extension.";
+                }
+                else
+                {
+                    site.ExtendClinicalNote = "Extension provided to this site is " + site.ClinicalDayExtend + " days for mediflex maintenance license from " + newDate + ".";
+                }
             }
             List<SmsSummary> summary = this._ctx.SmsSummaries.Where(x => x.SiteId.Equals(site.SiteId) && x.InvoiceNumber == null).ToList();
             site.SmsSummaryOustandingNote = 0;
