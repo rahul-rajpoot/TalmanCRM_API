@@ -911,7 +911,11 @@ namespace DAOTier.Repository
             Paragraph footer = new Paragraph("\n  OZDOCS INTERNATIONAL PTY LTD    ABN 89 095 021 622    Unit 4, 7 Packard Avenue, Castle Hill NSW 2154    Phone (02) 9899 2000", myFont1);
             footer.Alignment = Element.ALIGN_RIGHT;
             PdfPTable footerTbl = new PdfPTable(1);
+            PdfPTable footerTbl1 = new PdfPTable(2);
+            footerTbl1.SetWidths(new float[] { 1f, 99f });
+
             footerTbl.TotalWidth = 550;
+            footerTbl1.TotalWidth = 550;
             footerTbl.HorizontalAlignment = Element.ALIGN_LEFT;
 
             PdfPCell cell = new PdfPCell(footer);
@@ -919,12 +923,19 @@ namespace DAOTier.Repository
             cell.PaddingBottom = 10;
             footerTbl.AddCell(cell);
 
-            PdfPCell cell1 = new PdfPCell(new Phrase(" "));
+            PdfPCell cell1 = new PdfPCell(new Phrase(""));
             cell1.Border = 1;
             cell1.BorderWidthTop = 1.5f;
-            footerTbl.AddCell(cell1);
+            cell1.BorderColor = new BaseColor(255, 255, 255);
+            footerTbl1.AddCell(cell1);
+
+            PdfPCell cell2 = new PdfPCell(new Phrase(" "));
+            cell2.Border = 1;
+            cell2.BorderWidthTop = 1.5f;
+            footerTbl1.AddCell(cell2);
 
             footerTbl.WriteSelectedRows(0, -1, 21, 50, writer.DirectContent);
+            footerTbl1.WriteSelectedRows(0, -1, 21, 20, writer.DirectContent);
         }
     }
 }
