@@ -155,10 +155,6 @@ namespace DAOTier.Repository
 
         private void UpdateMediflexDayExtend(string siteId, string loginId)
         {
-            string query = String.Format("UPDATE site SET mediflex_day_extend={1}, mediflex_day_reason='{2}' WHERE site_id='{0}'", siteId, 0, null);
-            this._ctx.Database.ExecuteSqlRaw(query);
-            this._ctx.SaveChanges();
-
             Site siteGrantTemp = this._ctx.Sites.AsNoTracking().FirstOrDefault(x => x.SiteId == siteId);
             if (siteGrantTemp != null)
             {
@@ -173,14 +169,13 @@ namespace DAOTier.Repository
                 this._ctx.Sitechangelogs.Add(sitechangelog1);
                 this._ctx.SaveChanges();
             }
+            string query = String.Format("UPDATE site SET mediflex_day_extend={1}, mediflex_day_reason='{2}' WHERE site_id='{0}'", siteId, 0, null);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
         }
 
         private void UpdateClinicalDayExtend(string siteId, string loginId)
         {
-            string query = String.Format("UPDATE site SET clinical_day_extend={1}, clinical_day_reason='{2}' WHERE site_id='{0}'", siteId, 0, null);
-            this._ctx.Database.ExecuteSqlRaw(query);
-            this._ctx.SaveChanges();
-
             Site siteGrantTemp = this._ctx.Sites.AsNoTracking().FirstOrDefault(x => x.SiteId == siteId);
             if (siteGrantTemp != null)
             {
@@ -196,6 +191,9 @@ namespace DAOTier.Repository
                 this._ctx.Sitechangelogs.Add(sitechangelog1);
                 this._ctx.SaveChanges();
             }
+            string query = String.Format("UPDATE site SET clinical_day_extend={1}, clinical_day_reason='{2}' WHERE site_id='{0}'", siteId, 0, null);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
         }
     }
 }
