@@ -136,7 +136,7 @@ namespace DAOTier.Repository
                     totalcredit = payment.Amount - payment.Total;
                     sitecridit = site.CreditTo - totalcredit;
                 }
-                string querys = String.Format("UPDATE site SET credit_to={1} WHERE site_id='{0}'", payment.SiteId, totalcredit);
+                string querys = String.Format("UPDATE site SET credit_to={1} WHERE site_id='{0}'", payment.SiteId, sitecridit);
                 this._ctx.Database.ExecuteSqlRaw(querys);
                 this._ctx.SaveChanges();
             }
