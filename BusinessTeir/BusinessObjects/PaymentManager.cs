@@ -34,9 +34,9 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {             
-                    payment.Paymentdate = LocalDateTime.FromDateTime(DateTime.Now);
+                    payment.Paymentdate = LocalDateTime.FromDateTime(DateTime.Now);                   
                     GetPaymentRepository().Create(payment);
-                    Site site = this._ctx.Sites.Where(x => x.SiteId == payment.SiteId).FirstOrDefault();
+                    Site site = this._ctx.Sites.Where(x => x.SiteId == payment.SiteId).FirstOrDefault();                  
                     if (payment.invoiceItemList != null)
                     {
                         foreach (var item in payment.invoiceItemList)

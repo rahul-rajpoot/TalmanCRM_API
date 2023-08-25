@@ -79,7 +79,7 @@ namespace DAOTier.Repository
                 try
                 {
                     this.setCreditOnPaymentDelete(recno);
-                    this.ChangeSiteDate(recno);
+                    this.ChangeSiteDateOnDelete(recno);
                     string query = string.Format("UPDATE payment SET status={1} WHERE recno={0}", recno, 1);
                     this._ctx.Database.ExecuteSqlRaw(query);
                     this._ctx.SaveChanges();
@@ -100,11 +100,15 @@ namespace DAOTier.Repository
             List<InvoicePayment> invoicePaymentList = this._ctx.InvoicePayments.Where(x => x.PaymentRecno==recno).ToList();
             if (invoicePaymentList != null)
             {
+                
+                decimal? totalcredit = 0;
+                decimal? sitecridit = 0;
+                decimal? totalPayment = 0;           
                 foreach (var item in invoicePaymentList)
                 {
                     int setStatus = 0;
                     decimal? totalOutstandig = 0;
-                    decimal? totalPayment = 0;
+                    
                     Invoice? invoice = invoicelist.Where(x => x.Invoicenumber == item.Invoicenumber).FirstOrDefault();
                     if (item.PaymentAmount != null && item.PaymentAmount >= 0)
                     {
@@ -113,17 +117,31 @@ namespace DAOTier.Repository
                     else
                     {
                         setStatus = invoice.Status;
-                    }
+                    }                 
                     totalOutstandig = invoice.Outstandingamount + item.PaymentAmount;
-                    totalPayment = invoice.Paidamount - item.PaymentAmount;
-                    string querys = String.Format("UPDATE invoice SET paidamount={1},status={2}, outstandingamount={3} WHERE invoicenumber='{0}'", item.Invoicenumber, totalPayment, setStatus, totalOutstandig);
-                    this._ctx.Database.ExecuteSqlRaw(querys);
+                    totalPayment = invoice.Paidamount - item.PaymentAmount;         
+                    string query = String.Format("UPDATE invoice SET paidamount={1},status={2}, outstandingamount={3} WHERE invoicenumber='{0}'", item.Invoicenumber, totalPayment, setStatus, totalOutstandig);
+                    this._ctx.Database.ExecuteSqlRaw(query);
                     this._ctx.SaveChanges();
 
                 }
+               
+                if (payment.Total >= payment.Amount)
+                {
+                    totalcredit = payment.Total - payment.Amount;
+                    sitecridit = site.CreditTo + totalcredit;
+                }
+                if (payment.Total <= payment.Amount)
+                {
+                    totalcredit = payment.Amount - payment.Total;
+                    sitecridit = site.CreditTo - totalcredit;
+                }
+                string querys = String.Format("UPDATE site SET credit_to={1} WHERE site_id='{0}'", payment.SiteId, totalcredit);
+                this._ctx.Database.ExecuteSqlRaw(querys);
+                this._ctx.SaveChanges();
             }
         }
-        public void ChangeSiteDate(int recNo)
+        public void ChangeSiteDateOnDelete(int recNo)
         {
             Payment? payment = this._ctx.Payments.Where(x => x.Recno == recNo).FirstOrDefault();
             Site site = this._ctx.Sites.Where(x => x.SiteId == payment.SiteId).FirstOrDefault();
@@ -136,31 +154,16 @@ namespace DAOTier.Repository
                     foreach (var items in invoiceitemlist)
                     {
                         if (items.Itemcode == "70")
-                        {
-                            List<Sitechangelog> clinicalssitechangelogs = this._ctx.Sitechangelogs.Where(x => x.SiteId == payment.SiteId && x.ChangeType == "Grant Temp Extension" && x.ChangeFor == "Clinical").ToList();
-                           var value = clinicalssitechangelogs.LastOrDefault();
-                            DateTime inputDueDate = (Convert.ToDateTime(site.ClinicalSubscriptionExpiry.ToString()));
-                            if (value != null)
-                            {
-                                decimal extandDays = int.Parse(value.PreviousValue);
-                                inputDueDate = inputDueDate.AddDays(+(double)(extandDays));                          
-                            }
+                        {                           
+                            DateTime inputDueDate = (Convert.ToDateTime(site.ClinicalSubscriptionExpiry.ToString()));                          
                             site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime(inputDueDate.AddYears(-(int)(1)));
                             string query = String.Format("UPDATE site SET clinical_subscription_expiry='{1}' WHERE site_id='{0}'", site.SiteId, site.ClinicalSubscriptionExpiry);
                             this._ctx.Database.ExecuteSqlRaw(query);
                             this._ctx.SaveChanges();
                         }
                         if (items.Itemcode == "64")
-                        {
-                            var data = this._ctx.Sitechangelogs.FromSqlRaw<Sitechangelog>(String.Format("SELECT * FROM sitechangelog WHERE site-id ='{0}' and change-type='{1}' and change-for='{2}' order by rec_no {3}", payment.SiteId, "Grant Temp Extension", "Clinical","rec_no"));
-                           List< Sitechangelog> madicalsitechangelogs = this._ctx.Sitechangelogs.Where(x => x.SiteId == payment.SiteId && x.ChangeType == "Grant Temp Extension" && x.ChangeFor == "Mediflex Core").ToList();
-                            var value = madicalsitechangelogs.LastOrDefault();
-                            DateTime inputDate = Convert.ToDateTime(site.BillingMaintenanceExpiry.ToString());
-                            if (value != null)
-                            {
-                              decimal?  standDays = int.Parse(value.PreviousValue);
-                                inputDate = inputDate.AddDays(+(int)(standDays));                               
-                            }
+                        {                           
+                            DateTime inputDate = Convert.ToDateTime(site.BillingMaintenanceExpiry.ToString());                           
                             site.BillingMaintenanceExpiry = LocalDateTime.FromDateTime(inputDate.AddYears(-(int)(1)));
                             string query = String.Format("UPDATE site SET billing_maintenance_expiry='{1}' WHERE site_id='{0}'", site.SiteId, site.BillingMaintenanceExpiry);
                             this._ctx.Database.ExecuteSqlRaw(query);
