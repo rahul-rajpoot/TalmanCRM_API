@@ -404,26 +404,67 @@ namespace Edi.DataAccessLayer
                 cellBlank.BorderWidth = 0;
                 _pdfItemTable1.AddCell(cellBlank);
 
-                if (invoiceitem.Itemcode == "70")
+                if (invoiceitem.Itemcode == "70" && invoice.Status == 1)
                 {
-                    var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(1);
+                    var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(-1);
                     var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());                   
 
-                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription+" - "+invoiceitem.Quantity + ",\nfor the period: "+ date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - "+date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
+                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription+" - "+invoiceitem.Quantity + ",\nfor the period: "+ date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - "+date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
                     cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                     cellTest7.BorderWidth = 0;
                     _pdfItemTable1.AddCell(cellTest7);
                 }
-                else if (invoiceitem.Itemcode == "64")
+                 if (invoiceitem.Itemcode == "70" && invoice.Status == 0)
+                {
+                    var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(1);
+                    var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
+
+                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + " - " + invoiceitem.Quantity + ",\nfor the period: " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
+                    cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                    cellTest7.BorderWidth = 0;
+                    _pdfItemTable1.AddCell(cellTest7);
+                }
+                if (invoiceitem.Itemcode == "70" && invoice.Status == 2)
+                {
+                    var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(1);
+                    var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
+
+                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + " - " + invoiceitem.Quantity + ",\nfor the period: " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
+                    cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                    cellTest7.BorderWidth = 0;
+                    _pdfItemTable1.AddCell(cellTest7);
+                }
+               
+
+                if (invoiceitem.Itemcode == "64" && invoice.Status == 1)
+                {
+                    var date1 = DateTime.Parse(site.BillingMaintenanceExpiry.ToString()).AddYears(-1);
+                    var date2 = DateTime.Parse(site.BillingMaintenanceExpiry.ToString());
+                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription +" - "+ invoiceitem.Quantity + " Licences Renewal:\nfor the period "+ date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
+                    cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                    cellTest7.BorderWidth = 0;
+                    _pdfItemTable1.AddCell(cellTest7);
+                }
+                if (invoiceitem.Itemcode == "64" && invoice.Status == 0)
                 {
                     var date1 = DateTime.Parse(site.BillingMaintenanceExpiry.ToString()).AddYears(1);
                     var date2 = DateTime.Parse(site.BillingMaintenanceExpiry.ToString());
-                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription +" - "+ invoiceitem.Quantity + " Licences Renewal:\nfor the period "+ date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
+                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + " - " + invoiceitem.Quantity + " Licences Renewal:\nfor the period " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
                     cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                     cellTest7.BorderWidth = 0;
                     _pdfItemTable1.AddCell(cellTest7);
                 }
-                else if(invoiceitem.Itemcode == "80")
+                if (invoiceitem.Itemcode == "64" && invoice.Status == 2)
+                {
+                    var date1 = DateTime.Parse(site.BillingMaintenanceExpiry.ToString()).AddYears(1);
+                    var date2 = DateTime.Parse(site.BillingMaintenanceExpiry.ToString());
+                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + " - " + invoiceitem.Quantity + " Licences Renewal:\nfor the period " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
+                    cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                    cellTest7.BorderWidth = 0;
+                    _pdfItemTable1.AddCell(cellTest7);
+                }
+               
+                if (invoiceitem.Itemcode == "80")
                 {
                     var date1 = DateTime.Parse(smsSummary.BillingMonth.ToString());
                     PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + " ("+ invoiceitem.Quantity + " Messages @16c per message " + date1.ToString("MMM yyyy")+")", myFont3));
@@ -431,16 +472,9 @@ namespace Edi.DataAccessLayer
                     cellTest7.BorderWidth = 0;
                     _pdfItemTable1.AddCell(cellTest7);
                 }
-                //else if(invoiceitem.Itemcode == "64")
-                //{
-                //    var date1 = DateTime.Parse(site.MediflexSetupDate.ToString());
-                //    var date2 = DateTime.Parse(site.BillingMaintenanceExpiry.ToString());
-                //    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + " - "+  invoiceitem.Quantity + " Licences Renewal:\nfor the period "+ date1.ToString("dd/MM/yyyy") + " - " + date2.ToString("dd/MM/yyyy"), myFont3));
-                //    cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
-                //    cellTest7.BorderWidth = 0;
-                //    _pdfItemTable1.AddCell(cellTest7);
-                //}
-                else {
+
+                if (invoiceitem.Itemcode != "70" && invoiceitem.Itemcode != "64" && invoiceitem.Itemcode != "80") 
+                {
                     PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription, myFont3));
                     cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                     cellTest7.BorderWidth = 0;
@@ -778,6 +812,7 @@ namespace Edi.DataAccessLayer
 
             footerTbl.WriteSelectedRows(0, -1,21, 50, writer.DirectContent);
             footerTbl1.WriteSelectedRows(0, -1, 21, 20, writer.DirectContent);
+
         }
     }
 }
