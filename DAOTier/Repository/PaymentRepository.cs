@@ -142,13 +142,14 @@ namespace DAOTier.Repository
             }
         }
         public void ChangeSiteDateOnDelete(int recNo)
+        
         {
             Payment? payment = this._ctx.Payments.Where(x => x.Recno == recNo).FirstOrDefault();
             Site site = this._ctx.Sites.Where(x => x.SiteId == payment.SiteId).FirstOrDefault();
             List<InvoicePayment> invoicePaymentsList = this._ctx.InvoicePayments.Where(x => x.PaymentRecno == payment.Recno).ToList();
             foreach (var item in invoicePaymentsList)
             {
-                if (item != null && item.OutstandigAmount ==0)
+                if (item != null && item.OutstandigAmount == 0)
                 {
                     List<Invoiceitem> invoiceitemlist = this._ctx.Invoiceitems.Where(x => x.Invoicenumber == item.Invoicenumber).ToList();
                     foreach (var items in invoiceitemlist)
