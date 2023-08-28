@@ -36,6 +36,7 @@ namespace EntityModel.Models
         public virtual DbSet<SupportIssueTimelineLog> SupportIssueTimelineLogs { get; set; } = null!;
         public virtual DbSet<SupportNote> SupportNotes { get; set; } = null!;
         public virtual DbSet<Supportissue> Supportissues { get; set; } = null!;
+        public virtual DbSet<SupportissueAttachment> SupportissueAttachments { get; set; } = null!;
         public virtual DbSet<Supportissueactivity> Supportissueactivities { get; set; } = null!;
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -881,6 +882,30 @@ namespace EntityModel.Models
                 entity.Property(e => e.Totalbillabletime).HasColumnName("totalbillabletime");
 
                 entity.Property(e => e.Totalsupporttime).HasColumnName("totalsupporttime");
+            });
+
+            modelBuilder.Entity<SupportissueAttachment>(entity =>
+            {
+                entity.HasKey(e => e.RecNo)
+                    .HasName("supportissue_attachment_pkey");
+
+                entity.ToTable("supportissue_attachment");
+
+                entity.Property(e => e.RecNo).HasColumnName("rec_no");
+
+                entity.Property(e => e.AttachmentedBy)
+                    .HasMaxLength(20)
+                    .HasColumnName("attachmented_by");
+
+                entity.Property(e => e.Content).HasColumnName("content");
+
+                entity.Property(e => e.Date).HasColumnName("date");
+
+                entity.Property(e => e.Name)
+                    .HasMaxLength(200)
+                    .HasColumnName("name");
+
+                entity.Property(e => e.SupportissueRecno).HasColumnName("supportissue_recno");
             });
 
             modelBuilder.Entity<Supportissueactivity>(entity =>
