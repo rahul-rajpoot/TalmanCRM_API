@@ -8,7 +8,6 @@ namespace EntityModel.Models
     {
         public int Recno { get; set; }
         public string SiteId { get; set; } = null!;
-        public string Summary { get; set; } = null!;
         public int Issuetype { get; set; }
         public int Priority { get; set; }
         public string Reportedby { get; set; } = null!;
@@ -21,5 +20,6 @@ namespace EntityModel.Models
         public int Totalbillabletime { get; set; }
         public string? Resolution { get; set; }
         public string? Subject { get; set; }
+        public string? Summary { get; set; }
     }
 }
