@@ -39,14 +39,16 @@ namespace BusinessTeir.BusinessObjects
                 {
                     supportissue.LogBy = login.Name;
                 }
+                List<SupportissueAttachment> supportissueAttachment = this._ctx.SupportissueAttachments.Where(x => x.SupportissueRecno == supportissue.Recno).ToList();
+                supportissue.AttachmentList = supportissueAttachment.ToList();
             }
             return supportissue;
         }
         public void Create(Supportissue supportissue)
         {
+            supportissue.LogBy = this._signedInUserPrivilege.loginId;
             if (supportissue.Recno == 0)
             {
-                supportissue.Summary = " ";
                 supportissue.Loggedby = this._signedInUserPrivilege.loginId;
                 supportissue.Loggedon = LocalDateTime.FromDateTime(DateTime.Now);
             }

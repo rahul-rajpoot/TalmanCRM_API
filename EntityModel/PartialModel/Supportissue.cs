@@ -9,6 +9,8 @@ namespace EntityModel.Models
     {
         [NotMapped]
         public string? LogBy { get; set; }
-        
+        [NotMapped]
+        public List<SupportissueAttachment> AttachmentList { get; set; }
+
     }
 }

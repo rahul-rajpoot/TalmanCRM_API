@@ -4,6 +4,7 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
+using NodaTime;
 
 namespace DAOTier.Repository
 {
@@ -68,12 +69,30 @@ namespace DAOTier.Repository
                         this._ctx.Supportissues.Add(supportissue);
                     }
                     this._ctx.SaveChanges();
+                    this.AttachmentList(supportissue);
                     transaction.Commit();
                 }
                 catch (Exception ex)
                 {
                     transaction.Rollback();
                     throw new ErrorMessageException(String.Format("Problem while creating Support Issue. Error: {0}", ex.Message));
+                }
+            }
+        }
+
+        private void AttachmentList(Supportissue supportissue)
+        {
+            this._ctx.Database.ExecuteSqlRaw(string.Format("DELETE FROM supportissue_attachment WHERE supportissue_recno={0}", supportissue.Recno));
+            this._ctx.SaveChanges();
+            if (supportissue.AttachmentList != null && supportissue.AttachmentList.Count > 0)
+            {
+                foreach (var attachment in supportissue.AttachmentList)
+                {
+                    attachment.SupportissueRecno = supportissue.Recno;
+                    attachment.AttachmentedBy = supportissue.LogBy;
+                    attachment.Date = LocalDateTime.FromDateTime(DateTime.Now);
+                    this._ctx.SupportissueAttachments.Add(attachment);
+                    this._ctx.SaveChanges();
                 }
             }
         }
@@ -85,9 +104,14 @@ namespace DAOTier.Repository
                 try
                 {
                     Supportissue supportissue1 = _ctx.Supportissues.AsNoTracking().Where(x => x.Recno == supportissue.Recno).FirstOrDefault();
-                    supportissue.Loggedon = supportissue1.Loggedon;
-                    this._ctx.Supportissues.Update(supportissue);
-                    this._ctx.SaveChanges();
+                    if (supportissue1 != null)
+                    {
+                        supportissue.Loggedby = supportissue1.Loggedby;
+                        supportissue.Loggedon = supportissue1.Loggedon;
+                        this._ctx.Supportissues.Update(supportissue);
+                        this._ctx.SaveChanges();
+                    }
+                    this.AttachmentList(supportissue);
                     transaction.Commit();
                 }
                 catch (Exception ex)
