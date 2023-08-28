@@ -92,7 +92,7 @@ namespace DAOTier.Repository
             }
             if (listHelper.Duedate != null)
             {
-                predicate = predicate.And(p => p.Duedate >= LocalDateTime.FromDateTime(DateTime.Parse(listHelper.Duedate)) && p.Invoicedate <= LocalDateTime.FromDateTime(DateTime.Parse(listHelper.Duedate).AddDays(1)));
+                predicate = predicate.And(p => p.Duedate >= LocalDateTime.FromDateTime(DateTime.Parse(listHelper.Duedate)) && p.Duedate <= LocalDateTime.FromDateTime(DateTime.Parse(listHelper.Duedate).AddDays(1)));
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
