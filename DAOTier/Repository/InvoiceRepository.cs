@@ -566,7 +566,7 @@ namespace DAOTier.Repository
                     var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(-1);
                     var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
 
-                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + " - " + invoiceitem.Quantity + ",\nfor the period: " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
+                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + ",\nfor the period: " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
                     cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                     cellTest7.BorderWidth = 0;
                     _pdfItemTable1.AddCell(cellTest7);
@@ -576,7 +576,7 @@ namespace DAOTier.Repository
                     var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(1);
                     var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
 
-                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + " - " + invoiceitem.Quantity + ",\nfor the period: " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
+                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + ",\nfor the period: " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
                     cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                     cellTest7.BorderWidth = 0;
                     _pdfItemTable1.AddCell(cellTest7);
