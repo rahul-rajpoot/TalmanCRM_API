@@ -801,6 +801,10 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.ActionTypeName).HasColumnName("action_type_name");
 
+                entity.Property(e => e.CreatedBy)
+                    .HasMaxLength(50)
+                    .HasColumnName("created_by");
+
                 entity.Property(e => e.CreationDate)
                     .HasColumnType("timestamp(0) without time zone")
                     .HasColumnName("creation_date");
