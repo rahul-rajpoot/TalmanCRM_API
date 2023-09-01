@@ -441,6 +441,8 @@ namespace EntityModel.Models
                     .HasColumnName("credit")
                     .HasDefaultValueSql("0");
 
+                entity.Property(e => e.Dateapplied).HasColumnName("dateapplied");
+
                 entity.Property(e => e.Paidstatusrecordedby).HasColumnName("paidstatusrecordedby");
 
                 entity.Property(e => e.Paidstatusrecordedon).HasColumnName("paidstatusrecordedon");
@@ -458,6 +460,10 @@ namespace EntityModel.Models
                 entity.Property(e => e.Status)
                     .HasColumnName("status")
                     .HasDefaultValueSql("0");
+
+                entity.Property(e => e.Timeapplied)
+                    .HasMaxLength(20)
+                    .HasColumnName("timeapplied");
 
                 entity.Property(e => e.Total).HasColumnName("total");
 
