@@ -50,7 +50,6 @@ namespace DAOTier.Repository
                 if (listHelper.Status == 3)
                 {
                     predicate = predicate.And(p => p.Status == listHelper.Status || p.Status == 1 || p.Status == 0 || p.Status == 4);
-
                 }
             }
 
@@ -81,6 +80,12 @@ namespace DAOTier.Repository
         public void ChangeStatus(string siteId, int status)
         {
             string query = String.Format("UPDATE site SET status={1} WHERE site_id='{0}'", siteId, status);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
+        }
+        public void RevokeMediflexCore(string siteId)
+        {
+            string query = String.Format("UPDATE site SET mediflex_day_reason='{1}', mediflex_day_extend={2} WHERE site_id='{0}'", siteId, null, 0);
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }

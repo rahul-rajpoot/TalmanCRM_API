@@ -199,6 +199,22 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
+        public void RevokeMediflexCore(string siteId)
+        {
+            using (var dbContextTransaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    GetSiteRepository().RevokeMediflexCore(siteId);
+                    dbContextTransaction.Commit();
+                }
+                catch (Exception)
+                {
+                    dbContextTransaction.Rollback();
+                    throw new Exception("Problem while update Site status.");
+                }
+            }
+        }
         public void CancelSubscription(Site site)
         {
             using (var dbContextTransaction = this._ctx.Database.BeginTransaction())

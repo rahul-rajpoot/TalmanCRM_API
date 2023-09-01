@@ -49,6 +49,13 @@ namespace MediflexWebApi.Controllers
             this._btx.GetSiteManager().ChangeStatus(siteId, status);
         }
 
+        [HttpPost]
+        [Route("RevokeMediflexCore/{siteId}")]
+        public void RevokeMediflexCore(string siteId)
+        {
+            this._btx.GetSiteManager().RevokeMediflexCore(siteId);
+        }
+
         [HttpPost("ChangeCreateSite")]
         public void ChangeCreateSite([FromBody] Site site)
         {
