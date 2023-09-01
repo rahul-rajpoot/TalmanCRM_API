@@ -32,7 +32,5 @@ namespace EntityModel.Models
         public string? Thsimportmessage { get; set; }
         public LocalDateTime? Thsimportdate { get; set; }
         public string? PurchageOrderNo { get; set; }
-        public string? Timeapplied { get; set; }
-        public LocalDateTime? Paymentdate { get; set; }
     }
 }
