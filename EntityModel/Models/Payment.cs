@@ -18,5 +18,7 @@ namespace EntityModel.Models
         public decimal? TotalAmountPay { get; set; }
         public int? Status { get; set; }
         public decimal? Credit { get; set; }
+        public string? Timeapplied { get; set; }
+        public LocalDateTime? Dateapplied { get; set; }
     }
 }

@@ -36,6 +36,7 @@ namespace EntityModel.Models
         public virtual DbSet<SupportIssueTimelineLog> SupportIssueTimelineLogs { get; set; } = null!;
         public virtual DbSet<SupportNote> SupportNotes { get; set; } = null!;
         public virtual DbSet<Supportissue> Supportissues { get; set; } = null!;
+        public virtual DbSet<SupportissueAttachment> SupportissueAttachments { get; set; } = null!;
         public virtual DbSet<Supportissueactivity> Supportissueactivities { get; set; } = null!;
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -302,6 +303,12 @@ namespace EntityModel.Models
                 entity.Property(e => e.PaymentAmount).HasColumnName("payment_amount");
 
                 entity.Property(e => e.PaymentRecno).HasColumnName("payment_recno");
+
+                entity.Property(e => e.Paymentdate).HasColumnName("paymentdate");
+
+                entity.Property(e => e.Timeapplied)
+                    .HasMaxLength(20)
+                    .HasColumnName("timeapplied");
             });
 
             modelBuilder.Entity<Invoiceitem>(entity =>
@@ -434,6 +441,8 @@ namespace EntityModel.Models
                     .HasColumnName("credit")
                     .HasDefaultValueSql("0");
 
+                entity.Property(e => e.Dateapplied).HasColumnName("dateapplied");
+
                 entity.Property(e => e.Paidstatusrecordedby).HasColumnName("paidstatusrecordedby");
 
                 entity.Property(e => e.Paidstatusrecordedon).HasColumnName("paidstatusrecordedon");
@@ -451,6 +460,10 @@ namespace EntityModel.Models
                 entity.Property(e => e.Status)
                     .HasColumnName("status")
                     .HasDefaultValueSql("0");
+
+                entity.Property(e => e.Timeapplied)
+                    .HasMaxLength(20)
+                    .HasColumnName("timeapplied");
 
                 entity.Property(e => e.Total).HasColumnName("total");
 
@@ -800,6 +813,10 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.ActionTypeName).HasColumnName("action_type_name");
 
+                entity.Property(e => e.CreatedBy)
+                    .HasMaxLength(50)
+                    .HasColumnName("created_by");
+
                 entity.Property(e => e.CreationDate)
                     .HasColumnType("timestamp(0) without time zone")
                     .HasColumnName("creation_date");
@@ -881,6 +898,30 @@ namespace EntityModel.Models
                 entity.Property(e => e.Totalbillabletime).HasColumnName("totalbillabletime");
 
                 entity.Property(e => e.Totalsupporttime).HasColumnName("totalsupporttime");
+            });
+
+            modelBuilder.Entity<SupportissueAttachment>(entity =>
+            {
+                entity.HasKey(e => e.RecNo)
+                    .HasName("supportissue_attachment_pkey");
+
+                entity.ToTable("supportissue_attachment");
+
+                entity.Property(e => e.RecNo).HasColumnName("rec_no");
+
+                entity.Property(e => e.AttachmentedBy)
+                    .HasMaxLength(20)
+                    .HasColumnName("attachmented_by");
+
+                entity.Property(e => e.Content).HasColumnName("content");
+
+                entity.Property(e => e.Date).HasColumnName("date");
+
+                entity.Property(e => e.Name)
+                    .HasMaxLength(200)
+                    .HasColumnName("name");
+
+                entity.Property(e => e.SupportissueRecno).HasColumnName("supportissue_recno");
             });
 
             modelBuilder.Entity<Supportissueactivity>(entity =>

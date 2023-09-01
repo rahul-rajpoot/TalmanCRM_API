@@ -39,14 +39,16 @@ namespace BusinessTeir.BusinessObjects
                 {
                     supportissue.LogBy = login.Name;
                 }
+                List<SupportissueAttachment> supportissueAttachment = this._ctx.SupportissueAttachments.Where(x => x.SupportissueRecno == supportissue.Recno).ToList();
+                supportissue.AttachmentList = supportissueAttachment.ToList();
             }
             return supportissue;
         }
         public void Create(Supportissue supportissue)
         {
+            supportissue.LogBy = this._signedInUserPrivilege.loginId;
             if (supportissue.Recno == 0)
             {
-                supportissue.Summary = " ";
                 supportissue.Loggedby = this._signedInUserPrivilege.loginId;
                 supportissue.Loggedon = LocalDateTime.FromDateTime(DateTime.Now);
             }
@@ -61,6 +63,16 @@ namespace BusinessTeir.BusinessObjects
         public void Update(Supportissue supportissue)
         {
             GetSupportIssueRepository().Update(supportissue);
+            SupportIssueTimelineLog supportIssueTimelineLog = new SupportIssueTimelineLog();
+            supportIssueTimelineLog.MasterRecNo = (long)supportissue.Recno;
+            supportIssueTimelineLog.SubmasterRecNo = supportissue.Recno;
+            supportIssueTimelineLog.SubmasterName = null;
+            supportIssueTimelineLog.ActionType = 1;
+            supportIssueTimelineLog.ActionTypeName = "Issue Updated";
+            supportIssueTimelineLog.Description = null;
+            supportIssueTimelineLog.CreationDate = LocalDateTime.FromDateTime(DateTime.Now);
+            supportIssueTimelineLog.CreatedBy = this._signedInUserPrivilege.name;
+            GetSupportIssueRepository().CreateTimeLineLog(supportIssueTimelineLog);
         }
 
         public List<SupportNote> GetIssueNotesList(string orderBy, long supportRecno)
@@ -79,6 +91,7 @@ namespace BusinessTeir.BusinessObjects
             supportIssueTimelineLog.ActionTypeName = "Note added";
             supportIssueTimelineLog.Description = null;
             supportIssueTimelineLog.CreationDate= LocalDateTime.FromDateTime(DateTime.Now);
+            supportIssueTimelineLog.CreatedBy = this._signedInUserPrivilege.name;
 
             supportNote.CreationDate = SystemClock.Instance.GetCurrentInstant();
             supportNote.CreatedBy = this._signedInUserPrivilege.name;
@@ -132,6 +145,7 @@ namespace BusinessTeir.BusinessObjects
             supportIssueTimelineLog.ActionTypeName = "Note deleted";
             supportIssueTimelineLog.Description = dbInstance.Note;
             supportIssueTimelineLog.CreationDate = LocalDateTime.FromDateTime(DateTime.Now);
+            supportIssueTimelineLog.CreatedBy = this._signedInUserPrivilege.name;
 
             GetSupportIssueRepository().CreateTimeLineLog(supportIssueTimelineLog);
             GetSupportIssueRepository().DeleteIssueNotesByRecNo(recNo);
@@ -154,12 +168,13 @@ namespace BusinessTeir.BusinessObjects
             supportIssueTimelineLog.ActionType = 4;
             supportIssueTimelineLog.ActionTypeName = "Status Updated";
             supportIssueTimelineLog.CreationDate = LocalDateTime.FromDateTime(DateTime.Now);
+            supportIssueTimelineLog.CreatedBy = this._signedInUserPrivilege.name;
             string action = null;
-            if (status == "REOPE")
+            if (status == "3")
             {
                 action = "Re-Open";
             }
-            if (status == "RES")
+            if (status == "2")
             {
                 action = "Resolved";
             }

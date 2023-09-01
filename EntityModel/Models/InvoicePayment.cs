@@ -15,5 +15,7 @@ namespace EntityModel.Models
         public LocalDateTime? InvoiceDate { get; set; }
         public decimal? PaymentAmount { get; set; }
         public string Appliedby { get; set; } = null!;
+        public string? Timeapplied { get; set; }
+        public LocalDateTime? Paymentdate { get; set; }
     }
 }
