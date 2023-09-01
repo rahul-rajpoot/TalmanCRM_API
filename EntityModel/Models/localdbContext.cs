@@ -255,6 +255,8 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.Paidamount).HasColumnName("paidamount");
 
+                entity.Property(e => e.Paymentdate).HasColumnName("paymentdate");
+
                 entity.Property(e => e.PurchageOrderNo).HasColumnName("purchage_order_no");
 
                 entity.Property(e => e.SiteId)
@@ -270,6 +272,10 @@ namespace EntityModel.Models
                 entity.Property(e => e.Thsimportmessage)
                     .HasMaxLength(200)
                     .HasColumnName("thsimportmessage");
+
+                entity.Property(e => e.Timeapplied)
+                    .HasMaxLength(20)
+                    .HasColumnName("timeapplied");
 
                 entity.Property(e => e.Totalcreditamount).HasColumnName("totalcreditamount");
             });
