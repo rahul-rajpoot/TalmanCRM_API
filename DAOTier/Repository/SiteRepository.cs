@@ -51,6 +51,16 @@ namespace DAOTier.Repository
                 {
                     predicate = predicate.And(p => p.Status == listHelper.Status || p.Status == 1 || p.Status == 0 || p.Status == 4);
                 }
+                if(listHelper.IsOnlyInActive==true && listHelper.Status==3)
+                {
+                    predicate = predicate.And(p => p.Status == listHelper.Status );
+
+                }
+                if (listHelper.IsOnlyActive == true && listHelper.Status == 1)
+                {
+                    predicate = predicate.And(p => p.Status == listHelper.Status || p.Status == 0);
+
+                }
             }
 
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
@@ -86,6 +96,12 @@ namespace DAOTier.Repository
         public void RevokeMediflexCore(string siteId)
         {
             string query = String.Format("UPDATE site SET mediflex_day_reason='{1}', mediflex_day_extend={2} WHERE site_id='{0}'", siteId, null, 0);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
+        }
+        public void RevokeClinicalExtation(string siteId)
+        {
+            string query = String.Format("UPDATE site SET clinical_day_reason='{1}', clinical_day_extend={2} WHERE site_id='{0}'", siteId, null, 0);
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }

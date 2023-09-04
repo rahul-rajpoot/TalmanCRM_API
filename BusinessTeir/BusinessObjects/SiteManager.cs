@@ -215,6 +215,22 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
+        public void RevokeClinicalExtation(string siteId)
+        {
+            using (var dbContextTransaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    GetSiteRepository().RevokeClinicalExtation(siteId);
+                    dbContextTransaction.Commit();
+                }
+                catch (Exception)
+                {
+                    dbContextTransaction.Rollback();
+                    throw new Exception("Problem while update Site status.");
+                }
+            }
+        }
         public void CancelSubscription(Site site)
         {
             using (var dbContextTransaction = this._ctx.Database.BeginTransaction())

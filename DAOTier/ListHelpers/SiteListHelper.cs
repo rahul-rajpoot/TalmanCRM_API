@@ -42,5 +42,7 @@ namespace DAOTier.ListHelpers
         public string? QuickSearch { get; set; }
         public string? BillingMonth { get; set; }
         public int SiteStatus { get; set; }
+        public bool? IsOnlyInActive { get; set; }
+        public bool? IsOnlyActive { get; set;}
     }
 }

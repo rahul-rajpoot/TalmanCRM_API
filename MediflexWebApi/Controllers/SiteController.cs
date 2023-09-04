@@ -55,6 +55,12 @@ namespace MediflexWebApi.Controllers
         {
             this._btx.GetSiteManager().RevokeMediflexCore(siteId);
         }
+        [HttpPost]
+        [Route("RevokeClinicalExtation/{siteId}")]
+        public void RevokeClinicalExtation(string siteId)
+        {
+            this._btx.GetSiteManager().RevokeClinicalExtation(siteId);
+        }
 
         [HttpPost("ChangeCreateSite")]
         public void ChangeCreateSite([FromBody] Site site)
