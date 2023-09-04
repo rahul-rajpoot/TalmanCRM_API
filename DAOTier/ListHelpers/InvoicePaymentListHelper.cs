@@ -18,5 +18,8 @@ namespace DAOTier.ListHelpers
         public LocalDateTime? DateApplied { get; set; }
         public long? Appliedby { get; set; }
         public string? QuickSearch { get; set; }
+        public LocalDateTime? Paymentdate { get; set; }
+        public string? Timeapplied { get; set; }
+
     }
 }

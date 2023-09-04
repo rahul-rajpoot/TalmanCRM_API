@@ -9,5 +9,8 @@ namespace EntityModel.Models
     {
         [NotMapped]
         public string? ViewPaymentmethod { get; set; }
+
+        [NotMapped]
+        public decimal? totalpayment { get; set; }
     }
 }
