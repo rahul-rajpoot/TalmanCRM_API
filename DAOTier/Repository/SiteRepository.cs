@@ -126,7 +126,7 @@ namespace DAOTier.Repository
         }
         public void onSaveClinicalExtend(Site site)
         {
-            string query = String.Format("UPDATE site SET clinical_day_extend={1}, clinical_day_reason='{1}', lastupdatedate='{3}', extension_date_clinical='{4}' WHERE site_id='{0}'", site.SiteId, site.ClinicalDayExtend, site.ClinicalDayReason, DateTime.Now, DateTime.Now);
+            string query = String.Format("UPDATE site SET clinical_day_extend={1}, clinical_day_reason='{2}', lastupdatedate='{3}', extension_date_clinical='{4}' WHERE site_id='{0}'", site.SiteId, site.ClinicalDayExtend, site.ClinicalDayReason, DateTime.Now, DateTime.Now);
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }
