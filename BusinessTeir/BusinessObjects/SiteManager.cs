@@ -466,7 +466,102 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
+        public void AddLincenses(Site site)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    Site siteChangeLicense = this._ctx.Sites.AsNoTracking().FirstOrDefault(x => x.SiteId == site.SiteId);
+                    if (site.formattedVdfLicenseExpiry != null)
+                    {
 
+                        site.VdfLicenseExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedVdfLicenseExpiry);
+                    }
+                    if (site.formattedMediflexSetupDate != null)
+                    {
+                        site.MediflexSetupDate = LocalDateTime.FromDateTime((DateTime)site.formattedMediflexSetupDate);
+                    }
+                    if (site.formattedBillingMaintenanceExpiry != null)
+                    {
+                        site.BillingMaintenanceExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedBillingMaintenanceExpiry);
+                    }
+                    if (site.formattedClinicalSubscriptionStartDate != null)
+                    {
+                        site.ClinicalSubscriptionStartDate = LocalDateTime.FromDateTime((DateTime)site.formattedClinicalSubscriptionStartDate);
+                    }
+                    if (site.formattedClinicalSubscriptionExpiry != null)
+                    {
+                        site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedClinicalSubscriptionExpiry);
+                    }
+
+                    if (siteChangeLicense.VdfLicense != site.VdfLicense)
+                    {
+                        Sitechangelog sitechangelog = new Sitechangelog();
+                        sitechangelog.SiteId = (site.SiteId);
+                        sitechangelog.ChangeFor = "VDF";
+                        sitechangelog.ChangeType = "Add License Count";
+                        sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
+                        sitechangelog.PreviousValue = (siteChangeLicense.VdfLicense).ToString();
+                        sitechangelog.NewValue = (site.VdfLicense).ToString();
+                        siteChangeLicense.VdfLicense = site.VdfLicense;
+                        siteChangeLicense.VdfLicenseKey = site.VdfLicenseKey;
+                        siteChangeLicense.VdfSerialNo = site.VdfSerialNo;
+                        siteChangeLicense.VdfLicenseExpiry = site.VdfLicenseExpiry;
+                        siteChangeLicense.BillingMaintenanceFeePerlicenseExtax = site.BillingMaintenanceFeePerlicenseExtax;
+                        GetSiteChangeLogRepository().Create(sitechangelog);
+                    }
+
+                    if (siteChangeLicense.BillingLicenseCount != site.BillingLicenseCount)
+                    {
+                        Sitechangelog sitechangelog = new Sitechangelog();
+                        sitechangelog.SiteId = (site.SiteId);
+                        sitechangelog.ChangeFor = "Mediflex Core";
+                        sitechangelog.ChangeType = "Add License Count ";
+                        sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
+                        sitechangelog.PreviousValue = (siteChangeLicense.BillingLicenseCount).ToString();
+                        sitechangelog.NewValue = (site.BillingLicenseCount).ToString();
+                        siteChangeLicense.BillingLicenseCount = site.BillingLicenseCount;
+                        siteChangeLicense.MediflexVersion = site.MediflexVersion;
+                        siteChangeLicense.MediflexSetupDate = site.MediflexSetupDate;
+                        siteChangeLicense.MediflexSetupDate = site.MediflexSetupDate;
+                        GetSiteChangeLogRepository().Create(sitechangelog);
+                    }
+
+                    if (siteChangeLicense.ClinicalLicenseCount != site.ClinicalLicenseCount)
+                    {
+                        Sitechangelog sitechangelog = new Sitechangelog();
+                        sitechangelog.SiteId = (site.SiteId);
+                        sitechangelog.ChangeFor = "Clinical";
+                        sitechangelog.ChangeType = "Add License Count";
+                        sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
+                        sitechangelog.PreviousValue = (siteChangeLicense.ClinicalLicenseCount).ToString();
+                        sitechangelog.NewValue = (site.ClinicalLicenseCount).ToString();
+                        siteChangeLicense.ClinicalLicenseCount = site.ClinicalLicenseCount;
+                        siteChangeLicense.ClinicalSubscriptionStartDate = site.ClinicalSubscriptionStartDate;
+                        siteChangeLicense.ClinicalSubscriptionExpiry = site.ClinicalSubscriptionExpiry;
+                        siteChangeLicense.ClinicalSubscriptionFeePerlicenseExtax = site.ClinicalSubscriptionFeePerlicenseExtax;
+                        GetSiteChangeLogRepository().Create(sitechangelog);
+                    }
+
+                    siteChangeLicense.Lastupdatedate = LocalDateTime.FromDateTime(DateTime.Now);
+                    int? ClinicalLicenseCount = siteChangeLicense.ClinicalLicenseCount == null ? 0 : siteChangeLicense.ClinicalLicenseCount;
+                    decimal? ClinicalSubscriptionFeePerlicenseExtax = siteChangeLicense.ClinicalSubscriptionFeePerlicenseExtax == null ? 0 : siteChangeLicense.ClinicalSubscriptionFeePerlicenseExtax;
+                    siteChangeLicense.BillingMaintenanceFeeExtax = (siteChangeLicense.BillingLicenseCount == null ? 0 : siteChangeLicense.BillingLicenseCount) * ((decimal)siteChangeLicense.BillingMaintenanceFeePerlicenseExtax == null ? 0 : (decimal)siteChangeLicense.BillingMaintenanceFeePerlicenseExtax);
+                    siteChangeLicense.ClinicalSubscriptionFeeExtax = ClinicalLicenseCount * ClinicalSubscriptionFeePerlicenseExtax;
+                    GetSiteRepository().Update(siteChangeLicense);
+                    transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw new ErrorMessageException(String.Format("Problem while Editing Site for Add License. Error: {0}", ex.Message));
+                }
+            }
+        }
         public void onSaveGrantExtend(Site site)
         {
             using (var transaction = this._ctx.Database.BeginTransaction())

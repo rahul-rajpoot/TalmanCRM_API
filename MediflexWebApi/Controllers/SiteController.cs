@@ -68,6 +68,12 @@ namespace MediflexWebApi.Controllers
             this._btx.GetSiteManager().ChangeCreateSite(site);
         }
 
+        [HttpPost("AddLincenses")]
+        public void AddLincenses([FromBody] Site site)
+        {
+            this._btx.GetSiteManager().AddLincenses(site);
+        }
+
         [HttpGet("State/list")]
         public StateListEnvelope StatetList()
         {
