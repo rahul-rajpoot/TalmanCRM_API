@@ -34,7 +34,11 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {             
-                    payment.Paymentdate = LocalDateTime.FromDateTime(DateTime.Now);                   
+                   // payment.Paymentdate = LocalDateTime.FromDateTime(DateTime.Now);
+                    if (payment.FormattedPaymentDate != null)
+                    {
+                        payment.Paymentdate = LocalDateTime.FromDateTime(payment.FormattedPaymentDate);
+                    }
                     GetPaymentRepository().Create(payment);
                     Site site = this._ctx.Sites.Where(x => x.SiteId == payment.SiteId).FirstOrDefault();                  
                     if (payment.invoiceItemList != null)
@@ -53,7 +57,7 @@ namespace BusinessTeir.BusinessObjects
                             invoicePayment.InvoiceTotal = invoice.Invoicetotalinclgst;
                             invoicePayment.Invoicenumber = item.Invoicenumber;
                             invoicePayment.DateApplied = LocalDateTime.FromDateTime(DateTime.Now);
-                            invoicePayment.Paymentdate = LocalDateTime.FromDateTime(DateTime.Now);
+                            invoicePayment.Paymentdate = payment.Paymentdate;
                             invoicePayment.Appliedby = this._signedInUserPrivilege.loginId;
                             GetInvoicePaymentRepository().Create(invoicePayment);
                             GetInvoicePaymentRepository().SaveIvoicePayment(item.paymentAmount, item.Invoicenumber, invoice.Outstandingamount);
