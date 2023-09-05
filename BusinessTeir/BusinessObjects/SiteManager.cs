@@ -82,7 +82,7 @@ namespace BusinessTeir.BusinessObjects
                 foreach (Invoice item in invoices)
                 {
 
-                    site.TotalInvoiceAmt = site.TotalInvoiceAmt + (item.Invoicetotalexgst == null ? 0 : item.Invoicetotalexgst);
+                    site.TotalInvoiceAmt = site.TotalInvoiceAmt + (item.Invoicetotalinclgst == null ? 0 : item.Invoicetotalinclgst);
                     site.TotalPaidAmt = site.TotalPaidAmt + (item.Paidamount == null ? 0 : item.Paidamount);
                 }
             }
