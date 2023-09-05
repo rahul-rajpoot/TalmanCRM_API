@@ -134,7 +134,7 @@ namespace DAOTier.Repository
                 if (payment.Total <= payment.Amount)
                 {
                     totalcredit = payment.Amount - payment.Total;
-                    sitecridit = site.CreditTo - totalcredit;
+                    sitecridit = (site.CreditTo == null ? 0:site.CreditTo) - totalcredit;
                 }
                 string querys = String.Format("UPDATE site SET credit_to={1} WHERE site_id='{0}'", payment.SiteId, sitecridit);
                 this._ctx.Database.ExecuteSqlRaw(querys);
