@@ -116,26 +116,6 @@ namespace BusinessTeir.BusinessObjects
 
                     setting1.NextInvoicenumber = "";
                     GetSettingRepository().Create(setting1);
-                    if (site.formattedVdfLicenseExpiry != null)
-                    {
-                        site.VdfLicenseExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedVdfLicenseExpiry);
-                    }
-                    if (site.formattedMediflexSetupDate != null)
-                    {
-                        site.MediflexSetupDate = LocalDateTime.FromDateTime((DateTime)site.formattedMediflexSetupDate);
-                    }
-                    if (site.formattedBillingMaintenanceExpiry != null)
-                    {
-                        site.BillingMaintenanceExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedBillingMaintenanceExpiry);
-                    }
-                    if (site.formattedClinicalSubscriptionStartDate != null)
-                    {
-                        site.ClinicalSubscriptionStartDate = LocalDateTime.FromDateTime((DateTime)site.formattedClinicalSubscriptionStartDate);
-                    }
-                    if (site.formattedClinicalSubscriptionExpiry != null)
-                    {
-                        site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedClinicalSubscriptionExpiry);
-                    }
                     site.Lastupdatedate = LocalDateTime.FromDateTime(DateTime.Now);
                     GetSiteRepository().Create(site);
                     transaction.Commit();
@@ -475,7 +455,6 @@ namespace BusinessTeir.BusinessObjects
                     Site siteChangeLicense = this._ctx.Sites.AsNoTracking().FirstOrDefault(x => x.SiteId == site.SiteId);
                     if (site.formattedVdfLicenseExpiry != null)
                     {
-
                         site.VdfLicenseExpiry = LocalDateTime.FromDateTime((DateTime)site.formattedVdfLicenseExpiry);
                     }
                     if (site.formattedMediflexSetupDate != null)
@@ -526,7 +505,8 @@ namespace BusinessTeir.BusinessObjects
                         siteChangeLicense.BillingLicenseCount = site.BillingLicenseCount;
                         siteChangeLicense.MediflexVersion = site.MediflexVersion;
                         siteChangeLicense.MediflexSetupDate = site.MediflexSetupDate;
-                        siteChangeLicense.MediflexSetupDate = site.MediflexSetupDate;
+                        siteChangeLicense.BillingMaintenanceExpiry = site.BillingMaintenanceExpiry;
+                        siteChangeLicense.BillingMaintenanceFeePerlicenseExtax = site.BillingMaintenanceFeePerlicenseExtax;
                         GetSiteChangeLogRepository().Create(sitechangelog);
                     }
 
@@ -548,10 +528,10 @@ namespace BusinessTeir.BusinessObjects
                     }
 
                     siteChangeLicense.Lastupdatedate = LocalDateTime.FromDateTime(DateTime.Now);
-                    int? ClinicalLicenseCount = siteChangeLicense.ClinicalLicenseCount == null ? 0 : siteChangeLicense.ClinicalLicenseCount;
-                    decimal? ClinicalSubscriptionFeePerlicenseExtax = siteChangeLicense.ClinicalSubscriptionFeePerlicenseExtax == null ? 0 : siteChangeLicense.ClinicalSubscriptionFeePerlicenseExtax;
-                    siteChangeLicense.BillingMaintenanceFeeExtax = (siteChangeLicense.BillingLicenseCount == null ? 0 : siteChangeLicense.BillingLicenseCount) * ((decimal)siteChangeLicense.BillingMaintenanceFeePerlicenseExtax == null ? 0 : (decimal)siteChangeLicense.BillingMaintenanceFeePerlicenseExtax);
-                    siteChangeLicense.ClinicalSubscriptionFeeExtax = ClinicalLicenseCount * ClinicalSubscriptionFeePerlicenseExtax;
+                        siteChangeLicense.BillingMaintenanceFeeExtax = (siteChangeLicense.BillingLicenseCount == null ? 0 : siteChangeLicense.BillingLicenseCount) * ((decimal)siteChangeLicense.BillingMaintenanceFeePerlicenseExtax == null ? 0 : (decimal)siteChangeLicense.BillingMaintenanceFeePerlicenseExtax);
+                        int? ClinicalLicenseCount = siteChangeLicense.ClinicalLicenseCount == null ? 0 : siteChangeLicense.ClinicalLicenseCount;
+                        decimal? ClinicalSubscriptionFeePerlicenseExtax = siteChangeLicense.ClinicalSubscriptionFeePerlicenseExtax == null ? 0 : siteChangeLicense.ClinicalSubscriptionFeePerlicenseExtax;
+                        siteChangeLicense.ClinicalSubscriptionFeeExtax = ClinicalLicenseCount * ClinicalSubscriptionFeePerlicenseExtax;
                     GetSiteRepository().Update(siteChangeLicense);
                     transaction.Commit();
                 }
