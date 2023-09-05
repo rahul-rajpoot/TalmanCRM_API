@@ -78,7 +78,7 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                    string filePath = "C:\\inetpub\\wwwroot\\Mediflex_Template\\FileBodyForImport.csv";
+                    string filePath = "C:/inetpub/wwwroot/Mediflex_Template/FileBodyForImport.csv";
                     List<Site> siteList = this._ctx.Sites.ToList();
                     string[] lines = File.ReadAllLines(Path.GetFullPath(filePath));
                     var items = GetItemRepository().GetByCode("80");
@@ -118,9 +118,20 @@ namespace BusinessTeir.BusinessObjects
                 catch (Exception ex)
                 {
                     transaction.Rollback();
+                    PrintingLog printingLog = new PrintingLog();
+                    printingLog.Path = ex.InnerException.ToString();
+                    printingLog.Message = ex.Message;
+                    printingLog.StackTrace = ex.StackTrace;
+                    printingLog.Time = LocalDateTime.FromDateTime(DateTime.Now);
+                    GetSmsSummaryRepository().printlog(printingLog);
                     throw new ErrorMessageException(String.Format("Problem while importing sms summary csv file. Error: {0}", ex.Message));
                 }
             }
+        }
+
+        public void printlog(PrintingLog printingLog)
+        {
+            GetSmsSummaryRepository().printlog(printingLog);
         }
     }
 }

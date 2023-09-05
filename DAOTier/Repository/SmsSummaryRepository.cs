@@ -159,5 +159,11 @@ namespace DAOTier.Repository
             }
             return smsSummary;
         }
+
+        public void printlog(PrintingLog printingLog)
+        {
+            this._ctx.PrintingLogs.Add(printingLog);
+            this._ctx.SaveChanges();
+        }
     }
 }
