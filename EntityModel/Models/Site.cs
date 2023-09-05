@@ -23,9 +23,9 @@ namespace EntityModel.Models
         public string BillEmail { get; set; } = null!;
         public string? MediflexVersion { get; set; }
         public LocalDateTime? MediflexSetupDate { get; set; }
-        public int BillingLicenseCount { get; set; }
-        public LocalDateTime BillingMaintenanceExpiry { get; set; }
-        public decimal BillingMaintenanceFeeExtax { get; set; }
+        public int? BillingLicenseCount { get; set; }
+        public LocalDateTime? BillingMaintenanceExpiry { get; set; }
+        public decimal? BillingMaintenanceFeeExtax { get; set; }
         public LocalDateTime? ClinicalSubscriptionStartDate { get; set; }
         public int? ClinicalLicenseCount { get; set; }
         public LocalDateTime? ClinicalSubscriptionExpiry { get; set; }
@@ -38,7 +38,7 @@ namespace EntityModel.Models
         public decimal? BillingMaintenanceFeePerlicenseExtax { get; set; }
         public decimal? ClinicalSubscriptionFeePerlicenseExtax { get; set; }
         public int? Gstapplicable { get; set; }
-        public long VdfLicense { get; set; }
+        public long? VdfLicense { get; set; }
         public long? VdfSerialNo { get; set; }
         public string? VdfLicenseKey { get; set; }
         public LocalDateTime? VdfLicenseExpiry { get; set; }

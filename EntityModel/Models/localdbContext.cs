@@ -27,6 +27,7 @@ namespace EntityModel.Models
         public virtual DbSet<Login> Logins { get; set; } = null!;
         public virtual DbSet<OnlineBooking> OnlineBookings { get; set; } = null!;
         public virtual DbSet<Payment> Payments { get; set; } = null!;
+        public virtual DbSet<PrintingLog> PrintingLogs { get; set; } = null!;
         public virtual DbSet<Setting> Settings { get; set; } = null!;
         public virtual DbSet<Site> Sites { get; set; } = null!;
         public virtual DbSet<Sitechangelog> Sitechangelogs { get; set; } = null!;
@@ -470,6 +471,24 @@ namespace EntityModel.Models
                 entity.Property(e => e.TotalAmountPay).HasColumnName("total_amount_pay");
             });
 
+            modelBuilder.Entity<PrintingLog>(entity =>
+            {
+                entity.HasKey(e => e.LineNo)
+                    .HasName("printing_log_pkey");
+
+                entity.ToTable("printing_log");
+
+                entity.Property(e => e.LineNo).HasColumnName("line_no");
+
+                entity.Property(e => e.Message).HasColumnName("message");
+
+                entity.Property(e => e.Path).HasColumnName("path");
+
+                entity.Property(e => e.StackTrace).HasColumnName("stack_trace");
+
+                entity.Property(e => e.Time).HasColumnName("time");
+            });
+
             modelBuilder.Entity<Setting>(entity =>
             {
                 entity.HasKey(e => e.Recno)
@@ -616,7 +635,9 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.SubcriptionCancelledReason).HasColumnName("subcription_cancelled_reason");
 
-                entity.Property(e => e.VdfLicense).HasColumnName("vdf_license");
+                entity.Property(e => e.VdfLicense)
+                    .HasColumnName("vdf_license")
+                    .HasDefaultValueSql("0");
 
                 entity.Property(e => e.VdfLicenseExpiry).HasColumnName("vdf_license_expiry");
 
