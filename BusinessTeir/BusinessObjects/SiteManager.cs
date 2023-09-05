@@ -73,6 +73,19 @@ namespace BusinessTeir.BusinessObjects
                     site.SmsSummaryOustandingNote = site.SmsSummaryOustandingNote + summaryItem.Amount == null ? 0 : summaryItem.Amount;
                 }
             }
+            List<Invoice> invoices = this._ctx.Invoices.Where(x => x.SiteId.Equals(siteId)).ToList();
+            site.TotalInvoiceAmt = 0;
+            site.TotalPaidAmt = 0;
+
+            if (invoices.Count > 0)
+            {
+                foreach (Invoice item in invoices)
+                {
+
+                    site.TotalInvoiceAmt = site.TotalInvoiceAmt + (item.Invoicetotalexgst == null ? 0 : item.Invoicetotalexgst);
+                    site.TotalPaidAmt = site.TotalPaidAmt + (item.Paidamount == null ? 0 : item.Paidamount);
+                }
+            }
             return site;
         }
         public void Create(Site site)

@@ -39,5 +39,9 @@ namespace EntityModel.Models
         public bool? IsRevokeClinical { get; set; }
         [NotMapped]
         public bool? IsRevokeMedical { get; set; }
+        [NotMapped]
+        public decimal TotalInvoiceAmt { get; set; }
+        [NotMapped]
+        public decimal TotalPaidAmt { get; set; }
     }
 }
