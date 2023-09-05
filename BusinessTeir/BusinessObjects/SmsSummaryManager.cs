@@ -78,7 +78,7 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                    string filePath = "temp/FileBodyForImport.csv";
+                    string filePath = "C:\\inetpub\\wwwroot\\Mediflex_Template\\FileBodyForImport.csv";
                     List<Site> siteList = this._ctx.Sites.ToList();
                     string[] lines = File.ReadAllLines(Path.GetFullPath(filePath));
                     var items = GetItemRepository().GetByCode("80");

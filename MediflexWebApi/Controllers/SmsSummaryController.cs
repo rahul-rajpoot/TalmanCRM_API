@@ -44,7 +44,7 @@ namespace MediflexWebApi.Controllers
             if (smsSummary.FileContent != null)
             {
                 byte[] bytes = Encoding.ASCII.GetBytes(smsSummary.FileContent.ToString());
-                string filePath = "temp/FileBodyForImport.csv";
+                string filePath = "C:\\inetpub\\wwwroot\\Mediflex_Template\\FileBodyForImport.csv";
                 System.IO.File.WriteAllBytes(Path.GetFullPath(filePath), bytes);
                 this._btx.GetSmsSummaryManager().ImportSMSSummary(smsSummary);
             }
