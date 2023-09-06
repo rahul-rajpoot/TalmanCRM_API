@@ -61,7 +61,7 @@ namespace MediflexWebApi.Controllers
             catch (Exception ex)
             {
                 PrintingLog printingLog = new PrintingLog();
-                printingLog.Path = ex.InnerException.ToString();
+               // printingLog.Path = ex.InnerException.ToString();
                 printingLog.Message = ex.Message;
                 printingLog.StackTrace = ex.StackTrace;
                 printingLog.Time = LocalDateTime.FromDateTime(DateTime.Now);
