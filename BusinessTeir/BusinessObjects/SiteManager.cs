@@ -70,20 +70,21 @@ namespace BusinessTeir.BusinessObjects
                 foreach (SmsSummary summaryItem in summary)
                 {
 
-                    site.SmsSummaryOustandingNote = site.SmsSummaryOustandingNote + summaryItem.Amount == null ? 0 : summaryItem.Amount;
+                    site.SmsSummaryOustandingNote = (site.SmsSummaryOustandingNote + summaryItem.Amount );
                 }
             }
             List<Invoice> invoices = this._ctx.Invoices.Where(x => x.SiteId.Equals(siteId)).ToList();
             site.TotalInvoiceAmt = 0;
             site.TotalPaidAmt = 0;
+            site.TotalOutstanding = 0;
 
             if (invoices.Count > 0)
             {
                 foreach (Invoice item in invoices)
                 {
-
                     site.TotalInvoiceAmt = site.TotalInvoiceAmt + (item.Invoicetotalinclgst == null ? 0 : item.Invoicetotalinclgst);
                     site.TotalPaidAmt = site.TotalPaidAmt + (item.Paidamount == null ? 0 : item.Paidamount);
+                    site.TotalOutstanding = site.TotalOutstanding + item.Outstandingamount == null ? 0 : item.Outstandingamount;
                 }
             }
             return site;

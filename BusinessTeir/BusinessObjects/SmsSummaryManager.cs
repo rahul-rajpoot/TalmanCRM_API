@@ -4,11 +4,6 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using NodaTime;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -18,7 +13,6 @@ namespace BusinessTeir.BusinessObjects
         {
             this._signedInUserPrivilege = signedInUserPrivilege;
         }
-
 
         public SmsSummaryListEnvelope GetListEnvelope(SmsSummaryListHelper listHelper)
         {
