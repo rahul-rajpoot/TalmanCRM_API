@@ -49,6 +49,11 @@ namespace MediflexWebApi.Controllers
                 {
                     byte[] bytes = Encoding.ASCII.GetBytes(smsSummary.FileContent.ToString());
                     string filePath = "C:/inetpub/wwwroot/Mediflex_Template/FileBodyForImport.csv";
+                    PrintingLog printingLog = new PrintingLog();
+                    printingLog.Path = filePath;
+                    printingLog.Message = "path";
+                    printingLog.Time = LocalDateTime.FromDateTime(DateTime.Now);
+                    this._btx.GetSmsSummaryManager().printlog(printingLog);
                     System.IO.File.WriteAllBytes(Path.GetFullPath(filePath), bytes);
                     this._btx.GetSmsSummaryManager().ImportSMSSummary(smsSummary);
                 }
