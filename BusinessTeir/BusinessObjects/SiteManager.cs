@@ -84,7 +84,16 @@ namespace BusinessTeir.BusinessObjects
                 {
                     site.TotalInvoiceAmt = site.TotalInvoiceAmt + (item.Invoicetotalinclgst == null ? 0 : item.Invoicetotalinclgst);
                     site.TotalPaidAmt = site.TotalPaidAmt + (item.Paidamount == null ? 0 : item.Paidamount);
-                    site.TotalOutstanding = site.TotalOutstanding + item.Outstandingamount == null ? 0 : item.Outstandingamount;
+                    site.TotalOutstanding = site.TotalOutstanding + (item.Outstandingamount == null ? 0 : item.Outstandingamount);
+                }
+            }
+            List<Payment> payments = this._ctx.Payments.Where(x => x.SiteId.Equals(siteId) && x.Status.Equals(0)).ToList();
+            site.TotalPaymentAmt = 0;
+            if (invoices.Count > 0)
+            {
+                foreach (Payment list in payments)
+                {
+                    site.TotalPaymentAmt = site.TotalPaymentAmt + (list.Amount == null ? 0 : list.Amount);
                 }
             }
             return site;

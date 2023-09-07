@@ -45,5 +45,7 @@ namespace EntityModel.Models
         public decimal TotalPaidAmt { get; set; }
         [NotMapped]
         public decimal TotalOutstanding { get; set; }
+        [NotMapped]
+        public decimal TotalPaymentAmt { get; set; }
     }
 }
