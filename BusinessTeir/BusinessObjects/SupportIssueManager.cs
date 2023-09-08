@@ -33,7 +33,11 @@ namespace BusinessTeir.BusinessObjects
             Supportissue supportissue = GetSupportIssueRepository().Get(recno);
             if (supportissue != null)
             {
-                
+                Site site = _ctx.Sites.Where(x => x.SiteId == supportissue.SiteId).FirstOrDefault();
+                if (site != null)
+                {
+                    supportissue.Site = site.companyWithSiteId;
+                }
                 Login login = _ctx.Logins.Where(x => x.Loginid == supportissue.Loggedby).FirstOrDefault();
                 if (login != null)
                 {

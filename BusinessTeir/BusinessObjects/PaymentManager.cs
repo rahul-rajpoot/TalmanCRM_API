@@ -46,22 +46,24 @@ namespace BusinessTeir.BusinessObjects
                         foreach (var item in payment.invoiceItemList)
                         {
                             Invoice invoice = this._ctx.Invoices.Where(x => x.Invoicenumber == item.Invoicenumber).FirstOrDefault();
-
-                            decimal? totalPayAmount = payment.TotalAmountPay;
-                            InvoicePayment invoicePayment = new InvoicePayment();
-                            invoicePayment.Recno = 0;
-                            invoicePayment.PaymentRecno = payment.Recno;
-                            invoicePayment.PaymentAmount = item.paymentAmount;
-                            invoicePayment.InvoiceDate = invoice.Invoicedate;
-                            invoicePayment.OutstandigAmount = invoice.Outstandingamount-item.paymentAmount;
-                            invoicePayment.InvoiceTotal = invoice.Invoicetotalinclgst;
-                            invoicePayment.Invoicenumber = item.Invoicenumber;
-                            invoicePayment.DateApplied = LocalDateTime.FromDateTime(DateTime.Now);
-                            invoicePayment.Paymentdate = payment.Paymentdate;
-                            invoicePayment.Appliedby = this._signedInUserPrivilege.loginId;
-                            GetInvoicePaymentRepository().Create(invoicePayment);
-                            GetInvoicePaymentRepository().SaveIvoicePayment(item.paymentAmount, item.Invoicenumber, invoice.Outstandingamount);
-                            GetInvoicePaymentRepository().ChangeSiteDate(payment.LeftTo, payment.SiteId, item.Invoicenumber, this._signedInUserPrivilege.loginId, payment.Credit);
+                            if(item.paymentAmount != null && item.paymentAmount != 0)
+                            {
+                                decimal? totalPayAmount = payment.TotalAmountPay;
+                                InvoicePayment invoicePayment = new InvoicePayment();
+                                invoicePayment.Recno = 0;
+                                invoicePayment.PaymentRecno = payment.Recno;
+                                invoicePayment.PaymentAmount = item.paymentAmount;
+                                invoicePayment.InvoiceDate = invoice.Invoicedate;
+                                invoicePayment.OutstandigAmount = invoice.Outstandingamount - item.paymentAmount;
+                                invoicePayment.InvoiceTotal = invoice.Invoicetotalinclgst;
+                                invoicePayment.Invoicenumber = item.Invoicenumber;
+                                invoicePayment.DateApplied = LocalDateTime.FromDateTime(DateTime.Now);
+                                invoicePayment.Paymentdate = payment.Paymentdate;
+                                invoicePayment.Appliedby = this._signedInUserPrivilege.loginId;
+                                GetInvoicePaymentRepository().Create(invoicePayment);
+                                GetInvoicePaymentRepository().SaveIvoicePayment(item.paymentAmount, item.Invoicenumber, invoice.Outstandingamount);
+                                GetInvoicePaymentRepository().ChangeSiteDate(payment.LeftTo, payment.SiteId, item.Invoicenumber, this._signedInUserPrivilege.loginId, payment.Credit);
+                            }
                         }
                     }
                     transaction.Commit();

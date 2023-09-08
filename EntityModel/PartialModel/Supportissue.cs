@@ -11,6 +11,8 @@ namespace EntityModel.Models
         public string? LogBy { get; set; }
         [NotMapped]
         public List<SupportissueAttachment> AttachmentList { get; set; }
+        [NotMapped]
+        public string? Site { get; set; }
 
     }
 }
