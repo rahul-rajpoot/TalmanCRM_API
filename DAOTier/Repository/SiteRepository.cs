@@ -1,8 +1,10 @@
 ﻿using DAOTeir.Framework.Utils;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
+using DAOTier.UtilDtos;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
+using System.Text.RegularExpressions;
 
 namespace DAOTier.Repository
 {
@@ -25,6 +27,7 @@ namespace DAOTier.Repository
         }
         public IQueryable<Site> GetQueryCriterion(SiteListHelper listHelper)
         {
+            this.SetAdvancedGridFilters(listHelper);
             IQueryable<Site> query = this._ctx.Sites;
             var predicate = PredicateBuilder.True<Site>();
 
@@ -51,7 +54,11 @@ namespace DAOTier.Repository
                 {
                     predicate = predicate.And(p => p.Status == listHelper.Status || p.Status == 1 || p.Status == 0 || p.Status == 4);
                 }
-                if(listHelper.IsOnlyInActive==true && listHelper.Status==3)
+                if (listHelper.Status == 4)
+                {
+                    predicate = predicate.And(p => p.Status == listHelper.Status);
+                }
+                if (listHelper.IsOnlyInActive==true && listHelper.Status==3)
                 {
                     predicate = predicate.And(p => p.Status == listHelper.Status );
 
@@ -69,6 +76,64 @@ namespace DAOTier.Repository
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Company" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
+        }
+        private void SetAdvancedGridFilters(SiteListHelper listHelper)
+        {
+            if (string.IsNullOrEmpty(listHelper.advancedFilters)) return;
+
+            List<GridFilter> filters = new List<GridFilter>();
+
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("[", "");
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
+
+
+            foreach (Match match in Regex.Matches(listHelper.advancedFilters, @"\{[^}]+\}"))
+            {
+                if (match.Value.StartsWith("{"))
+                {
+                    string param = match.Value.Trim().Replace("{", "").Replace("}", "").Replace("(", "").Replace(")", "");
+                    string[] tokens = param.Split(',');
+                    if (tokens.Length < 2) continue;
+                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+                }
+            }
+
+            foreach (GridFilter filter in filters)
+            {
+                switch (filter.property)
+                {
+                    case "siteId":
+                        listHelper.SiteId = filter.value == "null" ? null : filter.value;
+                        break;
+                    case "company":
+                        listHelper.Company = filter.value == "null" ? null : filter.value;
+                        break;
+                    case "status":
+                        if (filter.value == "All")
+                        {
+                            listHelper.Status = 3;
+                        }
+                        if (filter.value == "Active")
+                        {
+                            listHelper.Status = 1;
+                            listHelper.IsOnlyActive = true;
+                        }
+                        if (filter.value == "Inactive")
+                        {
+                            listHelper.Status = 3;
+                            listHelper.IsOnlyInActive = true;
+                        }
+                        if (filter.value == "CancelSubscription")
+                        {
+                            listHelper.Status = 4;
+                        }
+                        break;
+                 
+                   
+                    default:
+                        break;
+                }
+            }
         }
 
         public Site Get(string siteId)
