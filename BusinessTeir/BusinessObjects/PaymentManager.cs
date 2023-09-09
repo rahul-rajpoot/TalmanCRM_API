@@ -26,7 +26,13 @@ namespace BusinessTeir.BusinessObjects
 
         public Payment Get(int recno)
         {
-            return GetPaymentRepository().Get(recno);
+            Payment payment = GetPaymentRepository().Get(recno);
+            Site site = GetSiteRepository().Get(payment.SiteId);
+            if(site != null)
+            {
+                payment.companyWithSiteId = site.companyWithSiteId;
+            }
+            return payment;
         }
         public void Create(Payment payment)
         {
