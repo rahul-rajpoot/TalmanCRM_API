@@ -33,7 +33,7 @@ namespace DAOTier.Repository
 
             if (!String.IsNullOrEmpty(listHelper.SiteId))
             {
-                predicate = predicate.And(p => p.SiteId.Contains(listHelper.SiteId));
+                predicate = predicate.And(p => p.SiteId.ToLower().Equals(listHelper.SiteId.ToLower()));
             }
             if (!String.IsNullOrEmpty(listHelper.Company))
             {

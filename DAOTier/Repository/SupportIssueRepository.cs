@@ -143,7 +143,10 @@ namespace DAOTier.Repository
                 SupportNote.viewNote = SupportNote.Note;
                 SupportNote.Note = SupportNote.Note.Replace("<Br>", "\n");
 
-                SupportNote.dateCreated = SupportNote.CreationDate.ToString();
+                string caltime = SupportNote.CreationDate.ToString();
+                DateTime time = DateTime.Parse(caltime);
+
+                SupportNote.dateCreated = time.ToString();
                 SupportNote.dateCreated = SupportNote.dateCreated.Replace("T", " ");
                 SupportNote.dateCreated = SupportNote.dateCreated.Replace("Z", " ");
             }
