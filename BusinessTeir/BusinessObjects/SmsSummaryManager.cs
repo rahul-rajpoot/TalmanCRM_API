@@ -88,22 +88,27 @@ namespace BusinessTeir.BusinessObjects
                             tokens[4] = tokens[4].Trim('"', '\'', ' ');
                             if (tokens[2] != "outbound")
                             {
-                                string[] Companysite = tokens[0].Split("-"); ;
-                                Site site = siteList.Where(x => x.SiteId.Equals(Companysite[1].ToUpper().Replace(" ", ""))).FirstOrDefault();
-                                SmsSummary smsSummarys = new SmsSummary()
+                                if (tokens[4] !="0" && tokens[4] != null)
                                 {
-                                    RecNo = 0,
-                                    AccountName = site == null ? null : site.Company,
-                                    Account = tokens[1],
-                                    Outbound = Convert.ToInt32(tokens[2]),
-                                    Inbound = Convert.ToInt32(tokens[3]),
-                                    Units = Convert.ToInt32(tokens[4]),
-                                    SiteId = Companysite[1].ToUpper().Replace(" ", ""),
-                                    BillingMonth = smsSummary.BillingMonth,
-                                    ImportDate = LocalDateTime.FromDateTime(DateTime.Now),
-                                    Amount = Math.Round(Convert.ToInt32(tokens[4]) * items.Unitpriceextax,2)
-                                };
-                                GetSmsSummaryRepository().Create(smsSummarys);
+                                    string[] Companysite = tokens[0].Split("-"); ;
+                                    Site site = siteList.Where(x => x.SiteId.Equals(Companysite[1].ToUpper().Replace(" ", ""))).FirstOrDefault();
+
+                                    SmsSummary smsSummarys = new SmsSummary()
+                                    {
+
+                                        RecNo = 0,
+                                        AccountName = site == null ? null : site.Company,
+                                        Account = tokens[1],
+                                        Outbound = Convert.ToInt32(tokens[2]),
+                                        Inbound = Convert.ToInt32(tokens[3]),
+                                        Units = Convert.ToInt32(tokens[4]),
+                                        SiteId = Companysite[1].ToUpper().Replace(" ", ""),
+                                        BillingMonth = smsSummary.BillingMonth,
+                                        ImportDate = LocalDateTime.FromDateTime(DateTime.Now),
+                                        Amount = Math.Round(Convert.ToInt32(tokens[4]) * items.Unitpriceextax, 2)
+                                    };
+                                    GetSmsSummaryRepository().Create(smsSummarys);
+                                }
                             }
                         }
                     }
