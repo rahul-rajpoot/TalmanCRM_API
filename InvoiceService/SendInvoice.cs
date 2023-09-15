@@ -1,0 +1,190 @@
+﻿using BusinessTeir.BusinessObjects;
+using BusinessTeir.Framework.Validation;
+using EntityModel.Models;
+using Microsoft.EntityFrameworkCore;
+using NodaTime;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Policy;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+
+namespace InvoiceService
+{
+    public class SendInvoice : RootManager
+    {
+        public void ReadInvoice()
+        {
+            List<SmsSummary> smsSummary1 = new List<SmsSummary>();
+            List<SmsSummary> final_smsSummary = new List<SmsSummary>();
+            List<OnlineBooking> newOnlineBooking = new List<OnlineBooking>();
+            List<OnlineBooking> finalOnlineBooking = new List<OnlineBooking>();
+            List<Item> itemsList = _ctx.Items.Where(x => x.Code == "80" || x.Code == "81").ToList();
+            var siteList = _ctx.Sites.ToList();
+            foreach (var site in siteList)
+            {
+                Invoice invoice = new Invoice();
+                List<Invoiceitem> invoices = new List<Invoiceitem>();
+
+                int? smsCount = 0;
+                decimal? smsAmount = 0;
+                int? onlineCount = 0;
+                decimal? onlineAmount = 0;
+
+                var smsSummaryList1 = _ctx.SmsSummaries.Where(x => x.InvoiceNumber == null && x.SiteId == site.SiteId).ToList();
+                var onlineBookingList = _ctx.OnlineBookings.Where(x => x.Invoice == null && x.SiteId == site.SiteId).ToList();
+                if (onlineBookingList.Count > 0)
+                {
+                    foreach (var onlineBooking in onlineBookingList)
+                    {
+                        onlineCount = onlineCount + onlineBooking.Count;
+                        onlineAmount = onlineAmount + onlineBooking.Amount;
+                    }
+                    var onlinebooking = itemsList.Where(x => x.Code.Equals("81")).FirstOrDefault();
+                    Invoiceitem OnlineBookinginvoiceitem = new Invoiceitem();
+                    OnlineBookinginvoiceitem.Itemcode = onlinebooking.Code;
+                    OnlineBookinginvoiceitem.Quantity = onlineCount;
+                    OnlineBookinginvoiceitem.Unitpriceextax = onlinebooking.Unitpriceextax;
+                    OnlineBookinginvoiceitem.Linetotalextax = onlineAmount;
+                    OnlineBookinginvoiceitem.Itemdescription = onlinebooking.Description;
+                    OnlineBookinginvoiceitem.Linetype = 1;
+                    invoices.Add(OnlineBookinginvoiceitem);
+                }
+                if (smsSummaryList1.Count > 0)
+                {
+                    foreach (var sms in smsSummaryList1)
+                    {
+                        smsCount = smsCount + sms.Units;
+                        smsAmount = smsAmount + sms.Amount;
+                    }
+                    var Smssummery = itemsList.Where(x => x.Code.Equals("80")).FirstOrDefault();
+                    Invoiceitem SmsSummaryinvoiceitem = new Invoiceitem();
+
+                    SmsSummaryinvoiceitem.Itemcode = Smssummery.Code;
+                    SmsSummaryinvoiceitem.Quantity = smsCount;
+                    SmsSummaryinvoiceitem.Unitpriceextax = Smssummery.Unitpriceextax;
+                    SmsSummaryinvoiceitem.Linetotalextax = smsAmount;
+                    SmsSummaryinvoiceitem.Itemdescription = Smssummery.Description;
+                    SmsSummaryinvoiceitem.Linetype = 1;
+
+                    invoices.Add(SmsSummaryinvoiceitem);
+                }
+                if (onlineAmount + smsAmount >= 20)
+                {
+                    invoice.SiteId = site.SiteId;
+                    if (site.PaymentTermsIndays != null && site.PaymentTermsIndays != 0)
+                    {
+                        DateTime currentDate = DateTime.Now;
+                        DateTime addDate = currentDate.AddDays((int)site.PaymentTermsIndays);
+                        invoice.Duedate = LocalDateTime.FromDateTime(addDate);
+                    }
+                    else
+                    {
+                        DateTime currentDate = DateTime.Now;
+                        DateTime addDate = currentDate.AddDays(7);
+                        invoice.Duedate = LocalDateTime.FromDateTime(addDate);
+                    }
+                    invoice.invoiceItemList = invoices;
+                    invoice.Invoicetotalexgst = ((decimal)onlineAmount +(decimal)smsAmount);
+                    invoice.Invoicegst = (invoice.Invoicetotalexgst * 10) / 100;
+                    invoice.Invoicetotalinclgst = invoice.Invoicegst + invoice.Invoicetotalexgst;
+                    invoice.Paidamount = 0;
+                    invoice.Totalcreditamount = 0;
+                    invoice.BillBuildingname = site.AddressLine1;
+                    invoice.BillStreetname= site.AddressLine2;
+                    invoice.BillCity = site.City;
+                    invoice.BillState= site.State;
+                    invoice.BillCountry = site.Country;
+                    invoice.BillPostcode= site.Postcode;
+                    invoice.BillEmail = site.BillEmail;
+                    var dbInvoice = this.CreateInvoice(invoice);
+                    this.SmsSummaryUpdateInvoice(smsSummaryList1, dbInvoice.Invoicenumber);
+                    this.OnlineBookingUpdateInvoice(onlineBookingList, dbInvoice.Invoicenumber);
+                }
+            }
+        }
+
+        private void OnlineBookingUpdateInvoice(List<OnlineBooking> onlineBookingList, string invoicenumber)
+        {
+            if (onlineBookingList.Count > 0)
+            {
+                foreach (var onlineBooking in onlineBookingList)
+                {
+                    onlineBooking.Invoice = invoicenumber;
+                    onlineBooking.InvoiceDate = LocalDateTime.FromDateTime(DateTime.Now);
+                    GetOnlineBookingRepository().Update(onlineBooking);
+                }
+            }
+        }
+
+        private void SmsSummaryUpdateInvoice(List<SmsSummary> smsSummaryList1, string invoicenumber)
+        {
+            if (smsSummaryList1.Count > 0)
+            {
+                foreach (var smssummary in smsSummaryList1)
+                {
+                    smssummary.InvoiceNumber = invoicenumber;
+                    smssummary.InvoiceDate = LocalDateTime.FromDateTime(DateTime.Now);
+                    GetSmsSummaryRepository().Update(smssummary);
+                }
+            }
+        }
+
+        public Invoice CreateInvoice(Invoice invoice)
+        {
+            string query = String.Format("SELECT * FROM Setting where next_invoicenumber =(Select Max(next_invoicenumber) from Setting)");
+            Setting setting = this._ctx.Settings.FromSqlRaw(query).FirstOrDefault();
+            string addNextInvoice = setting.InvoicenumberPrefix + setting.NextInvoicenumber;
+            if (invoice.Invoicenumber == null)
+            {
+                invoice.Invoicenumber = addNextInvoice;
+            }
+            Setting setting1 = new Setting();
+            string input = setting.NextInvoicenumber;
+            string pattern = @"\d+";
+            Match match = Regex.Match(input, pattern);
+            if (match.Success)
+            {
+                int num = int.Parse(match.Value);
+                num++;
+                string newNum = num.ToString("D8");
+                string output = Regex.Replace(input, pattern, newNum);
+                Console.WriteLine(output);
+                setting1.NextInvoicenumber = output;
+            }
+            setting1.NextSiteId = "";
+            setting1.InvoicenumberPrefix = setting.InvoicenumberPrefix;
+            GetSettingRepository().Create(setting1);
+
+            invoice.Invoicedate = LocalDateTime.FromDateTime(DateTime.Now);
+            invoice.Issuedate = LocalDateTime.FromDateTime(DateTime.Now);
+            invoice.Outstandingamount = invoice.Invoicetotalinclgst - invoice.Paidamount;
+            invoice.Status = 0;
+            invoice.Currency = "$";
+            GetInvoiceRepository().Create(invoice);
+            if (invoice.invoiceItemList != null)
+            {
+                /*this._ctx.Database.ExecuteSqlRaw(string.Format("delete from invoiceitem where  invoicenumber ='{0}'", invoice.Invoicenumber));
+                this._ctx.SaveChanges();*/
+                foreach (Invoiceitem invoiceitem in invoice.invoiceItemList)
+                {
+                    Invoiceitem invoiceitem1 = new Invoiceitem();
+                    if (invoiceitem.Itemcode != null)
+                    {
+                        invoiceitem1.Invoicenumber = invoice.Invoicenumber;
+                        invoiceitem1.Linetype = invoiceitem.Linetype;
+                        invoiceitem1.Itemcode = invoiceitem.Itemcode;
+                        invoiceitem1.Itemdescription = invoiceitem.Itemdescription;
+                        invoiceitem1.Unitpriceextax = invoiceitem.Unitpriceextax;
+                        invoiceitem1.Quantity = invoiceitem.Quantity;
+                        invoiceitem1.Linetotalextax = invoiceitem.Linetotalextax;
+                        GetInvoiceItemRepository().Create(invoiceitem1);
+                    }
+                }
+            }
+            return invoice;
+        }
+    }
+}

@@ -8,6 +8,7 @@ using Business.Facade;
 using MediflexWebApi.Utils;
 using BusinessTeir.Framework.Utils;
 using Microsoft.AspNetCore.Mvc.Filters;
+using InvoiceService;
 
 namespace MediflexWebApi.Controllers
 {
@@ -16,7 +17,7 @@ namespace MediflexWebApi.Controllers
     public abstract class RootApiController : Controller
     {
         protected BusinessContext _btx = new BusinessContext(new SignedInUserPrivilege());
-
+        protected SendInvoice sendInvoice = new SendInvoice();
         public RootApiController()
         {
                                    

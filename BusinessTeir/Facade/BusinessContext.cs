@@ -7,7 +7,6 @@ namespace Business.Facade
     public class BusinessContext
     {
         private SignedInUserPrivilege _signedInUserPrivilege;
-
         public BusinessContext(SignedInUserPrivilege signedInUserPrivilege)
         {
             this._signedInUserPrivilege = signedInUserPrivilege;

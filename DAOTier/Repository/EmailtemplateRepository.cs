@@ -59,10 +59,18 @@ namespace DAOTeir.Repository
             }
 
         }
-
+        public void UpdateEmailQueue(Emailqueue emailqueue)
+        {
+            this._ctx.Emailqueues.Update(emailqueue);
+            this._ctx.SaveChanges();
+        }
         public Emailtemplate Get(long Id)
         {
             return this._ctx.Emailtemplates.FirstOrDefault(x => x.Id == Id);
+        }
+        public List<Emailqueue> GetEmailList()
+        {
+            return this._ctx.Emailqueues.Where(x => x.Status == 1).ToList();
         }
 
         public List<Emailtemplate> GetActiveEmailTemplateList(string type)

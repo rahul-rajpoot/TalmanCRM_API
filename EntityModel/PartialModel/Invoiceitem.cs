@@ -8,6 +8,6 @@ namespace EntityModel.Models
     public partial class Invoiceitem
     {
         [NotMapped]
-        public string ItemName { get; set; }
+        public string? ItemName { get; set; }
     }
 }

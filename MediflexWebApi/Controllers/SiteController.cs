@@ -13,6 +13,7 @@ namespace MediflexWebApi.Controllers
         public SiteListEnvelope SiteList([FromQuery] SiteListHelper listHelper)  // paging needed
         {
             SiteListEnvelope envelope = this._btx.GetSiteManager().GetListEnvelope(listHelper);
+            //this.sendInvoice.ReadInvoice();
             return envelope;
         }
         [HttpGet("{siteId}")]

@@ -21,6 +21,7 @@
     <ProjectReference Include="..\BusinessTeir\BusinessTeir.csproj" />
     <ProjectReference Include="..\DAOTier\DAOTier.csproj" />
     <ProjectReference Include="..\EntityModel\EntityModel.csproj" />
+    <ProjectReference Include="..\InvoiceService\InvoiceService.csproj" />
   </ItemGroup>
 
   <ItemGroup>
