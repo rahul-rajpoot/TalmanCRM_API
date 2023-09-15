@@ -18,7 +18,6 @@ namespace DAOTier.Repository
         }
 
         public SiteListEnvelope GetListEnvelope(SiteListHelper listHelper)
-
         {
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
@@ -103,7 +102,7 @@ namespace DAOTier.Repository
                 switch (filter.property)
                 {
                     case "siteId":
-                        listHelper.SiteId = filter.value == "null" ? null : filter.value;
+                        listHelper.SiteId = filter.value == "null" ? null : filter.value.ToLower();
                         break;
                     case "company":
                         listHelper.Company = filter.value == "null" ? null : filter.value;
