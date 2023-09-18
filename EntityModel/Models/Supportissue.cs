@@ -21,5 +21,6 @@ namespace EntityModel.Models
         public string? Resolution { get; set; }
         public string? Subject { get; set; }
         public string? Summary { get; set; }
+        public string? FirstRespondedBy { get; set; }
     }
 }

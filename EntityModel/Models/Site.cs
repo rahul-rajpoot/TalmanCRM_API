@@ -53,5 +53,7 @@ namespace EntityModel.Models
         public string? SubcriptionCancelledReason { get; set; }
         public LocalDateTime? ExtensionDateMediflexCore { get; set; }
         public LocalDateTime? ExtensionDateClinical { get; set; }
+        public bool? MediflexCoreFlag { get; set; }
+        public bool? ClinicalFlag { get; set; }
     }
 }

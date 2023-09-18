@@ -555,6 +555,10 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.ClinicalDayReason).HasColumnName("clinical_day_reason");
 
+                entity.Property(e => e.ClinicalFlag)
+                    .HasColumnName("clinical_flag")
+                    .HasDefaultValueSql("false");
+
                 entity.Property(e => e.ClinicalLicenseCount).HasColumnName("clinical_license_count");
 
                 entity.Property(e => e.ClinicalSubscriptionExpiry).HasColumnName("clinical_subscription_expiry");
@@ -594,6 +598,10 @@ namespace EntityModel.Models
                 entity.Property(e => e.Lastupdatedate).HasColumnName("lastupdatedate");
 
                 entity.Property(e => e.LeftTo).HasColumnName("left_to");
+
+                entity.Property(e => e.MediflexCoreFlag)
+                    .HasColumnName("mediflex_core_flag")
+                    .HasDefaultValueSql("false");
 
                 entity.Property(e => e.MediflexDayExtend).HasColumnName("mediflex_day_extend");
 
@@ -887,6 +895,10 @@ namespace EntityModel.Models
                     .HasColumnName("assignedto");
 
                 entity.Property(e => e.Description).HasColumnName("description");
+
+                entity.Property(e => e.FirstRespondedBy)
+                    .HasMaxLength(100)
+                    .HasColumnName("first_responded_by");
 
                 entity.Property(e => e.Issuetype).HasColumnName("issuetype");
 
