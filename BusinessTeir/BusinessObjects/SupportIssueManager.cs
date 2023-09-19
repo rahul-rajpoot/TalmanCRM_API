@@ -182,6 +182,14 @@ namespace BusinessTeir.BusinessObjects
             {
                 action = "Resolved";
             }
+            if (status == "4")
+            {
+                action = "In Progress";
+            }
+            if (status == "5")
+            {
+                action = "In Review";
+            }
             supportIssueTimelineLog.Description = action;
 
             GetSupportIssueRepository().CreateTimeLineLog(supportIssueTimelineLog);
