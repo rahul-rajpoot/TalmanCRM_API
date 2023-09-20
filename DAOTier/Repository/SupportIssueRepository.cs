@@ -2,9 +2,11 @@
 using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
+using DAOTier.UtilDtos;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
 using NodaTime;
+using System.Text.RegularExpressions;
 
 namespace DAOTier.Repository
 {
@@ -26,6 +28,7 @@ namespace DAOTier.Repository
         }
         public IQueryable<Supportissue> GetQueryCriterion(SupportIssueListHelper listHelper)
         {
+            this.SetAdvancedGridFilters(listHelper);
             IQueryable<Supportissue> query = this._ctx.Supportissues;
             var predicate = PredicateBuilder.True<Supportissue>();
 
@@ -43,7 +46,7 @@ namespace DAOTier.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.Recno.ToString().Equals(listHelper.QuickSearch.ToLower()) || p.Subject.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.Description.ToLower().StartsWith(listHelper.QuickSearch.ToLower())  || p.SiteId.ToLower().StartsWith(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.Recno.ToString().Equals(listHelper.QuickSearch.ToLower()) || p.SiteId.ToLower().StartsWith(listHelper.QuickSearch.ToLower())|| p.Subject.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.Description.ToLower().StartsWith(listHelper.QuickSearch.ToLower())  || p.SiteId.ToLower().StartsWith(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Recno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
@@ -76,6 +79,145 @@ namespace DAOTier.Repository
                 {
                     transaction.Rollback();
                     throw new ErrorMessageException(String.Format("Problem while creating Support Issue. Error: {0}", ex.Message));
+                }
+            }
+        }
+        private void SetAdvancedGridFilters(SupportIssueListHelper listHelper)
+        {
+            if (string.IsNullOrEmpty(listHelper.advancedFilters)) return;
+
+            List<GridFilter> filters = new List<GridFilter>();
+
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("[", "");
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
+
+
+            foreach (Match match in Regex.Matches(listHelper.advancedFilters, @"\{[^}]+\}"))
+            {
+                if (match.Value.StartsWith("{"))
+                {
+                    string param = match.Value.Trim().Replace("{", "").Replace("}", "").Replace("(", "").Replace(")", "");
+                    string[] tokens = param.Split(',');
+                    if (tokens.Length < 2) continue;
+                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+                }
+            }
+
+            foreach (GridFilter filter in filters)
+            {
+                switch (filter.property)
+                {
+                    case "siteId":
+                        listHelper.SiteId = filter.value == "null" ? null : filter.value;
+                        break;
+                    case "issueType1":
+                        if (filter.value == "Bug")
+                        {
+                            listHelper.Issuetype = 1;
+                        }
+                        if (filter.value == "Enhancement")
+                        {
+                            listHelper.Issuetype = 2;
+                        }
+                        if (filter.value == "New Feature")
+                        {
+                            listHelper.Issuetype = 3;
+                        }
+                        if (filter.value == "Query")
+                        {
+                            listHelper.Issuetype = 4;
+                        }
+                        if (filter.value == "Task")
+                        {
+                            listHelper.Issuetype = 5;
+                        }
+                        
+                        break;
+                    case "priority":
+                        if (filter.value == "Low")
+                        {
+                            listHelper.Priority = 1;
+                        }
+                        if (filter.value == "Medium")
+                        {
+                            listHelper.Priority = 2;
+                        }
+                        if (filter.value == "High")
+                        {
+                            listHelper.Priority = 3;
+                        }
+                        break;
+                    case "status":
+                        if (filter.value == "Open")
+                        {
+                            listHelper.Status = 1;
+                        }
+                        if (filter.value == "Resolved")
+                        {
+                            listHelper.Status = 2;
+                        }
+                        if (filter.value == "Re-Open")
+                        {
+                            listHelper.Status = 3;
+                        }
+                        if (filter.value == "In Progress")
+                        {
+                            listHelper.Status = 4;
+                        }
+                        if (filter.value == "In Review")
+                        {
+                            listHelper.Status = 5;
+                        }
+                        break;
+
+                    case "subject":
+                        listHelper.Subject = filter.value == "null" ? null : filter.value;
+                        break;
+                    case "issueDescription":
+                        listHelper.Description = filter.value == "null" ? null : filter.value;
+                        break;
+                    case "resolution":
+                        listHelper.Resolution = filter.value == "null" ? null : filter.value;
+                        break;
+
+                    case "reportedBy":
+                        listHelper.Reportedby = filter.value == "null" ? null : filter.value;
+                        break;
+                    case "assignedTo":
+                        if (filter.value == "null")
+                        {
+                            listHelper.Assignedto = 0;
+                        }
+                        else
+                        {
+                            listHelper.Assignedto = Int32.Parse((filter.value));
+                        }
+                        
+                        break;
+                    case "totalSupportTime":
+                        if (filter.value == "null")
+                        {
+                            listHelper.Totalsupporttime = 0;
+                        }
+                        else
+                        {
+                            listHelper.Totalsupporttime = Int32.Parse((filter.value));
+                        }
+                        
+                        break;
+                    case "totalBillableTime":
+                        if (filter.value == "null")
+                        {
+                            listHelper.Totalbillabletime = 0;
+                        }
+                        else
+                        {
+                            listHelper.Totalbillabletime = Int32.Parse((filter.value));
+                        }
+                        
+                        break;
+                    default:
+                        break;
                 }
             }
         }
