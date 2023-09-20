@@ -53,7 +53,7 @@ namespace DAOTier.Repository
         }
         public Supportissue Get(int recNo)
         {
-            return this._ctx.Supportissues.FirstOrDefault(x => x.Recno == recNo);
+            return this._ctx.Supportissues.AsNoTracking().FirstOrDefault(x => x.Recno == recNo);
         }
 
         public void Create(Supportissue supportissue)

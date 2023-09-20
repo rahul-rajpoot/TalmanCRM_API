@@ -43,7 +43,7 @@ namespace BusinessTeir.BusinessObjects
                 {
                     supportissue.LogBy = login.Name;
                 }
-                List<SupportissueAttachment> supportissueAttachment = this._ctx.SupportissueAttachments.Where(x => x.SupportissueRecno == supportissue.Recno).ToList();
+                List<SupportissueAttachment> supportissueAttachment = this._ctx.SupportissueAttachments.AsNoTracking().Where(x => x.SupportissueRecno == supportissue.Recno).ToList();
                 supportissue.AttachmentList = supportissueAttachment.ToList();
             }
             return supportissue;
@@ -66,17 +66,25 @@ namespace BusinessTeir.BusinessObjects
 
         public void Update(Supportissue supportissue)
         {
+            Supportissue getSupportissue = this.Get(supportissue.Recno);
             GetSupportIssueRepository().Update(supportissue);
-            SupportIssueTimelineLog supportIssueTimelineLog = new SupportIssueTimelineLog();
-            supportIssueTimelineLog.MasterRecNo = (long)supportissue.Recno;
-            supportIssueTimelineLog.SubmasterRecNo = supportissue.Recno;
-            supportIssueTimelineLog.SubmasterName = null;
-            supportIssueTimelineLog.ActionType = 1;
-            supportIssueTimelineLog.ActionTypeName = "Issue Updated";
-            supportIssueTimelineLog.Description = null;
-            supportIssueTimelineLog.CreationDate = LocalDateTime.FromDateTime(DateTime.Now);
-            supportIssueTimelineLog.CreatedBy = this._signedInUserPrivilege.name;
-            GetSupportIssueRepository().CreateTimeLineLog(supportIssueTimelineLog);
+
+            if (supportissue.SiteId != getSupportissue.SiteId || supportissue.Issuetype != getSupportissue.Issuetype || supportissue.Priority != getSupportissue.Priority || supportissue.Status != getSupportissue.Status ||
+                supportissue.Reportedby != getSupportissue.Reportedby || supportissue.Assignedto != getSupportissue.Assignedto || supportissue.Totalbillabletime != getSupportissue.Totalbillabletime ||
+                supportissue.Totalsupporttime != getSupportissue.Totalsupporttime || supportissue.Subject != getSupportissue.Subject || supportissue.Description != getSupportissue.Description ||
+                supportissue.Resolution != getSupportissue.Resolution || supportissue.AttachmentList.Count != getSupportissue.AttachmentList.Count)
+            {
+                SupportIssueTimelineLog supportIssueTimelineLog = new SupportIssueTimelineLog();
+                supportIssueTimelineLog.MasterRecNo = (long)supportissue.Recno;
+                supportIssueTimelineLog.SubmasterRecNo = supportissue.Recno;
+                supportIssueTimelineLog.SubmasterName = null;
+                supportIssueTimelineLog.ActionType = 1;
+                supportIssueTimelineLog.ActionTypeName = "Issue Updated";
+                supportIssueTimelineLog.Description = null;
+                supportIssueTimelineLog.CreationDate = LocalDateTime.FromDateTime(DateTime.Now);
+                supportIssueTimelineLog.CreatedBy = this._signedInUserPrivilege.name;
+                GetSupportIssueRepository().CreateTimeLineLog(supportIssueTimelineLog);
+            }
         }
 
         public List<SupportNote> GetIssueNotesList(string orderBy, long supportRecno)
