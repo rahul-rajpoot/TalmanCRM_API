@@ -2,9 +2,11 @@
 using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
+using DAOTier.UtilDtos;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
 using NodaTime;
+using System.Text.RegularExpressions;
 
 namespace DAOTier.Repository
 {
@@ -39,6 +41,7 @@ namespace DAOTier.Repository
         }
         public IQueryable<Payment> GetQueryCriterion(PaymentListHelper listHelper)
         {
+            this.SetAdvancedGridFilters(listHelper);
             IQueryable<Payment> query = this._ctx.Payments;
             var predicate = PredicateBuilder.True<Payment>();
 
@@ -50,9 +53,17 @@ namespace DAOTier.Repository
             {
                 predicate = predicate.And(p => p.SiteId.Equals(listHelper.SiteId));
             }
+            if (listHelper.Paymentdate != null)
+            {
+                predicate = predicate.And(p => p.Paymentdate >= listHelper.Paymentdate);
+            }
+            if (!String.IsNullOrEmpty(listHelper.Paymentmethod))
+            {
+                predicate = predicate.And(p => p.Paymentmethod.Equals(listHelper.Paymentmethod));
+            }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.SiteId.ToLower().StartsWith(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.SiteId.ToLower().StartsWith(listHelper.QuickSearch.ToLower())|| p.Paymentmethod.ToLower().StartsWith(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Recno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
@@ -139,6 +150,70 @@ namespace DAOTier.Repository
                 string querys = String.Format("UPDATE site SET credit_to={1} WHERE site_id='{0}'", payment.SiteId, sitecridit);
                 this._ctx.Database.ExecuteSqlRaw(querys);
                 this._ctx.SaveChanges();
+            }
+        }
+        private void SetAdvancedGridFilters(PaymentListHelper listHelper)
+        {
+            if (string.IsNullOrEmpty(listHelper.advancedFilters)) return;
+
+            List<GridFilter> filters = new List<GridFilter>();
+
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("[", "");
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
+
+
+            foreach (Match match in Regex.Matches(listHelper.advancedFilters, @"\{[^}]+\}"))
+            {
+                if (match.Value.StartsWith("{"))
+                {
+                    string param = match.Value.Trim().Replace("{", "").Replace("}", "").Replace("(", "").Replace(")", "");
+                    string[] tokens = param.Split(',');
+                    if (tokens.Length < 2) continue;
+                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+                }
+            }
+
+            foreach (GridFilter filter in filters)
+            {
+                switch (filter.property)
+                {
+                    case "siteId":
+                        listHelper.SiteId = filter.value == "null" ? null : filter.value;
+                        break;
+                    
+                    case "paymentDate":
+                        if (filter.value == "null")
+                        {
+                            listHelper.Paymentdate = null;
+                        }
+                        if (filter.value != "null")
+                        {
+                            DateTime invIncomingDate = DateTime.Parse(filter.value);
+                            //var invParseDate = invIncomingDate.ToString("yyyy-MM-dd");
+                            listHelper.Paymentdate = LocalDateTime.FromDateTime(invIncomingDate);
+                        }
+                        break;
+                    case "paymentmethod":
+                        if (filter.value == "Electronic Transfer By Customer")
+                        {
+                            listHelper.Paymentmethod = "1";
+                        }
+                        if (filter.value == "Cheque")
+                        {
+                            listHelper.Paymentmethod = "2";
+                        }
+                        if (filter.value == "Credit Card")
+                        {
+                            listHelper.Paymentmethod = "3";
+                        }
+                        if (filter.value == "Direct Debit")
+                        {
+                            listHelper.Paymentmethod = "4";
+                        }
+                        break;
+                    default:
+                        break;
+                }
             }
         }
         public void ChangeSiteDateOnDelete(int recNo)
