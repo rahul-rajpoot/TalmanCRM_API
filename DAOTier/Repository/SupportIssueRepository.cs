@@ -213,41 +213,13 @@ namespace DAOTier.Repository
                     case "firstRespondedBy":
                         listHelper.FirstRespondedBy = filter.value == "null" ? null : filter.value;
                         break;
-                   /* case "issueDescription":
-                        listHelper.Description = filter.value == "null" ? null : filter.value;
-                        break;
-                    case "resolution":
-                        listHelper.Resolution = filter.value == "null" ? null : filter.value;
-                        break;*/
 
                     case "reportedBy":
                         listHelper.Reportedby = filter.value == "null" ? null : filter.value;
                         break;
                     case "assignedTo":
-                        listHelper.Reportedby = filter.value == "null" ? null : filter.value;
-                        break;                      
-                   /* case "totalSupportTime":
-                        if (filter.value == "null")
-                        {
-                            listHelper.Totalsupporttime = 0;
-                        }
-                        else
-                        {
-                            listHelper.Totalsupporttime = Int32.Parse((filter.value));
-                        }
-                        
-                        break;
-                    case "totalBillableTime":
-                        if (filter.value == "null")
-                        {
-                            listHelper.Totalbillabletime = 0;
-                        }
-                        else
-                        {
-                            listHelper.Totalbillabletime = Int32.Parse((filter.value));
-                        }*/
-                        
-                        break;
+                        listHelper.Assignedto = filter.value == "null" ? null : filter.value;
+                        break; 
                     default:
                         break;
                 }
