@@ -53,6 +53,10 @@ namespace DAOTier.Repository
         {
             return this._ctx.Logins.FirstOrDefault(x => x.Recno== recNo);
         }
+        public Login GetByLoginId(string loginId)
+        {
+            return this._ctx.Logins.FirstOrDefault(x => x.Loginid == loginId);
+        }
         public Login GetLogin(string loginId, string password)
         {
             return this._ctx.Logins.FirstOrDefault(x => x.Loginid.Equals(loginId) && x.Password.Equals(password));

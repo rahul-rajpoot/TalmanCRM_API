@@ -38,10 +38,15 @@ namespace BusinessTeir.BusinessObjects
                 {
                     supportissue.Site = site.companyWithSiteId;
                 }
-                Login login = _ctx.Logins.Where(x => x.Loginid == supportissue.Loggedby).FirstOrDefault();
+                Login login = GetLoginRepository().GetByLoginId(supportissue.Loggedby);
                 if (login != null)
                 {
                     supportissue.LogBy = login.Name;
+                }
+                Login login1 = GetLoginRepository().GetByLoginId(supportissue.Assignedto);
+                if (login1 != null)
+                {
+                    supportissue.AssignName = login1.Name;
                 }
                 List<SupportissueAttachment> supportissueAttachment = this._ctx.SupportissueAttachments.AsNoTracking().Where(x => x.SupportissueRecno == supportissue.Recno).ToList();
                 supportissue.AttachmentList = supportissueAttachment.ToList();
