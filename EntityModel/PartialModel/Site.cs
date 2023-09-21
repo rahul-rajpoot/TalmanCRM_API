@@ -36,6 +36,8 @@ namespace EntityModel.Models
         [NotMapped]
         public decimal? SmsSummaryOustandingNote { get; set; }
         [NotMapped]
+        public decimal? OnlineBookingOustandingNote { get; set; }
+        [NotMapped]
         public bool? IsRevokeClinical { get; set; }
         [NotMapped]
         public bool? IsRevokeMedical { get; set; }
