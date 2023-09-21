@@ -40,9 +40,45 @@ namespace DAOTier.Repository
             {
                 predicate = predicate.And(p => p.SiteId.Contains(listHelper.SiteId));
             }
+            if (listHelper.Issuetype > 0)
+            {
+                predicate = predicate.And(p => p.Issuetype.Equals(listHelper.Issuetype));
+            }
+            if (listHelper.Priority > 0)
+            {
+                predicate = predicate.And(p => p.Priority.Equals(listHelper.Priority));
+            }
+            if (listHelper.Status > 0)
+            {
+                predicate = predicate.And(p => p.Status.Equals(listHelper.Status));
+            }
             if (!String.IsNullOrEmpty(listHelper.Subject))
             {
                 predicate = predicate.And(p => p.Subject.Contains(listHelper.Subject));
+            }
+            if (!String.IsNullOrEmpty(listHelper.Description))
+            {
+                predicate = predicate.And(p => p.Description.Contains(listHelper.Description));
+            }
+            if (!String.IsNullOrEmpty(listHelper.Resolution))
+            {
+                predicate = predicate.And(p => p.Resolution.Contains(listHelper.Resolution));
+            }
+            if (!String.IsNullOrEmpty(listHelper.Reportedby))
+            {
+                predicate = predicate.And(p => p.Reportedby.Contains(listHelper.Reportedby));
+            }
+            if (listHelper.Assignedto > 0)
+            {
+                predicate = predicate.And(p => p.Assignedto.Equals(listHelper.Assignedto));
+            }
+            if (listHelper.Totalsupporttime > 0)
+            {
+                predicate = predicate.And(p => p.Totalsupporttime.Equals(listHelper.Totalsupporttime));
+            }
+            if (listHelper.Totalbillabletime > 0)
+            {
+                predicate = predicate.And(p => p.Totalbillabletime.Equals(listHelper.Totalbillabletime));
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
