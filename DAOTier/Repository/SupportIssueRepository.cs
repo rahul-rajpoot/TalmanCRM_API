@@ -64,13 +64,17 @@ namespace DAOTier.Repository
             {
                 predicate = predicate.And(p => p.Resolution.Contains(listHelper.Resolution));
             }
+            if (!String.IsNullOrEmpty(listHelper.FirstRespondedBy))
+            {
+                predicate = predicate.And(p => p.FirstRespondedBy.Contains(listHelper.FirstRespondedBy));
+            }
             if (!String.IsNullOrEmpty(listHelper.Reportedby))
             {
                 predicate = predicate.And(p => p.Reportedby.Contains(listHelper.Reportedby));
             }
-            if (listHelper.Assignedto > 0)
+            if (!String.IsNullOrEmpty(listHelper.Assignedto))
             {
-                predicate = predicate.And(p => p.Assignedto.Equals(listHelper.Assignedto));
+                predicate = predicate.And(p => p.Assignedto.Contains(listHelper.Assignedto));
             }
             if (listHelper.Totalsupporttime > 0)
             {
@@ -82,7 +86,7 @@ namespace DAOTier.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.Recno.ToString().Equals(listHelper.QuickSearch.ToLower()) || p.SiteId.ToLower().StartsWith(listHelper.QuickSearch.ToLower())|| p.Subject.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.Description.ToLower().StartsWith(listHelper.QuickSearch.ToLower())  || p.SiteId.ToLower().StartsWith(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.Recno.ToString().Equals(listHelper.QuickSearch.ToLower()) || p.SiteId.ToLower().Contains(listHelper.QuickSearch.ToLower())|| p.Subject.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.Description.ToLower().Contains(listHelper.QuickSearch.ToLower())  || p.FirstRespondedBy.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.Assignedto.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.Totalsupporttime.ToString().Equals(listHelper.QuickSearch.ToLower()) || p.Totalbillabletime.ToString().Equals(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Recno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
@@ -146,7 +150,7 @@ namespace DAOTier.Repository
                     case "siteId":
                         listHelper.SiteId = filter.value == "null" ? null : filter.value;
                         break;
-                    case "issueType1":
+                    case "issueType":
                         if (filter.value == "Bug")
                         {
                             listHelper.Issuetype = 1;
@@ -206,31 +210,23 @@ namespace DAOTier.Repository
                         }
                         break;
 
-                    case "subject":
-                        listHelper.Subject = filter.value == "null" ? null : filter.value;
+                    case "firstRespondedBy":
+                        listHelper.FirstRespondedBy = filter.value == "null" ? null : filter.value;
                         break;
-                    case "issueDescription":
+                   /* case "issueDescription":
                         listHelper.Description = filter.value == "null" ? null : filter.value;
                         break;
                     case "resolution":
                         listHelper.Resolution = filter.value == "null" ? null : filter.value;
-                        break;
+                        break;*/
 
                     case "reportedBy":
                         listHelper.Reportedby = filter.value == "null" ? null : filter.value;
                         break;
                     case "assignedTo":
-                        if (filter.value == "null")
-                        {
-                            listHelper.Assignedto = 0;
-                        }
-                        else
-                        {
-                            listHelper.Assignedto = Int32.Parse((filter.value));
-                        }
-                        
-                        break;
-                    case "totalSupportTime":
+                        listHelper.Reportedby = filter.value == "null" ? null : filter.value;
+                        break;                      
+                   /* case "totalSupportTime":
                         if (filter.value == "null")
                         {
                             listHelper.Totalsupporttime = 0;
@@ -249,7 +245,7 @@ namespace DAOTier.Repository
                         else
                         {
                             listHelper.Totalbillabletime = Int32.Parse((filter.value));
-                        }
+                        }*/
                         
                         break;
                     default:
