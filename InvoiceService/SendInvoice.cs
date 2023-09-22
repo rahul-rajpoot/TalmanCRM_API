@@ -1,5 +1,6 @@
 ﻿using BusinessTeir.BusinessObjects;
 using BusinessTeir.Framework.Validation;
+using DAOTier.Exceptions;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
 using NodaTime;
@@ -16,149 +17,165 @@ namespace InvoiceService
     {
         public void ReadInvoice()
         {
-            List<SmsSummary> smsSummary1 = new List<SmsSummary>();
-            List<SmsSummary> final_smsSummary = new List<SmsSummary>();
-            List<OnlineBooking> newOnlineBooking = new List<OnlineBooking>();
-            List<OnlineBooking> finalOnlineBooking = new List<OnlineBooking>();
-            List<Item> itemsList = _ctx.Items.Where(x => x.Code == "80" || x.Code == "81" || x.Code == "70" || x.Code == "64").ToList();
-            var siteList = _ctx.Sites.Where(x => x.Status == 1).ToList();
-            foreach (var site in siteList)
+            using (var transaction = this._ctx.Database.BeginTransaction())
             {
-                Invoice invoice = new Invoice();
-                List<Invoiceitem> invoices = new List<Invoiceitem>();
-
-                int MediDays = 0;
-                int ClinicalDays = 0;
-                decimal? MediAmount = 0;
-                decimal? ClinicalAmount = 0;
-                int? smsCount = 0;
-                decimal? smsAmount = 0;
-                int? onlineCount = 0;
-                decimal? onlineAmount = 0;
-
-
-                DateTime CurrentDate = DateTime.Now;
-
-                if (site.BillingMaintenanceExpiry != null)
+                try
                 {
-                    string MediflexDate = (site.BillingMaintenanceExpiry).ToString();
-                    DateTime MediflexParseDate = DateTime.Parse(MediflexDate);
-                    TimeSpan Days = MediflexParseDate - CurrentDate;
-                    MediDays = (int)Days.TotalDays;
-
-                    if (site.MediflexCoreFlag != true && MediDays <= 42 && MediDays != 0 && MediDays > 0)
+                    List<SmsSummary> smsSummary1 = new List<SmsSummary>();
+                    List<SmsSummary> final_smsSummary = new List<SmsSummary>();
+                    List<OnlineBooking> newOnlineBooking = new List<OnlineBooking>();
+                    List<OnlineBooking> finalOnlineBooking = new List<OnlineBooking>();
+                    List<Item> itemsList = _ctx.Items.Where(x => x.Code == "80" || x.Code == "81" || x.Code == "70" || x.Code == "64").ToList();
+                    var siteList = _ctx.Sites.Where(x => x.Status == 1).ToList();
+                    foreach (var site in siteList)
                     {
-                        var Smssummery = itemsList.Where(x => x.Code.Equals("64")).FirstOrDefault();
-                        Invoiceitem SmsSummaryinvoiceitem = new Invoiceitem();
+                        Invoice invoice = new Invoice();
+                        List<Invoiceitem> invoices = new List<Invoiceitem>();
 
-                        SmsSummaryinvoiceitem.Itemcode = Smssummery.Code;
-                        SmsSummaryinvoiceitem.Quantity = site.BillingLicenseCount;
-                        SmsSummaryinvoiceitem.Unitpriceextax = site.BillingMaintenanceFeePerlicenseExtax;
-                        SmsSummaryinvoiceitem.Linetotalextax = site.BillingMaintenanceFeeExtax;
-                        MediAmount = site.BillingMaintenanceFeeExtax;
-                        SmsSummaryinvoiceitem.Itemdescription = Smssummery.Description;
-                        SmsSummaryinvoiceitem.Linetype = 1;
-                        site.MediflexCoreFlag = true;
-                        invoices.Add(SmsSummaryinvoiceitem);
+                        int MediDays = 0;
+                        int ClinicalDays = 0;
+                        decimal? MediAmount = 0;
+                        decimal? ClinicalAmount = 0;
+                        int? smsCount = 0;
+                        decimal? smsAmount = 0;
+                        int? onlineCount = 0;
+                        decimal? onlineAmount = 0;
+
+
+                        DateTime CurrentDate = DateTime.Now;
+
+                        if (site.BillingMaintenanceExpiry != null)
+                        {
+                            string MediflexDate = (site.BillingMaintenanceExpiry).ToString();
+                            DateTime MediflexParseDate = DateTime.Parse(MediflexDate);
+                            TimeSpan Days = MediflexParseDate - CurrentDate;
+                            MediDays = (int)Days.TotalDays;
+
+                            if (site.MediflexCoreFlag != true && MediDays <= 42 && MediDays != 0 && MediDays > 0)
+                            {
+                                var Smssummery = itemsList.Where(x => x.Code.Equals("64")).FirstOrDefault();
+                                Invoiceitem SmsSummaryinvoiceitem = new Invoiceitem();
+
+                                SmsSummaryinvoiceitem.Itemcode = Smssummery.Code;
+                                SmsSummaryinvoiceitem.Quantity = site.BillingLicenseCount;
+                                SmsSummaryinvoiceitem.Unitpriceextax = site.BillingMaintenanceFeePerlicenseExtax;
+                                SmsSummaryinvoiceitem.Linetotalextax = site.BillingMaintenanceFeeExtax;
+                                MediAmount = site.BillingMaintenanceFeeExtax;
+                                SmsSummaryinvoiceitem.Itemdescription = Smssummery.Description;
+                                SmsSummaryinvoiceitem.Linetype = 1;
+                                site.MediflexCoreFlag = true;
+                                invoices.Add(SmsSummaryinvoiceitem);
+                            }
+                        }
+                        if (site.ClinicalSubscriptionExpiry != null)
+                        {
+                            string ClinicalDate = (site.ClinicalSubscriptionExpiry).ToString();
+                            DateTime ClinicalParseDate = DateTime.Parse(ClinicalDate);
+                            TimeSpan Days = ClinicalParseDate - CurrentDate;
+                            ClinicalDays = (int)Days.TotalDays;
+
+                            if (site.ClinicalFlag != true && ClinicalDays <= 42 && ClinicalDays != 0 && ClinicalDays > 0)
+                            {
+                                var Smssummery = itemsList.Where(x => x.Code.Equals("70")).FirstOrDefault();
+                                Invoiceitem SmsSummaryinvoiceitem = new Invoiceitem();
+
+                                SmsSummaryinvoiceitem.Itemcode = Smssummery.Code;
+                                SmsSummaryinvoiceitem.Quantity = site.ClinicalLicenseCount == null ? site.ClinicalLicenseCount = 0 : site.ClinicalLicenseCount;
+                                SmsSummaryinvoiceitem.Unitpriceextax = site.ClinicalSubscriptionFeePerlicenseExtax == null ? site.ClinicalSubscriptionFeePerlicenseExtax : site.ClinicalSubscriptionFeePerlicenseExtax;
+                                SmsSummaryinvoiceitem.Linetotalextax = site.ClinicalSubscriptionFeeExtax == null ? site.ClinicalSubscriptionFeeExtax = 0 : site.ClinicalSubscriptionFeeExtax;
+                                ClinicalAmount = site.ClinicalSubscriptionFeeExtax == null ? site.ClinicalSubscriptionFeeExtax = 0 : site.ClinicalSubscriptionFeeExtax; ;
+                                SmsSummaryinvoiceitem.Itemdescription = Smssummery.Description;
+                                SmsSummaryinvoiceitem.Linetype = 1;
+                                site.ClinicalFlag = true;
+                                invoices.Add(SmsSummaryinvoiceitem);
+                            }
+                        }
+
+                        var smsSummaryList1 = _ctx.SmsSummaries.Where(x => x.InvoiceNumber == null && x.SiteId == site.SiteId).ToList();
+                        if (smsSummaryList1.Count > 0)
+                        {
+                            foreach (var sms in smsSummaryList1)
+                            {
+                                smsCount = smsCount + sms.Units;
+                                smsAmount = smsAmount + sms.Amount;
+                            }
+                            var Smssummery = itemsList.Where(x => x.Code.Equals("80")).FirstOrDefault();
+                            Invoiceitem SmsSummaryinvoiceitem = new Invoiceitem();
+
+                            SmsSummaryinvoiceitem.Itemcode = Smssummery.Code;
+                            SmsSummaryinvoiceitem.Quantity = smsCount;
+                            SmsSummaryinvoiceitem.Unitpriceextax = Smssummery.Unitpriceextax;
+                            SmsSummaryinvoiceitem.Linetotalextax = smsAmount;
+                            SmsSummaryinvoiceitem.Itemdescription = Smssummery.Description;
+                            SmsSummaryinvoiceitem.Linetype = 1;
+
+                            invoices.Add(SmsSummaryinvoiceitem);
+                        }
+
+                        var onlineBookingList = _ctx.OnlineBookings.Where(x => x.Invoice == null && x.SiteId == site.SiteId).ToList();
+                        if (onlineBookingList.Count > 0)
+                        {
+                            foreach (var onlineBooking in onlineBookingList)
+                            {
+                                onlineCount = onlineCount + onlineBooking.Count;
+                                onlineAmount = onlineAmount + onlineBooking.Amount;
+                            }
+                            var onlinebooking = itemsList.Where(x => x.Code.Equals("81")).FirstOrDefault();
+                            Invoiceitem OnlineBookinginvoiceitem = new Invoiceitem();
+                            OnlineBookinginvoiceitem.Itemcode = onlinebooking.Code;
+                            OnlineBookinginvoiceitem.Quantity = onlineCount;
+                            OnlineBookinginvoiceitem.Unitpriceextax = onlinebooking.Unitpriceextax;
+                            OnlineBookinginvoiceitem.Linetotalextax = onlineAmount;
+                            OnlineBookinginvoiceitem.Itemdescription = onlinebooking.Description;
+                            OnlineBookinginvoiceitem.Linetype = 1;
+                            invoices.Add(OnlineBookinginvoiceitem);
+                        }
+
+                        if (onlineAmount + smsAmount + MediAmount + ClinicalAmount >= 20)
+                        {
+                            invoice.SiteId = site.SiteId;
+                            if (site.PaymentTermsIndays != null && site.PaymentTermsIndays != 0)
+                            {
+                                DateTime currentDate = DateTime.Now;
+                                DateTime addDate = currentDate.AddDays((int)site.PaymentTermsIndays);
+                                invoice.Duedate = LocalDateTime.FromDateTime(addDate);
+                            }
+                            else
+                            {
+                                DateTime currentDate = DateTime.Now;
+                                DateTime addDate = currentDate.AddDays(7);
+                                invoice.Duedate = LocalDateTime.FromDateTime(addDate);
+                            }
+                            invoice.invoiceItemList = invoices;
+                            invoice.Invoicetotalexgst = ((decimal)onlineAmount + (decimal)smsAmount + (decimal)MediAmount + (decimal)ClinicalAmount);
+                            invoice.Invoicegst = (invoice.Invoicetotalexgst * 10) / 100;
+                            invoice.Invoicetotalinclgst = invoice.Invoicegst + invoice.Invoicetotalexgst;
+                            invoice.Paidamount = 0;
+                            invoice.Totalcreditamount = 0;
+                            invoice.BillBuildingname = site.AddressLine1;
+                            invoice.BillStreetname = site.AddressLine2;
+                            invoice.BillCity = site.City;
+                            invoice.BillState = site.State;
+                            invoice.BillCountry = site.Country;
+                            invoice.BillPostcode = site.Postcode;
+                            invoice.BillEmail = site.BillEmail;
+                            var dbInvoice = this.CreateInvoice(invoice);
+                            this.SiteUpdate(site);
+                            this.SmsSummaryUpdateInvoice(smsSummaryList1, dbInvoice.Invoicenumber);
+                            this.OnlineBookingUpdateInvoice(onlineBookingList, dbInvoice.Invoicenumber);
+
+                        }
                     }
+                    transaction.Commit();
                 }
-                if (site.ClinicalSubscriptionExpiry != null)
+                catch (Exception ex)
                 {
-                    string ClinicalDate = (site.ClinicalSubscriptionExpiry).ToString();
-                    DateTime ClinicalParseDate = DateTime.Parse(ClinicalDate);
-                    TimeSpan Days = ClinicalParseDate - CurrentDate;
-                    ClinicalDays = (int)Days.TotalDays;
-
-                    if (site.ClinicalFlag != true && ClinicalDays <= 42 && ClinicalDays != 0 && ClinicalDays > 0)
-                    {
-                        var Smssummery = itemsList.Where(x => x.Code.Equals("70")).FirstOrDefault();
-                        Invoiceitem SmsSummaryinvoiceitem = new Invoiceitem();
-
-                        SmsSummaryinvoiceitem.Itemcode = Smssummery.Code;
-                        SmsSummaryinvoiceitem.Quantity = site.ClinicalLicenseCount == null ? site.ClinicalLicenseCount = 0 : site.ClinicalLicenseCount;
-                        SmsSummaryinvoiceitem.Unitpriceextax = site.ClinicalSubscriptionFeePerlicenseExtax == null ? site.ClinicalSubscriptionFeePerlicenseExtax : site.ClinicalSubscriptionFeePerlicenseExtax;
-                        SmsSummaryinvoiceitem.Linetotalextax = site.ClinicalSubscriptionFeeExtax == null ? site.ClinicalSubscriptionFeeExtax = 0 : site.ClinicalSubscriptionFeeExtax;
-                        ClinicalAmount = site.ClinicalSubscriptionFeeExtax == null ? site.ClinicalSubscriptionFeeExtax = 0 : site.ClinicalSubscriptionFeeExtax; ;
-                        SmsSummaryinvoiceitem.Itemdescription = Smssummery.Description;
-                        SmsSummaryinvoiceitem.Linetype = 1;
-                        site.ClinicalFlag = true;
-                        invoices.Add(SmsSummaryinvoiceitem);
-                    }
-                }
-
-                var smsSummaryList1 = _ctx.SmsSummaries.Where(x => x.InvoiceNumber == null && x.SiteId == site.SiteId).ToList();
-                if (smsSummaryList1.Count > 0)
-                {
-                    foreach (var sms in smsSummaryList1)
-                    {
-                        smsCount = smsCount + sms.Units;
-                        smsAmount = smsAmount + sms.Amount;
-                    }
-                    var Smssummery = itemsList.Where(x => x.Code.Equals("80")).FirstOrDefault();
-                    Invoiceitem SmsSummaryinvoiceitem = new Invoiceitem();
-
-                    SmsSummaryinvoiceitem.Itemcode = Smssummery.Code;
-                    SmsSummaryinvoiceitem.Quantity = smsCount;
-                    SmsSummaryinvoiceitem.Unitpriceextax = Smssummery.Unitpriceextax;
-                    SmsSummaryinvoiceitem.Linetotalextax = smsAmount;
-                    SmsSummaryinvoiceitem.Itemdescription = Smssummery.Description;
-                    SmsSummaryinvoiceitem.Linetype = 1;
-
-                    invoices.Add(SmsSummaryinvoiceitem);
-                }
-
-                var onlineBookingList = _ctx.OnlineBookings.Where(x => x.Invoice == null && x.SiteId == site.SiteId).ToList();
-                if (onlineBookingList.Count > 0)
-                {
-                    foreach (var onlineBooking in onlineBookingList)
-                    {
-                        onlineCount = onlineCount + onlineBooking.Count;
-                        onlineAmount = onlineAmount + onlineBooking.Amount;
-                    }
-                    var onlinebooking = itemsList.Where(x => x.Code.Equals("81")).FirstOrDefault();
-                    Invoiceitem OnlineBookinginvoiceitem = new Invoiceitem();
-                    OnlineBookinginvoiceitem.Itemcode = onlinebooking.Code;
-                    OnlineBookinginvoiceitem.Quantity = onlineCount;
-                    OnlineBookinginvoiceitem.Unitpriceextax = onlinebooking.Unitpriceextax;
-                    OnlineBookinginvoiceitem.Linetotalextax = onlineAmount;
-                    OnlineBookinginvoiceitem.Itemdescription = onlinebooking.Description;
-                    OnlineBookinginvoiceitem.Linetype = 1;
-                    invoices.Add(OnlineBookinginvoiceitem);
-                }
-
-                if (onlineAmount + smsAmount + MediAmount + ClinicalAmount >= 20)
-                {
-                    invoice.SiteId = site.SiteId;
-                    if (site.PaymentTermsIndays != null && site.PaymentTermsIndays != 0)
-                    {
-                        DateTime currentDate = DateTime.Now;
-                        DateTime addDate = currentDate.AddDays((int)site.PaymentTermsIndays);
-                        invoice.Duedate = LocalDateTime.FromDateTime(addDate);
-                    }
-                    else
-                    {
-                        DateTime currentDate = DateTime.Now;
-                        DateTime addDate = currentDate.AddDays(7);
-                        invoice.Duedate = LocalDateTime.FromDateTime(addDate);
-                    }
-                    invoice.invoiceItemList = invoices;
-                    invoice.Invoicetotalexgst = ((decimal)onlineAmount + (decimal)smsAmount + (decimal)MediAmount + (decimal)ClinicalAmount);
-                    invoice.Invoicegst = (invoice.Invoicetotalexgst * 10) / 100;
-                    invoice.Invoicetotalinclgst = invoice.Invoicegst + invoice.Invoicetotalexgst;
-                    invoice.Paidamount = 0;
-                    invoice.Totalcreditamount = 0;
-                    invoice.BillBuildingname = site.AddressLine1;
-                    invoice.BillStreetname = site.AddressLine2;
-                    invoice.BillCity = site.City;
-                    invoice.BillState = site.State;
-                    invoice.BillCountry = site.Country;
-                    invoice.BillPostcode = site.Postcode;
-                    invoice.BillEmail = site.BillEmail;
-                    var dbInvoice = this.CreateInvoice(invoice);
-                    this.SiteUpdate(site);
-                    this.SmsSummaryUpdateInvoice(smsSummaryList1, dbInvoice.Invoicenumber);
-                    this.OnlineBookingUpdateInvoice(onlineBookingList, dbInvoice.Invoicenumber);
-
+                    transaction.Rollback();
+                    PrintingLog printingLog = new PrintingLog();
+                    printingLog.Message = ex.Message;
+                    printingLog.StackTrace = ex.StackTrace;
+                    printingLog.Time = LocalDateTime.FromDateTime(DateTime.Now);
+                    throw new ErrorMessageException(String.Format("Problem while Creating Invoice. Error: {0}", ex.Message));
                 }
             }
         }

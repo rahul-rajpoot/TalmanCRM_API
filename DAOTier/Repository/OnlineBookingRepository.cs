@@ -132,20 +132,8 @@ namespace DAOTier.Repository
 
         public void Update(OnlineBooking onlineBooking)
         {
-            using (var transaction = this._ctx.Database.BeginTransaction())
-            {
-                try
-                {
-                    this._ctx.OnlineBookings.Update(onlineBooking);
-                    this._ctx.SaveChanges();
-                    transaction.Commit();
-                }
-                catch (Exception ex)
-                {
-                    transaction.Rollback();
-                    throw new ErrorMessageException(String.Format("Problem while Editing OnlineBooking. Error: {0}", ex.Message));
-                }
-            }
+            this._ctx.OnlineBookings.Update(onlineBooking);
+            this._ctx.SaveChanges();
         }
         public OnlineBooking BillingMonthValidate(string BillingMonth)
         {
