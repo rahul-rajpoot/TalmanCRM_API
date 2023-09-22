@@ -17,7 +17,7 @@ namespace DAOTier.ListHelpers
         public int Issuetype { get; set; }
         public int Priority { get; set; }
         public string Reportedby { get; set; }
-        public string Assignedto { get; set; }
+        public string? Assignedto { get; set; }
         public long Loggedby { get; set; }
         public string? FirstRespondedBy { get; set; }
         public LocalDateTime Loggedon { get; set; }
