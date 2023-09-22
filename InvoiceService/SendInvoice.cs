@@ -21,7 +21,7 @@ namespace InvoiceService
             {
                 try
                 {
-                    Console.WriteLine("-------We have enter for creating invoice-------- ");
+                    //Console.WriteLine("-------We have enter for creating invoice-------- ");
                     List<SmsSummary> smsSummary1 = new List<SmsSummary>();
                     List<SmsSummary> final_smsSummary = new List<SmsSummary>();
                     List<OnlineBooking> newOnlineBooking = new List<OnlineBooking>();
@@ -30,7 +30,7 @@ namespace InvoiceService
                     var siteList = _ctx.Sites.Where(x => x.Status == 1).ToList();
                     foreach (var site in siteList)
                     {
-                        Console.WriteLine("-------We have enter in site-------- ", site.SiteId);
+                        //Console.WriteLine("-------We have enter in site-------- "+ site.SiteId);
                         Invoice invoice = new Invoice();
                         List<Invoiceitem> invoices = new List<Invoiceitem>();
 
@@ -94,7 +94,7 @@ namespace InvoiceService
                         }
 
                         var smsSummaryList1 = _ctx.SmsSummaries.Where(x => x.InvoiceNumber == null && x.SiteId == site.SiteId).ToList();
-                        Console.WriteLine("-------We have enter in SmsSummary-------- ", smsSummaryList1.Count);
+                        //Console.WriteLine("-------We have enter in SmsSummary-------- "+ smsSummaryList1.Count);
                         if (smsSummaryList1.Count > 0)
                         {
                             foreach (var sms in smsSummaryList1)
@@ -116,7 +116,7 @@ namespace InvoiceService
                         }
 
                         var onlineBookingList = _ctx.OnlineBookings.Where(x => x.Invoice == null && x.SiteId == site.SiteId).ToList();
-                        Console.WriteLine("-------We have enter in OnlineBooking-------- ", onlineBookingList.Count);
+                        //Console.WriteLine("-------We have enter in OnlineBooking-------- "+ onlineBookingList.Count);
                         if (onlineBookingList.Count > 0)
                         {
                             foreach (var onlineBooking in onlineBookingList)
