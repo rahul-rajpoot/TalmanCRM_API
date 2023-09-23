@@ -44,28 +44,29 @@ namespace DAOTier.Repository
             }
             if (listHelper.Status >= 0)
             {
-                if (listHelper.Status == 1)
+                if (listHelper.Status == 0 && listHelper.IsOnlyInActive == false && listHelper.IsOnlyActive == false && listHelper.IncludeInactive == false)
                 {
-                    predicate = predicate.And(p => p.Status == listHelper.Status);
-
+                    predicate = predicate.And(p => p.Status == listHelper.Status || p.Status == 1 || p.Status == 3 || p.Status == 4);
                 }
-                if (listHelper.Status == 3)
+                if (listHelper.Status == 1 && listHelper.IsOnlyInActive == false && listHelper.IsOnlyActive == false && listHelper.IncludeInactive == false)
                 {
-                    predicate = predicate.And(p => p.Status == listHelper.Status || p.Status == 1 || p.Status == 0 || p.Status == 4);
+                    predicate = predicate.And(p => p.Status == listHelper.Status || p.Status == 0);
                 }
-                if (listHelper.Status == 4)
+                if (listHelper.Status == 3 && listHelper.IsOnlyInActive == false && listHelper.IsOnlyActive == false && listHelper.IncludeInactive == false)
                 {
-                    predicate = predicate.And(p => p.Status == listHelper.Status);
+                    predicate = predicate.And(p => p.Status == listHelper.Status || p.Status == 4);
                 }
                 if (listHelper.IsOnlyInActive==true && listHelper.Status==3)
                 {
-                    predicate = predicate.And(p => p.Status == listHelper.Status );
-
+                    predicate = predicate.And(p => p.Status == listHelper.Status || p.Status == 4);
                 }
                 if (listHelper.IsOnlyActive == true && listHelper.Status == 1)
                 {
                     predicate = predicate.And(p => p.Status == listHelper.Status || p.Status == 0);
-
+                }
+                if (listHelper.IncludeInactive == true && listHelper.Status == 3)
+                {
+                    predicate = predicate.And(p => p.Status == listHelper.Status || p.Status == 4 || p.Status == 1 || p.Status == 0);
                 }
             }
 
@@ -110,7 +111,7 @@ namespace DAOTier.Repository
                     case "status":
                         if (filter.value == "All")
                         {
-                            listHelper.Status = 3;
+                            listHelper.Status = 0;
                         }
                         if (filter.value == "Active")
                         {
@@ -122,13 +123,7 @@ namespace DAOTier.Repository
                             listHelper.Status = 3;
                             listHelper.IsOnlyInActive = true;
                         }
-                        if (filter.value == "CancelSubscription")
-                        {
-                            listHelper.Status = 4;
-                        }
                         break;
-                 
-                   
                     default:
                         break;
                 }

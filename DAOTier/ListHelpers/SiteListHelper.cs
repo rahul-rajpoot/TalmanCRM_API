@@ -44,5 +44,6 @@ namespace DAOTier.ListHelpers
         public int SiteStatus { get; set; }
         public bool? IsOnlyInActive { get; set; }
         public bool? IsOnlyActive { get; set;}
+        public bool? IncludeInactive { get; set; }   
     }
 }
