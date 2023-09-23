@@ -46,7 +46,7 @@ namespace DAOTier.Repository
             {
                 if (listHelper.Status == 1)
                 {
-                    predicate = predicate.And(p => p.Status == listHelper.Status || p.Status == 0|| p.Status == 4);
+                    predicate = predicate.And(p => p.Status == listHelper.Status);
 
                 }
                 if (listHelper.Status == 3)

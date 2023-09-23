@@ -115,7 +115,7 @@ namespace InvoiceService
                             invoices.Add(SmsSummaryinvoiceitem);
                         }
 
-                        var onlineBookingList = _ctx.OnlineBookings.Where(x => x.Invoice == null && x.SiteId == site.SiteId).ToList();
+                        var onlineBookingList = _ctx.OnlineBookings.Where(x => x.Invoice == null && x.SiteId == site.SiteId && x.Status == 0).ToList();
                         Console.WriteLine("-------We have enter in OnlineBooking-------- "+ onlineBookingList.Count);
                         if (onlineBookingList.Count > 0)
                         {

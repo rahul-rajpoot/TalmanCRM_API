@@ -73,7 +73,7 @@ namespace BusinessTeir.BusinessObjects
                     site.SmsSummaryOustandingNote = (site.SmsSummaryOustandingNote + summaryItem.Amount );
                 }
             }
-            List<OnlineBooking> onlineBooking = this._ctx.OnlineBookings.Where(x => x.SiteId.Equals(site.SiteId) && x.Invoice == null).ToList();
+            List<OnlineBooking> onlineBooking = this._ctx.OnlineBookings.Where(x => x.SiteId.Equals(site.SiteId) && x.Invoice == null && x.Status == 0).ToList();
             site.OnlineBookingOustandingNote = 0;
             if (onlineBooking.Count > 0)
             {
