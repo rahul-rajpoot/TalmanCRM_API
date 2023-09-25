@@ -434,7 +434,6 @@ namespace Edi.DataAccessLayer
                     cellTest7.BorderWidth = 0;
                     _pdfItemTable1.AddCell(cellTest7);
                 }
-               
 
                 if (invoiceitem.Itemcode == "64" && invoice.Status == 1)
                 {
@@ -472,8 +471,16 @@ namespace Edi.DataAccessLayer
                     cellTest7.BorderWidth = 0;
                     _pdfItemTable1.AddCell(cellTest7);
                 }
+                if (invoiceitem.Itemcode == "81")
+                {
+                    var date1 = DateTime.Parse(smsSummary.BillingMonth.ToString());
+                    PdfPCell cellTest1002 = new PdfPCell(new Phrase("" + "Online Bookings (" + invoiceitem.Quantity + " Doctors for" + date1.ToString("MMM yyyy") + ")", myFont3));
+                    cellTest1002.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                    cellTest1002.BorderWidth = 0;
+                    _pdfItemTable1.AddCell(cellTest1002);
+                }
 
-                if (invoiceitem.Itemcode != "70" && invoiceitem.Itemcode != "64" && invoiceitem.Itemcode != "80") 
+                if (invoiceitem.Itemcode != "70" && invoiceitem.Itemcode != "64" && invoiceitem.Itemcode != "80" && invoiceitem.Itemcode != "81") 
                 {
                     PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription, myFont3));
                     cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
