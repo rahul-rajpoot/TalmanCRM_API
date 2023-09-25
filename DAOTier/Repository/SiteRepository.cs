@@ -44,15 +44,18 @@ namespace DAOTier.Repository
             }
             if (listHelper.Status >= 0)
             {
-                if (listHelper.Status == 0 && listHelper.IsOnlyInActive == false && listHelper.IsOnlyActive == false && listHelper.IncludeInactive == false)
+                if (listHelper.Status == 0 && (listHelper.IsOnlyInActive == false || listHelper.IsOnlyInActive == null) && (listHelper.IsOnlyActive == false || listHelper.IsOnlyActive == null)
+                    && (listHelper.IncludeInactive == false || listHelper.IncludeInactive == null))
                 {
                     predicate = predicate.And(p => p.Status == listHelper.Status || p.Status == 1 || p.Status == 3 || p.Status == 4);
                 }
-                if (listHelper.Status == 1 && listHelper.IsOnlyInActive == false && listHelper.IsOnlyActive == false && listHelper.IncludeInactive == false)
+                if (listHelper.Status == 1 && (listHelper.IsOnlyInActive == false || listHelper.IsOnlyInActive == null) && (listHelper.IsOnlyActive == false || listHelper.IsOnlyActive == null)
+                    && (listHelper.IncludeInactive == false || listHelper.IncludeInactive == null))
                 {
                     predicate = predicate.And(p => p.Status == listHelper.Status || p.Status == 0);
                 }
-                if (listHelper.Status == 3 && listHelper.IsOnlyInActive == false && listHelper.IsOnlyActive == false && listHelper.IncludeInactive == false)
+                if (listHelper.Status == 3 && (listHelper.IsOnlyInActive == false || listHelper.IsOnlyInActive == null) && (listHelper.IsOnlyActive == false || listHelper.IsOnlyActive == null)
+                    && (listHelper.IncludeInactive == false || listHelper.IncludeInactive == null))
                 {
                     predicate = predicate.And(p => p.Status == listHelper.Status || p.Status == 4);
                 }
