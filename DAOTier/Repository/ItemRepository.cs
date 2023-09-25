@@ -42,7 +42,7 @@ namespace DAOTier.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.Name))
             {
-                predicate = predicate.And(p => p.Name.Equals(listHelper.Name));
+                predicate = predicate.And(p => p.Name.ToLower().Equals(listHelper.Name.ToLower()));
             }
             if (!String.IsNullOrEmpty(listHelper.Description))
             {
@@ -54,7 +54,7 @@ namespace DAOTier.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.Code.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.Name.ToLower().StartsWith(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.Code.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.Name.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.Description.ToLower().StartsWith(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Recno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
@@ -99,9 +99,6 @@ namespace DAOTier.Repository
                         {
                             listHelper.Status = 2;
                         }
-                        break;
-                    case "description":
-                        listHelper.Description = filter.value == "null" ? null : filter.value;
                         break;
                     default:
                         break;
