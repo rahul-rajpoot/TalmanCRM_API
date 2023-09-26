@@ -565,34 +565,76 @@ namespace DAOTier.Repository
 
                 if (invoiceitem.Itemcode == "70" && invoice.Status == 1)
                 {
-                    var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(-1);
-                    var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
+                    if (site.ClinicalSubscriptionExpiry != null)
+                    {
+                        var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(-1);
+                        var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
 
-                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + "MediFlex Clinical Subscription Licence Renewal" + ",\nfor the period: " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
-                    cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
-                    cellTest7.BorderWidth = 0;
-                    _pdfItemTable1.AddCell(cellTest7);
+                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + "MediFlex Clinical Subscription Licence Renewal" + ",\nfor the period: " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
+                        cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                        cellTest7.BorderWidth = 0;
+                        _pdfItemTable1.AddCell(cellTest7);
+                    }
+                    else
+                    {
+                        //var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(-1);
+                        //var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
+
+                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + "MediFlex Clinical Subscription Licence Renewal" + ",\nfor the period: ", myFont3));
+                        cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                        cellTest7.BorderWidth = 0;
+                        _pdfItemTable1.AddCell(cellTest7);
+                    }
+
                 }
                 if (invoiceitem.Itemcode == "70" && invoice.Status == 0)
                 {
-                    var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(1);
-                    var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
+                    if (site.ClinicalSubscriptionExpiry != null)
+                    {
+                        var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(1);
+                        var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
 
-                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + "MediFlex Clinical Subscription Licence Renewal" + ",\nfor the period: " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
-                    cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
-                    cellTest7.BorderWidth = 0;
-                    _pdfItemTable1.AddCell(cellTest7);
+                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + "MediFlex Clinical Subscription Licence Renewal" + ",\nfor the period: " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
+                        cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                        cellTest7.BorderWidth = 0;
+                        _pdfItemTable1.AddCell(cellTest7);
+                    }
+                    else
+                    {
+                        //var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(1);
+                        //var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
+
+                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + "MediFlex Clinical Subscription Licence Renewal" + ",\nfor the period: ", myFont3));
+                        cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                        cellTest7.BorderWidth = 0;
+                        _pdfItemTable1.AddCell(cellTest7);
+                    }
                 }
                 if (invoiceitem.Itemcode == "70" && invoice.Status == 2)
                 {
-                    var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(1);
-                    var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
+                    if (site.ClinicalSubscriptionExpiry != null)
+                    {
+                        var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(1);
+                        var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
 
-                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + "MediFlex Clinical Subscription Licence Renewal" + ",\nfor the period: " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
-                    cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
-                    cellTest7.BorderWidth = 0;
-                    _pdfItemTable1.AddCell(cellTest7);
+                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + "MediFlex Clinical Subscription Licence Renewal" + ",\nfor the period: " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
+                        cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                        cellTest7.BorderWidth = 0;
+                        _pdfItemTable1.AddCell(cellTest7);
+                    }
+                    else
+                    {
+                        //var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(1);
+                        //var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
+
+                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + "MediFlex Clinical Subscription Licence Renewal" + ",\nfor the period: ", myFont3));
+                        cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                        cellTest7.BorderWidth = 0;
+                        _pdfItemTable1.AddCell(cellTest7);
+
+                    }
                 }
+
 
                 if (invoiceitem.Itemcode == "64" && invoice.Status == 1)
                 {
