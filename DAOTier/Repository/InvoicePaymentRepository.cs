@@ -129,6 +129,7 @@ namespace DAOTier.Repository
                             this.UpdateClinicalDayExtend(SiteId, loginId);
                         }
                         site.ClinicalFlag= false;
+                        inputDueDate = inputDueDate.AddDays(-1);
                         site.ClinicalSubscriptionExpiry = LocalDateTime.FromDateTime(inputDueDate.AddYears(1));
 
                         string query = String.Format("UPDATE site SET clinical_subscription_expiry='{1}' WHERE site_id='{0}'", SiteId, site.ClinicalSubscriptionExpiry);
@@ -144,6 +145,7 @@ namespace DAOTier.Repository
                             this.UpdateMediflexDayExtend(SiteId, loginId);
                         }
                         site.MediflexCoreFlag = false;
+                        inputDate = inputDate.AddDays(-1);
                         site.BillingMaintenanceExpiry = LocalDateTime.FromDateTime(inputDate.AddYears(1));
 
                         string query = String.Format("UPDATE site SET billing_maintenance_expiry='{1}' WHERE site_id='{0}'", SiteId, site.BillingMaintenanceExpiry);

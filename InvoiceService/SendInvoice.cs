@@ -3,6 +3,7 @@ using BusinessTeir.Framework.Validation;
 using DAOTier.Exceptions;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Reporting.Map.WebForms.BingMaps;
 using NodaTime;
 using System;
 using System.Collections.Generic;
@@ -10,7 +11,6 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-
 namespace InvoiceService
 {
     public class SendInvoice : RootManager
@@ -30,7 +30,6 @@ namespace InvoiceService
                     var siteList = _ctx.Sites.Where(x => x.Status == 1).ToList();
                     foreach (var site in siteList)
                     {
-                        Console.WriteLine("-------We have enter in site-------- "+ site.SiteId);
                         Invoice invoice = new Invoice();
                         List<Invoiceitem> invoices = new List<Invoiceitem>();
 
@@ -42,66 +41,78 @@ namespace InvoiceService
                         decimal? smsAmount = 0;
                         int? onlineCount = 0;
                         decimal? onlineAmount = 0;
+                        DateTime onlineDate;
 
 
-                        DateTime CurrentDate = DateTime.Now;
+                        DateTime CurrentDate = new  DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day);
 
                         if (site.BillingMaintenanceExpiry != null)
                         {
+                            var date1 = DateTime.Parse(site.BillingMaintenanceExpiry.ToString()).AddYears(1);
+                            var date2 = DateTime.Parse(site.BillingMaintenanceExpiry.ToString());
+                            date2 = date2.AddDays(1);
+
                             string MediflexDate = (site.BillingMaintenanceExpiry).ToString();
-                            DateTime MediflexParseDate = DateTime.Parse(MediflexDate);
+                            DateTime MediflexParseDate = DateTime.Parse( MediflexDate);
                             TimeSpan Days = MediflexParseDate - CurrentDate;
                             MediDays = (int)Days.TotalDays;
 
-                            if (site.MediflexCoreFlag != true && MediDays <= 42 && MediDays != 0 && MediDays > 0)
+                            if (site.MediflexCoreFlag != true && MediDays == 42)
                             {
-                                var Smssummery = itemsList.Where(x => x.Code.Equals("64")).FirstOrDefault();
-                                Invoiceitem SmsSummaryinvoiceitem = new Invoiceitem();
+                                var MediflexCore = itemsList.Where(x => x.Code.Equals("64")).FirstOrDefault();
+                                Invoiceitem MediflexCoreinvoiceitem = new Invoiceitem();
 
-                                SmsSummaryinvoiceitem.Itemcode = Smssummery.Code;
-                                SmsSummaryinvoiceitem.Quantity = site.BillingLicenseCount;
-                                SmsSummaryinvoiceitem.Unitpriceextax = site.BillingMaintenanceFeePerlicenseExtax;
-                                SmsSummaryinvoiceitem.Linetotalextax = site.BillingMaintenanceFeeExtax;
+                                MediflexCoreinvoiceitem.Itemcode = MediflexCore.Code;
+                                MediflexCoreinvoiceitem.Quantity = site.BillingLicenseCount;
+                                MediflexCoreinvoiceitem.Unitpriceextax = site.BillingMaintenanceFeePerlicenseExtax;
+                                MediflexCoreinvoiceitem.Linetotalextax = site.BillingMaintenanceFeeExtax;
                                 MediAmount = site.BillingMaintenanceFeeExtax;
-                                SmsSummaryinvoiceitem.Itemdescription = Smssummery.Description;
-                                SmsSummaryinvoiceitem.Linetype = 1;
+                                MediflexCoreinvoiceitem.Itemdescription = "MediFlex Annual Software Maintenance Agreement" + " - " + site.BillingLicenseCount + " Licences Renewal:\nfor the period " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat);
+                                MediflexCoreinvoiceitem.Linetype = 1;
                                 site.MediflexCoreFlag = true;
-                                invoices.Add(SmsSummaryinvoiceitem);
+                                invoices.Add(MediflexCoreinvoiceitem);
                             }
                         }
                         if (site.ClinicalSubscriptionExpiry != null)
                         {
+                            var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(1);
+                            var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
+                            date2 = date2.AddDays(1);
+
                             string ClinicalDate = (site.ClinicalSubscriptionExpiry).ToString();
                             DateTime ClinicalParseDate = DateTime.Parse(ClinicalDate);
                             TimeSpan Days = ClinicalParseDate - CurrentDate;
                             ClinicalDays = (int)Days.TotalDays;
 
-                            if (site.ClinicalFlag != true && ClinicalDays <= 42 && ClinicalDays != 0 && ClinicalDays > 0)
+                            if (site.ClinicalFlag != true && ClinicalDays == 42)
                             {
-                                var Smssummery = itemsList.Where(x => x.Code.Equals("70")).FirstOrDefault();
-                                Invoiceitem SmsSummaryinvoiceitem = new Invoiceitem();
+                                var ClinicalItem = itemsList.Where(x => x.Code.Equals("70")).FirstOrDefault();
+                                Invoiceitem Clinicalinvoiceitem = new Invoiceitem();
 
-                                SmsSummaryinvoiceitem.Itemcode = Smssummery.Code;
-                                SmsSummaryinvoiceitem.Quantity = site.ClinicalLicenseCount == null ? site.ClinicalLicenseCount = 0 : site.ClinicalLicenseCount;
-                                SmsSummaryinvoiceitem.Unitpriceextax = site.ClinicalSubscriptionFeePerlicenseExtax == null ? site.ClinicalSubscriptionFeePerlicenseExtax : site.ClinicalSubscriptionFeePerlicenseExtax;
-                                SmsSummaryinvoiceitem.Linetotalextax = site.ClinicalSubscriptionFeeExtax == null ? site.ClinicalSubscriptionFeeExtax = 0 : site.ClinicalSubscriptionFeeExtax;
+                                Clinicalinvoiceitem.Itemcode = ClinicalItem.Code;
+                                Clinicalinvoiceitem.Quantity = site.ClinicalLicenseCount == null ? site.ClinicalLicenseCount = 0 : site.ClinicalLicenseCount;
+                                Clinicalinvoiceitem.Unitpriceextax = site.ClinicalSubscriptionFeePerlicenseExtax == null ? site.ClinicalSubscriptionFeePerlicenseExtax : site.ClinicalSubscriptionFeePerlicenseExtax;
+                                Clinicalinvoiceitem.Linetotalextax = site.ClinicalSubscriptionFeeExtax == null ? site.ClinicalSubscriptionFeeExtax = 0 : site.ClinicalSubscriptionFeeExtax;
                                 ClinicalAmount = site.ClinicalSubscriptionFeeExtax == null ? site.ClinicalSubscriptionFeeExtax = 0 : site.ClinicalSubscriptionFeeExtax; ;
-                                SmsSummaryinvoiceitem.Itemdescription = Smssummery.Description;
-                                SmsSummaryinvoiceitem.Linetype = 1;
+                                Clinicalinvoiceitem.Itemdescription = "MediFlex Clinical Subscription Licence Renewal" + ",\nfor the period: " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat);
+                                Clinicalinvoiceitem.Linetype = 1;
                                 site.ClinicalFlag = true;
-                                invoices.Add(SmsSummaryinvoiceitem);
+                                invoices.Add(Clinicalinvoiceitem);
                             }
                         }
 
                         var smsSummaryList1 = _ctx.SmsSummaries.Where(x => x.InvoiceNumber == null && x.SiteId == site.SiteId).ToList();
-                        Console.WriteLine("-------We have enter in SmsSummary-------- "+ smsSummaryList1.Count);
                         if (smsSummaryList1.Count > 0)
                         {
+                            string test=null;
                             foreach (var sms in smsSummaryList1)
                             {
                                 smsCount = smsCount + sms.Units;
                                 smsAmount = smsAmount + sms.Amount;
+                                test = sms.BillingMonth;
                             }
+                            var date1 = DateTime.Parse(test.ToString());
+
                             var Smssummery = itemsList.Where(x => x.Code.Equals("80")).FirstOrDefault();
                             Invoiceitem SmsSummaryinvoiceitem = new Invoiceitem();
 
@@ -109,28 +120,31 @@ namespace InvoiceService
                             SmsSummaryinvoiceitem.Quantity = smsCount;
                             SmsSummaryinvoiceitem.Unitpriceextax = Smssummery.Unitpriceextax;
                             SmsSummaryinvoiceitem.Linetotalextax = smsAmount;
-                            SmsSummaryinvoiceitem.Itemdescription = Smssummery.Description;
+                            SmsSummaryinvoiceitem.Itemdescription = "SMS Messaging Charges "+"(" + SmsSummaryinvoiceitem.Quantity + " Messages @16c per message " + date1.ToString("MMM yyyy") + ")";
                             SmsSummaryinvoiceitem.Linetype = 1;
 
                             invoices.Add(SmsSummaryinvoiceitem);
                         }
 
                         var onlineBookingList = _ctx.OnlineBookings.Where(x => x.Invoice == null && x.SiteId == site.SiteId && x.Status == 0).ToList();
-                        Console.WriteLine("-------We have enter in OnlineBooking-------- "+ onlineBookingList.Count);
                         if (onlineBookingList.Count > 0)
                         {
+                            string OnlineDate = null;
                             foreach (var onlineBooking in onlineBookingList)
                             {
                                 onlineCount = onlineCount + onlineBooking.Count;
                                 onlineAmount = onlineAmount + onlineBooking.Amount;
+                                OnlineDate = onlineBooking.BillingMonth;
                             }
+                            var date1 = DateTime.Parse(OnlineDate.ToString());
                             var onlinebooking = itemsList.Where(x => x.Code.Equals("81")).FirstOrDefault();
                             Invoiceitem OnlineBookinginvoiceitem = new Invoiceitem();
+
                             OnlineBookinginvoiceitem.Itemcode = onlinebooking.Code;
                             OnlineBookinginvoiceitem.Quantity = onlineCount;
                             OnlineBookinginvoiceitem.Unitpriceextax = onlinebooking.Unitpriceextax;
                             OnlineBookinginvoiceitem.Linetotalextax = onlineAmount;
-                            OnlineBookinginvoiceitem.Itemdescription = onlinebooking.Description;
+                            OnlineBookinginvoiceitem.Itemdescription = "Online Bookings (" + OnlineBookinginvoiceitem.Quantity + " Doctors for " + date1.ToString("MMMM yyyy") + ")";
                             OnlineBookinginvoiceitem.Linetype = 1;
                             invoices.Add(OnlineBookinginvoiceitem);
                         }

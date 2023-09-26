@@ -599,14 +599,25 @@ namespace DAOTier.Repository
                     cellTest7.BorderWidth = 0;
                     _pdfItemTable1.AddCell(cellTest7);
                 }
-               
+
                 if (invoiceitem.Itemcode == "80")
                 {
-                    var date1 = DateTime.Parse(smsSummary.BillingMonth.ToString());
-                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + " (" + invoiceitem.Quantity + " Messages @16c per message " + date1.ToString("MMM yyyy") + ")", myFont3));
-                    cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
-                    cellTest7.BorderWidth = 0;
-                    _pdfItemTable1.AddCell(cellTest7);
+                    if (smsSummary != null)
+                    {
+                        var date1 = DateTime.Parse(smsSummary.BillingMonth.ToString());
+                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + " (" + invoiceitem.Quantity + " Messages @16c per message " + date1.ToString("MMM yyyy") + ")", myFont3));
+                        cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                        cellTest7.BorderWidth = 0;
+                        _pdfItemTable1.AddCell(cellTest7);
+                    }
+                    else
+                    {
+                        //var date1 = DateTime.Parse(smsSummary.BillingMonth.ToString());
+                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription + " (" + invoiceitem.Quantity + "Messages @16c per message " + ")", myFont3));
+                        cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                        cellTest7.BorderWidth = 0;
+                        _pdfItemTable1.AddCell(cellTest7);
+                    }
                 }
 
                 if (invoiceitem.Itemcode != "70" && invoiceitem.Itemcode != "64" && invoiceitem.Itemcode != "80")
