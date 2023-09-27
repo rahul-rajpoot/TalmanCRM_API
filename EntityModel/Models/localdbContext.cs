@@ -335,11 +335,15 @@ namespace EntityModel.Models
                     .HasColumnType("money")
                     .HasColumnName("linetotalextax");
 
+                entity.Property(e => e.Linetotalinctax).HasColumnName("linetotalinctax");
+
                 entity.Property(e => e.Linetype).HasColumnName("linetype");
 
                 entity.Property(e => e.Quantity).HasColumnName("quantity");
 
                 entity.Property(e => e.Unitpriceextax).HasColumnName("unitpriceextax");
+
+                entity.Property(e => e.Unitpriceinctax).HasColumnName("unitpriceinctax");
             });
 
             modelBuilder.Entity<Item>(entity =>

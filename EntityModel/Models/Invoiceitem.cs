@@ -13,5 +13,7 @@ namespace EntityModel.Models
         public decimal? Unitpriceextax { get; set; }
         public int? Quantity { get; set; }
         public decimal? Linetotalextax { get; set; }
+        public decimal? Unitpriceinctax { get; set; }
+        public decimal? Linetotalinctax { get; set; }
     }
 }
