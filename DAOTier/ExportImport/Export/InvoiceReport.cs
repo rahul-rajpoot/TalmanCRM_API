@@ -413,7 +413,7 @@ namespace Edi.DataAccessLayer
                         var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(-1);
                         var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
 
-                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + "MediFlex Clinical Subscription Licence Renewal" + ",\nfor the period: " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
+                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription, myFont3));
                         cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                         cellTest7.BorderWidth = 0;
                         _pdfItemTable1.AddCell(cellTest7);
@@ -423,7 +423,7 @@ namespace Edi.DataAccessLayer
                         //var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(-1);
                         //var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
 
-                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + "MediFlex Clinical Subscription Licence Renewal" + ",\nfor the period: " , myFont3));
+                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription, myFont3));
                         cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                         cellTest7.BorderWidth = 0;
                         _pdfItemTable1.AddCell(cellTest7);
@@ -437,7 +437,7 @@ namespace Edi.DataAccessLayer
                         var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(1);
                         var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
 
-                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + "MediFlex Clinical Subscription Licence Renewal" + ",\nfor the period: " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
+                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription, myFont3));
                         cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                         cellTest7.BorderWidth = 0;
                         _pdfItemTable1.AddCell(cellTest7);
@@ -447,7 +447,7 @@ namespace Edi.DataAccessLayer
                         //var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(1);
                         //var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
 
-                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + "MediFlex Clinical Subscription Licence Renewal" + ",\nfor the period: ", myFont3));
+                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription, myFont3));
                         cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                         cellTest7.BorderWidth = 0;
                         _pdfItemTable1.AddCell(cellTest7);
@@ -460,7 +460,7 @@ namespace Edi.DataAccessLayer
                         var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(1);
                         var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
 
-                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + "MediFlex Clinical Subscription Licence Renewal" + ",\nfor the period: " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
+                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription, myFont3));
                         cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                         cellTest7.BorderWidth = 0;
                         _pdfItemTable1.AddCell(cellTest7);
@@ -470,7 +470,7 @@ namespace Edi.DataAccessLayer
                         //var date1 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString()).AddYears(1);
                         //var date2 = DateTime.Parse(site.ClinicalSubscriptionExpiry.ToString());
 
-                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + "MediFlex Clinical Subscription Licence Renewal" + ",\nfor the period: ", myFont3));
+                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription, myFont3));
                         cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                         cellTest7.BorderWidth = 0;
                         _pdfItemTable1.AddCell(cellTest7);
@@ -482,7 +482,7 @@ namespace Edi.DataAccessLayer
                 {
                     var date1 = DateTime.Parse(site.BillingMaintenanceExpiry.ToString()).AddYears(-1);
                     var date2 = DateTime.Parse(site.BillingMaintenanceExpiry.ToString());
-                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + "MediFlex Annual Software Maintenance Agreement" + " - "+ invoiceitem.Quantity + " Licences Renewal:\nfor the period "+ date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
+                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription, myFont3));
                     cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                     cellTest7.BorderWidth = 0;
                     _pdfItemTable1.AddCell(cellTest7);
@@ -491,7 +491,7 @@ namespace Edi.DataAccessLayer
                 {
                     var date1 = DateTime.Parse(site.BillingMaintenanceExpiry.ToString()).AddYears(1);
                     var date2 = DateTime.Parse(site.BillingMaintenanceExpiry.ToString());
-                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + "MediFlex Annual Software Maintenance Agreement" + " - " + invoiceitem.Quantity + " Licences Renewal:\nfor the period " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
+                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription, myFont3));
                     cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                     cellTest7.BorderWidth = 0;
                     _pdfItemTable1.AddCell(cellTest7);
@@ -500,7 +500,7 @@ namespace Edi.DataAccessLayer
                 {
                     var date1 = DateTime.Parse(site.BillingMaintenanceExpiry.ToString()).AddYears(1);
                     var date2 = DateTime.Parse(site.BillingMaintenanceExpiry.ToString());
-                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + "MediFlex Annual Software Maintenance Agreement" + " - " + invoiceitem.Quantity + " Licences Renewal:\nfor the period " + date2.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + date1.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), myFont3));
+                    PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription, myFont3));
                     cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                     cellTest7.BorderWidth = 0;
                     _pdfItemTable1.AddCell(cellTest7);
@@ -511,7 +511,7 @@ namespace Edi.DataAccessLayer
                     if (smsSummary != null)
                     {
                         var date1 = DateTime.Parse(smsSummary.BillingMonth.ToString());
-                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + "SMS Messaging Charges " + "(" + invoiceitem.Quantity + " Messages @16c per message " + date1.ToString("MMM yyyy") + ")", myFont3));
+                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription, myFont3));
                         cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                         cellTest7.BorderWidth = 0;
                         _pdfItemTable1.AddCell(cellTest7);
@@ -519,7 +519,7 @@ namespace Edi.DataAccessLayer
                     else
                     {
                         //var date1 = DateTime.Parse(smsSummary.BillingMonth.ToString());
-                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + "SMS Messaging Charges " + "(" + invoiceitem.Quantity + " Messages @16c per message " + ")", myFont3));
+                        PdfPCell cellTest7 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription, myFont3));
                         cellTest7.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                         cellTest7.BorderWidth = 0;
                         _pdfItemTable1.AddCell(cellTest7);
@@ -530,7 +530,7 @@ namespace Edi.DataAccessLayer
                     if (onlineBooking != null) { 
 
                     var date1 = DateTime.Parse(onlineBooking.BillingMonth.ToString());
-                    PdfPCell cellTest1002 = new PdfPCell(new Phrase("" + "Online Bookings (" + invoiceitem.Quantity + " Doctors for " + date1.ToString("MMMM yyyy") + ")", myFont3));
+                    PdfPCell cellTest1002 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription, myFont3));
                     cellTest1002.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                     cellTest1002.BorderWidth = 0;
                     _pdfItemTable1.AddCell(cellTest1002);
@@ -538,7 +538,7 @@ namespace Edi.DataAccessLayer
                     else
                     {
                         //var date1 = DateTime.Parse(onlineBooking.BillingMonth.ToString());
-                        PdfPCell cellTest1002 = new PdfPCell(new Phrase("" + "Online Bookings (" + invoiceitem.Quantity + " Doctors for" + ")", myFont3));
+                        PdfPCell cellTest1002 = new PdfPCell(new Phrase("" + invoiceitem.Itemdescription, myFont3));
                         cellTest1002.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
                         cellTest1002.BorderWidth = 0;
                         _pdfItemTable1.AddCell(cellTest1002);
