@@ -269,11 +269,8 @@ namespace InvoiceService
                             this.SmsSummaryUpdateInvoice(SMSSummary.SiteId, dbInvoice.Invoicenumber);
                         }
                     }
-                    //online booking siteid using the summary siteid
-                    // both place solves plus all summary invoice generated
                 }
             }
-            //Only in booking but not in summary
             var OnlyOnlineBookingList = _ctx.OnlineBookings.Where(x => x.Invoice == null).ToList().GroupBy(x => x.SiteId).Select(x => new { SiteId = x.Key, BillingMonth = x.First().BillingMonth, Units = x.Sum(y => y.Count), Amounts = x.Sum(y => y.Amount) }).ToList();
             if (OnlyOnlineBookingList.Count > 0)
             {
