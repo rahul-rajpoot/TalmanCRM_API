@@ -17,7 +17,7 @@ namespace MediflexWebApi.Controllers
     public abstract class RootApiController : Controller
     {
         protected BusinessContext _btx = new BusinessContext(new SignedInUserPrivilege());
-        protected SendInvoice sendInvoice = new SendInvoice();
+        protected CreateInvoiceService createInvoiceService = new CreateInvoiceService();
         public RootApiController()
         {
                                    

@@ -5,8 +5,8 @@ namespace InvoiceService
     {
         static void Main(string[] args)
         {
-            SendInvoice invoiceService = new SendInvoice();
-            invoiceService.ReadInvoice();
+            CreateInvoiceService invoiceService = new CreateInvoiceService();
+            invoiceService.onCreateInvoiceService();
         }
     }
 }
