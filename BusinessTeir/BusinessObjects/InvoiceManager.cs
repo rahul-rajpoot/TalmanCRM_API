@@ -57,10 +57,9 @@ namespace BusinessTeir.BusinessObjects
                 {
                     string query = String.Format("SELECT * FROM Setting where next_invoicenumber =(Select Max(next_invoicenumber) from Setting)");
                     Setting setting = this._ctx.Settings.FromSqlRaw(query).FirstOrDefault();
-                    string addNextInvoice = setting.InvoicenumberPrefix + setting.NextInvoicenumber;
                     if (invoice.Invoicenumber == null)
                     {
-                        invoice.Invoicenumber = addNextInvoice;
+                        invoice.Invoicenumber = setting.NextInvoicenumber;
                     }
                     Setting setting1 = new Setting();
                     string input = setting.NextInvoicenumber;
@@ -76,7 +75,7 @@ namespace BusinessTeir.BusinessObjects
                         setting1.NextInvoicenumber = output;
                     }
                     setting1.NextSiteId = "";
-                    setting1.InvoicenumberPrefix = setting.InvoicenumberPrefix;
+                    setting1.InvoicenumberPrefix = "";
                     GetSettingRepository().Create(setting1);
 
                     if (invoice.FormattedInvoicedate != null)
