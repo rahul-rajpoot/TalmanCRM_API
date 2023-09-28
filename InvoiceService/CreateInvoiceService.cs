@@ -369,7 +369,6 @@ namespace InvoiceService
                 num++;
                 string newNum = num.ToString("D8");
                 string output = Regex.Replace(input, pattern, newNum);
-                Console.WriteLine(output);
                 setting1.NextInvoicenumber = output;
             }
             setting1.NextSiteId = "";
