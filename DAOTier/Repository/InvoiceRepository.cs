@@ -339,7 +339,7 @@ namespace DAOTier.Repository
 
                                 var incTaxPrice = ((invoiceitem.Unitpriceextax * 10) / 100) + invoiceitem.Unitpriceextax;
                                 ICell cell12 = row.CreateCell(12);
-                                cell12.SetCellValue(incTaxPrice.ToString());
+                                cell12.SetCellValue((Math.Round((double)incTaxPrice, 2).ToString()));
                                 ICell cell13 = row.CreateCell(13);
                                 cell13.SetCellValue("0");
 
