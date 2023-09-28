@@ -3,6 +3,7 @@ using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.AspNetCore.Mvc;
 using MediflexWebApi.Controllers;
+using NodaTime;
 
 namespace MediflexWebApi.Controllers
 {
@@ -81,6 +82,27 @@ namespace MediflexWebApi.Controllers
                 _logger.LogError(String.Format("Exception occured while Printing qoutes Data - StackTrace: {0}", ex.StackTrace + DateTime.Now));
             }
             return null;
+        }
+
+        [HttpGet]
+        [Route("downloadInvoiceCSVData/{fromDate}/{toDate}")]
+        public byte[] DownloadInvoiceCSVData(DateTime fromDate, DateTime toDate)
+        {
+            try
+            {
+                return this._btx.GetInvoiceManager().DownloadInvoiceCSVData(fromDate, toDate);
+            }
+            catch (Exception ex)
+            {
+                PrintingLog printingLog = new PrintingLog();
+                printingLog.Path = ex.InnerException.ToString();
+                printingLog.Message = ex.Message;
+                printingLog.StackTrace = ex.StackTrace;
+                printingLog.Time = LocalDateTime.FromDateTime(DateTime.Now);
+               // this._btx.GetCrmActivityManager().printlog(printingLog);
+                return null;
+            }
+
         }
     }
 

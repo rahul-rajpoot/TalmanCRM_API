@@ -108,6 +108,8 @@ namespace BusinessTeir.BusinessObjects
                                 invoiceitem1.Unitpriceextax= invoiceitem.Unitpriceextax;
                                 invoiceitem1.Quantity= invoiceitem.Quantity;
                                 invoiceitem1.Linetotalextax = invoiceitem.Linetotalextax;
+                                invoiceitem1.Unitpriceinctax = ((invoiceitem.Unitpriceextax * 10)/100)+ invoiceitem.Unitpriceextax;
+                                invoiceitem1.Linetotalinctax = invoiceitem.Quantity * invoiceitem1.Unitpriceinctax;
                                 GetInvoiceItemRepository().Create(invoiceitem1);
                             }
                         }
@@ -240,6 +242,10 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetInvoiceRepository().GetInvoiceEmailAttachment(invoicenumber);
         }
-        
+
+        public byte[] DownloadInvoiceCSVData(DateTime fromDate, DateTime toDate)
+        {
+            return GetInvoiceRepository().DownloadInvoiceCSVData(fromDate, toDate);
+        }
     }
 }
