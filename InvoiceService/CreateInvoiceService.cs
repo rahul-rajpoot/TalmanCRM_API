@@ -274,9 +274,10 @@ namespace InvoiceService
             var OnlyOnlineBookingList = _ctx.OnlineBookings.Where(x => x.Invoice == null).ToList().GroupBy(x => x.SiteId).Select(x => new { SiteId = x.Key, BillingMonth = x.First().BillingMonth, Units = x.Sum(y => y.Count), Amounts = x.Sum(y => y.Amount) }).ToList();
             if (OnlyOnlineBookingList.Count > 0)
             {
-                List<Invoiceitem> InvoiceItemforOnline = new List<Invoiceitem>();
+                
                 foreach (var onlineBooking in OnlyOnlineBookingList)
                 {
+                    List<Invoiceitem> InvoiceItemforOnline = new List<Invoiceitem>();
                     Invoice createInvoiceOnlineBooking = new Invoice();
                     var GetOnlineBookingItemList = itemsList.Where(x => x.Code.Equals("81")).FirstOrDefault();
                     Invoiceitem OnlineBookinginvoiceitem = new Invoiceitem();
