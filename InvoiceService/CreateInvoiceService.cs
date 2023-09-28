@@ -379,6 +379,7 @@ namespace InvoiceService
             invoice.Status = 0;
             invoice.Currency = "$";
             GetInvoiceRepository().Create(invoice);
+            Console.WriteLine(invoice.Invoicenumber);
             if (invoice.invoiceItemList != null)
             {
                 foreach (Invoiceitem invoiceitem in invoice.invoiceItemList)
@@ -393,6 +394,8 @@ namespace InvoiceService
                         invoiceitem1.Unitpriceextax = invoiceitem.Unitpriceextax;
                         invoiceitem1.Quantity = invoiceitem.Quantity;
                         invoiceitem1.Linetotalextax = invoiceitem.Linetotalextax;
+                        invoiceitem1.Linetotalinctax = 0;
+                        invoiceitem1.Unitpriceinctax = 0;
                         GetInvoiceItemRepository().Create(invoiceitem1);
                     }
                 }
