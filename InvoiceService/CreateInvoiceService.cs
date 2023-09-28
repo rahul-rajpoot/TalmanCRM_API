@@ -394,8 +394,8 @@ namespace InvoiceService
                         invoiceitem1.Unitpriceextax = invoiceitem.Unitpriceextax;
                         invoiceitem1.Quantity = invoiceitem.Quantity;
                         invoiceitem1.Linetotalextax = invoiceitem.Linetotalextax;
-                        invoiceitem1.Linetotalinctax = 0;
-                        invoiceitem1.Unitpriceinctax = 0;
+                        invoiceitem1.Unitpriceinctax = ((invoiceitem.Unitpriceextax * 10) / 100) + invoiceitem.Unitpriceextax;
+                        invoiceitem1.Linetotalinctax = invoiceitem.Quantity * invoiceitem1.Unitpriceinctax;
                         GetInvoiceItemRepository().Create(invoiceitem1);
                     }
                 }
