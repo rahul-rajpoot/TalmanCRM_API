@@ -212,7 +212,7 @@ namespace DAOTier.Repository
         {
             var datefrom1 = DateTime.Parse(fromDate.ToString("yyyy/MM/dd"));
             var datetoDate = DateTime.Parse(toDate.ToString("yyyy/MM/dd"));
-
+            datetoDate=datetoDate.AddDays(1);
             var query = string.Format("SELECT * from invoice WHERE invoicedate>='{0}' AND invoicedate<='{1}' ", datefrom1.ToString("yyyy/MM/dd"), datetoDate.ToString("yyyy/MM/dd"));
 
             List<Invoice> invoiceList = this._ctx.Invoices.FromSqlRaw<Invoice>(query).ToList();
@@ -424,7 +424,7 @@ namespace DAOTier.Repository
                             ICell cell21 = row.CreateCell(21);
                             cell21.SetCellValue("7");
 
-                            rowIndex++;
+                            rowIndex=rowIndex+2;
                         }
                     }
 
