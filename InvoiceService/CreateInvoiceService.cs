@@ -185,36 +185,39 @@ namespace InvoiceService
 
                             invoice.SiteId = SMSSummary.SiteId;
                             Site site = GetSiteRepository().Get(SMSSummary.SiteId);
-                            if (site.PaymentTermsIndays != null && site.PaymentTermsIndays != 0)
+                            if (site != null)
                             {
-                                DateTime currentDate = DateTime.Now;
-                                DateTime addDate = currentDate.AddDays((int)site.PaymentTermsIndays);
-                                invoice.Duedate = LocalDateTime.FromDateTime(addDate);
-                            }
-                            else
-                            {
-                                DateTime currentDate = DateTime.Now;
-                                DateTime addDate = currentDate.AddDays(7);
-                                invoice.Duedate = LocalDateTime.FromDateTime(addDate);
-                            }
-                            if (SMSSummary.Amounts + onlineBooking.Amounts >= 20)
-                            {
-                                invoice.invoiceItemList = BothInvoiceItem;
-                                invoice.Invoicetotalexgst = ((decimal)SMSSummary.Amounts + (decimal)onlineBooking.Amounts);
-                                invoice.Invoicegst = (invoice.Invoicetotalexgst * 10) / 100;
-                                invoice.Invoicetotalinclgst = invoice.Invoicegst + invoice.Invoicetotalexgst;
-                                invoice.Paidamount = 0;
-                                invoice.Totalcreditamount = 0;
-                                invoice.BillBuildingname = site.AddressLine1;
-                                invoice.BillStreetname = site.AddressLine2;
-                                invoice.BillCity = site.City;
-                                invoice.BillState = site.State;
-                                invoice.BillCountry = site.Country;
-                                invoice.BillPostcode = site.Postcode;
-                                invoice.BillEmail = site.BillEmail;
-                                var dbInvoice = this.CreateInvoice(invoice);
-                                this.SmsSummaryUpdateInvoice(SMSSummary.SiteId, dbInvoice.Invoicenumber);
-                                this.OnlineBookingUpdateInvoice(onlineBooking.SiteId, dbInvoice.Invoicenumber);
+                                if (site.PaymentTermsIndays != null && site.PaymentTermsIndays != 0)
+                                {
+                                    DateTime currentDate = DateTime.Now;
+                                    DateTime addDate = currentDate.AddDays((int)site.PaymentTermsIndays);
+                                    invoice.Duedate = LocalDateTime.FromDateTime(addDate);
+                                }
+                                else
+                                {
+                                    DateTime currentDate = DateTime.Now;
+                                    DateTime addDate = currentDate.AddDays(7);
+                                    invoice.Duedate = LocalDateTime.FromDateTime(addDate);
+                                }
+                                if (SMSSummary.Amounts + onlineBooking.Amounts >= 20)
+                                {
+                                    invoice.invoiceItemList = BothInvoiceItem;
+                                    invoice.Invoicetotalexgst = ((decimal)SMSSummary.Amounts + (decimal)onlineBooking.Amounts);
+                                    invoice.Invoicegst = (invoice.Invoicetotalexgst * 10) / 100;
+                                    invoice.Invoicetotalinclgst = invoice.Invoicegst + invoice.Invoicetotalexgst;
+                                    invoice.Paidamount = 0;
+                                    invoice.Totalcreditamount = 0;
+                                    invoice.BillBuildingname = site.AddressLine1;
+                                    invoice.BillStreetname = site.AddressLine2;
+                                    invoice.BillCity = site.City;
+                                    invoice.BillState = site.State;
+                                    invoice.BillCountry = site.Country;
+                                    invoice.BillPostcode = site.Postcode;
+                                    invoice.BillEmail = site.BillEmail;
+                                    var dbInvoice = this.CreateInvoice(invoice);
+                                    this.SmsSummaryUpdateInvoice(SMSSummary.SiteId, dbInvoice.Invoicenumber);
+                                    this.OnlineBookingUpdateInvoice(onlineBooking.SiteId, dbInvoice.Invoicenumber);
+                                }
                             }
                         }
                     }
@@ -238,35 +241,38 @@ namespace InvoiceService
 
                         createInvoiceSmsSummary.SiteId = SMSSummary.SiteId;
                         Site site = GetSiteRepository().Get(SMSSummary.SiteId);
-                        if (site.PaymentTermsIndays != null && site.PaymentTermsIndays != 0)
+                        if (site != null)
                         {
-                            DateTime currentDate = DateTime.Now;
-                            DateTime addDate = currentDate.AddDays((int)site.PaymentTermsIndays);
-                            createInvoiceSmsSummary.Duedate = LocalDateTime.FromDateTime(addDate);
-                        }
-                        else
-                        {
-                            DateTime currentDate = DateTime.Now;
-                            DateTime addDate = currentDate.AddDays(7);
-                            createInvoiceSmsSummary.Duedate = LocalDateTime.FromDateTime(addDate);
-                        }
-                        if (SMSSummary.Amounts >= 20)
-                        {
-                            createInvoiceSmsSummary.invoiceItemList = InvoiceItemforSmsSummary;
-                            createInvoiceSmsSummary.Invoicetotalexgst = ((decimal)SMSSummary.Amounts);
-                            createInvoiceSmsSummary.Invoicegst = (createInvoiceSmsSummary.Invoicetotalexgst * 10) / 100;
-                            createInvoiceSmsSummary.Invoicetotalinclgst = createInvoiceSmsSummary.Invoicegst + createInvoiceSmsSummary.Invoicetotalexgst;
-                            createInvoiceSmsSummary.Paidamount = 0;
-                            createInvoiceSmsSummary.Totalcreditamount = 0;
-                            createInvoiceSmsSummary.BillBuildingname = site.AddressLine1;
-                            createInvoiceSmsSummary.BillStreetname = site.AddressLine2;
-                            createInvoiceSmsSummary.BillCity = site.City;
-                            createInvoiceSmsSummary.BillState = site.State;
-                            createInvoiceSmsSummary.BillCountry = site.Country;
-                            createInvoiceSmsSummary.BillPostcode = site.Postcode;
-                            createInvoiceSmsSummary.BillEmail = site.BillEmail;
-                            var dbInvoice = this.CreateInvoice(createInvoiceSmsSummary);
-                            this.SmsSummaryUpdateInvoice(SMSSummary.SiteId, dbInvoice.Invoicenumber);
+                            if (site.PaymentTermsIndays != null && site.PaymentTermsIndays != 0)
+                            {
+                                DateTime currentDate = DateTime.Now;
+                                DateTime addDate = currentDate.AddDays((int)site.PaymentTermsIndays);
+                                createInvoiceSmsSummary.Duedate = LocalDateTime.FromDateTime(addDate);
+                            }
+                            else
+                            {
+                                DateTime currentDate = DateTime.Now;
+                                DateTime addDate = currentDate.AddDays(7);
+                                createInvoiceSmsSummary.Duedate = LocalDateTime.FromDateTime(addDate);
+                            }
+                            if (SMSSummary.Amounts >= 20)
+                            {
+                                createInvoiceSmsSummary.invoiceItemList = InvoiceItemforSmsSummary;
+                                createInvoiceSmsSummary.Invoicetotalexgst = ((decimal)SMSSummary.Amounts);
+                                createInvoiceSmsSummary.Invoicegst = (createInvoiceSmsSummary.Invoicetotalexgst * 10) / 100;
+                                createInvoiceSmsSummary.Invoicetotalinclgst = createInvoiceSmsSummary.Invoicegst + createInvoiceSmsSummary.Invoicetotalexgst;
+                                createInvoiceSmsSummary.Paidamount = 0;
+                                createInvoiceSmsSummary.Totalcreditamount = 0;
+                                createInvoiceSmsSummary.BillBuildingname = site.AddressLine1;
+                                createInvoiceSmsSummary.BillStreetname = site.AddressLine2;
+                                createInvoiceSmsSummary.BillCity = site.City;
+                                createInvoiceSmsSummary.BillState = site.State;
+                                createInvoiceSmsSummary.BillCountry = site.Country;
+                                createInvoiceSmsSummary.BillPostcode = site.Postcode;
+                                createInvoiceSmsSummary.BillEmail = site.BillEmail;
+                                var dbInvoice = this.CreateInvoice(createInvoiceSmsSummary);
+                                this.SmsSummaryUpdateInvoice(SMSSummary.SiteId, dbInvoice.Invoicenumber);
+                            }
                         }
                     }
                 }
@@ -295,35 +301,38 @@ namespace InvoiceService
 
                     createInvoiceOnlineBooking.SiteId = onlineBooking.SiteId;
                     Site site = GetSiteRepository().Get(onlineBooking.SiteId);
-                    if (site.PaymentTermsIndays != null && site.PaymentTermsIndays != 0)
+                    if (site != null)
                     {
-                        DateTime currentDate = DateTime.Now;
-                        DateTime addDate = currentDate.AddDays((int)site.PaymentTermsIndays);
-                        createInvoiceOnlineBooking.Duedate = LocalDateTime.FromDateTime(addDate);
-                    }
-                    else
-                    {
-                        DateTime currentDate = DateTime.Now;
-                        DateTime addDate = currentDate.AddDays(7);
-                        createInvoiceOnlineBooking.Duedate = LocalDateTime.FromDateTime(addDate);
-                    }
-                    if (onlineBooking.Amounts >= 20)
-                    {
-                        createInvoiceOnlineBooking.invoiceItemList = InvoiceItemforOnline;
-                        createInvoiceOnlineBooking.Invoicetotalexgst = ((decimal)onlineBooking.Amounts);
-                        createInvoiceOnlineBooking.Invoicegst = (createInvoiceOnlineBooking.Invoicetotalexgst * 10) / 100;
-                        createInvoiceOnlineBooking.Invoicetotalinclgst = createInvoiceOnlineBooking.Invoicegst + createInvoiceOnlineBooking.Invoicetotalexgst;
-                        createInvoiceOnlineBooking.Paidamount = 0;
-                        createInvoiceOnlineBooking.Totalcreditamount = 0;
-                        createInvoiceOnlineBooking.BillBuildingname = site.AddressLine1;
-                        createInvoiceOnlineBooking.BillStreetname = site.AddressLine2;
-                        createInvoiceOnlineBooking.BillCity = site.City;
-                        createInvoiceOnlineBooking.BillState = site.State;
-                        createInvoiceOnlineBooking.BillCountry = site.Country;
-                        createInvoiceOnlineBooking.BillPostcode = site.Postcode;
-                        createInvoiceOnlineBooking.BillEmail = site.BillEmail;
-                        var dbInvoice = this.CreateInvoice(createInvoiceOnlineBooking);
-                        this.OnlineBookingUpdateInvoice(onlineBooking.SiteId, dbInvoice.Invoicenumber);
+                        if (site.PaymentTermsIndays != null && site.PaymentTermsIndays != 0)
+                        {
+                            DateTime currentDate = DateTime.Now;
+                            DateTime addDate = currentDate.AddDays((int)site.PaymentTermsIndays);
+                            createInvoiceOnlineBooking.Duedate = LocalDateTime.FromDateTime(addDate);
+                        }
+                        else
+                        {
+                            DateTime currentDate = DateTime.Now;
+                            DateTime addDate = currentDate.AddDays(7);
+                            createInvoiceOnlineBooking.Duedate = LocalDateTime.FromDateTime(addDate);
+                        }
+                        if (onlineBooking.Amounts >= 20)
+                        {
+                            createInvoiceOnlineBooking.invoiceItemList = InvoiceItemforOnline;
+                            createInvoiceOnlineBooking.Invoicetotalexgst = ((decimal)onlineBooking.Amounts);
+                            createInvoiceOnlineBooking.Invoicegst = (createInvoiceOnlineBooking.Invoicetotalexgst * 10) / 100;
+                            createInvoiceOnlineBooking.Invoicetotalinclgst = createInvoiceOnlineBooking.Invoicegst + createInvoiceOnlineBooking.Invoicetotalexgst;
+                            createInvoiceOnlineBooking.Paidamount = 0;
+                            createInvoiceOnlineBooking.Totalcreditamount = 0;
+                            createInvoiceOnlineBooking.BillBuildingname = site.AddressLine1;
+                            createInvoiceOnlineBooking.BillStreetname = site.AddressLine2;
+                            createInvoiceOnlineBooking.BillCity = site.City;
+                            createInvoiceOnlineBooking.BillState = site.State;
+                            createInvoiceOnlineBooking.BillCountry = site.Country;
+                            createInvoiceOnlineBooking.BillPostcode = site.Postcode;
+                            createInvoiceOnlineBooking.BillEmail = site.BillEmail;
+                            var dbInvoice = this.CreateInvoice(createInvoiceOnlineBooking);
+                            this.OnlineBookingUpdateInvoice(onlineBooking.SiteId, dbInvoice.Invoicenumber);
+                        }
                     }
                 }
             }
