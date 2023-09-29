@@ -424,8 +424,9 @@ namespace DAOTier.Repository
                             ICell cell21 = row.CreateCell(21);
                             cell21.SetCellValue("7");
 
-                            rowIndex=rowIndex+2;
+                            rowIndex++;
                         }
+                        rowIndex=rowIndex+1;
                     }
 
                 }
