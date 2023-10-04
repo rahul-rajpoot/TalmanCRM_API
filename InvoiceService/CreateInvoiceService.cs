@@ -19,7 +19,7 @@ namespace InvoiceService
                 try
                 {
                     //this.CreateInvoiceLicenseFee();
-                    this.CreateInvoiceSMSandOnline();
+                     this.CreateInvoiceSmsSummaryandOnlineBoking();
                     transaction.Commit();
                 }
                 catch (Exception ex)
@@ -138,18 +138,18 @@ namespace InvoiceService
             }
         }
 
-        private void CreateInvoiceSMSandOnline()
+        private void Pre_CreateInvoiceSMSandOnline()
         {
             List<Item> itemsList = _ctx.Items.Where(x => x.Code == "80" || x.Code == "81").ToList();
 
             var SmsSummaryList = _ctx.SmsSummaries.Where(x => x.InvoiceNumber == null).ToList().GroupBy(x => x.SiteId).Select(x => new { SiteId = x.Key, BillingMonth = x.First().BillingMonth, Units = x.Sum(y => y.Units), Amounts = x.Sum(y => y.Amount) }).ToList();
-            
+
             if (SmsSummaryList.Count > 0)
             {
                 foreach (var SMSSummary in SmsSummaryList)
                 {
                     var OnlineBookingList = _ctx.OnlineBookings.Where(x => x.Invoice == null && x.SiteId == SMSSummary.SiteId).ToList().GroupBy(x => x.SiteId).Select(x => new { SiteId = x.Key, BillingMonth = x.First().BillingMonth, Units = x.Sum(y => y.Count), Amounts = x.Sum(y => y.Amount) }).ToList();
-                    if(OnlineBookingList.Count > 0)
+                    if (OnlineBookingList.Count > 0)
                     {
                         List<Invoiceitem> BothInvoiceItem = new List<Invoiceitem>();
                         foreach (var onlineBooking in OnlineBookingList)
@@ -280,7 +280,7 @@ namespace InvoiceService
             var OnlyOnlineBookingList = _ctx.OnlineBookings.Where(x => x.Invoice == null).ToList().GroupBy(x => x.SiteId).Select(x => new { SiteId = x.Key, BillingMonth = x.First().BillingMonth, Units = x.Sum(y => y.Count), Amounts = x.Sum(y => y.Amount) }).ToList();
             if (OnlyOnlineBookingList.Count > 0)
             {
-                
+
                 foreach (var onlineBooking in OnlyOnlineBookingList)
                 {
                     List<Invoiceitem> InvoiceItemforOnline = new List<Invoiceitem>();
@@ -337,7 +337,117 @@ namespace InvoiceService
                 }
             }
         }
+        private void CreateInvoiceSmsSummaryandOnlineBoking()
+        {
+            List<string> SiteIdList = _ctx.SmsSummaries.Where(x => x.InvoiceNumber == null).Select(x => x.SiteId).Distinct().ToList();
 
+            List<string> onlineBookingSiteId = _ctx.OnlineBookings.Where(x => x.Invoice == null).Select(x => x.SiteId).Distinct().ToList();
+            if (onlineBookingSiteId.Count > 0)
+            {
+                if (SiteIdList.Count > 0)
+                {
+                    foreach (string s in onlineBookingSiteId)
+                    {
+                        if (SiteIdList.Contains(s))
+                        {
+
+                        }
+                        else
+                        {
+                            SiteIdList.Add(s);
+                        }
+                    }
+                }
+                else
+                {
+                    SiteIdList = onlineBookingSiteId;
+                }
+            }
+            if (SiteIdList.Count > 0)
+            {
+                List<Item> itemsList = _ctx.Items.Where(x => x.Code == "80" || x.Code == "81").ToList();
+                foreach (string s in SiteIdList)
+                {
+                    Invoice invoice = new Invoice();
+                    decimal? totalamount = 0;
+                    List<Invoiceitem> BothInvoiceItem = new List<Invoiceitem>();
+                    var SmsSummaryList = _ctx.SmsSummaries.Where(x => x.SiteId == s).ToList();
+                    foreach (var SmsSummary in SmsSummaryList)
+                    {
+                       
+                        var GetSmsSummaryItemList = itemsList.Where(x => x.Code.Equals("80")).FirstOrDefault();
+                        Invoiceitem SmsSummaryinvoiceitem = new Invoiceitem();
+                        string SmsSummaryParseDate = null;
+                        SmsSummaryParseDate = SmsSummary.BillingMonth;
+                        var SmsSummaryMonth = DateTime.Parse(SmsSummaryParseDate.ToString());
+
+                        SmsSummaryinvoiceitem.Itemcode = GetSmsSummaryItemList.Code;
+                        SmsSummaryinvoiceitem.Quantity = SmsSummary.Units;
+                        SmsSummaryinvoiceitem.Unitpriceextax = GetSmsSummaryItemList.Unitpriceextax;
+                        SmsSummaryinvoiceitem.Linetotalextax = SmsSummary.Amount;
+                        SmsSummaryinvoiceitem.Itemdescription = "SMS Messaging Charges " + "(" + SmsSummaryinvoiceitem.Quantity + " Messages @16c per message " + SmsSummaryMonth.ToString("MMMM yyyy") + ")";
+                        SmsSummaryinvoiceitem.Linetype = 1;
+                        totalamount = totalamount + SmsSummary.Amount;
+                        BothInvoiceItem.Add(SmsSummaryinvoiceitem);
+                    }
+                    var OnlyOnlineBookingList = _ctx.OnlineBookings.Where(x => x.SiteId == s).ToList();
+                    foreach (var onlineBooking in OnlyOnlineBookingList)
+                    { 
+                        var GetOnlineBookingItemList = itemsList.Where(x => x.Code.Equals("81")).FirstOrDefault();
+                        Invoiceitem OnlineBookinginvoiceitem = new Invoiceitem();
+                        string ParseDate = null;
+                        ParseDate = onlineBooking.BillingMonth;
+                        var OnlineBillingMonth = DateTime.Parse(ParseDate.ToString());
+
+                        OnlineBookinginvoiceitem.Itemcode = GetOnlineBookingItemList.Code;
+                        OnlineBookinginvoiceitem.Quantity = onlineBooking.Count;
+                        OnlineBookinginvoiceitem.Unitpriceextax = GetOnlineBookingItemList.Unitpriceextax;
+                        OnlineBookinginvoiceitem.Linetotalextax = onlineBooking.Amount;
+                        OnlineBookinginvoiceitem.Itemdescription = "Online Bookings (" + OnlineBookinginvoiceitem.Quantity + " Doctors for " + OnlineBillingMonth.ToString("MMMM yyyy") + ")";
+                        OnlineBookinginvoiceitem.Linetype = 1;
+                        totalamount = totalamount + onlineBooking.Amount;
+                        BothInvoiceItem.Add(OnlineBookinginvoiceitem);
+                    }
+                    invoice.SiteId =s;
+                    Site site = GetSiteRepository().Get(s);
+                    if (site != null)
+                    {
+                        if (site.PaymentTermsIndays != null && site.PaymentTermsIndays != 0)
+                        {
+                            DateTime currentDate = DateTime.Now;
+                            DateTime addDate = currentDate.AddDays((int)site.PaymentTermsIndays);
+                            invoice.Duedate = LocalDateTime.FromDateTime(addDate);
+                        }
+                        else
+                        {
+                            DateTime currentDate = DateTime.Now;
+                            DateTime addDate = currentDate.AddDays(7);
+                            invoice.Duedate = LocalDateTime.FromDateTime(addDate);
+                        }
+                        if (totalamount >= 20)
+                        {
+                            invoice.invoiceItemList = BothInvoiceItem;
+                            invoice.Invoicetotalexgst = (decimal)totalamount;
+                            invoice.Invoicegst = (invoice.Invoicetotalexgst * 10) / 100;
+                            invoice.Invoicetotalinclgst = invoice.Invoicegst + invoice.Invoicetotalexgst;
+                            invoice.Paidamount = 0;
+                            invoice.Totalcreditamount = 0;
+                            invoice.BillBuildingname = site.AddressLine1;
+                            invoice.BillStreetname = site.AddressLine2;
+                            invoice.BillCity = site.City;
+                            invoice.BillState = site.State;
+                            invoice.BillCountry = site.Country;
+                            invoice.BillPostcode = site.Postcode;
+                            invoice.BillEmail = site.BillEmail;
+                            var dbInvoice = this.CreateInvoice(invoice);
+                            this.SmsSummaryUpdateInvoice(s, dbInvoice.Invoicenumber);
+                            this.OnlineBookingUpdateInvoice(s, dbInvoice.Invoicenumber);
+                        }
+                    }
+                }
+            
+            }
+        }
         private void SiteUpdate(Site site)
         {
             site.Lastupdatedate = LocalDateTime.FromDateTime(DateTime.Now);
