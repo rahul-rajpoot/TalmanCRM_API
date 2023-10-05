@@ -306,7 +306,7 @@ namespace DAOTier.Repository
                     lineValues.Add("");
                     lineValues.Add("");
                     lineValues.Add("");
-                    lines.AppendLine(string.Join(",", lineValues));
+                    lines.AppendLine(string.Join("", lineValues));
                 }
            }
             byte[] fileBytes = Encoding.ASCII.GetBytes(lines.ToString());
