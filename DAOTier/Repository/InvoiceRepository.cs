@@ -12,8 +12,9 @@ using System.IO;
 using System.Text.RegularExpressions;
 using Document = iTextSharp.text.Document;
 using Paragraph = iTextSharp.text.Paragraph;
-using NPOI.SS.UserModel;
-using NPOI.XSSF.UserModel;
+using System.Text;
+using DocumentFormat.OpenXml.Spreadsheet;
+
 
 namespace DAOTier.Repository
 {
@@ -208,234 +209,108 @@ namespace DAOTier.Repository
                 }
             }
         }
+       
         public byte[] DownloadInvoiceCSVData(DateTime fromDate, DateTime toDate)
         {
             var datefrom1 = DateTime.Parse(fromDate.ToString("yyyy/MM/dd"));
             var datetoDate = DateTime.Parse(toDate.ToString("yyyy/MM/dd"));
-            datetoDate=datetoDate.AddDays(1);
+            datetoDate = datetoDate.AddDays(1);
             var query = string.Format("SELECT * from invoice WHERE invoicedate>='{0}' AND invoicedate<='{1}' ", datefrom1.ToString("yyyy/MM/dd"), datetoDate.ToString("yyyy/MM/dd"));
 
             List<Invoice> invoiceList = this._ctx.Invoices.FromSqlRaw<Invoice>(query).ToList();
-
-            using (var workbook = new XSSFWorkbook())
+            // List<Oxvdrivr> driverlist = _ctx.Oxvdrivrs.OrderByDescending(x => x.DriverCode).Reverse().ToList();
+            List<string> lineValues = new List<string>();
+            List<string> headingValue = new List<string>();
+            StringBuilder lines = new StringBuilder();
+            headingValue.Add("Co./Last Name");
+            headingValue.Add("Addr 1 - Line 1");
+            headingValue.Add("- Line 2");
+            headingValue.Add("- Line 4");
+            headingValue.Add("Invoice #");
+            headingValue.Add("Date");
+            headingValue.Add(" Customer PO");
+            headingValue.Add("Delivery Status");
+            headingValue.Add("Item Number");
+            headingValue.Add("Quantity");
+            headingValue.Add(" Description");
+            headingValue.Add("Price");
+            headingValue.Add(" Inc-Tax Price");
+            headingValue.Add("Discount");
+            headingValue.Add("Total");
+            headingValue.Add("Inc-Tax Total");
+            headingValue.Add(" Journal Memo");
+            headingValue.Add("Tax Code");
+            headingValue.Add("GST Amount");
+            headingValue.Add("Card ID");
+            headingValue.Add(" Terms - Payment is Due");
+            headingValue.Add("           - Balance Due Days");
+            lines.AppendLine(string.Join(",", headingValue));
+           
+            if (invoiceList.Count > 0)
             {
-                var sheet = workbook.CreateSheet();
-                IRow rowHeader = sheet.GetRow(0) ?? sheet.CreateRow(0);
-
-                ICell cellH = rowHeader.CreateCell(0);
-                cellH.SetCellValue("Co./Last Name");
-
-                ICell cellH1 = rowHeader.CreateCell(1);
-                cellH1.SetCellValue("Addr 1 - Line 1");
-
-                ICell cellH2 = rowHeader.CreateCell(2);
-                cellH2.SetCellValue("- Line 2");
-
-                ICell cellH3 = rowHeader.CreateCell(3);
-                cellH3.SetCellValue("- Line 4");
-
-                ICell cellH4 = rowHeader.CreateCell(4);
-                cellH4.SetCellValue("Invoice #");
-
-                ICell cellH5 = rowHeader.CreateCell(5);
-                cellH5.SetCellValue("Date");
-
-                ICell cellH6 = rowHeader.CreateCell(6);
-                cellH6.SetCellValue(" Customer PO");
-
-                ICell cellH7 = rowHeader.CreateCell(7);
-                cellH7.SetCellValue("Delivery Status");
-
-                ICell cellH8 = rowHeader.CreateCell(8);
-                cellH8.SetCellValue("Item Number");
-
-                ICell cellH9 = rowHeader.CreateCell(9);
-                cellH9.SetCellValue("Quantity");
-
-                ICell cellH10 = rowHeader.CreateCell(10);
-                cellH10.SetCellValue(" Description");
-
-                ICell cellH11 = rowHeader.CreateCell(11);
-                cellH11.SetCellValue("Price");
-
-                ICell cellH12 = rowHeader.CreateCell(12);
-                cellH12.SetCellValue(" Inc-Tax Price");
-
-                ICell cellH13 = rowHeader.CreateCell(13);
-                cellH13.SetCellValue("Discount");
-
-                ICell cellH14 = rowHeader.CreateCell(14);
-                cellH14.SetCellValue("Total");
-
-                ICell cellH15 = rowHeader.CreateCell(15);
-                cellH15.SetCellValue("Inc-Tax Total");
-
-                ICell cellH16 = rowHeader.CreateCell(16);
-                cellH16.SetCellValue(" Journal Memo");
-
-                ICell cellH17 = rowHeader.CreateCell(17);
-                cellH17.SetCellValue("Tax Code");
-
-                ICell cellH18 = rowHeader.CreateCell(18);
-                cellH18.SetCellValue("GST Amount");
-
-                ICell cellH19 = rowHeader.CreateCell(19);
-                cellH19.SetCellValue("Card ID");
-
-                ICell cellH20 = rowHeader.CreateCell(20);
-                cellH20.SetCellValue(" Terms - Payment is Due");
-
-                ICell cellH21 = rowHeader.CreateCell(21);
-                cellH21.SetCellValue("           - Balance Due Days");
-
-                int rowIndex = 1;
-                if (invoiceList.Count > 0)
+                foreach (Invoice invoice in invoiceList)
                 {
-                    foreach (Invoice invoice in invoiceList)
+                    var site = this._ctx.Sites.FirstOrDefault(x => x.SiteId == invoice.SiteId);
+                    List<Invoiceitem> invoiceitemList = this._ctx.Invoiceitems.Where(x => x.Invoicenumber == invoice.Invoicenumber).ToList();
+                    foreach (Invoiceitem invoiceitem in invoiceitemList)
                     {
-                        var site = this._ctx.Sites.FirstOrDefault(x => x.SiteId == invoice.SiteId);
-                        List<Invoiceitem> invoiceitemList = this._ctx.Invoiceitems.Where(x => x.Invoicenumber == invoice.Invoicenumber).ToList();
-                        foreach (Invoiceitem invoiceitem in invoiceitemList)
-                        {
-                            IRow row = sheet.GetRow(rowIndex) ?? sheet.CreateRow(rowIndex);
-
-                            ICell cell0 = row.CreateCell(0);
-                            cell0.SetCellValue(site.PracticeName == null ? "" : site.PracticeName);
-
-                            ICell cell1 = row.CreateCell(1);
-                            cell1.SetCellValue(site.AddressLine1 == null ? "" : site.AddressLine1);
-
-                            ICell cell2 = row.CreateCell(2);
-                            cell2.SetCellValue(site.City == null ? "" : site.City);
-
-                            ICell cell3 = row.CreateCell(3);
-                            cell3.SetCellValue(site.Postcode == null ? "" : site.Postcode);
-
-                            ICell cell4 = row.CreateCell(4);
-                            cell4.SetCellValue(invoice.Invoicenumber == null ? "" : invoice.Invoicenumber);
-                            var date2 = DateTime.Parse(invoice.Invoicedate.ToString());
-                            ICell cell5 = row.CreateCell(5);
-                            cell5.SetCellValue(date2.ToString("dd/MM/yyyy"));
-
-                            ICell cell6 = row.CreateCell(6);
-                            cell6.SetCellValue("");
-
-                            ICell cell7 = row.CreateCell(7);
-                            cell7.SetCellValue("E");
-
-                            if (invoiceitem != null)
-                            {
-                                ICell cell8 = row.CreateCell(8);
-                                cell8.SetCellValue(invoiceitem.Itemcode == null ? " " : invoiceitem.Itemcode);
-
-                                ICell cell9 = row.CreateCell(9);
-                                cell9.SetCellValue(invoiceitem.Quantity.ToString());
-
-                                ICell cell10 = row.CreateCell(10);
-                                cell10.SetCellValue(invoiceitem.Itemdescription);
-
-                                ICell cell11 = row.CreateCell(11);
-                                cell11.SetCellValue(invoiceitem.Unitpriceextax.ToString());
-
-                                var incTaxPrice = ((invoiceitem.Unitpriceextax * 10) / 100) + invoiceitem.Unitpriceextax;
-                                ICell cell12 = row.CreateCell(12);
-                                cell12.SetCellValue((Math.Round((double)incTaxPrice, 2).ToString()));
-                                ICell cell13 = row.CreateCell(13);
-                                cell13.SetCellValue("0");
-
-                               // var Invoicetotalexgst = (invoiceitem.Quantity * invoiceitem.Unitpriceextax);
-                                ICell cell14 = row.CreateCell(14);
-                                cell14.SetCellValue((Math.Round((double)invoiceitem.Linetotalextax, 2).ToString()));
-
-                                 var Invoicetotalinclgst = (invoiceitem.Quantity * incTaxPrice);
-                                if (Invoicetotalinclgst != null)
-                                {
-                                    ICell cell15 = row.CreateCell(15);
-                                    cell15.SetCellValue((Math.Round((double)Invoicetotalinclgst, 2).ToString()));
-                                }
-                                else
-                                {
-                                    ICell cell15 = row.CreateCell(15);
-                                    cell15.SetCellValue("");
-                                }
-
-                                ICell cell16 = row.CreateCell(16);
-                                cell16.SetCellValue(site.PracticeName);
-
-                                ICell cell17 = row.CreateCell(17);
-                                cell17.SetCellValue("GST");
-
-                                var gstAmount = (Invoicetotalinclgst - invoiceitem.Linetotalextax);
-                                if (gstAmount != null)
-                                {
-                                    ICell cell18 = row.CreateCell(18);
-                                    cell18.SetCellValue((Math.Round((double)gstAmount, 2).ToString()));
-                                }
-                                else
-                                {
-                                    ICell cell18 = row.CreateCell(18);
-                                    cell18.SetCellValue("");
-
-                                }
-                            }
-                            else
-                            {
-                                ICell cell8 = row.CreateCell(8);
-                                cell8.SetCellValue("");
-
-                                ICell cell9 = row.CreateCell(9);
-                                cell9.SetCellValue("");
-
-                                ICell cell10 = row.CreateCell(10);
-                                cell10.SetCellValue("");
-
-                                ICell cell11 = row.CreateCell(11);
-                                cell11.SetCellValue("");
-
-                                ICell cell12 = row.CreateCell(12);
-                                cell12.SetCellValue("");
-
-                                ICell cell13 = row.CreateCell(13);
-                                cell13.SetCellValue("0");
-
-                                ICell cell14 = row.CreateCell(14);
-                                cell14.SetCellValue("");
-
-                                ICell cell15 = row.CreateCell(15);
-                                cell15.SetCellValue(" ");
-
-                                ICell cell16 = row.CreateCell(16);
-                                cell16.SetCellValue(site.PracticeName);
-
-                                ICell cell17 = row.CreateCell(17);
-                                cell17.SetCellValue("GST");
-
-                                ICell cell18 = row.CreateCell(18);
-                                cell18.SetCellValue("");
-
-                            }
-
-                            ICell cell19 = row.CreateCell(19);
-                            cell19.SetCellValue(invoice.SiteId);
-
-                            ICell cell20 = row.CreateCell(20);
-                            cell20.SetCellValue("2");
-
-                            ICell cell21 = row.CreateCell(21);
-                            cell21.SetCellValue("7");
-
-                            rowIndex++;
-                        }
-                        rowIndex=rowIndex+1;
-                    }
-
+                        var date2 = DateTime.Parse(invoice.Invoicedate.ToString());
+                        var incTaxPrice = ((invoiceitem.Unitpriceextax * 10) / 100) + invoiceitem.Unitpriceextax;
+                        var Invoicetotalinclgst = (invoiceitem.Quantity * incTaxPrice);
+                        var gstAmount = (Invoicetotalinclgst - invoiceitem.Linetotalextax);
+                        var formattedAdd1 = site.AddressLine1.ToString().Replace(",", " ");
+                    lineValues = new List<string>();
+                    lineValues.Add(site.PracticeName);
+                    lineValues.Add(formattedAdd1);
+                    lineValues.Add(site.City);
+                    lineValues.Add(site.Postcode);
+                    lineValues.Add(invoice.Invoicenumber);
+                    lineValues.Add(date2.ToString("dd/MM/yyyy"));
+                    lineValues.Add("");
+                    lineValues.Add("E");
+                    lineValues.Add(invoiceitem.Itemcode);
+                        lineValues.Add(invoiceitem.Quantity.ToString());
+                        lineValues.Add(invoiceitem.Itemdescription);
+                    lineValues.Add(invoiceitem.Unitpriceextax.ToString());
+                    lineValues.Add((Math.Round((double)incTaxPrice, 2).ToString()));
+                    lineValues.Add("0");
+                    lineValues.Add((Math.Round((double)invoiceitem.Linetotalextax, 2).ToString()));
+                    lineValues.Add((Math.Round((double)Invoicetotalinclgst, 2).ToString()));
+                    lineValues.Add(site.PracticeName);
+                    lineValues.Add("GST");
+                    lineValues.Add((Math.Round((double)gstAmount, 2).ToString()));
+                    lineValues.Add(invoice.SiteId);
+                    lineValues.Add("2");
+                    lineValues.Add("7");
+                    lines.AppendLine(string.Join(",", lineValues));
                 }
-                using (var memoryStream = new MemoryStream())
-                {
-                    workbook.Write(memoryStream);
-                    return memoryStream.ToArray();
+                    lineValues = new List<string>();
+                    lineValues.Add("");
+                    lineValues.Add("");
+                    lineValues.Add("");
+                    lineValues.Add("");
+                    lineValues.Add("");
+                    lineValues.Add("");
+                    lineValues.Add("");
+                    lineValues.Add("");
+                    lineValues.Add("");
+                    lineValues.Add("");
+                    lineValues.Add("");
+                    lineValues.Add("");
+                    lineValues.Add("");
+                    lineValues.Add("");
+                    lineValues.Add("");
+                    lineValues.Add("");
+                    lineValues.Add("");
+                    lineValues.Add("");
+                    lineValues.Add("");
+                    lineValues.Add("");
+                    lineValues.Add("");
+                    lines.AppendLine(string.Join(",", lineValues));
                 }
-            }
+           }
+            byte[] fileBytes = Encoding.ASCII.GetBytes(lines.ToString());
+            return fileBytes;
         }
 
         #endregion
