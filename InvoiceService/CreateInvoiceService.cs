@@ -18,7 +18,7 @@ namespace InvoiceService
             {
                 try
                 {
-                    //this.CreateInvoiceLicenseFee();
+                    this.CreateInvoiceLicenseFee();
                      this.CreateInvoiceSmsSummaryandOnlineBoking();
                     transaction.Commit();
                 }
