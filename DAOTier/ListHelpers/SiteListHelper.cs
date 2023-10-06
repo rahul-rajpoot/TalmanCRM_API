@@ -25,14 +25,21 @@ namespace DAOTier.ListHelpers
         public string BillEmail { get; set; }
         public string PracticeEmail { get; set; }
         public string? MediflexVersion { get; set; }
-        public LocalDateTime? MediflexSetupDate { get; set; }
+        public string? MediflexSetupDate { get; set; }
+        //public LocalDateTime? MediflexSetupDate { get; set; }
         public BitArray Gstapplicable { get; set; }
         public int BillingLicenseCount { get; set; }
-        public LocalDateTime BillingMaintenanceExpiry { get; set; }
+
+        public string? BillingMaintenanceExpiry { get; set; }
+        //public LocalDateTime BillingMaintenanceExpiry { get; set; }
         public decimal BillingMaintenanceFeeExtax { get; set; }
-        public LocalDateTime? ClinicalSubscriptionStartDate { get; set; }
+
+        public string? ClinicalSubscriptionStartDate { get; set; }
+        //public LocalDateTime? ClinicalSubscriptionStartDate { get; set; }
         public int? ClinicalLicenseCount { get; set; }
-        public LocalDateTime? ClinicalSubscriptionExpiry { get; set; }
+
+        public string? ClinicalSubscriptionExpiry { get; set; }
+        //public LocalDateTime? ClinicalSubscriptionExpiry { get; set; }
         public decimal? ClinicalSubscriptionFeeExtax { get; set; }
         public LocalDateTime? DeactivationDate { get; set; }
         public string? DeactivationReason { get; set; }
@@ -44,6 +51,8 @@ namespace DAOTier.ListHelpers
         public int SiteStatus { get; set; }
         public bool? IsOnlyInActive { get; set; }
         public bool? IsOnlyActive { get; set;}
-        public bool? IncludeInactive { get; set; }   
+        public bool? IncludeInactive { get; set; }
+
+        internal string? Phone { get; set; }
     }
 }

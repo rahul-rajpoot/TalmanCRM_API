@@ -1,9 +1,12 @@
 ﻿using DAOTeir.Framework.Utils;
+using DAOTeir.ListHelpers;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using DAOTier.UtilDtos;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
+using NodaTime;
+using NodaTime.Text;
 using System.Text.RegularExpressions;
 
 namespace DAOTier.Repository
@@ -73,6 +76,28 @@ namespace DAOTier.Repository
                 }
             }
 
+            if (!String.IsNullOrEmpty(listHelper.City))
+            {
+                predicate = predicate.And(p => p.City.Equals(listHelper.City));
+            }
+            if (listHelper.MediflexSetupDate != null)
+            {
+                predicate = predicate.And(p => p.MediflexSetupDate >= LocalDateTime.FromDateTime(DateTime.Parse(listHelper.MediflexSetupDate)) && p.MediflexSetupDate <= LocalDateTime.FromDateTime(DateTime.Parse(listHelper.MediflexSetupDate).AddDays(1)));
+            }
+            if (listHelper.BillingMaintenanceExpiry != null)
+            {
+                predicate = predicate.And(p => p.BillingMaintenanceExpiry >= LocalDateTime.FromDateTime(DateTime.Parse(listHelper.BillingMaintenanceExpiry)) && p.BillingMaintenanceExpiry <= LocalDateTime.FromDateTime(DateTime.Parse(listHelper.BillingMaintenanceExpiry).AddDays(1)));
+            }
+            if (listHelper.ClinicalSubscriptionStartDate != null)
+            {
+                predicate = predicate.And(p => p.ClinicalSubscriptionStartDate >= LocalDateTime.FromDateTime(DateTime.Parse(listHelper.ClinicalSubscriptionStartDate)) && p.ClinicalSubscriptionStartDate <= LocalDateTime.FromDateTime(DateTime.Parse(listHelper.ClinicalSubscriptionStartDate).AddDays(1)));
+            }
+            if (listHelper.ClinicalSubscriptionExpiry != null)
+            {
+                predicate = predicate.And(p => p.ClinicalSubscriptionExpiry >= LocalDateTime.FromDateTime(DateTime.Parse(listHelper.ClinicalSubscriptionExpiry)) && p.ClinicalSubscriptionExpiry <= LocalDateTime.FromDateTime(DateTime.Parse(listHelper.ClinicalSubscriptionExpiry).AddDays(1)));
+            }
+            
+
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
                 predicate = predicate.And(p => p.SiteId.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.Company.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.PracticeName.ToLower().StartsWith(listHelper.QuickSearch.ToLower()));
@@ -127,6 +152,93 @@ namespace DAOTier.Repository
                             listHelper.IsOnlyInActive = true;
                         }
                         break;
+
+                    case "city":
+                        listHelper.City = filter.value == "null" ? null : filter.value.ToUpper();
+                        break;
+
+                    case "practiceManager":
+                        listHelper.PracticeName = filter.value == "null" ? null : filter.value.ToUpper().Trim();
+                        if (listHelper.PracticeName != null)
+                        {
+                            List<Sitecontactdetail> practiceMangerList = this._ctx.Sitecontactdetails.Where(x => x.FirstName.Trim().ToUpper() == listHelper.PracticeName || x.LastName.Trim().ToUpper() == listHelper.PracticeName).ToList();
+                            foreach (var practiceManager in practiceMangerList)
+                            {
+                                Site site = this._ctx.Sites.Where(x => x.SiteId == practiceManager.SiteId).FirstOrDefault();
+                                listHelper.SiteId = site.SiteId;
+                                listHelper.PracticeName = null;
+                            }
+                        }
+                        break;
+
+                    case "practicePhone":
+                        listHelper.Phone = filter.value == "null" ? null : filter.value;
+                        if (listHelper.Phone != null)
+                        {
+                            List<Sitecontactdetail> practicePhoneList = this._ctx.Sitecontactdetails.Where(x => x.Phone.Replace("(", "").Replace(")", "").Contains(listHelper.Phone)).ToList();
+                            foreach (var practicePhone in practicePhoneList)
+                            {
+                                Site site = this._ctx.Sites.Where(x => x.SiteId == practicePhone.SiteId).FirstOrDefault();
+                                listHelper.SiteId = site.SiteId;
+                                listHelper.Phone = null;
+                            }
+                        }
+                        break;
+
+                    case "billingSignupDate":
+                        if (filter.value == "null")
+                        {
+                            listHelper.MediflexSetupDate = null;
+                        }
+                        else
+                        {
+                            var date = filter.value;
+                            DateTime dueIncomingDate = DateTime.Parse(date);
+                            var dueParseDate = dueIncomingDate.ToString("yyyy-MM-dd");
+                            listHelper.MediflexSetupDate = dueParseDate;
+
+                            //DateTime billSignupDate = DateTime.Parse(filter.value);
+                            //var changedBillSignupDate = billSignupDate.ToString("yyyy-MM-dd");
+                            //listHelper.MediflexSetupDate = changedBillSignupDate;
+                        }
+                        break;
+                    case "billingExpiry":
+                        if (filter.value == "null")
+                        {
+                            listHelper.BillingMaintenanceExpiry = null;
+                        }
+                        else
+                        {
+                            DateTime billingExpiryDate = DateTime.Parse(filter.value);
+                            var changedBillExpiryDate = billingExpiryDate.ToString("yyyy-MM-dd");
+                            listHelper.BillingMaintenanceExpiry = changedBillExpiryDate;
+                        }
+                        break;
+                    case "clinicalSignup":
+                        if (filter.value == "null")
+                        {
+                            listHelper.ClinicalSubscriptionStartDate = null;
+                        }
+                        else
+                        {
+                            DateTime clinicalSignupDate = DateTime.Parse(filter.value);
+                            var changedClinicalSignup = clinicalSignupDate.ToString("yyyy-MM-dd");
+                            listHelper.ClinicalSubscriptionStartDate = changedClinicalSignup;
+                        }
+                        break;
+                    case "clinicalExpiry":
+                        if (filter.value == "null")
+                        {
+                            listHelper.ClinicalSubscriptionExpiry = null;
+                        }
+                        else
+                        {
+                            DateTime clinicalExpiryDate = DateTime.Parse(filter.value);
+                            var changedClinicalExpiry = clinicalExpiryDate.ToString("yyyy-MM-dd");
+                            listHelper.ClinicalSubscriptionExpiry = changedClinicalExpiry;
+                        }
+                        break;
+
                     default:
                         break;
                 }
