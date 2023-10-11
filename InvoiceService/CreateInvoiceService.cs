@@ -19,7 +19,7 @@ namespace InvoiceService
                 try
                 {
                     this.CreateInvoiceLicenseFee();
-                     this.CreateInvoiceSmsSummaryandOnlineBoking();
+                    this.CreateInvoiceSmsSummaryandOnlineBoking();
                     transaction.Commit();
                 }
                 catch (Exception ex)
@@ -61,7 +61,7 @@ namespace InvoiceService
                     TimeSpan Days = MediflexParseDate - CurrentDate;
                     MediflexRemainExpiryDays = (int)Days.TotalDays;
 
-                    if (site.MediflexCoreFlag != true && MediflexRemainExpiryDays <= 42 && MediflexRemainExpiryDays != 0 && MediflexRemainExpiryDays > 0)
+                    if (site.MediflexCoreFlag != true && MediflexRemainExpiryDays <= 42 && MediflexRemainExpiryDays != 0)
                     {
                         var MediflexCore = itemsList.Where(x => x.Code.Equals("64")).FirstOrDefault();
                         Invoiceitem MediflexCoreinvoiceitem = new Invoiceitem();
@@ -89,7 +89,7 @@ namespace InvoiceService
                     TimeSpan Days = ClinicalParseDate - CurrentDate;
                     ClinicalRemainExpiryDays = (int)Days.TotalDays;
 
-                    if (site.ClinicalFlag != true && ClinicalRemainExpiryDays <= 42 && ClinicalRemainExpiryDays != 0 && ClinicalRemainExpiryDays > 0)
+                    if (site.ClinicalFlag != true && ClinicalRemainExpiryDays <= 42 && ClinicalRemainExpiryDays != 0 && site.ClinicalLicenseCount != 0)
                     {
                         var ClinicalItem = itemsList.Where(x => x.Code.Equals("70")).FirstOrDefault();
                         Invoiceitem Clinicalinvoiceitem = new Invoiceitem();
@@ -106,35 +106,36 @@ namespace InvoiceService
                         invoiceitem.Add(Clinicalinvoiceitem);
                     }
                 }
-
-                invoice.SiteId = site.SiteId;
-                if (site.PaymentTermsIndays != null && site.PaymentTermsIndays != 0)
-                {
-                    DateTime currentDate = DateTime.Now;
-                    DateTime addDate = currentDate.AddDays((int)site.PaymentTermsIndays);
-                    invoice.Duedate = LocalDateTime.FromDateTime(addDate);
+                if (invoiceitem.Count > 0) {
+                    invoice.SiteId = site.SiteId;
+                    if (site.PaymentTermsIndays != null && site.PaymentTermsIndays != 0)
+                    {
+                        DateTime currentDate = DateTime.Now;
+                        DateTime addDate = currentDate.AddDays((int)site.PaymentTermsIndays);
+                        invoice.Duedate = LocalDateTime.FromDateTime(addDate);
+                    }
+                    else
+                    {
+                        DateTime currentDate = DateTime.Now;
+                        DateTime addDate = currentDate.AddDays(7);
+                        invoice.Duedate = LocalDateTime.FromDateTime(addDate);
+                    }
+                    invoice.invoiceItemList = invoiceitem;
+                    invoice.Invoicetotalexgst = (decimal)MediflexTotalAmount + (decimal)ClinicalTotalAmount;
+                    invoice.Invoicegst = (invoice.Invoicetotalexgst * 10) / 100;
+                    invoice.Invoicetotalinclgst = invoice.Invoicegst + invoice.Invoicetotalexgst;
+                    invoice.Paidamount = 0;
+                    invoice.Totalcreditamount = 0;
+                    invoice.BillBuildingname = site.AddressLine1;
+                    invoice.BillStreetname = site.AddressLine2;
+                    invoice.BillCity = site.City;
+                    invoice.BillState = site.State;
+                    invoice.BillCountry = site.Country;
+                    invoice.BillPostcode = site.Postcode;
+                    invoice.BillEmail = site.BillEmail;
+                    var dbInvoice = this.CreateInvoice(invoice);
+                    this.SiteUpdate(site);
                 }
-                else
-                {
-                    DateTime currentDate = DateTime.Now;
-                    DateTime addDate = currentDate.AddDays(7);
-                    invoice.Duedate = LocalDateTime.FromDateTime(addDate);
-                }
-                invoice.invoiceItemList = invoiceitem;
-                invoice.Invoicetotalexgst = (decimal)MediflexTotalAmount + (decimal)ClinicalTotalAmount;
-                invoice.Invoicegst = (invoice.Invoicetotalexgst * 10) / 100;
-                invoice.Invoicetotalinclgst = invoice.Invoicegst + invoice.Invoicetotalexgst;
-                invoice.Paidamount = 0;
-                invoice.Totalcreditamount = 0;
-                invoice.BillBuildingname = site.AddressLine1;
-                invoice.BillStreetname = site.AddressLine2;
-                invoice.BillCity = site.City;
-                invoice.BillState = site.State;
-                invoice.BillCountry = site.Country;
-                invoice.BillPostcode = site.Postcode;
-                invoice.BillEmail = site.BillEmail;
-                var dbInvoice = this.CreateInvoice(invoice);
-                this.SiteUpdate(site);
             }
         }
 
