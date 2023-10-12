@@ -22,5 +22,8 @@ namespace DAOTier.ListHelpers
         public string? ImportDate { get; set; }
         public string? QuickSearch { get; set; }
         public string ? BillingMonth { get; set; }
+        public bool? isOnlyInvoiced { get; set; }
+        public bool? isOnlyUninvoiced { get; set; }
+        public int? invStatus { get; set; }
     }
 }

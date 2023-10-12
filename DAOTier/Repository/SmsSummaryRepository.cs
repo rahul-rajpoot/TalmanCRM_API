@@ -45,15 +45,15 @@ namespace DAOTier.Repository
 
             if (listHelper.RecNo > 0)
             {
-                predicate = predicate.And(p => p.RecNo == listHelper.RecNo);
+                    predicate = predicate.And(p => p.RecNo == listHelper.RecNo);                      
             }
             if (!String.IsNullOrEmpty(listHelper.AccountName))
             {
                 predicate = predicate.And(p => p.AccountName.Contains(listHelper.AccountName));
             }
-                if (!String.IsNullOrEmpty(listHelper.InvoiceNumber))
+            if (!String.IsNullOrEmpty(listHelper.InvoiceNumber))
             {
-                predicate = predicate.And(p => p.InvoiceNumber.Contains(listHelper.InvoiceNumber));
+                   predicate = predicate.And(p => p.InvoiceNumber.Contains(listHelper.InvoiceNumber));
             }
             if (!String.IsNullOrEmpty(listHelper.SiteId))
             {
@@ -75,6 +75,26 @@ namespace DAOTier.Repository
             {
                 predicate = predicate.And(p => p.RecNo.Equals(listHelper.QuickSearch.ToLower()) || p.AccountName.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.InvoiceNumber.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.SiteId.ToLower().StartsWith(listHelper.QuickSearch.ToLower())|| p.BillingMonth.ToLower().StartsWith(listHelper.QuickSearch.ToLower()));
             }
+
+            if (listHelper.invStatus >= 0)
+            {
+                if ((listHelper.isOnlyInvoiced == false || listHelper.isOnlyInvoiced == null) && (listHelper.isOnlyUninvoiced == false || listHelper.isOnlyUninvoiced == null))
+                {
+                    predicate = predicate.And(p => p.RecNo == listHelper.RecNo);
+                }
+
+                else if ((listHelper.isOnlyInvoiced == false || listHelper.isOnlyInvoiced != null) && (listHelper.isOnlyUninvoiced == true))
+                {
+                    predicate = predicate.And(p => !p.InvoiceNumber.Contains(listHelper.InvoiceNumber));
+                }
+
+                else if((listHelper.isOnlyInvoiced == true || listHelper.isOnlyInvoiced != null) && (listHelper.isOnlyUninvoiced == false || listHelper.isOnlyUninvoiced == null))
+                {
+                    predicate = predicate.And(p => p.InvoiceNumber.Contains(listHelper.InvoiceNumber));
+                }
+
+            }
+
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "importDate" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
         }
@@ -123,6 +143,22 @@ namespace DAOTier.Repository
                         break;
                     case "invoiceNumber":
                         listHelper.InvoiceNumber = filter.value == "null" ? null : filter.value;
+                        break;
+                    case "invoiceStatus":
+                        if (filter.value == "All")
+                        {
+                            listHelper.invStatus = 2;
+                        }
+                        if (filter.value == "onlyInvoiced")
+                        {
+                            listHelper.invStatus = 1;
+                            listHelper.isOnlyInvoiced = true;
+                        }
+                        if (filter.value == "onlyUninvoiced")
+                        {
+                            listHelper.invStatus = 0;
+                            listHelper.isOnlyUninvoiced = true;
+                        }
                         break;
                     default:
                         break;

@@ -19,5 +19,11 @@ namespace EntityModel.Models
         public LocalDateTime InvoiceDate { get; set; }
         [NotMapped]
         public string? isBillingMonthAvial { get; set; }
+        [NotMapped]
+        public bool? isOnlyInvoiced { get; set; }
+        [NotMapped]
+        public bool? isOnlyUninvoiced { get; set; }
+        [NotMapped]
+        public int? invStatus { get; set; }
     }
 }
