@@ -80,19 +80,18 @@ namespace DAOTier.Repository
             {
                 if ((listHelper.isOnlyInvoiced == false || listHelper.isOnlyInvoiced == null) && (listHelper.isOnlyUninvoiced == false || listHelper.isOnlyUninvoiced == null))
                 {
-                    predicate = predicate.And(p => p.RecNo == listHelper.RecNo);
+                    //predicate = predicate.And(p => p.RecNo >= 0);
+                }
+
+                else if ((listHelper.isOnlyInvoiced == true || listHelper.isOnlyInvoiced != null) && (listHelper.isOnlyUninvoiced == false || listHelper.isOnlyUninvoiced == null))
+                {
+                    predicate = predicate.And(p => !string.IsNullOrEmpty(p.InvoiceNumber));
                 }
 
                 else if ((listHelper.isOnlyInvoiced == false || listHelper.isOnlyInvoiced != null) && (listHelper.isOnlyUninvoiced == true))
                 {
-                    predicate = predicate.And(p => !p.InvoiceNumber.Contains(listHelper.InvoiceNumber));
-                }
-
-                else if((listHelper.isOnlyInvoiced == true || listHelper.isOnlyInvoiced != null) && (listHelper.isOnlyUninvoiced == false || listHelper.isOnlyUninvoiced == null))
-                {
-                    predicate = predicate.And(p => p.InvoiceNumber.Contains(listHelper.InvoiceNumber));
-                }
-
+                    predicate = predicate.And(p => string.IsNullOrEmpty(p.InvoiceNumber));
+                }                
             }
 
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "importDate" : listHelper.orderByParam, listHelper.isSortOrderDescending);
