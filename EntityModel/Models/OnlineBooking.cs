@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using NodaTime;
 
 namespace EntityModel.Models
@@ -17,5 +18,11 @@ namespace EntityModel.Models
         /// </summary>
         public int? Status { get; set; }
         public string? Invoice { get; set; }
+        [NotMapped]
+        public bool? isOnlyInvoiced { get; set; }
+        [NotMapped]
+        public bool? isOnlyUninvoiced { get; set; }
+        [NotMapped]
+        public int? invStatus { get; set; }
     }
 }

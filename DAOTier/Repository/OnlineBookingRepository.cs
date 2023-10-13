@@ -66,6 +66,25 @@ namespace DAOTier.Repository
             {
                 predicate = predicate.And(p => p.BillingMonth.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.SiteId.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.Invoice.ToLower().StartsWith(listHelper.QuickSearch.ToLower()));
             }
+
+            if (listHelper.invStatus >= 0)
+            {
+                if ((listHelper.isOnlyInvoiced == false || listHelper.isOnlyInvoiced == null) && (listHelper.isOnlyUninvoiced == false || listHelper.isOnlyUninvoiced == null))
+                {
+                    //predicate = predicate.And(p => p.RecNo >= 0);
+                }
+
+                else if ((listHelper.isOnlyInvoiced == true || listHelper.isOnlyInvoiced != null) && (listHelper.isOnlyUninvoiced == false || listHelper.isOnlyUninvoiced == null))
+                {
+                    predicate = predicate.And(p => !string.IsNullOrEmpty(p.Invoice));
+                }
+
+                else if ((listHelper.isOnlyInvoiced == false || listHelper.isOnlyInvoiced != null) && (listHelper.isOnlyUninvoiced == true))
+                {
+                    predicate = predicate.And(p => string.IsNullOrEmpty(p.Invoice));
+                }
+            }
+
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "RecNo" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
         }
@@ -114,6 +133,22 @@ namespace DAOTier.Repository
                         break;
                     case "invoiceNumber":
                         listHelper.InvoiceNumber = filter.value == "null" ? null : filter.value;
+                        break;
+                    case "invoiceStatus":
+                        if (filter.value == "All")
+                        {
+                            listHelper.invStatus = 2;
+                        }
+                        if (filter.value == "onlyInvoiced")
+                        {
+                            listHelper.invStatus = 1;
+                            listHelper.isOnlyInvoiced = true;
+                        }
+                        if (filter.value == "onlyUninvoiced")
+                        {
+                            listHelper.invStatus = 0;
+                            listHelper.isOnlyUninvoiced = true;
+                        }
                         break;
                     default:
                         break;

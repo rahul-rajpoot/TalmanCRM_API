@@ -20,5 +20,8 @@ namespace DAOTier.ListHelpers
         public bool? IsInvoice { get; set; }
         public string? InvoiceNumber { get; set; }
         public string? QuickSearch { get; set; }
+        public bool? isOnlyInvoiced { get; set; }
+        public bool? isOnlyUninvoiced { get; set; }
+        public int? invStatus { get; set; }
     }
 }
