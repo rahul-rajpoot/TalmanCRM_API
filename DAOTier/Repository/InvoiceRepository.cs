@@ -259,7 +259,7 @@ namespace DAOTier.Repository
                         var formattedAdd1 = site.AddressLine1.ToString().Replace(",", " ");
                         var practiceName = site.PracticeName.ToString().Replace(",", " ");
                         var formattedCity = site.City.ToString().Replace(",", " ");
-                        var itemdescription = invoiceitem.Itemdescription.ToString().Replace(",", " ");
+                        var itemdescription = invoiceitem.Itemdescription.ToString().Replace(",", " ").Replace("\n"," ");
                         lineValues = new List<string>();
                     lineValues.Add(practiceName);
                     lineValues.Add(formattedAdd1);
