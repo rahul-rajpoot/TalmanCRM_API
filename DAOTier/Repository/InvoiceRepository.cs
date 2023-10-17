@@ -257,10 +257,13 @@ namespace DAOTier.Repository
                         var Invoicetotalinclgst = (invoiceitem.Quantity * incTaxPrice);
                         var gstAmount = (Invoicetotalinclgst - invoiceitem.Linetotalextax);
                         var formattedAdd1 = site.AddressLine1.ToString().Replace(",", " ");
-                    lineValues = new List<string>();
-                    lineValues.Add(site.PracticeName);
+                        var practiceName = site.PracticeName.ToString().Replace(",", " ");
+                        var formattedCity = site.City.ToString().Replace(",", " ");
+                        var itemdescription = invoiceitem.Itemdescription.ToString().Replace(",", " ");
+                        lineValues = new List<string>();
+                    lineValues.Add(practiceName);
                     lineValues.Add(formattedAdd1);
-                    lineValues.Add(site.City);
+                    lineValues.Add(formattedCity);
                     lineValues.Add(site.Postcode);
                     lineValues.Add(invoice.Invoicenumber);
                     lineValues.Add(date2.ToString("dd/MM/yyyy"));
@@ -268,7 +271,7 @@ namespace DAOTier.Repository
                     lineValues.Add("E");
                     lineValues.Add(invoiceitem.Itemcode);
                         lineValues.Add(invoiceitem.Quantity.ToString());
-                        lineValues.Add(invoiceitem.Itemdescription);
+                        lineValues.Add(itemdescription);
                     lineValues.Add(invoiceitem.Unitpriceextax.ToString());
                     lineValues.Add((Math.Round((double)incTaxPrice, 2).ToString()));
                     lineValues.Add("0");
