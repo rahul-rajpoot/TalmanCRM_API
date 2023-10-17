@@ -617,9 +617,7 @@ namespace EntityModel.Models
                     .HasMaxLength(30)
                     .HasColumnName("mediflex_version");
 
-                entity.Property(e => e.Notes)
-                    .HasMaxLength(200)
-                    .HasColumnName("notes");
+                entity.Property(e => e.Notes).HasColumnName("notes");
 
                 entity.Property(e => e.PaymentTermsIndays).HasColumnName("payment_terms_indays");
 
