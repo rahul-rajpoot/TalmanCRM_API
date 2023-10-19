@@ -109,22 +109,22 @@ namespace Edi.DataAccessLayer
             _pdfFirstPgInfo.SetWidths(new float[] { 100 });
             _pdfFirstPgInfo1.SetWidths(new float[] { 35, 50 });
             _pdfFirstPgInfo2.SetWidths(new float[] { 100 });
-            
-            //try
-            //{
-            //    string path = null;
-            //    string filePath = "C:/inetpub/wwwroot/Mediflex_Template/ABOUT.BMP";
-            //    path = filePath;
-            //    string imgCombine = System.IO.Path.Combine(filePath);
-            //    iTextSharp.text.Image img = iTextSharp.text.Image.GetInstance(imgCombine);
-            //    img.SetAbsolutePosition(61, 708);
-            //    _document.Add(img);
-            //}
-            //catch (Exception ex)
-            //{
-            //    Console.WriteLine("An Exception has occurred : {0}", ex.Message);
-            //}
-            
+
+            try
+            {
+                string path = null;
+                string filePath = "C:/inetpub/wwwroot/Mediflex_Template/ABOUT.BMP";
+                path = filePath;
+                string imgCombine = System.IO.Path.Combine(filePath);
+                iTextSharp.text.Image img = iTextSharp.text.Image.GetInstance(imgCombine);
+                img.SetAbsolutePosition(60, 735);
+                _document.Add(img);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("An Exception has occurred : {0}", ex.Message);
+            }
+
             #endregion
             //this.firstPage(data, writer);
             this.HeaderAddress(data, writer);
@@ -214,7 +214,7 @@ namespace Edi.DataAccessLayer
         }
         public void HeaderAddress(string invoicenumber, PdfWriter writer)
         {
-            _document.NewPage();
+            //_document.NewPage();
 
             // Draw the border
             PdfContentByte content = writer.DirectContent;
