@@ -69,7 +69,7 @@ namespace InvoiceService
                         MediflexCoreinvoiceitem.Itemcode = MediflexCore.Code;
                         MediflexCoreinvoiceitem.Quantity = site.BillingLicenseCount;
                         MediflexCoreinvoiceitem.Unitpriceextax = site.BillingMaintenanceFeePerlicenseExtax;
-                        MediflexCoreinvoiceitem.Linetotalextax = site.BillingMaintenanceFeeExtax;
+                        MediflexCoreinvoiceitem.Linetotalextax = Math.Round((decimal)site.BillingLicenseCount * (decimal)site.BillingMaintenanceFeePerlicenseExtax,2);
                         MediflexTotalAmount = site.BillingMaintenanceFeeExtax;
                         MediflexCoreinvoiceitem.Itemdescription = "MediFlex Annual Software Maintenance Agreement" + " - " + site.BillingLicenseCount + " Licences Renewal:\nfor the period "
                         + FromDate.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + ToDate.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat);
@@ -97,7 +97,7 @@ namespace InvoiceService
                         Clinicalinvoiceitem.Itemcode = ClinicalItem.Code;
                         Clinicalinvoiceitem.Quantity = site.ClinicalLicenseCount == null ? site.ClinicalLicenseCount = 0 : site.ClinicalLicenseCount;
                         Clinicalinvoiceitem.Unitpriceextax = site.ClinicalSubscriptionFeePerlicenseExtax == null ? site.ClinicalSubscriptionFeePerlicenseExtax : site.ClinicalSubscriptionFeePerlicenseExtax;
-                        Clinicalinvoiceitem.Linetotalextax = site.ClinicalSubscriptionFeeExtax == null ? site.ClinicalSubscriptionFeeExtax = 0 : site.ClinicalSubscriptionFeeExtax;
+                        Clinicalinvoiceitem.Linetotalextax = Math.Round((decimal)site.ClinicalLicenseCount * (decimal)site.ClinicalSubscriptionFeePerlicenseExtax, 2); ;
                         ClinicalTotalAmount = site.ClinicalSubscriptionFeeExtax == null ? site.ClinicalSubscriptionFeeExtax = 0 : site.ClinicalSubscriptionFeeExtax; ;
                         Clinicalinvoiceitem.Itemdescription = "MediFlex Clinical Subscription Licence Renewal" + ",\nfor the period: " + FromDate.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat)
                             + " - " + ToDate.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat);
