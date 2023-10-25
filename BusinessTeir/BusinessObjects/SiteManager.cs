@@ -106,7 +106,15 @@ namespace BusinessTeir.BusinessObjects
                     site.TotalPaymentAmt = site.TotalPaymentAmt + (list.Amount == null ? 0 : list.Amount);
                 }
             }
-            return site;
+            if (site.BillingLicenseCount != 0 && site.BillingLicenseCount != null && site.BillingMaintenanceExpiry != null)
+            { 
+                Setting setting = _ctx.Settings.AsNoTracking().Where(x=> x.BillingMaintenanceBaseFeeExtax != null).FirstOrDefault();
+                if (setting != null)
+                {
+                    site.BillingMaintenanceBaseFeeExtax = (decimal)setting.BillingMaintenanceBaseFeeExtax;
+                }
+            }
+                return site;
         }
         public void Create(Site site)
         {
