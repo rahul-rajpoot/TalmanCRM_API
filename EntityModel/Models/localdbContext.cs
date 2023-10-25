@@ -502,6 +502,10 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.Recno).HasColumnName("recno");
 
+                entity.Property(e => e.BillingMaintenanceBaseFeeExtax)
+                    .HasPrecision(13, 2)
+                    .HasColumnName("billing_maintenance_base_fee_extax");
+
                 entity.Property(e => e.InvoicenumberPrefix)
                     .HasMaxLength(31)
                     .HasColumnName("invoicenumber_prefix");
