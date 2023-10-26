@@ -513,7 +513,7 @@ namespace BusinessTeir.BusinessObjects
                     siteChangeLicense.Lastupdatedate = LocalDateTime.FromDateTime(DateTime.Now);
                     int? ClinicalLicenseCount = siteChangeLicense.ClinicalLicenseCount == null ? 0 : siteChangeLicense.ClinicalLicenseCount;
                     decimal? ClinicalSubscriptionFeePerlicenseExtax =siteChangeLicense.ClinicalSubscriptionFeePerlicenseExtax == null ? 0 : siteChangeLicense.ClinicalSubscriptionFeePerlicenseExtax;
-                    siteChangeLicense.BillingMaintenanceFeeExtax=  (siteChangeLicense.BillingLicenseCount==null?0: (siteChangeLicense.BillingLicenseCount - 1)) * ((decimal)siteChangeLicense.BillingMaintenanceFeePerlicenseExtax==null?0: (decimal)siteChangeLicense.BillingMaintenanceFeePerlicenseExtax) + ((decimal)siteChangeLicense.BillingMaintenanceBaseFeeExtax == null ? 0 : (decimal)siteChangeLicense.BillingMaintenanceBaseFeeExtax);
+                    siteChangeLicense.BillingMaintenanceFeeExtax=  (siteChangeLicense.BillingLicenseCount==null?0: (siteChangeLicense.BillingLicenseCount - (siteChangeLicense.BillingLicenseCount == 1 ? 0 : 1))) * ((decimal)siteChangeLicense.BillingMaintenanceFeePerlicenseExtax==null?0: (decimal)siteChangeLicense.BillingMaintenanceFeePerlicenseExtax) + ((decimal)siteChangeLicense.BillingMaintenanceBaseFeeExtax == null ? 0 : (decimal)siteChangeLicense.BillingMaintenanceBaseFeeExtax);
                     siteChangeLicense.ClinicalSubscriptionFeeExtax = ClinicalLicenseCount* ClinicalSubscriptionFeePerlicenseExtax;
                     GetSiteRepository().Update(siteChangeLicense);
                     transaction.Commit();
