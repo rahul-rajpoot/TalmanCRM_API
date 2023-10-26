@@ -84,7 +84,7 @@ namespace InvoiceService
                             MediflexCoreinvoiceitem.Itemcode = MediflexCore.Code;
                             MediflexCoreinvoiceitem.Quantity = site.BillingLicenseCount-1;
                             MediflexCoreinvoiceitem.Unitpriceextax = site.BillingMaintenanceFeePerlicenseExtax;
-                            MediflexCoreinvoiceitem.Linetotalextax = 1 * setting.BillingMaintenanceBaseFeeExtax;
+                            MediflexCoreinvoiceitem.Linetotalextax = Math.Round((decimal)MediflexCoreinvoiceitem.Quantity * (decimal)site.BillingMaintenanceFeePerlicenseExtax, 2);
                             MediflexTotalAmount = MediflexCoreinvoiceitem.Linetotalextax;
                             MediflexCoreinvoiceitem.Itemdescription = "MediFlex Annual Software Maintenance Agreement" + " - " + " Extra Licences Renewal:\nfor the period "
                             + FromDate.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + ToDate.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat);
@@ -97,7 +97,7 @@ namespace InvoiceService
                             MediflexCoreinvoiceitem.Itemcode = MediflexCore.Code;
                             MediflexCoreinvoiceitem.Quantity = site.BillingLicenseCount;
                             MediflexCoreinvoiceitem.Unitpriceextax = setting.BillingMaintenanceBaseFeeExtax;
-                            MediflexCoreinvoiceitem.Linetotalextax = Math.Round((decimal)site.BillingLicenseCount * (decimal)site.BillingMaintenanceFeePerlicenseExtax, 2);
+                            MediflexCoreinvoiceitem.Linetotalextax = 1 * setting.BillingMaintenanceBaseFeeExtax;
                             MediflexTotalAmount = MediflexCoreinvoiceitem.Linetotalextax;
                             MediflexCoreinvoiceitem.Itemdescription = "MediFlex Annual Software Maintenance Agreement" + " - " + " Base Licences Renewal:\nfor the period "
                             + FromDate.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + ToDate.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat);
