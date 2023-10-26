@@ -106,14 +106,6 @@ namespace BusinessTeir.BusinessObjects
                     site.TotalPaymentAmt = site.TotalPaymentAmt + (list.Amount == null ? 0 : list.Amount);
                 }
             }
-            if (site.BillingLicenseCount != 0 && site.BillingLicenseCount != null && site.BillingMaintenanceExpiry != null)
-            { 
-                Setting setting = _ctx.Settings.AsNoTracking().Where(x=> x.BillingMaintenanceBaseFeeExtax != null).FirstOrDefault();
-                if (setting != null)
-                {
-                    site.BillingMaintenanceBaseFeeExtax = (decimal)setting.BillingMaintenanceBaseFeeExtax;
-                }
-            }
                 return site;
         }
         public void Create(Site site)
@@ -453,6 +445,19 @@ namespace BusinessTeir.BusinessObjects
                         siteChangeLicense.BillingMaintenanceFeePerlicenseExtax= site.BillingMaintenanceFeePerlicenseExtax;
                         GetSiteChangeLogRepository().Create(sitechangelog);
                     }
+                    if (siteChangeLicense.BillingMaintenanceBaseFeeExtax != site.BillingMaintenanceBaseFeeExtax)
+                    {
+                        Sitechangelog sitechangelog = new Sitechangelog();
+                        sitechangelog.SiteId = (site.SiteId);
+                        sitechangelog.ChangeFor = "Mediflex Core";
+                        sitechangelog.ChangeType = "Base Fee Change";
+                        sitechangelog.ActionDate = LocalDateTime.FromDateTime(DateTime.Now);
+                        sitechangelog.Activityperformedby = this._signedInUserPrivilege.loginId;
+                        sitechangelog.PreviousValue = (siteChangeLicense.BillingMaintenanceBaseFeeExtax).ToString();
+                        sitechangelog.NewValue = (site.BillingMaintenanceBaseFeeExtax).ToString();
+                        siteChangeLicense.BillingMaintenanceBaseFeeExtax = site.BillingMaintenanceBaseFeeExtax;
+                        GetSiteChangeLogRepository().Create(sitechangelog);
+                    }
                     if (siteChangeLicense.BillingMaintenanceExpiry != site.BillingMaintenanceExpiry)
                     {
                         Sitechangelog sitechangelog = new Sitechangelog();
@@ -508,7 +513,7 @@ namespace BusinessTeir.BusinessObjects
                     siteChangeLicense.Lastupdatedate = LocalDateTime.FromDateTime(DateTime.Now);
                     int? ClinicalLicenseCount = siteChangeLicense.ClinicalLicenseCount == null ? 0 : siteChangeLicense.ClinicalLicenseCount;
                     decimal? ClinicalSubscriptionFeePerlicenseExtax =siteChangeLicense.ClinicalSubscriptionFeePerlicenseExtax == null ? 0 : siteChangeLicense.ClinicalSubscriptionFeePerlicenseExtax;
-                    siteChangeLicense.BillingMaintenanceFeeExtax=  (siteChangeLicense.BillingLicenseCount==null?0: siteChangeLicense.BillingLicenseCount) * ((decimal)siteChangeLicense.BillingMaintenanceFeePerlicenseExtax==null?0: (decimal)siteChangeLicense.BillingMaintenanceFeePerlicenseExtax);
+                    siteChangeLicense.BillingMaintenanceFeeExtax=  (siteChangeLicense.BillingLicenseCount==null?0: (siteChangeLicense.BillingLicenseCount - 1)) * ((decimal)siteChangeLicense.BillingMaintenanceFeePerlicenseExtax==null?0: (decimal)siteChangeLicense.BillingMaintenanceFeePerlicenseExtax) + ((decimal)siteChangeLicense.BillingMaintenanceBaseFeeExtax == null ? 0 : (decimal)siteChangeLicense.BillingMaintenanceBaseFeeExtax);
                     siteChangeLicense.ClinicalSubscriptionFeeExtax = ClinicalLicenseCount* ClinicalSubscriptionFeePerlicenseExtax;
                     GetSiteRepository().Update(siteChangeLicense);
                     transaction.Commit();
