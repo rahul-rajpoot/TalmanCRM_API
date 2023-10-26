@@ -545,6 +545,10 @@ namespace EntityModel.Models
 
                 entity.Property(e => e.BillingLicenseCount).HasColumnName("billing_license_count");
 
+                entity.Property(e => e.BillingMaintenanceBaseFeeExtax)
+                    .HasPrecision(13, 2)
+                    .HasColumnName("billing_maintenance_base_fee_extax");
+
                 entity.Property(e => e.BillingMaintenanceExpiry).HasColumnName("billing_maintenance_expiry");
 
                 entity.Property(e => e.BillingMaintenanceFeeExtax)

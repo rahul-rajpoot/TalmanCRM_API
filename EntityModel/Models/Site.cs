@@ -25,7 +25,6 @@ namespace EntityModel.Models
         public LocalDateTime? MediflexSetupDate { get; set; }
         public int? BillingLicenseCount { get; set; }
         public LocalDateTime? BillingMaintenanceExpiry { get; set; }
-        public decimal? BillingMaintenanceFeeExtax { get; set; }
         public LocalDateTime? ClinicalSubscriptionStartDate { get; set; }
         public int? ClinicalLicenseCount { get; set; }
         public LocalDateTime? ClinicalSubscriptionExpiry { get; set; }
@@ -55,5 +54,7 @@ namespace EntityModel.Models
         public LocalDateTime? ExtensionDateClinical { get; set; }
         public bool? MediflexCoreFlag { get; set; }
         public bool? ClinicalFlag { get; set; }
+        public decimal? BillingMaintenanceFeeExtax { get; set; }
+        public decimal? BillingMaintenanceBaseFeeExtax { get; set; }
     }
 }
