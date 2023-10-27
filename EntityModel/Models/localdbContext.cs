@@ -45,7 +45,7 @@ namespace EntityModel.Models
             if (!optionsBuilder.IsConfigured)
             {
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see http://go.microsoft.com/fwlink/?LinkId=723263.
-                optionsBuilder.UseNpgsql("Server=aws-dotnet-dev-db.omnix.com.au; Database=Mediflex_Billing; User Id=postgres; Password=boknaai1;", x => x
+                optionsBuilder.UseNpgsql("Server=aws-dotnet-dev-db.omnix.com.au; Database=Mediflex_Billing_Test; User Id=postgres; Password=boknaai1;", x => x
                     .UseNodaTime()
                     .UseNetTopologySuite());
             }
@@ -501,10 +501,6 @@ namespace EntityModel.Models
                 entity.ToTable("setting");
 
                 entity.Property(e => e.Recno).HasColumnName("recno");
-
-                entity.Property(e => e.BillingMaintenanceBaseFeeExtax)
-                    .HasPrecision(13, 2)
-                    .HasColumnName("billing_maintenance_base_fee_extax");
 
                 entity.Property(e => e.InvoicenumberPrefix)
                     .HasMaxLength(31)
