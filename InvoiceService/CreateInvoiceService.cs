@@ -65,7 +65,6 @@ namespace InvoiceService
                     if (site.MediflexCoreFlag != true && MediflexRemainExpiryDays <= 42 && MediflexRemainExpiryDays != 0 && MediflexRemainExpiryDays > 0)
                     {
                         var MediflexCore = itemsList.Where(x => x.Code.Equals("64")).FirstOrDefault();
-                        Setting setting = _ctx.Settings.AsNoTracking().Where(x => x.BillingMaintenanceBaseFeeExtax != null).FirstOrDefault();
                         Invoiceitem MediflexCoreinvoiceitem = new Invoiceitem();
                         Invoiceitem MediflexCoreinvoiceitem1 = new Invoiceitem();
 
@@ -73,8 +72,8 @@ namespace InvoiceService
                         {
                             MediflexCoreinvoiceitem1.Itemcode = MediflexCore.Code;
                             MediflexCoreinvoiceitem1.Quantity = 1;
-                            MediflexCoreinvoiceitem1.Unitpriceextax = setting.BillingMaintenanceBaseFeeExtax;
-                            MediflexCoreinvoiceitem1.Linetotalextax = 1 * setting.BillingMaintenanceBaseFeeExtax;
+                            MediflexCoreinvoiceitem1.Unitpriceextax = site.BillingMaintenanceBaseFeeExtax;
+                            MediflexCoreinvoiceitem1.Linetotalextax = 1 * site.BillingMaintenanceBaseFeeExtax;
                             MediflexBaseTotalAmount = MediflexCoreinvoiceitem1.Linetotalextax;
                             MediflexCoreinvoiceitem1.Itemdescription = "MediFlex Annual Software Maintenance Agreement" + " - " + " Base Licence Renewal:\nfor the period "
                             + FromDate.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + ToDate.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat);
@@ -97,8 +96,8 @@ namespace InvoiceService
                         {
                             MediflexCoreinvoiceitem.Itemcode = MediflexCore.Code;
                             MediflexCoreinvoiceitem.Quantity = site.BillingLicenseCount;
-                            MediflexCoreinvoiceitem.Unitpriceextax = setting.BillingMaintenanceBaseFeeExtax;
-                            MediflexCoreinvoiceitem.Linetotalextax = 1 * setting.BillingMaintenanceBaseFeeExtax;
+                            MediflexCoreinvoiceitem.Unitpriceextax = site.BillingMaintenanceBaseFeeExtax;
+                            MediflexCoreinvoiceitem.Linetotalextax = 1 * site.BillingMaintenanceBaseFeeExtax;
                             MediflexBaseTotalAmount = MediflexCoreinvoiceitem.Linetotalextax;
                             MediflexCoreinvoiceitem.Itemdescription = "MediFlex Annual Software Maintenance Agreement" + " - " + " Base Licence Renewal:\nfor the period "
                             + FromDate.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat) + " - " + ToDate.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat);
