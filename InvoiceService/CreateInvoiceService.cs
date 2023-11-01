@@ -137,18 +137,18 @@ namespace InvoiceService
                 }
                 if (invoiceitem.Count > 0) {
                     invoice.SiteId = site.SiteId;
-                    if (site.PaymentTermsIndays != null && site.PaymentTermsIndays != 0)
+                    /*if (site.PaymentTermsIndays != null && site.PaymentTermsIndays != 0)
                     {
                         DateTime currentDate = DateTime.Now;
                         DateTime addDate = currentDate.AddDays((int)site.PaymentTermsIndays);
                         invoice.Duedate = LocalDateTime.FromDateTime(addDate);
                     }
                     else
-                    {
+                    {*/
                         DateTime currentDate = DateTime.Now;
-                        DateTime addDate = currentDate.AddDays(7);
+                        DateTime addDate = currentDate.AddDays(30);
                         invoice.Duedate = LocalDateTime.FromDateTime(addDate);
-                    }
+                    //}
                     invoice.invoiceItemList = invoiceitem;
                     invoice.Invoicetotalexgst = (decimal)MediflexBaseTotalAmount + (decimal)MediflexExtraTotalAmount + (decimal)ClinicalTotalAmount;
                     invoice.Invoicegst = (invoice.Invoicetotalexgst * 10) / 100;
