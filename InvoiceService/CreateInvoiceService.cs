@@ -202,7 +202,7 @@ namespace InvoiceService
                     Invoice invoice = new Invoice();
                     decimal? totalamount = 0;
                     List<Invoiceitem> BothInvoiceItem = new List<Invoiceitem>();
-                    var SmsSummaryList = _ctx.SmsSummaries.Where(x => x.SiteId == s).ToList();
+                    var SmsSummaryList = _ctx.SmsSummaries.Where(x => x.SiteId == s && x.InvoiceNumber==null).ToList();
                     foreach (var SmsSummary in SmsSummaryList)
                     {
                        
@@ -221,7 +221,8 @@ namespace InvoiceService
                         totalamount = totalamount + SmsSummary.Amount;
                         BothInvoiceItem.Add(SmsSummaryinvoiceitem);
                     }
-                    var OnlyOnlineBookingList = _ctx.OnlineBookings.Where(x => x.SiteId == s).ToList();
+                    var OnlyOnlineBookingList = _ctx.OnlineBookings.Where(x => x.SiteId == s && x.Invoice
+                    ==null).ToList();
                     foreach (var onlineBooking in OnlyOnlineBookingList)
                     { 
                         var GetOnlineBookingItemList = itemsList.Where(x => x.Code.Equals("81")).FirstOrDefault();
@@ -271,8 +272,8 @@ namespace InvoiceService
                             invoice.BillPostcode = site.Postcode;
                             invoice.BillEmail = site.BillEmail;
                             var dbInvoice = this.CreateInvoice(invoice);
-                            this.SmsSummaryUpdateInvoice(s, dbInvoice.Invoicenumber);
-                            this.OnlineBookingUpdateInvoice(s, dbInvoice.Invoicenumber);
+                            this.SmsSummaryUpdateInvoice(SmsSummaryList,s, dbInvoice.Invoicenumber);
+                            this.OnlineBookingUpdateInvoice(OnlyOnlineBookingList,s, dbInvoice.Invoicenumber);
                         }
                     }
                 }
@@ -285,18 +286,24 @@ namespace InvoiceService
             GetSiteRepository().Update(site);
         }
 
-        private void OnlineBookingUpdateInvoice(string siteId, string invoicenumber)
+        private void OnlineBookingUpdateInvoice(List<OnlineBooking>onlineBookingList,string siteId, string invoicenumber)
         {
-            string query = string.Format("UPDATE online_booking SET invoice='{1}' WHERE site_id='{0}'", siteId, invoicenumber);
-            this._ctx.Database.ExecuteSqlRaw(query);
-            this._ctx.SaveChanges();
+            foreach (var onlineBooking in onlineBookingList)
+            {
+                string query = string.Format("UPDATE online_booking SET invoice='{0}' WHERE site_id='{1}' AND rec_no={2}", invoicenumber, siteId, onlineBooking.RecNo);
+                this._ctx.Database.ExecuteSqlRaw(query);
+                this._ctx.SaveChanges();
+            }
         }
 
-        private void SmsSummaryUpdateInvoice(string siteId, string invoicenumber)
+        private void SmsSummaryUpdateInvoice(List<SmsSummary>smsSummaryList,string siteId, string invoicenumber)
         {
-            string query = string.Format("UPDATE sms_summary SET invoice_number='{1}' WHERE site_id='{0}'", siteId, invoicenumber);
-            this._ctx.Database.ExecuteSqlRaw(query);
-            this._ctx.SaveChanges();
+            foreach (var smsSummary in smsSummaryList)
+            {
+                string query = string.Format("UPDATE sms_summary SET invoice_number='{0}' WHERE site_id='{1}'AND rec_no={2}",invoicenumber,siteId,smsSummary.RecNo);
+                this._ctx.Database.ExecuteSqlRaw(query);
+                this._ctx.SaveChanges();
+            }
         }
 
         public Invoice CreateInvoice(Invoice invoice)
