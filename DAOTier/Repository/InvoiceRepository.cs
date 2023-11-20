@@ -16,7 +16,7 @@ using System.Text;
 
 namespace DAOTier.Repository
 {
-    public class InvoiceRepository:PdfPageEventHelper
+    public class InvoiceRepository : PdfPageEventHelper
     {
         private localdbContext _ctx;
 
@@ -54,14 +54,14 @@ namespace DAOTier.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<Invoice> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
-            
+
             foreach (Invoice invoice in list)
             {
                 List<Invoiceitem> invoiceitem = this._ctx.Invoiceitems.Where(x => x.Invoicenumber == invoice.Invoicenumber).ToList();
-                    invoice.invoiceItemList= invoiceitem;
+                invoice.invoiceItemList = invoiceitem;
 
                 Site site = this._ctx.Sites.Where(x => x.SiteId == invoice.SiteId).FirstOrDefault();
-                if(site != null)
+                if (site != null)
                 {
                     invoice.namewithsite = site.companyWithSiteId;
                     invoice.creditTo = site.CreditTo;
@@ -166,7 +166,7 @@ namespace DAOTier.Repository
                         listHelper.Invoicenumber = filter.value == "null" ? null : filter.value;
                         break;
                     case "status":
-                        if(filter.value == "PAID")
+                        if (filter.value == "PAID")
                         {
                             listHelper.Status = 1;
                         }
@@ -180,7 +180,8 @@ namespace DAOTier.Repository
                         }
                         break;
                     case "invoiceDate":
-                        if(filter.value == "null") {
+                        if (filter.value == "null")
+                        {
                             listHelper.Invoicedate = null;
                         }
                         if (filter.value != "null")
@@ -207,7 +208,7 @@ namespace DAOTier.Repository
                 }
             }
         }
-       
+
         public byte[] DownloadInvoiceCSVData(DateTime fromDate, DateTime toDate)
         {
             var datefrom1 = DateTime.Parse(fromDate.ToString("yyyy/MM/dd"));
@@ -243,7 +244,7 @@ namespace DAOTier.Repository
             headingValue.Add(" Terms - Payment is Due");
             headingValue.Add("           - Balance Due Days");
             lines.AppendLine(string.Join(",", headingValue));
-           
+
             if (invoiceList.Count > 0)
             {
                 foreach (Invoice invoice in invoiceList)
@@ -259,32 +260,32 @@ namespace DAOTier.Repository
                         var formattedAdd1 = site.AddressLine1.ToString().Replace(",", " ");
                         var practiceName = site.PracticeName.ToString().Replace(",", " ");
                         var formattedCity = site.City.ToString().Replace(",", " ");
-                        var itemdescription = invoiceitem.Itemdescription.ToString().Replace(",", " ").Replace("\n"," ");
+                        var itemdescription = invoiceitem.Itemdescription.ToString().Replace(",", " ").Replace("\n", " ");
                         lineValues = new List<string>();
-                    lineValues.Add(practiceName);
-                    lineValues.Add(formattedAdd1);
-                    lineValues.Add(formattedCity);
-                    lineValues.Add(site.Postcode);
-                    lineValues.Add(invoice.Invoicenumber);
-                    lineValues.Add(date2.ToString("dd/MM/yyyy"));
-                    lineValues.Add("");
-                    lineValues.Add("E");
-                    lineValues.Add(invoiceitem.Itemcode);
+                        lineValues.Add(practiceName);
+                        lineValues.Add(formattedAdd1);
+                        lineValues.Add(formattedCity);
+                        lineValues.Add(site.Postcode);
+                        lineValues.Add(invoice.Invoicenumber);
+                        lineValues.Add(date2.ToString("dd/MM/yyyy"));
+                        lineValues.Add("");
+                        lineValues.Add("E");
+                        lineValues.Add(invoiceitem.Itemcode);
                         lineValues.Add(invoiceitem.Quantity.ToString());
                         lineValues.Add(itemdescription);
-                    lineValues.Add(invoiceitem.Unitpriceextax.ToString());
-                    lineValues.Add((Math.Round((double)incTaxPrice, 2).ToString()));
-                    lineValues.Add("0");
-                    lineValues.Add((Math.Round((double)invoiceitem.Linetotalextax, 2).ToString()));
-                    lineValues.Add((Math.Round((double)Invoicetotalinclgst, 2).ToString()));
-                    lineValues.Add(site.PracticeName);
-                    lineValues.Add("GST");
-                    lineValues.Add((Math.Round((double)gstAmount, 2).ToString()));
-                    lineValues.Add(invoice.SiteId);
-                    lineValues.Add("2");
-                    lineValues.Add("7");
-                    lines.AppendLine(string.Join(",", lineValues));
-                }
+                        lineValues.Add(invoiceitem.Unitpriceextax.ToString());
+                        lineValues.Add((Math.Round((double)incTaxPrice, 2).ToString()));
+                        lineValues.Add("0");
+                        lineValues.Add((Math.Round((double)invoiceitem.Linetotalextax, 2).ToString()));
+                        lineValues.Add((Math.Round((double)Invoicetotalinclgst, 2).ToString()));
+                        lineValues.Add(site.PracticeName);
+                        lineValues.Add("GST");
+                        lineValues.Add((Math.Round((double)gstAmount, 2).ToString()));
+                        lineValues.Add(invoice.SiteId);
+                        lineValues.Add("2");
+                        lineValues.Add(site.PaymentTermsIndays.ToString());
+                        lines.AppendLine(string.Join(",", lineValues));
+                    }
                     lineValues = new List<string>();
                     lineValues.Add("");
                     lineValues.Add("");
@@ -309,7 +310,7 @@ namespace DAOTier.Repository
                     lineValues.Add("");
                     lines.AppendLine(string.Join("", lineValues));
                 }
-           }
+            }
             byte[] fileBytes = Encoding.ASCII.GetBytes(lines.ToString());
             return fileBytes;
         }
