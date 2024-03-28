@@ -15,6 +15,8 @@ namespace EntityModel.Models
         public List<SupportissueAttachment> AttachmentList { get; set; }
         [NotMapped]
         public string? Site { get; set; }
+        [NotMapped]
+        public string? SiteIdWithCompany { get; set; }
 
     }
 }

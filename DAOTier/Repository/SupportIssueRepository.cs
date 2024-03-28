@@ -24,6 +24,14 @@ namespace DAOTier.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<Supportissue> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+            foreach (Supportissue supportissue in list)
+            {
+                Site site = this._ctx.Sites.Where(x=> x.SiteId.Equals(supportissue.SiteId)).FirstOrDefault();
+                if (site != null)
+                {
+                    supportissue.SiteIdWithCompany = site.SiteId + (site.Company == null ? "" : "("+site.Company+")");
+                }
+            }
             return new SupportIssueListEnvelope(totalRecordCount, list);
         }
         public IQueryable<Supportissue> GetQueryCriterion(SupportIssueListHelper listHelper)
@@ -84,9 +92,13 @@ namespace DAOTier.Repository
             {
                 predicate = predicate.And(p => p.Totalbillabletime.Equals(listHelper.Totalbillabletime));
             }
+            if (listHelper.DeletedIssue == true)
+            {
+                predicate = predicate.And(p => p.Status != 6);
+            }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.Recno.ToString().Equals(listHelper.QuickSearch.ToLower()) || p.SiteId.ToLower().Contains(listHelper.QuickSearch.ToLower())|| p.Subject.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.Description.ToLower().Contains(listHelper.QuickSearch.ToLower())  || p.FirstRespondedBy.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.Assignedto.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.Totalsupporttime.ToString().Equals(listHelper.QuickSearch.ToLower()) || p.Totalbillabletime.ToString().Equals(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.Recno.ToString().Equals(listHelper.QuickSearch.ToLower()) || p.SiteId.ToLower().Contains(listHelper.QuickSearch.ToLower())|| p.Subject.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.Description.ToLower().StartsWith(listHelper.QuickSearch.ToLower())  || p.FirstRespondedBy.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.Assignedto.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.Totalsupporttime.ToString().Equals(listHelper.QuickSearch.ToLower()) || p.Totalbillabletime.ToString().Equals(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Recno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
@@ -207,6 +219,10 @@ namespace DAOTier.Repository
                         if (filter.value == "In Review")
                         {
                             listHelper.Status = 5;
+                        }
+                        if (filter.value == "Deleted")
+                        {
+                            listHelper.Status = 6;
                         }
                         break;
 
