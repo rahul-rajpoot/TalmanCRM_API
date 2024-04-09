@@ -247,7 +247,7 @@ namespace DAOTier.Repository
 
         public Site Get(string siteId)
         {
-            return this._ctx.Sites.FirstOrDefault(x => x.SiteId == siteId);
+            return this._ctx.Sites.AsNoTracking().FirstOrDefault(x => x.SiteId == siteId);
         }
         public void Create(Site site)
         {

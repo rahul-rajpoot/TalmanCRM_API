@@ -175,9 +175,11 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                    Site editSite = this._ctx.Sites.AsNoTracking().FirstOrDefault(x => x.SiteId == site.SiteId);
+                    Site editSite = GetSiteRepository().Get(site.SiteId);
                     if (editSite != null)
                     {
+                        site.MediflexCoreFlag = editSite.MediflexCoreFlag;
+                        site.ClinicalFlag = editSite.ClinicalFlag;
                         site.DeactivationDate = editSite.DeactivationDate;
                         site.SubcriptionCancelledDate = editSite.SubcriptionCancelledDate;
                         site.ExtensionDateMediflexCore = editSite.ExtensionDateMediflexCore;
