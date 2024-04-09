@@ -13,6 +13,7 @@ using System.Text.RegularExpressions;
 using Document = iTextSharp.text.Document;
 using Paragraph = iTextSharp.text.Paragraph;
 using System.Text;
+using System.Collections.Generic;
 
 namespace DAOTier.Repository
 {
@@ -209,15 +210,22 @@ namespace DAOTier.Repository
             }
         }
 
-        public byte[] DownloadInvoiceCSVData(DateTime fromDate, DateTime toDate)
+        public ErrorMessageException DownloadInvoiceCSVData(DateTime fromDate, DateTime toDate)
         {
+            ErrorMessageException response = new ErrorMessageException();
             var datefrom1 = DateTime.Parse(fromDate.ToString("yyyy/MM/dd"));
             var datetoDate = DateTime.Parse(toDate.ToString("yyyy/MM/dd"));
             datetoDate = datetoDate.AddDays(1);
             var query = string.Format("SELECT * from invoice WHERE invoicedate>='{0}' AND invoicedate<='{1}' AND status !=2 ", datefrom1.ToString("yyyy/MM/dd"), datetoDate.ToString("yyyy/MM/dd"));
-
+            
             List<Invoice> invoiceList = this._ctx.Invoices.FromSqlRaw<Invoice>(query).ToList();
-            // List<Oxvdrivr> driverlist = _ctx.Oxvdrivrs.OrderByDescending(x => x.DriverCode).Reverse().ToList();
+            if (invoiceList.Count == 0)
+            {
+                response.errorMsg = "No Record Found";
+                response.body = null;
+                return response;
+            }
+            
             List<string> lineValues = new List<string>();
             List<string> headingValue = new List<string>();
             StringBuilder lines = new StringBuilder();
@@ -312,7 +320,9 @@ namespace DAOTier.Repository
                 }
             }
             byte[] fileBytes = Encoding.ASCII.GetBytes(lines.ToString());
-            return fileBytes;
+            response.body= fileBytes;
+            response.success = true;
+            return response;
         }
 
         #endregion

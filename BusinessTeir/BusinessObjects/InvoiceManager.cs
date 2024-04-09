@@ -242,7 +242,7 @@ namespace BusinessTeir.BusinessObjects
             return GetInvoiceRepository().GetInvoiceEmailAttachment(invoicenumber);
         }
 
-        public byte[] DownloadInvoiceCSVData(DateTime fromDate, DateTime toDate)
+        public ErrorMessageException DownloadInvoiceCSVData(DateTime fromDate, DateTime toDate)
         {
             return GetInvoiceRepository().DownloadInvoiceCSVData(fromDate, toDate);
         }

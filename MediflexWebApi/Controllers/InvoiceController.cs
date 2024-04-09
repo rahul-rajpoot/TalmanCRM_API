@@ -4,6 +4,7 @@ using EntityModel.Models;
 using Microsoft.AspNetCore.Mvc;
 using MediflexWebApi.Controllers;
 using NodaTime;
+using DAOTier.Exceptions;
 
 namespace MediflexWebApi.Controllers
 {
@@ -86,7 +87,7 @@ namespace MediflexWebApi.Controllers
 
         [HttpGet]
         [Route("downloadInvoiceCSVData/{fromDate}/{toDate}")]
-        public byte[] DownloadInvoiceCSVData(DateTime fromDate, DateTime toDate)
+        public ErrorMessageException DownloadInvoiceCSVData(DateTime fromDate, DateTime toDate)
         {
             try
             {
@@ -94,13 +95,15 @@ namespace MediflexWebApi.Controllers
             }
             catch (Exception ex)
             {
+                ErrorMessageException response = new ErrorMessageException();
                 PrintingLog printingLog = new PrintingLog();
                 printingLog.Path = ex.InnerException.ToString();
                 printingLog.Message = ex.Message;
                 printingLog.StackTrace = ex.StackTrace;
                 printingLog.Time = LocalDateTime.FromDateTime(DateTime.Now);
-               // this._btx.GetCrmActivityManager().printlog(printingLog);
-                return null;
+                // this._btx.GetCrmActivityManager().printlog(printingLog);
+                response.errorMsg = ex.InnerException.ToString();
+                return response;
             }
 
         }
