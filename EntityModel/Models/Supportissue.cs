@@ -22,5 +22,6 @@ namespace EntityModel.Models
         public string? Subject { get; set; }
         public string? Summary { get; set; }
         public string? FirstRespondedBy { get; set; }
+        public string? Attachedissue { get; set; }
     }
 }

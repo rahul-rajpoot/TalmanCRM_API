@@ -48,6 +48,19 @@ namespace BusinessTeir.BusinessObjects
                 {
                     supportissue.AssignName = login1.Name;
                 }
+                if (!(supportissue.Attachedissue == null || supportissue.Attachedissue == ""))
+                {
+                    string[] issueNumbersStr = supportissue.Attachedissue.Split(',');
+                    int[] issueNumbers = issueNumbersStr.Select(int.Parse).ToArray();
+                    supportissue.Attachedissue = "";
+                    string storeAttachedissue = string.Empty;
+                    foreach (int recNo in issueNumbers)
+                    {
+                        Supportissue issueSpport = GetSupportIssueRepository().Get(recNo);
+                        storeAttachedissue = issueSpport.Recno + " " + "|" + " " + issueSpport.Subject + "+";
+                        supportissue.Attachedissue += storeAttachedissue;
+                    }
+                }
                 List<SupportissueAttachment> supportissueAttachment = this._ctx.SupportissueAttachments.AsNoTracking().Where(x => x.SupportissueRecno == supportissue.Recno).ToList();
                 supportissue.AttachmentList = supportissueAttachment.ToList();
             }

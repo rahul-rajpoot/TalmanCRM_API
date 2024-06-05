@@ -29,5 +29,6 @@ namespace DAOTier.ListHelpers
         public string Subject { get; set; }
         public string? QuickSearch { get; set; }
         public bool? DeletedIssue { get; set; }
+        public int? AttachedIssue { get; set; }
     }
 }
