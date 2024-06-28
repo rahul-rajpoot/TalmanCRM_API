@@ -1,16 +1,19 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace EntityModel.Models
+namespace EntityModel.Models;
+
+public partial class Login
 {
-    public partial class Login
-    {
-        public int Recno { get; set; }
-        public string Loginid { get; set; } = null!;
-        public string? Password { get; set; }
-        public int Securityrole { get; set; }
-        public int Status { get; set; }
-        public string Name { get; set; } = null!;
-        public string? AuthToken { get; set; }
-    }
+    public long RecNo { get; set; }
+
+    public string LoginId { get; set; } = null!;
+
+    public string Password { get; set; } = null!;
+
+    public int Status { get; set; }
+
+    public string Name { get; set; } = null!;
+
+    public string AuthToken { get; set; } = null!;
 }

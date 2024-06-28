@@ -38,7 +38,7 @@ namespace BusinessTeir.BusinessObjects
         }
         public List<Login> GetUserList()
         {
-          return  GetLoginRepository().GetUserList();
+            return GetLoginRepository().GetUserList();
         }
     }
 }

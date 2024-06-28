@@ -10,7 +10,7 @@ namespace BusinessTeir.BusinessObjects
     {
         public AuthManager()
         {
-            
+
         }
 
         public Login GetAuthToken(string loginId, string password)
@@ -22,25 +22,25 @@ namespace BusinessTeir.BusinessObjects
 
 
 
-        //public Login GetDepotLoginAuthToken(Guid organisationId, string password)
-        //{
-        //    Login login = GetLoginRepository().Get(organisationId);
-        //    if (login == null || !login.Password.Equals(password)) return null;
-        //    List<LoginRole> roles = GetLoginRepository().GetRoles(organisationId);
-        //    var role = roles.FirstOrDefault(x => x.RoleName.Equals("ROLE_STOREPERSON"));
-        //    if (role == null) return null;
-        //    return login;
-        //}
+        /*public Login GetDepotLoginAuthToken(Guid organisationId, string password)
+        {
+            Login login = GetLoginRepository().Get(organisationId);
+            if (login == null || !login.Password.Equals(password)) return null;
+            List<LoginRole> roles = GetLoginRepository().GetRoles(organisationId);
+            var role = roles.FirstOrDefault(x => x.RoleName.Equals("ROLE_STOREPERSON"));
+            if (role == null) return null;
+            return login;
+        }*/
 
-        //public Login GetDriverLoginAuthToken(Guid organisationId, string password)
-        //{
-        //    Login login = GetLoginRepository().Get(organisationId);
-        //    if (login == null || !login.Password.Equals(password)) return null;
-        //    List<LoginRole> roles = GetLoginRepository().GetRoles(organisationId);
-        //    var role = roles.FirstOrDefault(x => x.RoleName.Equals("ROLE_MOBILE_USER"));
-        //    if (role == null) return null;
-        //    return login;
-        //}
+       /* public Login GetDriverLoginAuthToken(Guid organisationId, string password)
+        {
+            Login login = GetLoginRepository().Get(password);
+            if (login == null || !login.Password.Equals(password)) return null;
+            List<LoginRole> roles = GetLoginRepository().GetRoles(organisationId);
+            var role = roles.FirstOrDefault(x => x.RoleName.Equals("ROLE_MOBILE_USER"));
+            if (role == null) return null;
+            return login;
+        }*/
 
         public Login GetByAuthToken(string authToken)
         {
@@ -48,7 +48,7 @@ namespace BusinessTeir.BusinessObjects
             return login;
         }
 
-        public string ResetAuthToken(int Recno)
+        public string ResetAuthToken(long Recno)
         {
             string authToken = Guid.NewGuid().ToString();
             GetLoginRepository().UpdateAuthToken(Recno, authToken);

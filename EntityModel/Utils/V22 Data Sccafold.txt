@@ -1,4 +1,4 @@
 1=>Open Tool<< Nugetpackage Manager<< package console manager
 2=> Choose the relative project from default project selection Box
 
-Scaffold-DbContext "Server=aws-dotnet-dev-db.omnix.com.au; Database=Mediflex_Billing; User Id=postgres; Password=boknaai1;" Npgsql.EntityFrameworkCore.PostgreSQL -OutputDir Models -Tables "invoice","invoice_payment","invoiceitem","item","login","payment","setting","site","sitechangelog","sitecontactdetail","sms_summary","state","support_issue_timeline_log", "support_note","supportissue","supportissueactivity","online_booking","emailqueue","emailqueue_attachment","emailtemplate","emailtemplate_variable","supportissue_attachment","printing_log"-context "localdbContext" -f -Verbose
+Scaffold-DbContext "Server=aws-dotnet-dev-db.omnix.com.au; Database=Talman_Crm; User Id=postgres; Password=boknaai1;" Npgsql.EntityFrameworkCore.PostgreSQL -OutputDir Models -Tables "login",-context "localdbContext" -f -Verbose

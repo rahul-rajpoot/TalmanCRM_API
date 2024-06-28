@@ -30,36 +30,36 @@ namespace DAOTier.Repository
         }
         public IQueryable<Login> GetQueryCriterion(LoginListHelper listHelper)
         {
-            IQueryable<Login> query = this._ctx.Logins;
+            IQueryable<Login> query = null;
             var predicate = PredicateBuilder.True<Login>();
 
-            if (listHelper.Recno>0)
+            if (listHelper.Recno > 0)
             {
-                predicate = predicate.And(p => p.Recno.Equals(listHelper.Recno));
+                predicate = predicate.And(p => p.RecNo.Equals(listHelper.Recno));
             }
             if (!String.IsNullOrEmpty(listHelper.Name))
             {
                 predicate = predicate.And(p => p.Name.Contains(listHelper.Name));
             }
-            
+
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.Recno.Equals(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.RecNo.Equals(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Recno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
         }
         public Login Get(int recNo)
         {
-            return this._ctx.Logins.FirstOrDefault(x => x.Recno== recNo);
+            return this._ctx.Logins.FirstOrDefault(x => x.RecNo == recNo);
         }
         public Login GetByLoginId(string loginId)
         {
-            return this._ctx.Logins.FirstOrDefault(x => x.Loginid == loginId);
+            return this._ctx.Logins.FirstOrDefault(x => x.LoginId == loginId);
         }
         public Login GetLogin(string loginId, string password)
         {
-            return this._ctx.Logins.FirstOrDefault(x => x.Loginid.Equals(loginId) && x.Password.Equals(password));
+            return this._ctx.Logins.FirstOrDefault(x => x.LoginId.Equals(loginId) && x.Password.Equals(password));
         }
 
         public Login GetByAuthToken(string authToken)
@@ -68,9 +68,9 @@ namespace DAOTier.Repository
         }
         public List<Login> GetUserList()
         {
-            return this._ctx.Logins.OrderBy(x=>x.Name).ToList();
+            return this._ctx.Logins.OrderBy(x => x.Name).ToList();
         }
-        public void UpdateAuthToken(int loginid, string authToken)
+        public void UpdateAuthToken(long loginid, string authToken)
         {
             string query = string.Format("UPDATE Login SET auth_token='{0}' WHERE recno='{1}'", authToken, loginid);
             this._ctx.Database.ExecuteSqlRaw(query);
@@ -79,7 +79,7 @@ namespace DAOTier.Repository
         public void Create(Login login)
 
         {
-            Login Login_dbInstance = this._ctx.Logins.FirstOrDefault(x => x.Recno.Equals(login.Recno));
+            Login Login_dbInstance = this._ctx.Logins.FirstOrDefault(x => x.RecNo.Equals(login.RecNo));
             if (Login_dbInstance != null)
             {
                 throw new Exception("Problem while creating User");
