@@ -12,7 +12,7 @@ namespace TalmanCRMAPI.Controllers
     {
        
 
-       // [HttpPost("LoginTest")]
+        [HttpPost("LoginTest")]
         public IActionResult Login(LoginModel log)
         {
             LoginModel login = new LoginModel();
