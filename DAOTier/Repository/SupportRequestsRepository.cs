@@ -29,7 +29,7 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.SrContact.Equals(listHelper.SrContact));
             }
-            if (listHelper.SrNo != null)
+            if (!String.IsNullOrEmpty(listHelper.SrNo)&& listHelper.SrNo!="undefined")
             {
                 predicate = predicate.And(p => p.SrNo.Equals(listHelper.SrNo));
             }
