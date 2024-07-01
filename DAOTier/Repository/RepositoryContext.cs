@@ -16,10 +16,10 @@ namespace DAOTeir.Repository
         {
             return new LoginRepository(this._ctx);
         }
-        //public SmsSummaryRepository GetSmsSummaryRepository()
-        //{
-        //    return new SmsSummaryRepository(this._ctx);
-        //}
+        public SupportRequestsRepository GetSupportRequestsRepository()
+        {
+            return new SupportRequestsRepository(this._ctx);
+        }
 
     }
 }

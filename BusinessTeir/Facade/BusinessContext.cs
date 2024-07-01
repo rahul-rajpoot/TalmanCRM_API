@@ -16,10 +16,10 @@ namespace Business.Facade
         {
             return new LoginManager(this._signedInUserPrivilege);
         }
-        //public SupportIssueActivityManager GetSupportIssueActivityManager()
-        //{
-        //    return new SupportIssueActivityManager(this._signedInUserPrivilege);
-        //}
+        public SupportRequestsManager GetSupportRequestsManager()
+        {
+            return new SupportRequestsManager(this._signedInUserPrivilege);
+        }
 
     }
 }
