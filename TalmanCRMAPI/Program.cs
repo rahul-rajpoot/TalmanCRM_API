@@ -6,7 +6,7 @@ using EntityModel.Models;
 using Newtonsoft.Json.Linq;
 using V6.WebApp.Handlers;
 
-namespace V23WebApi;
+namespace TalmanCRMAPI;
 
 public static class Program
 {
@@ -64,7 +64,7 @@ public static class Program
         app.UseMiddleware<AuthTokenMiddleware>();
 
         // Start Quartz scheduler
-      //  StartQuartzScheduler();
+        //  StartQuartzScheduler();
 
         // Configure the HTTP request pipeline.
         if (app.Environment.IsDevelopment())
@@ -85,12 +85,6 @@ public static class Program
 
         app.Run();
     }
-
-
-
-
-
-
     // Method to start Quartz scheduler
     //static async Task StartQuartzScheduler()
     //{
@@ -107,9 +101,9 @@ public static class Program
 
 
     // Method to start timer for running scheduled job
-    
 
-    
+
+
     private static JObject loadJsonFromTextFile(String fileName)
     {
         StreamReader reader = new StreamReader(fileName);

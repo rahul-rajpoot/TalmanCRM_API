@@ -39,7 +39,7 @@ namespace TalmanCRMAPI.Controllers
             device.pdaVersion = "11";
             device.pdaSDK = 30;
             login.device = device;
-        //  var result=  new ApiCallManager().LoginCheck(login);
+         //var result=  new ApiCallManager().LoginCheck(login);
 
             return Content(null);
         }
