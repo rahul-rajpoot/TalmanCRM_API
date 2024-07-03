@@ -21,5 +21,9 @@ namespace DAOTeir.Repository
             return new SupportRequestsRepository(this._ctx);
         }
 
+        public ContactRepository GetContectRepository()
+        {
+            return new ContactRepository(this._ctx);
+        }
     }
 }

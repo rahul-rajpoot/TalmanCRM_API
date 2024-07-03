@@ -20,6 +20,9 @@ namespace Business.Facade
         {
             return new SupportRequestsManager(this._signedInUserPrivilege);
         }
-
+        public SpContectsManager GetSpContectsManager()
+        {
+            return new SpContectsManager(this._signedInUserPrivilege);
+        }
     }
 }

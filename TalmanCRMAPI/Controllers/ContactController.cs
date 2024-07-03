@@ -1,0 +1,47 @@
+﻿
+using DAOTier.ListEnvelopes;
+using DAOTier.ListHelpers;
+using EntityModel.Models;
+using Microsoft.AspNetCore.Mvc;
+using TalmanCRMAPI.Controllers;
+
+namespace TalmanCRMAPI.Controllers
+{
+    [Route("V22/Api/Contect/")]
+    [ApiController]
+    public class ContactController : RootApiController
+    {                
+        [HttpGet("list")]
+        public ContactListEnvelope LocationsList([FromQuery] ContactListHelper listHelper)
+        {
+            ContactListEnvelope envelope = this._btx.GetSpContectsManager().GetListEnvelope(listHelper);
+            return envelope;
+        }
+        [HttpGet("{CtRecno}")]
+        public SpContact GetPortVisit(int CtRecno)
+        {
+            return this._btx.GetSpContectsManager().Get(CtRecno);
+        }
+        [HttpPost]
+        [Route("Create/")]
+        public SpContact saveCargo([FromBody] SpContact spContact)
+        {
+            this._btx.GetSpContectsManager().Create(spContact);
+            return spContact;
+        }
+        [HttpPost]
+        [Route("editCargo/")]
+        public SpContact editCargo([FromBody] SpContact cargo)
+        {
+            this._btx.GetSpContectsManager().Update(cargo);
+            return cargo;
+        }
+        /*[HttpPost]
+        [Route("deleteCargo/{id}")]
+        public void deleteCargo(Guid id)
+        {
+            this._btx.GetSupportRequestsManager().Delete(id);
+        }*/
+    }
+}
+
