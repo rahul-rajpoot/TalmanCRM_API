@@ -18,7 +18,29 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<SpSupportRequest> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
-           
+           foreach( var item in list)
+           {
+                SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.SrCurecno));
+                if (spClient != null)
+                {
+                    item.clientCuNo = spClient.CuNo;
+                }
+                SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x=>x.SfRecno.Equals(item.SrAsgsfrn));
+                if (spStaff != null)
+                {
+                    item.loggedBy = spStaff.SfNo;
+                }
+                SpStaff spStaffTo = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(item.SrLogsfrn));
+                if (spStaffTo != null)
+                {
+                    item.assingTo = spStaffTo.SfNo;
+                }
+                SpProject spProject = this._ctx.SpProjects.FirstOrDefault(x => x.PjRecno.Equals(item.SrPjrecno));
+                if (spProject != null)
+                {
+                    item.project = spProject.PjNo;
+                }
+            }
             return new SupportRequestsListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpSupportRequest> GetQueryCriterion(SupportRequestsListHelper listHelper)
