@@ -19,6 +19,23 @@ namespace DAOTeir.Repository
             int totalRecordCount = query.Count();
             List<SpContact> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
            
+            foreach (SpContact contact in list)
+            {
+                SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuNo.Equals(contact.CtRecno));
+                if (spClient !=null)
+                {
+                    contact.client= spClient.CuNo;
+                    contact.regncode = spClient.CuNo;
+                    contact.ctry = spClient.CuNo;
+
+                    SpClientSystem spClientSystem = this._ctx.SpClientSystems.FirstOrDefault(x => x.CsCurecno.Equals(spClient.CuRecno));
+                    if (spClientSystem != null)
+                    {
+                        contact.SysType = spClientSystem.CsSystype;
+                    }
+                }                
+
+            }
             return new ContactListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpContact> GetQueryCriterion(ContactListHelper listHelper)
@@ -38,7 +55,7 @@ namespace DAOTeir.Repository
                 predicate = predicate.And(p => p.CtName.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.CtPostn.ToLower().Contains(listHelper.QuickSearch.ToLower())
                 || p.CtEmail.ToLower().Contains(listHelper.QuickSearch.ToLower()));
             }
-            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "SrNo" : listHelper.orderByParam, listHelper.isSortOrderDescending);
+            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "CtRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
             
         }
