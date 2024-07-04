@@ -17,6 +17,6 @@ namespace EntityModel.Models
         public string ctry { get; set; }
 
         [NotMapped]
-        public string SysType { get; set; }
+        public string sysType { get; set; }
     }
 }

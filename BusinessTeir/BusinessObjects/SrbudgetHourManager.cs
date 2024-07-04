@@ -31,7 +31,7 @@ namespace BusinessTeir.BusinessObjects
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while creating Contact it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while creating BudgetHour it's dependents in DB: " + e.StackTrace);
                 }
             }
         }
@@ -47,7 +47,7 @@ namespace BusinessTeir.BusinessObjects
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while Update Contact it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while Update BudgetHour it's dependents in DB: " + e.StackTrace);
                 }
             }
         }

@@ -1,0 +1,64 @@
+﻿using DAOTeir.Framework.Utils;
+using EntityModel.Models;
+using DAOTier.ListEnvelopes;
+using DAOTier.ListHelpers;
+
+namespace DAOTeir.Repository
+{
+    public class UserRepository
+    {
+        private localdbContext _ctx;
+
+        public UserRepository(localdbContext ctx)
+        {
+            this._ctx = ctx;
+        }
+        public UserListEnvelope GetListEnvelope(UserListHelper listHelper)
+        {
+            var query = GetQueryCriterion(listHelper);
+            int totalRecordCount = query.Count();
+            List<SpUserTable> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+           
+            return new UserListEnvelope(totalRecordCount, list);
+        }
+        private IQueryable<SpUserTable> GetQueryCriterion(UserListHelper listHelper)
+        {
+            IQueryable<SpUserTable> query = this._ctx.SpUserTables;
+            var predicate = PredicateBuilder.True<SpUserTable>();
+            if (!String.IsNullOrEmpty(listHelper.UtName))
+            {
+                predicate = predicate.And(p => p.UtName.Equals(listHelper.UtName));
+            }
+            if (listHelper.UtRecno >= 0)
+            {
+                predicate = predicate.And(p => p.UtRecno.Equals(listHelper.UtRecno));
+            }
+            if (!String.IsNullOrEmpty(listHelper.QuickSearch))
+            {
+                predicate = predicate.And(p => p.UtName.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.UtChguser.ToLower().Contains(listHelper.QuickSearch.ToLower())
+                || p.UtCode.ToLower().Contains(listHelper.QuickSearch.ToLower()));
+            }
+            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "SbRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
+            return query;
+            
+        }
+        public SpUserTable Get(int Id)
+        {
+
+            SpUserTable spUserTable = this._ctx.SpUserTables.FirstOrDefault(x => x.UtRecno == Id);
+            
+            return spUserTable;
+        }
+        public SpUserTable Create(SpUserTable spUserTable)
+        {
+            this._ctx.SpUserTables.Add(spUserTable);
+            this._ctx.SaveChanges();
+            return spUserTable;
+        }
+        public void Update(SpUserTable spUserTable)
+        {
+            this._ctx.SpUserTables.Update(spUserTable);
+            this._ctx.SaveChanges();
+        }
+    }
+}

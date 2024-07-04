@@ -24,5 +24,13 @@ namespace Business.Facade
         {
             return new SpContectsManager(this._signedInUserPrivilege);
         }
+        public UserManager GetSpUserTablesManager()
+        {
+            return new UserManager(this._signedInUserPrivilege);
+        }
+        public SystemManager GetSpSystemTableManager()
+        {
+            return new SystemManager(this._signedInUserPrivilege);
+        }
     }
 }

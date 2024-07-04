@@ -31,7 +31,7 @@ namespace DAOTeir.Repository
                     SpClientSystem spClientSystem = this._ctx.SpClientSystems.FirstOrDefault(x => x.CsCurecno.Equals(spClient.CuRecno));
                     if (spClientSystem != null)
                     {
-                        contact.SysType = spClientSystem.CsSystype;
+                        contact.sysType = spClientSystem.CsSystype;
                     }
                 }                
 

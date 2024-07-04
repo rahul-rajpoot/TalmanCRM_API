@@ -29,5 +29,13 @@ namespace DAOTeir.Repository
         {
             return new SrbudgetHourRepository(this._ctx);
         }
+        public UserRepository GetUserRepository()
+        {
+            return new UserRepository(this._ctx);
+        }
+        public SystemRepository GetSystemRepository()
+        {
+            return new SystemRepository(this._ctx);
+        }
     }
 }
