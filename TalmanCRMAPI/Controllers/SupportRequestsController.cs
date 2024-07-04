@@ -12,26 +12,26 @@ namespace TalmanCRMAPI.Controllers
     public class SupportRequestsController : RootApiController
     {                
         [HttpGet("list")]
-        public SupportRequestsListEnvelope LocationsList([FromQuery] SupportRequestsListHelper listHelper)
+        public SupportRequestsListEnvelope SupportRequestsList([FromQuery] SupportRequestsListHelper listHelper)
         {
             SupportRequestsListEnvelope envelope = this._btx.GetSupportRequestsManager().GetListEnvelope(listHelper);
             return envelope;
         }
         [HttpGet("{srNo}")]
-        public SpSupportRequest GetPortVisit(string SrNo)
+        public SpSupportRequest GetSupportRequest(string SrNo)
         {
             return this._btx.GetSupportRequestsManager().Get(SrNo);
         }
         [HttpPost]
         [Route("Create/")]
-        public SpSupportRequest saveCargo([FromBody] SpSupportRequest spSupportRequest)
+        public SpSupportRequest saveSupportRequest([FromBody] SpSupportRequest spSupportRequest)
         {
             this._btx.GetSupportRequestsManager().Create(spSupportRequest);
             return spSupportRequest;
         }
         [HttpPost]
         [Route("editCargo/")]
-        public SpSupportRequest editCargo([FromBody] SpSupportRequest cargo)
+        public SpSupportRequest editSupportRequest([FromBody] SpSupportRequest cargo)
         {
             this._btx.GetSupportRequestsManager().Update(cargo);
             return cargo;

@@ -12,26 +12,26 @@ namespace TalmanCRMAPI.Controllers
     public class SystemController : RootApiController
     {                
         [HttpGet("list")]
-        public SystemListEnvelope LocationsList([FromQuery] SystemListHelper listHelper)
+        public SystemListEnvelope SystemList([FromQuery] SystemListHelper listHelper)
         {
             SystemListEnvelope envelope = this._btx.GetSpSystemTableManager().GetListEnvelope(listHelper);
             return envelope;
         }
         [HttpGet("{SyRecno}")]
-        public SpSystemTable GetSy(int SyRecno)
+        public SpSystemTable GetSystem(int SyRecno)
         {
             return this._btx.GetSpSystemTableManager().Get(SyRecno);
         }
         [HttpPost]
         [Route("Create/")]
-        public SpSystemTable saveCargo([FromBody] SpSystemTable spSystem)
+        public SpSystemTable saveSystem([FromBody] SpSystemTable spSystem)
         {
             this._btx.GetSpSystemTableManager().Create(spSystem);
             return spSystem;
         }
         [HttpPost]
         [Route("editCargo/")]
-        public SpSystemTable editCargo([FromBody] SpSystemTable cargo)
+        public SpSystemTable editSystem([FromBody] SpSystemTable cargo)
         {
             this._btx.GetSpSystemTableManager().Update(cargo);
             return cargo;
