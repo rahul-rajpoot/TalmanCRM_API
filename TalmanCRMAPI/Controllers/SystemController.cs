@@ -17,17 +17,17 @@ namespace TalmanCRMAPI.Controllers
             SystemListEnvelope envelope = this._btx.GetSpSystemTableManager().GetListEnvelope(listHelper);
             return envelope;
         }
-        [HttpGet("{UtRecno}")]
-        public SpSystemTable GetPortVisit(int UtRecno)
+        [HttpGet("{SyRecno}")]
+        public SpSystemTable GetSy(int SyRecno)
         {
-            return this._btx.GetSpSystemTableManager().Get(UtRecno);
+            return this._btx.GetSpSystemTableManager().Get(SyRecno);
         }
         [HttpPost]
         [Route("Create/")]
-        public SpSystemTable saveCargo([FromBody] SpSystemTable spUser)
+        public SpSystemTable saveCargo([FromBody] SpSystemTable spSystem)
         {
-            this._btx.GetSpSystemTableManager().Create(spUser);
-            return spUser;
+            this._btx.GetSpSystemTableManager().Create(spSystem);
+            return spSystem;
         }
         [HttpPost]
         [Route("editCargo/")]
