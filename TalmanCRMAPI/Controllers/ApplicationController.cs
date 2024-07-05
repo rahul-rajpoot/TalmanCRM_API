@@ -1,0 +1,47 @@
+﻿
+using DAOTier.ListEnvelopes;
+using DAOTier.ListHelpers;
+using EntityModel.Models;
+using Microsoft.AspNetCore.Mvc;
+using TalmanCRMAPI.Controllers;
+
+namespace TalmanCRMAPI.Controllers
+{
+    [Route("TalmanCrm24/Api/Application/")]
+    [ApiController]
+    public class ApplicationController : RootApiController
+    {                
+        [HttpGet("list")]
+        public ApplicationListEnvelope ApplicationsList([FromQuery] ApplicationListHelper listHelper)
+        {
+            ApplicationListEnvelope envelope = this._btx.GetApplicationManager().GetListEnvelope(listHelper);
+            return envelope;
+        }
+        [HttpGet("{UtRecno}")]
+        public SpApplication GetApplication(int AmRecno)
+        {
+            return this._btx.GetApplicationManager().Get(AmRecno);
+        }
+        [HttpPost]
+        [Route("Create/")]
+        public SpApplication SaveApplication([FromBody] SpApplication spApplication)
+        {
+            this._btx.GetApplicationManager().Create(spApplication);
+            return spApplication;
+        }
+        [HttpPost]
+        [Route("Update/")]
+        public SpApplication UpdateApplication([FromBody] SpApplication spApplication)
+        {
+            this._btx.GetApplicationManager().Update(spApplication);
+            return spApplication;
+        }
+        /*[HttpPost]
+        [Route("deleteCargo/{id}")]
+        public void deleteCargo(Guid id)
+        {
+            this._btx.GetSupportRequestsManager().Delete(id);
+        }*/
+    }
+}
+

@@ -45,6 +45,10 @@ namespace DAOTeir.Repository
         {
             return new ClientRepository(this._ctx);
         }
+        public ApplicationRepository GetApplicationRepository()
+        {
+            return new ApplicationRepository(this._ctx);
+        }
 
     }
 }

@@ -40,5 +40,9 @@ namespace Business.Facade
         {
             return new ClientManager(this._signedInUserPrivilege);
         }
+        public ApplicationManager GetApplicationManager()
+        {
+            return new ApplicationManager(this._signedInUserPrivilege);
+        }
     }
 }
