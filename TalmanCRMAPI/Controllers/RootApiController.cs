@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc.Filters;
 
 namespace TalmanCRMAPI.Controllers
 {
-    [Route("Mediflex23/Api/")]
+    [Route("TalmanCrm24/Api/")]
     [ApiController]
     public abstract class RootApiController : Controller
     {

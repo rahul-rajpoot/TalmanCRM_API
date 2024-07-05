@@ -7,7 +7,7 @@ using TalmanCRMAPI.Controllers;
 
 namespace TalmanCRMAPI.Controllers
 {
-    [Route("V22/Api/User/")]
+    [Route("TalmanCrm24/Api/User/")]
     [ApiController]
     public class UserController : RootApiController
     {                

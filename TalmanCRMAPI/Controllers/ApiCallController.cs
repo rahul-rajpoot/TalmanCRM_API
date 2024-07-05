@@ -6,7 +6,7 @@ using EntityModel.Models;
 
 namespace TalmanCRMAPI.Controllers
 {
-    [Route("V22/Api/Test")]
+    [Route("TalmanCrm24/Api/Test")]
     [ApiController]
     public class ApiCallController : ControllerBase
     {

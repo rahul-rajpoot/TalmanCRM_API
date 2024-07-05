@@ -6,7 +6,7 @@ using EntityModel.Models;
 
 namespace TalmanCRMAPI.Controllers
 {
-    [Route("V22/Api/Login/")]
+    [Route("TalmanCrm24/Api/Login/")]
     [ApiController]
     public class LoginController : RootApiController
     {
