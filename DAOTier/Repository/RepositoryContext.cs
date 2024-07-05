@@ -41,5 +41,10 @@ namespace DAOTeir.Repository
         {
             return new StaffRepository(this._ctx);
         }
+        public ClientRepository GetClientRepository()
+        {
+            return new ClientRepository(this._ctx);
+        }
+
     }
 }

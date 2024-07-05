@@ -1,0 +1,64 @@
+﻿using DAOTeir.Framework.Utils;
+using EntityModel.Models;
+using DAOTier.ListEnvelopes;
+using DAOTier.ListHelpers;
+
+namespace DAOTeir.Repository
+{
+    public class ClientRepository
+    {
+        private localdbContext _ctx;
+
+        public ClientRepository(localdbContext ctx)
+        {
+            this._ctx = ctx;
+        }
+        public ClientListEnvelope GetListEnvelope(ClientListHelper listHelper)
+        {
+            var query = GetQueryCriterion(listHelper);
+            int totalRecordCount = query.Count();
+            List<SpClient> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+           
+            return new ClientListEnvelope(totalRecordCount, list);
+        }
+        private IQueryable<SpClient> GetQueryCriterion(ClientListHelper listHelper)
+        {
+            IQueryable<SpClient> query = this._ctx.SpClients;
+            var predicate = PredicateBuilder.True<SpClient>();
+            if (!String.IsNullOrEmpty(listHelper.CuName))
+            {
+                predicate = predicate.And(p => p.CuName.Equals(listHelper.CuName));
+            }
+            if (!String.IsNullOrEmpty(listHelper.CuNo) && listHelper.CuNo != "undefined")
+            {
+                predicate = predicate.And(p => p.CuNo.Equals(listHelper.CuNo));
+            }
+            if (!String.IsNullOrEmpty(listHelper.QuickSearch))
+            {
+                predicate = predicate.And(p => p.CuNo.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.CuName.ToLower().Contains(listHelper.QuickSearch.ToLower())
+                || p.CuCtry.ToLower().Contains(listHelper.QuickSearch.ToLower()));
+            }
+            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "CuNo" : listHelper.orderByParam, listHelper.isSortOrderDescending);
+            return query;
+            
+        }
+        public SpClient Get(string? cuNo)
+        {
+
+            SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuNo == cuNo);
+            
+            return spClient;
+        }
+        public SpClient Create(SpClient spClient)
+        {
+            this._ctx.SpClients.Add(spClient);
+            this._ctx.SaveChanges();
+            return spClient;
+        }
+        public void Update(SpClient spClient)
+        {
+            this._ctx.SpClients.Update(spClient);
+            this._ctx.SaveChanges();
+        }
+    }
+}

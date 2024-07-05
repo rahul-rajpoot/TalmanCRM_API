@@ -36,5 +36,9 @@ namespace Business.Facade
         {
             return new StaffManager(this._signedInUserPrivilege);
         }
+        public ClientManager GetClientManager()
+        {
+            return new ClientManager(this._signedInUserPrivilege);
+        }
     }
 }
