@@ -40,6 +40,14 @@ namespace DAOTeir.Repository
                 {
                     item.project = spProject.PjNo;
                 }
+                if (!String.IsNullOrEmpty(item.SrQuotno))
+                {
+                   item.SrQuotno =null;
+                }
+                if (!String.IsNullOrEmpty(item.SrInvno))
+                {
+                    item.SrInvno = null;
+                }
             }
             return new SupportRequestsListEnvelope(totalRecordCount, list);
         }
