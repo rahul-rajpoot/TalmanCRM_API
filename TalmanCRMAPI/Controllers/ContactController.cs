@@ -24,14 +24,14 @@ namespace TalmanCRMAPI.Controllers
         }
         [HttpPost]
         [Route("Create/")]
-        public SpContact saveCargo([FromBody] SpContact spContact)
+        public SpContact SaveCargo([FromBody] SpContact spContact)
         {
             this._btx.GetSpContectsManager().Create(spContact);
             return spContact;
         }
         [HttpPost]
-        [Route("editCargo/")]
-        public SpContact editCargo([FromBody] SpContact cargo)
+        [Route("Update/")]
+        public SpContact UpdateContact([FromBody] SpContact cargo)
         {
             this._btx.GetSpContectsManager().Update(cargo);
             return cargo;

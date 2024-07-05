@@ -38,7 +38,7 @@ namespace DAOTeir.Repository
                 predicate = predicate.And(p => p.UtName.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.UtChguser.ToLower().Contains(listHelper.QuickSearch.ToLower())
                 || p.UtCode.ToLower().Contains(listHelper.QuickSearch.ToLower()));
             }
-            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "SbRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
+            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "UtRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
             
         }

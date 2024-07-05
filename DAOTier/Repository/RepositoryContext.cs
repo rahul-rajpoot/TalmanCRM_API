@@ -37,5 +37,9 @@ namespace DAOTeir.Repository
         {
             return new SystemRepository(this._ctx);
         }
+        public StaffRepository GetStaffRepository()
+        {
+            return new StaffRepository(this._ctx);
+        }
     }
 }

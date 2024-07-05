@@ -12,7 +12,7 @@ namespace TalmanCRMAPI.Controllers
     public class UserController : RootApiController
     {                
         [HttpGet("list")]
-        public UserListEnvelope usersList([FromQuery] UserListHelper listHelper)
+        public UserListEnvelope UsersList([FromQuery] UserListHelper listHelper)
         {
             UserListEnvelope envelope = this._btx.GetSpUserTablesManager().GetListEnvelope(listHelper);
             return envelope;
@@ -24,14 +24,14 @@ namespace TalmanCRMAPI.Controllers
         }
         [HttpPost]
         [Route("Create/")]
-        public SpUserTable saveuser([FromBody] SpUserTable spUser)
+        public SpUserTable SaveUser([FromBody] SpUserTable spUser)
         {
             this._btx.GetSpUserTablesManager().Create(spUser);
             return spUser;
         }
         [HttpPost]
-        [Route("editCargo/")]
-        public SpUserTable edituser([FromBody] SpUserTable cargo)
+        [Route("Update/")]
+        public SpUserTable UpdateUser([FromBody] SpUserTable cargo)
         {
             this._btx.GetSpUserTablesManager().Update(cargo);
             return cargo;

@@ -32,5 +32,9 @@ namespace Business.Facade
         {
             return new SystemManager(this._signedInUserPrivilege);
         }
+        public StaffManager GetSpStaffManager()
+        {
+            return new StaffManager(this._signedInUserPrivilege);
+        }
     }
 }

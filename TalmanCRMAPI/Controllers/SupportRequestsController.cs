@@ -24,14 +24,14 @@ namespace TalmanCRMAPI.Controllers
         }
         [HttpPost]
         [Route("Create/")]
-        public SpSupportRequest saveSupportRequest([FromBody] SpSupportRequest spSupportRequest)
+        public SpSupportRequest SaveSupportRequest([FromBody] SpSupportRequest spSupportRequest)
         {
             this._btx.GetSupportRequestsManager().Create(spSupportRequest);
             return spSupportRequest;
         }
         [HttpPost]
-        [Route("editCargo/")]
-        public SpSupportRequest editSupportRequest([FromBody] SpSupportRequest cargo)
+        [Route("Update/")]
+        public SpSupportRequest UpdateSupportRequest([FromBody] SpSupportRequest cargo)
         {
             this._btx.GetSupportRequestsManager().Update(cargo);
             return cargo;

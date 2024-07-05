@@ -24,14 +24,14 @@ namespace TalmanCRMAPI.Controllers
         }
         [HttpPost]
         [Route("Create/")]
-        public SpSystemTable saveSystem([FromBody] SpSystemTable spSystem)
+        public SpSystemTable SaveSystem([FromBody] SpSystemTable spSystem)
         {
             this._btx.GetSpSystemTableManager().Create(spSystem);
             return spSystem;
         }
         [HttpPost]
-        [Route("editCargo/")]
-        public SpSystemTable editSystem([FromBody] SpSystemTable cargo)
+        [Route("Update/")]
+        public SpSystemTable UpdateSystem([FromBody] SpSystemTable cargo)
         {
             this._btx.GetSpSystemTableManager().Update(cargo);
             return cargo;
