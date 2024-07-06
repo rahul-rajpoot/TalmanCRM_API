@@ -21,7 +21,7 @@ namespace DAOTeir.Repository
             return new SupportRequestsRepository(this._ctx);
         }
 
-        public ContactRepository GetContectRepository()
+        public ContactRepository GetContactRepository()
         {
             return new ContactRepository(this._ctx);
         }
@@ -49,6 +49,9 @@ namespace DAOTeir.Repository
         {
             return new ApplicationRepository(this._ctx);
         }
-
+        public ProjectRepository GetProjectRepository()
+        {
+            return new ProjectRepository(this._ctx);
+        }
     }
 }

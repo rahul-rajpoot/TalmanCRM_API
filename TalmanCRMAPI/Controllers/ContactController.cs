@@ -14,26 +14,26 @@ namespace TalmanCRMAPI.Controllers
         [HttpGet("list")]
         public ContactListEnvelope LocationsList([FromQuery] ContactListHelper listHelper)
         {
-            ContactListEnvelope envelope = this._btx.GetSpContectsManager().GetListEnvelope(listHelper);
+            ContactListEnvelope envelope = this._btx.GetSpContactsManager().GetListEnvelope(listHelper);
             return envelope;
         }
         [HttpGet("{CtRecno}")]
         public SpContact GetPortVisit(int CtRecno)
         {
-            return this._btx.GetSpContectsManager().Get(CtRecno);
+            return this._btx.GetSpContactsManager().Get(CtRecno);
         }
         [HttpPost]
         [Route("Create/")]
         public SpContact SaveCargo([FromBody] SpContact spContact)
         {
-            this._btx.GetSpContectsManager().Create(spContact);
+            this._btx.GetSpContactsManager().Create(spContact);
             return spContact;
         }
         [HttpPost]
         [Route("Update/")]
         public SpContact UpdateContact([FromBody] SpContact cargo)
         {
-            this._btx.GetSpContectsManager().Update(cargo);
+            this._btx.GetSpContactsManager().Update(cargo);
             return cargo;
         }
         /*[HttpPost]

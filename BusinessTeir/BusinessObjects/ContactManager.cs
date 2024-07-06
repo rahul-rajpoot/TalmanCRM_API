@@ -5,9 +5,9 @@ using EntityModel.Models;
 
 namespace BusinessTeir.BusinessObjects
 {
-    public class SpContectsManager : RootManager
+    public class SpContactsManager : RootManager
     {
-        public SpContectsManager(SignedInUserPrivilege signedInUserPrivilege)
+        public SpContactsManager(SignedInUserPrivilege signedInUserPrivilege)
         {
             this._signedInUserPrivilege = signedInUserPrivilege;
         }
@@ -17,7 +17,7 @@ namespace BusinessTeir.BusinessObjects
             {
                 listHelper = new ContactListHelper();
             }
-            return GetContectRepository().GetListEnvelope(listHelper);
+            return GetContactRepository().GetListEnvelope(listHelper);
         }
         public void Create(SpContact spContact)
         {
@@ -25,7 +25,7 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                    GetContectRepository().Create(spContact);                    
+                    GetContactRepository().Create(spContact);                    
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -41,7 +41,7 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                    GetContectRepository().Update(spContact);
+                    GetContactRepository().Update(spContact);
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -53,7 +53,7 @@ namespace BusinessTeir.BusinessObjects
         }
         public SpContact Get(int ctRec)
         {
-            SpContact spContact = GetContectRepository().Get(ctRec);          
+            SpContact spContact = GetContactRepository().Get(ctRec);          
             return spContact;
         }
     }

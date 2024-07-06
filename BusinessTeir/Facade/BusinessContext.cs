@@ -20,9 +20,9 @@ namespace Business.Facade
         {
             return new SupportRequestsManager(this._signedInUserPrivilege);
         }
-        public SpContectsManager GetSpContectsManager()
+        public SpContactsManager GetSpContactsManager()
         {
-            return new SpContectsManager(this._signedInUserPrivilege);
+            return new SpContactsManager(this._signedInUserPrivilege);
         }
         public UserManager GetSpUserTablesManager()
         {
@@ -43,6 +43,10 @@ namespace Business.Facade
         public ApplicationManager GetApplicationManager()
         {
             return new ApplicationManager(this._signedInUserPrivilege);
+        }
+        public ProjectManager GetProjectManager()
+        {
+            return new ProjectManager(this._signedInUserPrivilege);
         }
     }
 }
