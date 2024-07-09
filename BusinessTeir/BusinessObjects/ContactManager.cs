@@ -25,6 +25,12 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    spContact.CtCrlogin = this._signedInUserPrivilege.loginId;
+                    spContact.CtCrdate = DateTime.Now;
+                    spContact.CtUpdate = DateTime.Now;
+                    spContact.CtBirthdt = DateTime.Now;
+                    spContact.CtChgdate = DateTime.Now;
+                    spContact.CtCnfrmdt = DateTime.Now;
                     GetContactRepository().Create(spContact);                    
                     transaction.Commit();
                 }
@@ -41,6 +47,11 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    spContact.CtCrdate = (DateTime)spContact.createCtCrdate;
+                    spContact.CtUpdate = (DateTime)spContact.createCtUpdate;
+                    spContact.CtBirthdt = (DateTime)spContact.createCtBirthdt;
+                    spContact.CtChgdate = (DateTime)spContact.createCtChgdate;
+                    spContact.CtCnfrmdt = (DateTime)spContact.createCtCnfrmdt;
                     GetContactRepository().Update(spContact);
                     transaction.Commit();
                 }

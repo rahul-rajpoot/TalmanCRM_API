@@ -18,5 +18,15 @@ namespace EntityModel.Models
 
         [NotMapped]
         public string sysType { get; set; }
+        [NotMapped]
+        public DateTime? createCtCrdate { get; set; }
+        [NotMapped]
+        public DateTime? createCtUpdate { get; set; }
+        [NotMapped]
+        public DateTime? createCtChgdate { get; set; }
+        [NotMapped]
+        public DateTime? createCtCnfrmdt { get; set; }
+        [NotMapped]
+        public DateTime? createCtBirthdt { get; set; }
     }
 }
