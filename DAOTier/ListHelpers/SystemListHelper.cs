@@ -29,7 +29,7 @@ namespace DAOTier.ListHelpers
 
     public string SyText4 { get; set; } = null!;
 
-    public DateTime SyChgdate { get; set; }
+    public DateTime? SyChgdate { get; set; }
 
     public string SyChguser { get; set; } = null!;
 
@@ -41,9 +41,9 @@ namespace DAOTier.ListHelpers
 
     public int SyCrsfrn { get; set; }
 
-    public DateTime SyUpdate { get; set; }
+    public DateTime? SyUpdate { get; set; }
 
-    public DateTime SyCrdate { get; set; }
+    public DateTime? SyCrdate { get; set; }
 
     public string SyCrlogin { get; set; } = null!;
 

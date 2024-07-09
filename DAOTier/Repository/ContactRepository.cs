@@ -77,5 +77,11 @@ namespace DAOTeir.Repository
             this._ctx.SpContacts.Update(spContact);
             this._ctx.SaveChanges();
         }
+
+        public List<SpContact> GetDetailByCtCuRecno(int ctCurecno)
+        {
+            List<SpContact> list = this._ctx.SpContacts.Where(x => x.CtCurecno.Equals(ctCurecno)).ToList();
+            return list;
+        }
     }
 }

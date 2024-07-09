@@ -56,5 +56,9 @@ namespace BusinessTeir.BusinessObjects
             SpContact spContact = GetContactRepository().Get(ctRec);          
             return spContact;
         }
+        public List<SpContact> GetDetailByCtCuRecno(int ctCurecno)
+        {
+            return GetContactRepository().GetDetailByCtCuRecno(ctCurecno);
+        }
     }
 }
