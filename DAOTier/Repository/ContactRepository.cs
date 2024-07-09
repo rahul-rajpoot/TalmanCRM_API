@@ -2,6 +2,7 @@
 using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAOTeir.Repository
 {
@@ -18,23 +19,14 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<SpContact> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
-           
-            foreach (SpContact contact in list)
+
+            foreach (var contacts in list)
             {
-                SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuNo.Equals(contact.CtRecno));
-                if (spClient !=null)
+                SpClientSystem? spClientSystem = this._ctx.SpClientSystems.FirstOrDefault(x => x.CsCurecno.Equals(contacts.CtCurecno));
+                if (spClientSystem != null)
                 {
-                    contact.client= spClient.CuNo;
-                    contact.regncode = spClient.CuNo;
-                    contact.ctry = spClient.CuNo;
-
-                    SpClientSystem spClientSystem = this._ctx.SpClientSystems.FirstOrDefault(x => x.CsCurecno.Equals(spClient.CuRecno));
-                    if (spClientSystem != null)
-                    {
-                        contact.sysType = spClientSystem.CsSystype;
-                    }
-                }                
-
+                    contacts.sysType = spClientSystem.CsSystype;
+                }
             }
             return new ContactListEnvelope(totalRecordCount, list);
         }
@@ -88,5 +80,23 @@ namespace DAOTeir.Repository
             List<SpContact> list = this._ctx.SpContacts.ToList();
             return list;
         }
+        public void Delete(int ctRecno)
+        {
+            try
+            {
+                var contact = this._ctx.SpContacts.FirstOrDefault(c => c.CtRecno == ctRecno);
+
+                if (contact != null)
+                {
+                    this._ctx.SpContacts.Remove(contact);
+                    this._ctx.SaveChanges();
+                }
+            }
+            catch (Exception e)
+            {
+                throw new Exception("Problem while deleting contact from DB: " + e.Message, e);
+            }
+        }
+
     }
 }

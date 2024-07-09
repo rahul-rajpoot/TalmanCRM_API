@@ -76,5 +76,9 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetContactRepository().GetDropdownList();
         }
+        public void Delete(int ctRecno)
+        {
+            GetContactRepository().Delete(ctRecno);
+        }
     }
 }

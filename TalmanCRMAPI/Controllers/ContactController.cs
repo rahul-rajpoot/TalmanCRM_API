@@ -43,12 +43,12 @@ namespace TalmanCRMAPI.Controllers
             return this._btx.GetSpContactsManager().GetDetailByCtCuRecno(ctCurecno);
         }
 
-        /*[HttpPost]
-        [Route("deleteCargo/{id}")]
-        public void deleteCargo(Guid id)
+        [HttpPost]
+        [Route("delete/{ctRecno}")]
+        public void deleteCargo(int ctRecno)
         {
-            this._btx.GetSupportRequestsManager().Delete(id);
-        }*/
+            this._btx.GetSpContactsManager().Delete(ctRecno);
+        }
         [HttpGet("Client/list")]
         public ClientListEnvelope ReasonList()
         {
