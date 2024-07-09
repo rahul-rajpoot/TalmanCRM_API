@@ -25,6 +25,7 @@ namespace EntityModel.Models
         public string name { get; set; }
         public string authToken { get; set; }
         //public int securityrole { get; set; }
+        public string email { get; set; }
         public int status { get; set; }
     }
 }

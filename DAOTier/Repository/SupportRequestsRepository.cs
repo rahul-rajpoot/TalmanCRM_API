@@ -48,6 +48,10 @@ namespace DAOTeir.Repository
                 {
                     item.SrInvno = null;
                 }
+                if (!String.IsNullOrEmpty(item.SrCatg))
+                {
+                    item.SrCatg = null;
+                }
             }
             return new SupportRequestsListEnvelope(totalRecordCount, list);
         }

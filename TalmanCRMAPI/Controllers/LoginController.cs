@@ -36,7 +36,8 @@ namespace TalmanCRMAPI.Controllers
                 loginId = login.LoginId,
                 authToken = login.AuthToken,
                 password = login.Password,
-                name = login.Name
+                name = login.Name,
+                email="loggeduser@company.com"
             };
 
             return new LoginResponseModel(true, "", authDetails); ;
