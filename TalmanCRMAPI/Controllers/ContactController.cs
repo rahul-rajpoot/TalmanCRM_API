@@ -52,7 +52,7 @@ namespace TalmanCRMAPI.Controllers
         [HttpGet("Client/list")]
         public ClientListEnvelope ReasonList()
         {
-            ClientListEnvelope envelope = this._btx.GetSpContactsManager().GetDropdownList();
+            ClientListEnvelope envelope = this._btx.GetClientManager().GetDropdownList();
             return envelope;
         }
 
