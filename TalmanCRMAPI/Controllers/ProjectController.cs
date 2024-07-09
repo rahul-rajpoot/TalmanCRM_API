@@ -31,10 +31,10 @@ namespace TalmanCRMAPI.Controllers
         }
         [HttpPost]
         [Route("Update/")]
-        public SpProject UpdateProject([FromBody] SpProject cargo)
+        public SpProject UpdateProject([FromBody] SpProject spProject)
         {
-            this._btx.GetProjectManager().Update(cargo);
-            return cargo;
+            this._btx.GetProjectManager().Update(spProject);
+            return spProject;
         }
         /*[HttpPost]
         [Route("deleteCargo/{id}")]

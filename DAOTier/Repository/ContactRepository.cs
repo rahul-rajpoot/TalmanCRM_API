@@ -83,5 +83,10 @@ namespace DAOTeir.Repository
             List<SpContact> list = this._ctx.SpContacts.Where(x => x.CtCurecno.Equals(ctCurecno)).ToList();
             return list;
         }
+        public List<SpContact> GetDropdownList()
+        {
+            List<SpContact> list = this._ctx.SpContacts.ToList();
+            return list;
+        }
     }
 }

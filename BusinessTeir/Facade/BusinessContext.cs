@@ -48,5 +48,9 @@ namespace Business.Facade
         {
             return new ProjectManager(this._signedInUserPrivilege);
         }
+        public MajorReleaseManager GetMajorRelease()
+        {
+            return new MajorReleaseManager(this._signedInUserPrivilege);
+        }
     }
 }

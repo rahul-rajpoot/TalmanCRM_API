@@ -71,5 +71,10 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetContactRepository().GetDetailByCtCuRecno(ctCurecno);
         }
+
+        public List<SpContact> GetDropdownList()
+        {
+            return GetContactRepository().GetDropdownList();
+        }
     }
 }

@@ -53,5 +53,9 @@ namespace DAOTeir.Repository
         {
             return new ProjectRepository(this._ctx);
         }
+        public MajorReleaseRepository GetMajorReleaseRepository()
+        {
+            return new MajorReleaseRepository(this._ctx);
+        }
     }
 }
