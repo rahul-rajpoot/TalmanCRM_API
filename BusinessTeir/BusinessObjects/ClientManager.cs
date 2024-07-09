@@ -56,5 +56,9 @@ namespace BusinessTeir.BusinessObjects
             SpClient spClient = GetClientRepository().Get(cuNo);          
             return spClient;
         }
+        public ClientListEnvelope GetDropdownList()
+        {
+            return GetClientRepository().GetDropdownList();
+        }
     }
 }

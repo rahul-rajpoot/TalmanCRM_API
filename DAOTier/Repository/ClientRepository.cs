@@ -60,5 +60,10 @@ namespace DAOTeir.Repository
             this._ctx.SpClients.Update(spClient);
             this._ctx.SaveChanges();
         }
+        public ClientListEnvelope GetDropdownList()
+        {
+            List<SpClient> list = this._ctx.SpClients.ToList();
+            return new ClientListEnvelope(list.Count, list);
+        }
     }
 }
