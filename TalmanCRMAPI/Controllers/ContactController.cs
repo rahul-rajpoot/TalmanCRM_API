@@ -36,6 +36,13 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetSpContactsManager().Update(cargo);
             return cargo;
         }
+
+        [HttpGet("GetDetailByCtCuRecno/{ctCurecno}")]
+        public List<SpContact> GetDetailByCtCuRecno(int ctCurecno)
+        {
+            return this._btx.GetSpContactsManager().GetDetailByCtCuRecno(ctCurecno);
+        }
+
         /*[HttpPost]
         [Route("deleteCargo/{id}")]
         public void deleteCargo(Guid id)
