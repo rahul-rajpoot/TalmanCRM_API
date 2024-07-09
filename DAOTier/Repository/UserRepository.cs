@@ -29,7 +29,7 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.UtName.Equals(listHelper.UtName));
             }
-            if (listHelper.UtRecno >= 0)
+            if (listHelper.UtRecno > 0)
             {
                 predicate = predicate.And(p => p.UtRecno.Equals(listHelper.UtRecno));
             }
