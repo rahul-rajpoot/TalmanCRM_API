@@ -45,7 +45,7 @@ namespace TalmanCRMAPI.Controllers
 
         [HttpPost]
         [Route("delete/{ctRecno}")]
-        public void deleteCargo(int ctRecno)
+        public void delete(int ctRecno)
         {
             this._btx.GetSpContactsManager().Delete(ctRecno);
         }

@@ -2,6 +2,7 @@
 using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAOTeir.Repository
 {
@@ -64,6 +65,23 @@ namespace DAOTeir.Repository
         {
             List<SpClient> list = this._ctx.SpClients.ToList();
             return new ClientListEnvelope(list.Count, list);
+        }
+        public void Delete(int cuRecno)
+        {
+            try
+            {
+                var client = this._ctx.SpClients.FirstOrDefault(c => c.CuRecno == cuRecno);
+
+                if (client != null)
+                {
+                    this._ctx.SpClients.Remove(client);
+                    this._ctx.SaveChanges();
+                }
+            }
+            catch (Exception e)
+            {
+                throw new Exception("Problem while deleting Client from DB: " + e.Message, e);
+            }
         }
     }
 }

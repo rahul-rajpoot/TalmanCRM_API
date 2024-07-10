@@ -25,6 +25,10 @@ namespace DAOTeir.Repository
         {
             return new ContactRepository(this._ctx);
         }
+        public ClientReleaseRepository GetClientReleaseRepository()
+        {
+            return new ClientReleaseRepository(this._ctx);
+        }
         public SrbudgetHourRepository GetSrbudgetHourRepository()
         {
             return new SrbudgetHourRepository(this._ctx);

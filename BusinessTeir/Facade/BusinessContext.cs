@@ -24,6 +24,10 @@ namespace Business.Facade
         {
             return new SpContactsManager(this._signedInUserPrivilege);
         }
+        public SpClientReleaseManager GetSpClientReleaseManager()
+        {
+            return new SpClientReleaseManager(this._signedInUserPrivilege);
+        }
         public UserManager GetSpUserTablesManager()
         {
             return new UserManager(this._signedInUserPrivilege);

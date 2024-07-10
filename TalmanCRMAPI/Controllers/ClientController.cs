@@ -41,20 +41,24 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetClientManager().Update(spClient);
         }
-        [Route("Create/")]
-        public SpClient SaveCargo([FromBody] SpClient spClient)
-        {
-            this._btx.GetClientManager().Create(spClient);
-            return spClient;
-        }
+        /* [Route("CreateClient/")]
+         public SpClient SaveCargo([FromBody] SpClient spClient)
+         {
+             this._btx.GetClientManager().Create(spClient);
+             return spClient;
+         }*/
         /*[HttpPost]
-        [Route("deleteCargo/{id}")]
-        public void deleteCargo(Guid id)
+        [Route("DeleteClient")]
+        public void deleteCargo(Guid cuNo)
         {
-            this._btx.GetSupportRequestsManager().Delete(id);
+            this._btx.GetClientManager().Delete(cuNo);
         }*/
-
-
+        [HttpPost]
+        [Route("delete/{cuRecno}")]
+        public void delete(int ctRecno)
+        {
+            this._btx.GetClientManager().Delete(ctRecno);
+        }
     }
 }
 
