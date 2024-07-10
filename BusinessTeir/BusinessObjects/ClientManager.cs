@@ -31,7 +31,7 @@ namespace BusinessTeir.BusinessObjects
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while creating Support Requests it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while creating Support  it's dependents in DB: " + e.StackTrace);
                 }
             }
         }
@@ -47,9 +47,13 @@ namespace BusinessTeir.BusinessObjects
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while Update Support Requests it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while Update Client  it's dependents in DB: " + e.StackTrace);
                 }
             }
+        }
+        public void Delete(int cuRecno)
+        {
+            GetClientRepository().Delete(cuRecno);
         }
         public SpClient Get(string cuNo)
         {
