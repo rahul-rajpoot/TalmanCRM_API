@@ -19,7 +19,18 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<SpApplication> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
-           
+
+            foreach (SpApplication application in list)
+            {
+                SpProject spProject = this._ctx.SpProjects.FirstOrDefault(x => x.PjRecno.Equals(application.AmPjrecno));
+                if (spProject != null)
+                {
+                    application.pjno = spProject.PjNo;
+
+                }
+
+            }
+
             return new ApplicationListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpApplication> GetQueryCriterion(ApplicationListHelper listHelper)
@@ -30,7 +41,7 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.AmCode.Equals(listHelper.AmCode));
             }
-            if (listHelper.AmRecno >= 0)
+            if (listHelper.AmRecno > 0)
             {
                 predicate = predicate.And(p => p.AmRecno.Equals(listHelper.AmRecno));
             }
@@ -41,13 +52,13 @@ namespace DAOTeir.Repository
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "AmRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
-            
+
         }
         public SpApplication Get(int Id)
         {
 
             SpApplication spApplication = this._ctx.SpApplications.FirstOrDefault(x => x.AmRecno == Id);
-            
+
             return spApplication;
         }
         public SpApplication Create(SpApplication spApplication)

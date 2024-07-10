@@ -17,7 +17,7 @@ namespace TalmanCRMAPI.Controllers
             ApplicationListEnvelope envelope = this._btx.GetApplicationManager().GetListEnvelope(listHelper);
             return envelope;
         }
-        [HttpGet("{UtRecno}")]
+        [HttpGet("{AmRecno}")]
         public SpApplication GetApplication(int AmRecno)
         {
             return this._btx.GetApplicationManager().Get(AmRecno);
