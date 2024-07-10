@@ -57,5 +57,9 @@ namespace DAOTeir.Repository
         {
             return new MajorReleaseRepository(this._ctx);
         }
+        public SoftwareMasterRepository GetSoftwareMasterRepository()
+        {
+            return new SoftwareMasterRepository(this._ctx);
+        }
     }
 }

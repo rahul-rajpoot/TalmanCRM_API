@@ -52,5 +52,9 @@ namespace Business.Facade
         {
             return new MajorReleaseManager(this._signedInUserPrivilege);
         }
+        public SoftwareMasterManager GetSoftwareMasterManager()
+        {
+            return new SoftwareMasterManager(this._signedInUserPrivilege);
+        }
     }
 }
