@@ -45,9 +45,7 @@ namespace DAOTeir.Repository
         }
         public SpClient Get(string? cuNo)
         {
-
-            SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuNo == cuNo);
-            
+            SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuNo == cuNo);           
             return spClient;
         }
         public SpClient Create(SpClient spClient)
@@ -82,6 +80,11 @@ namespace DAOTeir.Repository
             {
                 throw new Exception("Problem while deleting Client from DB: " + e.Message, e);
             }
+        }
+        public SpClient GetBySuRecno(int cuRecno)
+        {
+            SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == cuRecno);
+            return spClient;
         }
     }
 }

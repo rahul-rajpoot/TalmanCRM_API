@@ -19,15 +19,15 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<SpClientRelease> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
-
+/*
             foreach (var contacts in list)
             {
                 SpClientSystem? spClientSystem = this._ctx.SpClientSystems.FirstOrDefault(x => x.CsCurecno.Equals(contacts.CtCurecno));
                 if (spClientSystem != null)
                 {
-                   /* contacts.sysType = spClientSystem.CsSystype;*/
+                   *//* contacts.sysType = spClientSystem.CsSystype;*//*
                 }
-            }
+            }*/
             return new ClientReleaseListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpClientRelease> GetQueryCriterion(ClientReleaseListHelper listHelper)

@@ -42,10 +42,10 @@ namespace DAOTeir.Repository
             return query;
             
         }
-        public SpStaff Get(int Id)
+        public SpStaff Get(int sfRecno)
         {
 
-            SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == Id);
+            SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == sfRecno);
             
             return spStaff;
         }

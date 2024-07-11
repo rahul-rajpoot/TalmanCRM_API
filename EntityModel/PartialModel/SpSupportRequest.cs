@@ -8,12 +8,34 @@ namespace EntityModel.Models
     public partial class SpSupportRequest
     {        
         [NotMapped]
-        public string clientCuNo { get; set; }
+        public string? clientCuNo { get; set; }
         [NotMapped]
-        public string loggedBy { get; set; }
+        public string? loggedBy { get; set; }
         [NotMapped]
-        public string assingTo { get; set; }
+        public string? assingTo { get; set; }
         [NotMapped]
-        public string project { get; set; }
+        public string? project { get; set; }
+        [NotMapped]
+        public DateTime? createSrIndate { get; set; }
+        [NotMapped]
+        public DateTime? createSrReqdate { get; set; }
+        [NotMapped]
+        public DateTime? createSrOutdate { get; set; }
+        [NotMapped]
+        public DateTime? createSrDateupd { get; set; }
+        [NotMapped]
+        public DateTime? createSrInvdate { get; set; }
+        [NotMapped]
+        public DateTime? createSrUpdate { get; set; }
+        [NotMapped]
+        public DateTime? createSrChgdate { get; set; }
+        [NotMapped]
+        public DateTime? createSrDepdate { get; set; }
+        [NotMapped]
+        public DateTime? createSrCrdate { get; set; }
+        [NotMapped]
+        public DateTime? createSrEdelvd { get; set; }
+        [NotMapped]
+        public DateTime? createSrNactd { get; set; }
     }
 }

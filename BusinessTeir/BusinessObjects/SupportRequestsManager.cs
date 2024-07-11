@@ -2,6 +2,7 @@
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using static iTextSharp.text.pdf.AcroFields;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -25,6 +26,29 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    if (spSupportRequest.createSrIndate!=null) 
+                    {
+                        spSupportRequest.SrIndate = (DateTime)spSupportRequest.createSrIndate;
+                    }              
+                    spSupportRequest.SrDateupd = DateTime.Now;
+                    spSupportRequest.SrDepdate = DateTime.Now;
+                    spSupportRequest.SrInvdate = DateTime.Now;
+                    spSupportRequest.SrCrdate = DateTime.Now;
+                    spSupportRequest.SrChgdate=DateTime.Now;
+                    if (spSupportRequest.createSrOutdate != null)
+                    {
+                        spSupportRequest.SrOutdate = (DateTime)spSupportRequest.createSrOutdate;
+                    }
+                    if(spSupportRequest.createSrReqdate != null)
+                    {
+                        spSupportRequest.SrReqdate = (DateTime)spSupportRequest.createSrReqdate;
+                    }
+                    spSupportRequest.SrEdelvd = DateTime.Now; 
+                    if (spSupportRequest.createSrNactd != null)
+                    {
+                        spSupportRequest.SrNactd = (DateTime)spSupportRequest.createSrNactd;
+                    }
+                    spSupportRequest.SrInvno = "        ";
                     GetSupportRequestsRepository().Create(spSupportRequest);                    
                     transaction.Commit();
                 }
@@ -41,6 +65,52 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    if (spSupportRequest.createSrIndate != null)
+                    {
+                        spSupportRequest.SrIndate = (DateTime)spSupportRequest.createSrIndate;
+                    }
+                    if (spSupportRequest.createSrDateupd != null)
+                    {
+                        spSupportRequest.SrDateupd = (DateTime)spSupportRequest.createSrDateupd;
+                    }
+                    if (spSupportRequest.createSrDepdate != null)
+                    {
+                        spSupportRequest.SrDepdate = (DateTime)spSupportRequest.createSrDepdate;
+                    }
+                    if (spSupportRequest.createSrInvdate != null)
+                    {
+                        spSupportRequest.SrInvdate = (DateTime)spSupportRequest.createSrInvdate;
+                    }
+                    if (spSupportRequest.createSrOutdate != null)
+                    {
+                        spSupportRequest.SrOutdate = (DateTime)spSupportRequest.createSrOutdate;
+                    }
+                    if (spSupportRequest.createSrReqdate != null)
+                    {
+                        spSupportRequest.SrReqdate = (DateTime)spSupportRequest.createSrReqdate;
+                    }
+                    if (spSupportRequest.createSrEdelvd != null)
+                    {
+                        spSupportRequest.SrEdelvd = (DateTime)spSupportRequest.createSrEdelvd;
+                    }
+                    if (spSupportRequest.createSrCrdate != null)
+                    {
+                        spSupportRequest.SrCrdate = (DateTime)spSupportRequest.createSrCrdate;
+                    }
+                    if (spSupportRequest.createSrUpdate != null)
+                    {
+                        spSupportRequest.SrUpdate = (DateTime)spSupportRequest.createSrUpdate;
+                    }
+                    if (spSupportRequest.createSrNactd != null)
+                    {
+                        spSupportRequest.SrNactd = (DateTime)spSupportRequest.createSrNactd;
+                    }
+                    if (spSupportRequest.createSrChgdate != null)
+                    {
+                        spSupportRequest.SrChgdate = (DateTime)spSupportRequest.createSrChgdate;
+                    }
+                    if(spSupportRequest.SrInvno==null) { spSupportRequest.SrInvno = "        ";}
+                    
                     GetSupportRequestsRepository().Update(spSupportRequest);
                     transaction.Commit();
                 }
@@ -53,7 +123,25 @@ namespace BusinessTeir.BusinessObjects
         }
         public SpSupportRequest Get(string SrNo)
         {
-            SpSupportRequest spSupportRequest = GetSupportRequestsRepository().Get(SrNo);          
+            SpSupportRequest spSupportRequest = GetSupportRequestsRepository().Get(SrNo);
+            if (spSupportRequest.SrCurecno>0)
+            {
+                SpClient client = GetClientRepository().GetBySuRecno(spSupportRequest.SrCurecno);
+                if(client != null)
+                {
+                    spSupportRequest.clientCuNo=client.CuNo;
+                }
+                SpStaff spStaff = GetStaffRepository().Get(spSupportRequest.SrAsgsfrn);
+                if (spStaff != null)
+                {
+                    spSupportRequest.loggedBy = spStaff.SfNo;
+                }
+                SpStaff spStaffTo = GetStaffRepository().Get(spSupportRequest.SrLogsfrn);
+                if (spStaffTo != null)
+                {
+                    spSupportRequest.assingTo = spStaffTo.SfNo;
+                }
+            }
             return spSupportRequest;
         }
     }

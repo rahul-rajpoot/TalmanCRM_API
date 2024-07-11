@@ -64,5 +64,9 @@ namespace Business.Facade
         {
             return new AttachmentManager(this._signedInUserPrivilege);
         }
+        public SpTimesheetManager GetSpTimesheetManager()
+        {
+            return new SpTimesheetManager(this._signedInUserPrivilege);
+        }
     }
 }

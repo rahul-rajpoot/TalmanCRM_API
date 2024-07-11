@@ -69,5 +69,9 @@ namespace DAOTeir.Repository
         {
             return new AttachmentRepository(this._ctx);
         }
+        public SpTimesheetRepository GetSpTimesheetRepository() 
+        { 
+            return new SpTimesheetRepository(this._ctx);
+        }
     }
 }
