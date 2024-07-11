@@ -60,5 +60,9 @@ namespace Business.Facade
         {
             return new SoftwareMasterManager(this._signedInUserPrivilege);
         }
+        public AttachmentManager GetAttachmentManager()
+        {
+            return new AttachmentManager(this._signedInUserPrivilege);
+        }
     }
 }

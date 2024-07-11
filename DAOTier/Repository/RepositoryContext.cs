@@ -65,5 +65,9 @@ namespace DAOTeir.Repository
         {
             return new SoftwareMasterRepository(this._ctx);
         }
+        public AttachmentRepository GetAttachmentRepository()
+        {
+            return new AttachmentRepository(this._ctx);
+        }
     }
 }
