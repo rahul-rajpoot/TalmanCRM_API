@@ -23,17 +23,17 @@ namespace DAOTeir.Repository
                 SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.SrCurecno));
                 if (spClient != null)
                 {
-                    item.clientCuNo = spClient.CuNo;
+                    item.clientCuNo = spClient.CuName;
                 }
                 SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x=>x.SfRecno.Equals(item.SrAsgsfrn));
                 if (spStaff != null)
                 {
-                    item.loggedBy = spStaff.SfNo;
+                    item.loggedBy = spStaff.SfName;
                 }
                 SpStaff spStaffTo = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(item.SrLogsfrn));
                 if (spStaffTo != null)
                 {
-                    item.assingTo = spStaffTo.SfNo;
+                    item.assingTo = spStaffTo.SfName;
                 }
                 SpProject spProject = this._ctx.SpProjects.FirstOrDefault(x => x.PjRecno.Equals(item.SrPjrecno));
                 if (spProject != null)
