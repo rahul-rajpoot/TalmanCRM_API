@@ -25,6 +25,20 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    spStaff.SfChgdate = DateTime.Now;
+                    spStaff.SfCrdate = DateTime.Now;
+                    if (spStaff.createSfBrthday != null)
+                    {
+                        spStaff.SfBrthday = (DateTime)spStaff.createSfBrthday;
+                    }
+                    if (spStaff.createSfStdate != null)
+                    {
+                        spStaff.SfStdate = (DateTime)spStaff.createSfStdate;
+                    }
+                    if (spStaff.createSfEndate != null)
+                    {
+                        spStaff.SfEndate = (DateTime)spStaff.createSfEndate;
+                    }
                     GetStaffRepository().Create(spStaff);                    
                     transaction.Commit();
                 }
@@ -41,6 +55,24 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    spStaff.SfChgdate = DateTime.Now;
+                    spStaff.SfUpdate = DateTime.Now;
+                    if (spStaff.createSfCrdate != null)
+                    {
+                        spStaff.SfCrdate = (DateTime)spStaff.createSfCrdate;
+                    }
+                    if (spStaff.createSfBrthday != null)
+                    {
+                        spStaff.SfBrthday = (DateTime)spStaff.createSfBrthday;
+                    }
+                    if (spStaff.createSfStdate != null)
+                    {
+                        spStaff.SfStdate = (DateTime)spStaff.createSfStdate;
+                    }
+                    if (spStaff.createSfEndate != null)
+                    {
+                        spStaff.SfEndate = (DateTime)spStaff.createSfEndate;
+                    }
                     GetStaffRepository().Update(spStaff);
                     transaction.Commit();
                 }
@@ -55,6 +87,14 @@ namespace BusinessTeir.BusinessObjects
         {
             SpStaff spStaff = GetStaffRepository().Get(SfRecno);          
             return spStaff;
+        }
+        public StaffListEnvelope GetDropdownList()
+        {
+            return GetStaffRepository().GetDropdownList();
+        }
+        public void Delete(int SfRecno)
+        {
+            GetStaffRepository().Delete(SfRecno);
         }
     }
 }

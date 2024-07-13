@@ -36,12 +36,18 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetSpStaffManager().Update(spStaff);
             return spStaff;
         }
-        /*[HttpPost]
-        [Route("deleteCargo/{id}")]
-        public void deleteCargo(Guid id)
+        [HttpPost]
+        [Route("DeleteStaff/{id}")]
+        public void deleteStaff(int id)
         {
-            this._btx.GetSupportRequestsManager().Delete(id);
-        }*/
+            this._btx.GetSpStaffManager().Delete(id);
+        }
+        [HttpGet("Staff/list")]
+        public StaffListEnvelope ReasonList()
+        {
+            StaffListEnvelope envelope = this._btx.GetSpStaffManager().GetDropdownList();
+            return envelope;
+        }
     }
 }
 
