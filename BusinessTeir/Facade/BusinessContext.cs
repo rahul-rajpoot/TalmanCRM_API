@@ -68,5 +68,9 @@ namespace Business.Facade
         {
             return new SpTimesheetManager(this._signedInUserPrivilege);
         }
+        public ClientVisitManager GetClientVisitManager()
+        {
+            return new ClientVisitManager(this._signedInUserPrivilege);
+        }
     }
 }
