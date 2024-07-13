@@ -25,6 +25,8 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    spMajorRelease.MrCrdate = DateTime.Now;
+                    spMajorRelease.MrCrlogin = this._signedInUserPrivilege.loginId;
                     GetMajorReleaseRepository().Create(spMajorRelease);
                     transaction.Commit();
                 }
@@ -41,6 +43,17 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    spMajorRelease.MrUpdate=DateTime.Now;
+                    spMajorRelease.MrChgdate = DateTime.Now;
+                    if (spMajorRelease.MrCrlogin==null)
+                    {
+                        spMajorRelease.MrCrlogin = this._signedInUserPrivilege.loginId;
+                    }
+                    spMajorRelease.MrUplogin = "  ";
+                    if (spMajorRelease.createMrCrdate!=null) 
+                    {
+                        spMajorRelease.MrCrdate = (DateTime)spMajorRelease.createMrCrdate;
+                    }
                     GetMajorReleaseRepository().Update(spMajorRelease);
                     transaction.Commit();
                 }
@@ -55,6 +68,11 @@ namespace BusinessTeir.BusinessObjects
         {
             SpMajorRelease spMajorRelease = GetMajorReleaseRepository().Get(MrRecno);
             return spMajorRelease;
+        }
+
+        public void Delete(int mrRecno)
+        {
+            GetMajorReleaseRepository().Delete(mrRecno);
         }
     }
 }
