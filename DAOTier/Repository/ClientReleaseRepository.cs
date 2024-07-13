@@ -19,57 +19,82 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<SpClientRelease> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
-/*
-            foreach (var contacts in list)
+
+            foreach (var item in list)
             {
-                SpClientSystem? spClientSystem = this._ctx.SpClientSystems.FirstOrDefault(x => x.CsCurecno.Equals(contacts.CtCurecno));
-                if (spClientSystem != null)
+                SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.CrCurecno));
+                if (spClient != null)
                 {
-                   *//* contacts.sysType = spClientSystem.CsSystype;*//*
+                    item.clientReleaseCuNo = spClient.CuNo;
                 }
-            }*/
+                SpClient spClients = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.CrSfrecno));
+                if (spClient != null)
+                {
+                    item.staff = spClient.CuName;
+                }
+                SpClient spClients1 = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.CrSfrecno));
+                if (spClient != null)
+                {
+                    item.clientReleaseCuName = spClient.CuName;
+                }
+                /*SpMajorRelease spMajorRelease = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno.Equals(item.CrMrrecno));
+                if (spMajorRelease != null)
+                {
+                    item.release = spMajorRelease.MrRelno;
+                }*/
+                /* SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.CrCurecno));
+                 if (spClient != null)
+                 {
+                     item.staff = spClient.CuNo;
+                 }
+                 SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.CrCurecno));
+                 if (spClient != null)
+                 {
+                     item.date = spClient.CuNo;
+                 }*/
+            }
             return new ClientReleaseListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpClientRelease> GetQueryCriterion(ClientReleaseListHelper listHelper)
         {
             IQueryable<SpClientRelease> query = this._ctx.SpClientReleases;
             var predicate = PredicateBuilder.True<SpClientRelease>();
-           /* if (!String.IsNullOrEmpty(listHelper.CtName))
-            {
-                predicate = predicate.And(p => p.CtName.Equals(listHelper.CtName));
-            }
-            if (listHelper.CtRecno >0)*/
-            {
-                predicate = predicate.And(p => p.CrRecno.Equals(listHelper.CrRecno));
-            }
-            if (!String.IsNullOrEmpty(listHelper.QuickSearch))
-            {/*
-                predicate = predicate.And(p => p.CtName.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.CtPostn.ToLower().Contains(listHelper.QuickSearch.ToLower())
-                || p.CtEmail.ToLower().Contains(listHelper.QuickSearch.ToLower()));*/
-            }
+            /* if (!String.IsNullOrEmpty(listHelper.CtName))
+             {
+                 predicate = predicate.And(p => p.CtName.Equals(listHelper.CtName));
+             }
+             if (listHelper.CtRecno >0)
+             {
+                 predicate = predicate.And(p => p.CrRecno.Equals(listHelper.CrRecno));
+             }
+             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
+             {/*
+                 predicate = predicate.And(p => p.CtName.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.CtPostn.ToLower().Contains(listHelper.QuickSearch.ToLower())
+                 || p.CtEmail.ToLower().Contains(listHelper.QuickSearch.ToLower()));*/
+            //}
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "CtRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
-            
+
         }
         public SpClientRelease Get(int Id)
         {
 
             SpClientRelease spClientRelease = this._ctx.SpClientReleases.FirstOrDefault(x => x.CrRecno == Id);
-            
+
             return spClientRelease;
         }
-       /* public SpContact Create(SpContact spContact)
+        public SpClientRelease Create(SpClientRelease spClientRelease)
         {
-            this._ctx.SpContacts.Add(spContact);
+            this._ctx.SpClientReleases.Add(spClientRelease);
             this._ctx.SaveChanges();
-            return spContact;
+            return spClientRelease;
         }
-        public void Update(SpContact spContact)
+        public void Update(SpClientRelease spClientRelease)
         {
-            this._ctx.SpContacts.Update(spContact);
+            this._ctx.SpClientReleases.Update(spClientRelease);
             this._ctx.SaveChanges();
         }
-
+        /*
         public List<SpContact> GetDetailByCtCuRecno(int ctCurecno)
         {
             List<SpContact> list = this._ctx.SpContacts.Where(x => x.CtCurecno.Equals(ctCurecno)).ToList();
