@@ -73,5 +73,9 @@ namespace DAOTeir.Repository
         { 
             return new SpTimesheetRepository(this._ctx);
         }
+        public ClientVisitRepository GetClientVisitRepository()
+        {
+            return new ClientVisitRepository(this._ctx);
+        }
     }
 }
