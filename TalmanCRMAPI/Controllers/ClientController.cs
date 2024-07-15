@@ -55,9 +55,9 @@ namespace TalmanCRMAPI.Controllers
         }*/
         [HttpPost]
         [Route("delete/{cuRecno}")]
-        public void delete(int ctRecno)
+        public void delete(int cuRecno)
         {
-            this._btx.GetClientManager().Delete(ctRecno);
+            this._btx.GetClientManager().Delete(cuRecno);
         }
     }
 }

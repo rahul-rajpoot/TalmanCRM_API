@@ -31,7 +31,7 @@ namespace BusinessTeir.BusinessObjects
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while creating Aplication it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while creating Visit it's dependents in DB: " + e.StackTrace);
                 }
             }
         }

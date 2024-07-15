@@ -19,53 +19,43 @@ namespace BusinessTeir.BusinessObjects
             }
             return GetClientReleaseRepository().GetListEnvelope(listHelper);
         }
-       /* public void Create(SpClientRelease spClientRelease)
+        public void Create(SpClientRelease spClientRelease)
         {
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
                 {
-                    spClientRelease.CtCrlogin = this._signedInUserPrivilege.loginId;
-                    spClientRelease.CtCrdate = DateTime.Now;
-                    spClientRelease.CtUpdate = DateTime.Now;
-                    spClientRelease.CtBirthdt = DateTime.Now;
-                    spClientRelease.CtChgdate = DateTime.Now;
-                    spClientRelease.CtCnfrmdt = DateTime.Now;
-                    GetClientReleaseRepository().Create(spClientRelease);                    
+                    GetClientReleaseRepository().Create(spClientRelease);
                     transaction.Commit();
                 }
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while creating Contact it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while creating Client Release it's dependents in DB: " + e.StackTrace);
                 }
             }
-        }*/
-       /* public void Update(SpContact spContact)
+        }
+        public void Update(SpClientRelease spClientRelease)
         {
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
                 {
-                    spContact.CtCrdate = (DateTime)spContact.createCtCrdate;
-                    spContact.CtUpdate = (DateTime)spContact.createCtUpdate;
-                    spContact.CtBirthdt = (DateTime)spContact.createCtBirthdt;
-                    spContact.CtChgdate = (DateTime)spContact.createCtChgdate;
-                    spContact.CtCnfrmdt = (DateTime)spContact.createCtCnfrmdt;
-                    GetContactRepository().Update(spContact);
+                    GetClientReleaseRepository().Update(spClientRelease);
                     transaction.Commit();
                 }
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while Update Contact it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while Update Client Release it's dependents in DB: " + e.StackTrace);
                 }
             }
-        }*/
-        public SpContact Get(int ctRec)
+        }
+       
+        public SpClientRelease Get(int crRecno)
         {
-            SpContact spContact = GetContactRepository().Get(ctRec);          
-            return spContact;
+            SpClientRelease spClientRelease = GetClientReleaseRepository().Get(crRecno);          
+            return spClientRelease;
         }
        /* public List<SpContact> GetDetailByCtCuRecno(int ctCurecno)
         {
