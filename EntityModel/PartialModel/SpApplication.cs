@@ -10,5 +10,14 @@ namespace EntityModel.Models
         [NotMapped]
         public string pjno { get; set; }
 
+        [NotMapped]
+        public DateTime? createamChgdate { get; set; }
+
+        [NotMapped]
+        public DateTime? createamCrdate { get; set; }
+
+        [NotMapped]
+        public DateTime? createamUpdate { get; set; }
+
     }
 }

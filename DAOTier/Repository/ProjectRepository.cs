@@ -61,5 +61,11 @@ namespace DAOTeir.Repository
             this._ctx.SpProjects.Update(spProject);
             this._ctx.SaveChanges();
         }
+
+        public ProjectListEnvelope GetDropdownList()
+        {
+            List<SpProject> list = this._ctx.SpProjects.ToList();
+            return new ProjectListEnvelope(list.Count, list);
+        }
     }
 }

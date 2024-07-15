@@ -72,5 +72,22 @@ namespace DAOTeir.Repository
             this._ctx.SpApplications.Update(spApplication);
             this._ctx.SaveChanges();
         }
+        public void Delete(int AmRecno)
+        {
+            try
+            {
+                var application = this._ctx.SpApplications.FirstOrDefault(c => c.AmRecno == AmRecno);
+
+                if (application != null)
+                {
+                    this._ctx.SpApplications.Remove(application);
+                    this._ctx.SaveChanges();
+                }
+            }
+            catch (Exception e)
+            {
+                throw new Exception("Problem while deleting contact from DB: " + e.Message, e);
+            }
+        }
     }
 }

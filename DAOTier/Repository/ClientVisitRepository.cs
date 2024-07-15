@@ -20,8 +20,15 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<SpClientVisit> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
-
-            return new ClientVisitListEnvelope(totalRecordCount, list);
+            foreach (var item in list)
+            {
+                SpStaff spStaffTo = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(item.VsCurecno));
+                if (spStaffTo != null)
+                {
+                    item.staff = spStaffTo.SfName;
+                }
+            }
+                return new ClientVisitListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpClientVisit> GetQueryCriterion(ClientVisitListHelper listHelper)
         {

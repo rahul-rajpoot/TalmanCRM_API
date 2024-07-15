@@ -17,26 +17,13 @@ namespace TalmanCRMAPI.Controllers
             ClientReleaseListEnvelope envelope = this._btx.GetSpClientReleaseManager().GetListEnvelope(listHelper);
             return envelope;
         }
-        /*[HttpGet("{CtRecno}")]
-        public SpContact GetPortVisit(int CtRecno)
+        [HttpGet("{crRecno}")]
+        public SpClientRelease GetClientRelease(int crRecno)
         {
-            return this._btx.GetSpContactsManager().Get(CtRecno);
+            return this._btx.GetSpClientReleaseManager().Get(crRecno);
         }
-        [HttpPost]
-        [Route("Create/")]
-        public SpContact SaveCargo([FromBody] SpContact spContact)
-        {
-            this._btx.GetSpContactsManager().Create(spContact);
-            return spContact;
-        }
-        [HttpPost]
-        [Route("Update/")]
-        public SpContact UpdateContact([FromBody] SpContact cargo)
-        {
-            this._btx.GetSpContactsManager().Update(cargo);
-            return cargo;
-        }
-
+        /*
+       
         [HttpGet("GetDetailByCtCuRecno/{ctCurecno}")]
         public List<SpContact> GetDetailByCtCuRecno(int ctCurecno)
         {
@@ -49,13 +36,29 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetSpContactsManager().Delete(ctRecno);
         }
+        */
+        [HttpPost]
+        [Route("Create/")]
+        public SpClientRelease SaveClientRelease([FromBody] SpClientRelease spClientRelease)
+        {
+            this._btx.GetSpClientReleaseManager().Create(spClientRelease);
+            return spClientRelease;
+        }
+        [HttpPost]
+        [Route("Update/")]
+        public SpClientRelease UpdateClientRelease([FromBody] SpClientRelease cargo)
+        {
+            this._btx.GetSpClientReleaseManager().Update(cargo);
+            return cargo;
+        }
+
         [HttpGet("Client/list")]
         public ClientListEnvelope ReasonList()
         {
             ClientListEnvelope envelope = this._btx.GetClientManager().GetDropdownList();
             return envelope;
         }
-*/
+
     }
 }
 

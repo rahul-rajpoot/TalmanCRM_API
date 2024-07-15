@@ -25,6 +25,12 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    spApplication.AmChgdate = DateTime.Now;
+                    spApplication.AmUpdate = DateTime.Now;
+                    if (spApplication.createamCrdate != null)
+                    {
+                        spApplication.AmCrdate = (DateTime)spApplication.createamCrdate;
+                    }
                     GetApplicationRepository().Create(spApplication);                    
                     transaction.Commit();
                 }
@@ -41,6 +47,12 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    spApplication.AmChgdate = DateTime.Now;
+                    spApplication.AmUpdate = DateTime.Now;
+                    if (spApplication.createamCrdate != null)
+                    {
+                        spApplication.AmCrdate = (DateTime)spApplication.createamCrdate;
+                    }
                     GetApplicationRepository().Update(spApplication);
                     transaction.Commit();
                 }
@@ -55,6 +67,11 @@ namespace BusinessTeir.BusinessObjects
         {
             SpApplication spApplication = GetApplicationRepository().Get(AmRecno);          
             return spApplication;
+        }
+
+        public void Delete(int AmRecno)
+        {
+            GetApplicationRepository().Delete(AmRecno);
         }
     }
 }
