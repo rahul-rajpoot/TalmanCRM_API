@@ -52,7 +52,7 @@ namespace Business.Facade
         {
             return new ProjectManager(this._signedInUserPrivilege);
         }
-        public MajorReleaseManager GetMajorRelease()
+        public MajorReleaseManager GetMajorReleaseManager()
         {
             return new MajorReleaseManager(this._signedInUserPrivilege);
         }
@@ -71,6 +71,10 @@ namespace Business.Facade
         public ClientVisitManager GetClientVisitManager()
         {
             return new ClientVisitManager(this._signedInUserPrivilege);
+        }
+        public SpModificationManager GetSpModificationManager()
+        {
+            return new SpModificationManager(this._signedInUserPrivilege);
         }
     }
 }

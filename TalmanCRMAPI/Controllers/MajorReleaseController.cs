@@ -14,33 +14,33 @@ namespace TalmanCRMAPI.Controllers
         [HttpGet("list")]
         public MajorReleaseListEnvelope MajorReleasesList([FromQuery] MajorReleaseListHelper listHelper)
         {
-            MajorReleaseListEnvelope envelope = this._btx.GetMajorRelease().GetListEnvelope(listHelper);
+            MajorReleaseListEnvelope envelope = this._btx.GetMajorReleaseManager().GetListEnvelope(listHelper);
             return envelope;
         }
         [HttpGet("{MrRecno}")]
         public SpMajorRelease GetMajorRelease(int MrRecno)
         {
-            return this._btx.GetMajorRelease().Get(MrRecno);
+            return this._btx.GetMajorReleaseManager().Get(MrRecno);
         }
         [HttpPost]
         [Route("Create/")]
         public SpMajorRelease SaveMajorRelease([FromBody] SpMajorRelease MrRelno)
         {
-            this._btx.GetMajorRelease().Create(MrRelno);
+            this._btx.GetMajorReleaseManager().Create(MrRelno);
             return MrRelno;
         }
         [HttpPost]
         [Route("Update/")]
         public SpMajorRelease UpdateMajorRelease([FromBody] SpMajorRelease MrRecno)
         {
-            this._btx.GetMajorRelease().Update(MrRecno);
+            this._btx.GetMajorReleaseManager().Update(MrRecno);
             return MrRecno;
         }
         [HttpPost]
         [Route("delete/{MrRecno}")]
         public void delete(int MrRecno)
         {
-            this._btx.GetMajorRelease().Delete(MrRecno);
+            this._btx.GetMajorReleaseManager().Delete(MrRecno);
         }
 
     }
