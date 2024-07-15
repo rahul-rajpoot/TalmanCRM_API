@@ -56,5 +56,9 @@ namespace BusinessTeir.BusinessObjects
             SpProject spProject = GetProjectRepository().Get(pjNo);          
             return spProject;
         }
+        public ProjectListEnvelope GetDropdownList()
+        {
+            return GetProjectRepository().GetDropdownList();
+        }
     }
 }

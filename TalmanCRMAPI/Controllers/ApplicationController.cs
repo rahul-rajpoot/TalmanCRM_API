@@ -36,12 +36,18 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetApplicationManager().Update(spApplication);
             return spApplication;
         }
-        /*[HttpPost]
-        [Route("deleteCargo/{id}")]
-        public void deleteCargo(Guid id)
+        [HttpPost]
+        [Route("delete/{id}")]
+        public void deleteCargo(int id)
         {
-            this._btx.GetSupportRequestsManager().Delete(id);
-        }*/
+            this._btx.GetApplicationManager().Delete(id);
+        }
+        [HttpGet("project/list")]
+        public ProjectListEnvelope ProjectNoList()
+        {
+            ProjectListEnvelope envelope = this._btx.GetProjectManager().GetDropdownList();
+            return envelope;
+        }
     }
 }
 
