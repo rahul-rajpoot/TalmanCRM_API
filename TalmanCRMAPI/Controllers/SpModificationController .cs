@@ -3,11 +3,10 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.AspNetCore.Mvc;
-using TalmanCRMAPI.Controllers;
 
 namespace TalmanCRMAPI.Controllers
 {
-    [Route("TalmanCrm24/Api/MajorRelease/")]
+    [Route("TalmanCrm24/Api/modifications/")]
     [ApiController]
     public class SpModificationController : RootApiController
     {

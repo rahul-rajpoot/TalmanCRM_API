@@ -20,7 +20,53 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<SpModification> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+            foreach (SpModification record in list)
+            {
+                if (record != null)
+                {
+                    SpModSrLink spModSrLink = this._ctx.SpModSrLinks.FirstOrDefault(x => x.MsMono.Equals(record.MoNo));
+                    if (spModSrLink != null)
+                    {
+                        SpSupportRequest supportRequest = this._ctx.SpSupportRequests.FirstOrDefault(x => x.SrNo.Equals(spModSrLink.MsSrno));
+                        if (supportRequest != null)
+                        {
+                            record.srNo = supportRequest.SrNo;
+                            record.srStatus=supportRequest.SrStat;
 
+                        }
+                        SpClient clients = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(supportRequest.SrCurecno));
+                        if (clients != null)
+                        {
+                            record.client = clients.CuNo;
+                        }
+                    }
+                    SpSoftwareMaster softwareMaster = this._ctx.SpSoftwareMasters.FirstOrDefault(x=>x.SmRecno.Equals(record.MoSmrecno));
+                    if (softwareMaster != null)
+                    {
+                        record.program = softwareMaster.SmInname;
+                    }
+                    SpStaff assignstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoAsgsfrn));
+                    if (assignstaff != null)
+                    {
+                        record.assign = assignstaff.SfName;
+                    }
+                    SpStaff Loggedstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoAsgsfrn));
+                    if (Loggedstaff != null)
+                    {
+                        record.logged = Loggedstaff.SfName;
+                    }
+                    SpClient clent = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(record.MoAsgsfrn));
+                    if (Loggedstaff != null)
+                    {
+                        record.logged = Loggedstaff.SfName;
+                    }
+                    SpMajorRelease majorRelease = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno.Equals(record.MoMrrecno));
+                    if (majorRelease != null)
+                    {
+                        record.relNo = majorRelease.MrRelno;
+                    }
+                }
+            }
             return new SpModificationListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpModification> GetQueryCriterion(SpModificationListHelper listHelper)

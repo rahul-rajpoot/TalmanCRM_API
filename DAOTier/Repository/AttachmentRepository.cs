@@ -85,10 +85,10 @@ namespace DAOTeir.Repository
        
         public FilterAttachmentListEnvelope GetFilteredListEnvelope(AttachmentListHelper listHelper)
         {
-            var query = "SELECT at_date as AtDate,at_desc as AtDesc,ms_srno AS mssrno,ms_mono AS msmono,at_fname as fName FROM spModSrLink LEFT JOIN spModifications ON ms_mono = mo_no LEFT JOIN spSupportRequests ON sr_no = ms_srno RIGHT JOIN spAttachments ON at_morecno = mo_recno WHERE at_recno = at_recno order by at_recno desc";
+            /*var query = "SELECT at_date as AtDate,at_desc as AtDesc,ms_srno AS mssrno,ms_mono AS msmono,at_fname as fName FROM spModSrLink LEFT JOIN spModifications ON ms_mono = mo_no LEFT JOIN spSupportRequests ON sr_no = ms_srno RIGHT JOIN spAttachments ON at_morecno = mo_recno WHERE at_recno = at_recno order by at_recno desc";
             List<FilterAttachment> filterAttachments = this._ctx.FilterAttachments.FromSqlRaw<FilterAttachment>(query).ToList();
-            int totalRecordCount = filterAttachments.Count();
-            return new FilterAttachmentListEnvelope(totalRecordCount, filterAttachments);
+            int totalRecordCount = filterAttachments.Count();*/
+            return null; /*new FilterAttachmentListEnvelope(totalRecordCount, filterAttachments);*/
         }
 
 
