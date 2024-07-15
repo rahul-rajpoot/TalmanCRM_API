@@ -1,0 +1,83 @@
+﻿using DAOTeir.Framework.Utils;
+using EntityModel.Models;
+using DAOTier.ListEnvelopes;
+using DAOTier.ListHelpers;
+using static System.Net.Mime.MediaTypeNames;
+using Microsoft.IdentityModel.Tokens;
+
+namespace DAOTeir.Repository
+{
+    public class SpModificationRepository
+    {
+        private localdbContext _ctx;
+
+        public SpModificationRepository(localdbContext ctx)
+        {
+            this._ctx = ctx;
+        }
+        public SpModificationListEnvelope GetListEnvelope(SpModificationListHelper listHelper)
+        {
+            var query = GetQueryCriterion(listHelper);
+            int totalRecordCount = query.Count();
+            List<SpModification> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+
+            return new SpModificationListEnvelope(totalRecordCount, list);
+        }
+        private IQueryable<SpModification> GetQueryCriterion(SpModificationListHelper listHelper)
+        {
+            IQueryable<SpModification> query = this._ctx.SpModifications;
+            var predicate = PredicateBuilder.True<SpModification>();
+            if (!String.IsNullOrEmpty(listHelper.MoNo))
+            {
+                predicate = predicate.And(p => p.MoRecno.Equals(listHelper.MoRecno));
+            }
+            if (listHelper.MoRecno > 0)
+            {
+                predicate = predicate.And(p => p.MoRecno.Equals(listHelper.MoRecno));
+            }
+            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "MrRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
+            return query;
+
+        }
+        public SpModification Get(int Id)
+        {
+
+            SpModification spModification = this._ctx.SpModifications.FirstOrDefault(x => x.MoRecno == Id);
+
+            return spModification;
+        }
+        public SpModification Create(SpModification spModification)
+        {
+            this._ctx.SpModifications.Add(spModification);
+            this._ctx.SaveChanges();
+            return spModification;
+        }
+        public void Update(SpModification spModification)
+        {
+            this._ctx.SpModifications.Update(spModification);
+            this._ctx.SaveChanges();
+        }
+        public List<SpModification> GetDropdownList()
+        {
+            List<SpModification> list = this._ctx.SpModifications.ToList();
+            return list;
+        }
+        public void Delete(int MoRecno)
+        {
+            try
+            {
+                var modification = this._ctx.SpModifications.FirstOrDefault(c => c.MoRecno == MoRecno);
+
+                if (modification != null)
+                {
+                    this._ctx.SpModifications.Remove(modification);
+                    this._ctx.SaveChanges();
+                }
+            }
+            catch (Exception e)
+            {
+                throw new Exception("Problem while deleting modification from DB: " + e.Message, e);
+            }
+        }
+    }
+}
