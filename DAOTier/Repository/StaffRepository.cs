@@ -60,5 +60,27 @@ namespace DAOTeir.Repository
             this._ctx.SpStaffs.Update(spStaff);
             this._ctx.SaveChanges();
         }
+        public StaffListEnvelope GetDropdownList()
+        {
+            List<SpStaff> list = this._ctx.SpStaffs.ToList();
+            return new StaffListEnvelope(list.Count, list);
+        }
+        public void Delete(int sfRecno)
+        {
+            try
+            {
+                var staff = this._ctx.SpStaffs.FirstOrDefault(c => c.SfRecno == sfRecno);
+
+                if (staff != null)
+                {
+                    this._ctx.SpStaffs.Remove(staff);
+                    this._ctx.SaveChanges();
+                }
+            }
+            catch (Exception e)
+            {
+                throw new Exception("Problem while deleting contact from DB: " + e.Message, e);
+            }
+        }
     }
 }

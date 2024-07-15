@@ -24,23 +24,24 @@ namespace TalmanCRMAPI.Controllers
         }
         [HttpPost]
         [Route("Create/")]
-        public SpMajorRelease SaveMajorRelease([FromBody] SpMajorRelease spMajorRelease)
+        public SpMajorRelease SaveMajorRelease([FromBody] SpMajorRelease MrRelno)
         {
-            this._btx.GetMajorRelease().Create(spMajorRelease);
-            return spMajorRelease;
+            this._btx.GetMajorRelease().Create(MrRelno);
+            return MrRelno;
         }
         [HttpPost]
         [Route("Update/")]
-        public SpMajorRelease UpdateMajorRelease([FromBody] SpMajorRelease spMajorRelease)
+        public SpMajorRelease UpdateMajorRelease([FromBody] SpMajorRelease MrRecno)
         {
-            this._btx.GetMajorRelease().Update(spMajorRelease);
-            return spMajorRelease;
+            this._btx.GetMajorRelease().Update(MrRecno);
+            return MrRecno;
         }
-        /*[HttpPost]
-        [Route("deleteCargo/{id}")]
-        public void deleteCargo(Guid id)
+        [HttpPost]
+        [Route("delete/{MrRecno}")]
+        public void delete(int MrRecno)
         {
-            this._btx.GetSupportRequestsManager().Delete(id);
-        }*/
+            this._btx.GetMajorRelease().Delete(MrRecno);
+        }
+
     }
 }

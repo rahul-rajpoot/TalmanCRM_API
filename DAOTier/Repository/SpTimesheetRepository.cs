@@ -56,5 +56,10 @@ namespace DAOTeir.Repository
             this._ctx.SpTimesheets.Update(spTimesheet);
             this._ctx.SaveChanges();
         }
+        public List<SpTimesheet> GetListBySrNo(int srNo)
+        {
+            List<SpTimesheet> spTimesheetList = this._ctx.SpTimesheets.Where(x => x.TsSrrecno == srNo).ToList();
+            return spTimesheetList;
+        }
     }
 }

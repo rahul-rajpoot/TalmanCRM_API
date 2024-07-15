@@ -56,5 +56,17 @@ namespace BusinessTeir.BusinessObjects
             SpTimesheet spTimesheet = GetSpTimesheetRepository().Get(SfRecno);          
             return spTimesheet;
         }
+        public List<SpTimesheet> GetListBySrNo(int srNo)
+        {
+           List<SpTimesheet> spTimesheetList = GetSpTimesheetRepository().GetListBySrNo(srNo);
+            foreach(var spTimesheet in spTimesheetList)
+            {
+                if (spTimesheet.TsSfrecno!=null)
+                {
+
+                }
+            }
+            return spTimesheetList;
+        }
     }
 }

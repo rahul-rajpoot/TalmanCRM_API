@@ -3,6 +3,7 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.AspNetCore.Mvc;
+using NPOI.SS.Formula.Functions;
 using TalmanCRMAPI.Controllers;
 
 namespace TalmanCRMAPI.Controllers
@@ -31,7 +32,7 @@ namespace TalmanCRMAPI.Controllers
         }
         [HttpPost]
         [Route("Update/")]
-        public SpTimesheet UpdateStaff([FromBody] SpTimesheet spTimesheet)
+        public SpTimesheet Update([FromBody] SpTimesheet spTimesheet)
         {
             this._btx.GetSpTimesheetManager().Update(spTimesheet);
             return spTimesheet;
@@ -42,6 +43,11 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetSupportRequestsManager().Delete(id);
         }*/
+        [HttpGet("GetTimesheetListbySrNo/{srNo}")]
+        public List<SpTimesheet> GetTimesheetListbySrNo(int srNo)
+        {
+            return this._btx.GetSpTimesheetManager().GetListBySrNo(srNo);
+        }
     }
 }
 

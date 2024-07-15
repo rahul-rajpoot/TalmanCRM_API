@@ -61,5 +61,27 @@ namespace DAOTeir.Repository
             this._ctx.SpMajorReleases.Update(spMajorRelease);
             this._ctx.SaveChanges();
         }
+        public List<SpMajorRelease> GetDropdownList()
+        {
+            List<SpMajorRelease> list = this._ctx.SpMajorReleases.ToList();
+            return list;
+        }
+        public void Delete(int mrRecno)
+        {
+            try
+            {
+                var majorRelease = this._ctx.SpMajorReleases.FirstOrDefault(c => c.MrRecno == mrRecno);
+
+                if (majorRelease != null)
+                {
+                    this._ctx.SpMajorReleases.Remove(majorRelease);
+                    this._ctx.SaveChanges();
+                }
+            }
+            catch (Exception e)
+            {
+                throw new Exception("Problem while deleting majorRelease from DB: " + e.Message, e);
+            }
+        }
     }
 }
