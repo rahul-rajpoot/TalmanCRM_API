@@ -27,7 +27,7 @@ namespace DAOTeir.Repository
                 SpApplication? spApplication = this._ctx.SpApplications.FirstOrDefault(x => x.AmRecno.Equals(softwaremasters.SmAmrecno));
                 if (spApplication != null)
                 {
-                    softwaremasters.smcode = spApplication.AmCode;
+                    softwaremasters.smCode = spApplication.AmCode;
                 }
             }
 
@@ -36,13 +36,13 @@ namespace DAOTeir.Repository
                 SpStaff? spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(softwaremasters.SmOwnsfrn));
                 if (spStaff != null)
                 {
-                    softwaremasters.tfownsfrn = spStaff.SfNo;
+                    softwaremasters.tfOwnsfrn = spStaff.SfNo;
                 }
 
                 SpStaff? spStaff1 = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(softwaremasters.SmLcksfrn));
                 if (spStaff1 != null)
                 {
-                    softwaremasters.tflcksfrn = spStaff1.SfNo;
+                    softwaremasters.tfLcksfrn = spStaff1.SfNo;
                 }
             }
 
@@ -52,9 +52,9 @@ namespace DAOTeir.Repository
         {
             IQueryable<SpSoftwareMaster> query = this._ctx.SpSoftwareMasters;
             var predicate = PredicateBuilder.True<SpSoftwareMaster>();
-            if (!String.IsNullOrEmpty(listHelper.SmInext))
+            if (!String.IsNullOrEmpty(listHelper.SmGendesc))
             {
-                predicate = predicate.And(p => p.SmInext.Equals(listHelper.SmInext));
+                predicate = predicate.And(p => p.SmGendesc.Equals(listHelper.SmGendesc));
             }
             if (listHelper.SmRecno >0)
             {
@@ -62,8 +62,8 @@ namespace DAOTeir.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.SmInext.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.SmGendesc.ToLower().Contains(listHelper.QuickSearch.ToLower())
-                || p.SmInext.ToLower().Contains(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.SmGendesc.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.SmGendesc.ToLower().Contains(listHelper.QuickSearch.ToLower())
+                || p.SmGendesc.ToLower().Contains(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "SmRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
@@ -86,6 +86,24 @@ namespace DAOTeir.Repository
         {
             this._ctx.SpSoftwareMasters.Update(spSoftwareMaster);
             this._ctx.SaveChanges();
+        }
+
+        public void Delete(int smRenco)
+        {
+            try
+            {
+                var softwaremaster = this._ctx.SpSoftwareMasters.FirstOrDefault(c => c.SmRecno == smRenco);
+
+                if (softwaremaster != null)
+                {
+                    this._ctx.SpSoftwareMasters.Remove(softwaremaster);
+                    this._ctx.SaveChanges();
+                }
+            }
+            catch (Exception e)
+            {
+                throw new Exception("Problem while deleting contact from DB: " + e.Message, e);
+            }
         }
     }
 }

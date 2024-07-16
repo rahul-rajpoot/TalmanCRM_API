@@ -73,5 +73,9 @@ namespace BusinessTeir.BusinessObjects
         {
             GetApplicationRepository().Delete(AmRecno);
         }
+        public ApplicationListEnvelope GetDropdownList()
+        {
+            return GetApplicationRepository().GetDropdownList();
+        }
     }
 }

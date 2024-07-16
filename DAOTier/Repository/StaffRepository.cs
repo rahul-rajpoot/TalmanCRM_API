@@ -81,6 +81,7 @@ namespace DAOTeir.Repository
             {
                 throw new Exception("Problem while deleting contact from DB: " + e.Message, e);
             }
-        }
+
+        }  
     }
 }

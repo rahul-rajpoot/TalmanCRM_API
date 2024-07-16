@@ -8,11 +8,38 @@ namespace EntityModel.Models
     public partial class SpSoftwareMaster
     {
             [NotMapped]
-            public string smcode { get; set; }
+            public string? smCode { get; set; }
             [NotMapped]
-            public string tfownsfrn { get; set; }
+            public string? tfOwnsfrn { get; set; }
             [NotMapped]
-            public string tflcksfrn { get; set; }
+            public string? tfLcksfrn { get; set; }
+        
+            [NotMapped]
+            public string? tfModsfrn { get; set; }
+            [NotMapped]
+            public DateTime? createSmDatefil { get; set; }
+            [NotMapped]
+            public DateTime? createSmChgdate { get; set; }
 
-     }
+            [NotMapped]
+            public DateTime? createSmDateul { get; set; }
+
+            [NotMapped]
+            public DateTime? createSmCrdate { get; set; }
+
+            [NotMapped]
+            public DateTime? createSmDatelck { get; set; }
+
+            [NotMapped]
+            public DateTime? createSmFiledt { get; set; }
+            [NotMapped]
+            public DateTime? createSmUpddate { get; set; }
+        [NotMapped]
+
+        public DateTime? createSmDateadd { get; set; }
+        [NotMapped]
+
+            public DateTime? createSmDatevup { get; set; }
+        
+    }
 }

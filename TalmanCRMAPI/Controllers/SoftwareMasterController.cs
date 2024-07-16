@@ -30,17 +30,39 @@ namespace TalmanCRMAPI.Controllers
         }
         [HttpPost]
         [Route("Update/")]
-        public SpSoftwareMaster UpdateSoftwareMaster([FromBody] SpSoftwareMaster cargo)
+        public SpSoftwareMaster UpdateSoftwareMaster([FromBody] SpSoftwareMaster SmRecno)
         {
-            this._btx.GetSoftwareMasterManager().Update(cargo);
-            return cargo;
+            this._btx.GetSoftwareMasterManager().Update(SmRecno);
+            return SmRecno;
         }
+
         /*[HttpPost]
         [Route("deleteCargo/{id}")]
         public void deleteCargo(Guid id)
         {
             this._btx.GetSupportRequestsManager().Delete(id);
         }*/
+
+        [HttpPost]
+        [Route("delete/{smRecno}")]
+        public void delete(int smRecno)
+        {
+            this._btx.GetSoftwareMasterManager().Delete(smRecno);
+        }
+
+        [HttpGet("Application/list")]
+        public ApplicationListEnvelope ApplicationList()
+        {
+            ApplicationListEnvelope envelope = this._btx.GetApplicationManager().GetDropdownList();
+            return envelope;
+        }
+
+        [HttpGet("Staff/list")]
+        public StaffListEnvelope StaffList()
+        {
+            StaffListEnvelope envelope = this._btx.GetSpStaffManager().GetDropdownList();
+            return envelope;
+        }
     }
 }
 
