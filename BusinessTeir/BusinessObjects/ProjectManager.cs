@@ -25,13 +25,16 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                    GetProjectRepository().Create(spProject);                    
+                    spProject.PjCrlogin = "  ";
+                    spProject.PjUplogin = "  ";
+
+                    GetProjectRepository().Create(spProject);
                     transaction.Commit();
                 }
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while creating Support Requests it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while creating project it's dependents in DB: " + e.StackTrace);
                 }
             }
         }
@@ -41,24 +44,36 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    spProject.PjUpdate = DateTime.Now;
+                    spProject.PjChgdate = DateTime.Now;
+                    if (spProject.PjCrlogin == null)
+                    {
+                        spProject.PjCrlogin = "";
+                    }
+                    spProject.PjUplogin = "  ";
+                  
+                    if (spProject.createPjCrdate != null)
+                    {
+                        spProject.PjCrdate = (DateTime)spProject.createPjCrdate;
+                    }
                     GetProjectRepository().Update(spProject);
                     transaction.Commit();
                 }
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while Update Support Requests it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while Update project it's dependents in DB: " + e.StackTrace);
                 }
             }
         }
-        public SpProject Get(string? pjNo)
+        public SpProject Get(int PjRecno)
         {
-            SpProject spProject = GetProjectRepository().Get(pjNo);          
+            SpProject spProject = GetProjectRepository().Get(PjRecno);
             return spProject;
         }
-        public ProjectListEnvelope GetDropdownList()
+        public void Delete(int PjRecno)
         {
-            return GetProjectRepository().GetDropdownList();
+            GetProjectRepository().Delete(PjRecno);
         }
     }
 }

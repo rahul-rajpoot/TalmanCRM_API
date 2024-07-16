@@ -33,7 +33,7 @@ namespace BusinessTeir.BusinessObjects
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while creating Aplication it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while creating Major Release it's dependents in DB: " + e.StackTrace);
                 }
             }
         }
@@ -60,7 +60,7 @@ namespace BusinessTeir.BusinessObjects
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while Update Aplication it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while update Major Release it's dependents in DB: " + e.StackTrace);
                 }
             }
         }
@@ -69,7 +69,6 @@ namespace BusinessTeir.BusinessObjects
             SpMajorRelease spMajorRelease = GetMajorReleaseRepository().Get(MrRecno);
             return spMajorRelease;
         }
-
         public void Delete(int mrRecno)
         {
             GetMajorReleaseRepository().Delete(mrRecno);

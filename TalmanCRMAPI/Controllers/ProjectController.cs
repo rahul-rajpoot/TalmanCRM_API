@@ -17,31 +17,31 @@ namespace TalmanCRMAPI.Controllers
             ProjectListEnvelope envelope = this._btx.GetProjectManager().GetListEnvelope(listHelper);
             return envelope;
         }
-        [HttpGet("{PjNo}")]
-        public SpProject GetProject(string PjNo)
+        [HttpGet("{PjRecno}")]
+        public SpProject GetProject(int PjRecno)
         {
-            return this._btx.GetProjectManager().Get(PjNo);
+            return this._btx.GetProjectManager().Get(PjRecno);
         }
         [HttpPost]
         [Route("Create/")]
-        public SpProject SaveProject([FromBody] SpProject spProject)
+        public SpProject SaveProject([FromBody] SpProject PjRecno)
         {
-            this._btx.GetProjectManager().Create(spProject);
-            return spProject;
+            this._btx.GetProjectManager().Create(PjRecno);
+            return PjRecno;
         }
         [HttpPost]
         [Route("Update/")]
-        public SpProject UpdateProject([FromBody] SpProject spProject)
+        public SpProject UpdateProject([FromBody] SpProject PjRecno)
         {
-            this._btx.GetProjectManager().Update(spProject);
-            return spProject;
+            this._btx.GetProjectManager().Update(PjRecno);
+            return PjRecno;
         }
-        /*[HttpPost]
-        [Route("deleteCargo/{id}")]
-        public void deleteCargo(Guid id)
+        [HttpPost]
+        [Route("delete/{PjRecno}")]
+        public void delete(int PjRecno)
         {
-            this._btx.GetSupportRequestsManager().Delete(id);
-        }*/
+            this._btx.GetProjectManager().Delete(PjRecno);
+        }
     }
 }
 

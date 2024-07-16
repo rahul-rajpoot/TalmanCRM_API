@@ -30,18 +30,17 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.PjNo.Equals(listHelper.PjNo));
             }
-            if (!String.IsNullOrEmpty(listHelper.PjName) && listHelper.PjName != "undefined")
+            if (listHelper.PjRecno > 0)
             {
-                predicate = predicate.And(p => p.PjName.Equals(listHelper.PjName));
+                predicate = predicate.And(p => p.PjRecno.Equals(listHelper.PjRecno));
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.PjName.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.PjNo.ToLower().Contains(listHelper.QuickSearch.ToLower())
-                || p.PjDesc.ToLower().Contains(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.PjNo.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.PjName.ToLower().Contains(listHelper.QuickSearch.ToLower()));
             }
-            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "PjNo" : listHelper.orderByParam, listHelper.isSortOrderDescending);
+            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "PjRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
-            
+
         }
         public SpProject Get(string? Id)
         {
@@ -66,6 +65,28 @@ namespace DAOTeir.Repository
         {
             List<SpProject> list = this._ctx.SpProjects.ToList();
             return new ProjectListEnvelope(list.Count, list);
+        }
+        public void Delete(int pjRecno)
+        {
+            try
+            {
+                var project = this._ctx.SpProjects.FirstOrDefault(c => c.PjRecno == pjRecno);
+
+                if (project != null)
+                {
+                    this._ctx.SpProjects.Remove(project);
+                    this._ctx.SaveChanges();
+                }
+            }
+            catch (Exception e)
+            {
+                throw new Exception("Problem while deleting project from DB: " + e.Message, e);
+            }
+        }
+
+        public SpProject Get(int PjRecno)
+        {
+            throw new NotImplementedException();
         }
     }
 }

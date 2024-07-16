@@ -36,8 +36,8 @@ namespace DAOTeir.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.MrRelno.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.MrRelno.ToLower().Contains(listHelper.QuickSearch.ToLower())
-                || p.MrRelno.ToLower().Contains(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.MrRelno.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.MrType.ToLower().Contains(listHelper.QuickSearch.ToLower())
+                || p.MrGendesc.ToLower().Contains(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "MrRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
@@ -80,7 +80,7 @@ namespace DAOTeir.Repository
             }
             catch (Exception e)
             {
-                throw new Exception("Problem while deleting majorRelease from DB: " + e.Message, e);
+                throw new Exception("Problem while deleting Major Release from DB: " + e.Message, e);
             }
         }
     }
