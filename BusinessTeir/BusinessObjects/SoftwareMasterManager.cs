@@ -2,6 +2,7 @@
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using Microsoft.CodeAnalysis;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -42,12 +43,12 @@ namespace BusinessTeir.BusinessObjects
 
                     if (spSoftwareMaster.createSmCrdate != null)
                     {
-                        spSoftwareMaster.SmCrdate = (DateTime)spSoftwareMaster.createSmDatefil;
+                        spSoftwareMaster.SmCrdate = (DateTime)spSoftwareMaster.createSmCrdate;
                     }
 
                     if (spSoftwareMaster.createSmChgdate != null)
                     {
-                        spSoftwareMaster.SmChgdate = (DateTime)spSoftwareMaster.createSmDatelck;
+                        spSoftwareMaster.SmChgdate = (DateTime)spSoftwareMaster.createSmChgdate;
                     }
 
                     if (spSoftwareMaster.createSmFiledt != null)
@@ -87,9 +88,24 @@ namespace BusinessTeir.BusinessObjects
         {
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
+
                 try
                 {
-                    GetSoftwareMasterRepository().Update(spSoftwareMaster);
+
+                    spSoftwareMaster.SmUpdate = DateTime.Now;
+                    spSoftwareMaster.SmChgdate = DateTime.Now;
+                    spSoftwareMaster.SmUpddate = DateTime.Now;
+
+                 /*   spSoftwareMaster.SmDatefil = (DateTime)spSoftwareMaster.createSmDatefil;
+                  // spSoftwareMaster.SmChgdate = (DateTime)spSoftwareMaster.createSmChgdate;
+                    spSoftwareMaster.SmDateul = (DateTime)spSoftwareMaster.createSmDateul;
+                    spSoftwareMaster.SmCrdate = (DateTime)spSoftwareMaster.createSmCrdate;
+                    spSoftwareMaster.SmDatelck = (DateTime)spSoftwareMaster.createSmDatelck;
+                    spSoftwareMaster.SmFiledt = (DateTime)spSoftwareMaster.createSmFiledt;
+                 //   spSoftwareMaster.SmUpddate = (DateTime)spSoftwareMaster.createSmUpddate;
+                    spSoftwareMaster.SmDateadd = (DateTime)spSoftwareMaster.createSmDateadd;
+                    spSoftwareMaster.SmDatevup = (DateTime)spSoftwareMaster.createSmDatevup;
+                    GetSoftwareMasterRepository().Update(spSoftwareMaster);*/
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -97,7 +113,7 @@ namespace BusinessTeir.BusinessObjects
                     transaction.Rollback();
                     throw new Exception("Problem while Update Aplication it's dependents in DB: " + e.StackTrace);
                 }
-            }   
+            }
         }
         public SpSoftwareMaster Get(int SmRecno)
         {

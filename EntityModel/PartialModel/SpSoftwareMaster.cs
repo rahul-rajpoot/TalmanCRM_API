@@ -13,7 +13,7 @@ namespace EntityModel.Models
             public string? tfOwnsfrn { get; set; }
             [NotMapped]
             public string? tfLcksfrn { get; set; }
-        
+
             [NotMapped]
             public string? tfModsfrn { get; set; }
             [NotMapped]
@@ -34,10 +34,10 @@ namespace EntityModel.Models
             public DateTime? createSmFiledt { get; set; }
             [NotMapped]
             public DateTime? createSmUpddate { get; set; }
-        [NotMapped]
+            [NotMapped]
 
-        public DateTime? createSmDateadd { get; set; }
-        [NotMapped]
+            public DateTime? createSmDateadd { get; set; }
+            [NotMapped]
 
             public DateTime? createSmDatevup { get; set; }
         
