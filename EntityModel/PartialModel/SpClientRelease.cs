@@ -6,17 +6,26 @@ using NodaTime;
 namespace EntityModel.Models
 {
     public partial class SpClientRelease
-    {        
+    {
+
+        //[NotMapped]
+        //public string mrGendesc { get; set; }
         [NotMapped]
-        public string clientReleaseCuNo { get; set; }
+        public string cuName { get; set; }
+        //[NotMapped]
+        //public string mrRelno { get; set; }
         [NotMapped]
-        public string clientReleaseCuName { get; set; }
+        public string sfNo { get; set; }
         [NotMapped]
-        public string release { get; set; }
+        public DateTime createcrEtdate { get; set; }
         [NotMapped]
-        public string staff { get; set; }
+        public DateTime createcrEldate { get; set; }
         [NotMapped]
-        public string date { get; set; }
+        public DateTime createcrAtdate { get; set; }
+        [NotMapped]
+        public DateTime createcrAldate { get; set; }
+        [NotMapped]
+        public DateTime createcrCrdate { get; set; }
 
     }
 }

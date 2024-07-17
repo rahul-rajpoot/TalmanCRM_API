@@ -83,5 +83,10 @@ namespace DAOTeir.Repository
                 throw new Exception("Problem while deleting Major Release from DB: " + e.Message, e);
             }
         }
+        public MajorReleaseListEnvelope GetDropdownListNo()
+        {
+            List<SpMajorRelease> list = this._ctx.SpMajorReleases.ToList();
+            return new MajorReleaseListEnvelope(list.Count, list);
+        }
     }
 }

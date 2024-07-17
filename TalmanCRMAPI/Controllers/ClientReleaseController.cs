@@ -30,12 +30,6 @@ namespace TalmanCRMAPI.Controllers
             return this._btx.GetSpContactsManager().GetDetailByCtCuRecno(ctCurecno);
         }
 
-        [HttpPost]
-        [Route("delete/{ctRecno}")]
-        public void delete(int ctRecno)
-        {
-            this._btx.GetSpContactsManager().Delete(ctRecno);
-        }
         */
         [HttpPost]
         [Route("Create/")]
@@ -56,6 +50,18 @@ namespace TalmanCRMAPI.Controllers
         public ClientListEnvelope ReasonList()
         {
             ClientListEnvelope envelope = this._btx.GetClientManager().GetDropdownList();
+            return envelope;
+        }
+        [HttpGet("MRelease/list")]
+        public MajorReleaseListEnvelope ReasonMReleaseList()
+        {
+            MajorReleaseListEnvelope envelope = this._btx.GetMajorReleaseManager().GetDropdownList();
+            return envelope;
+        }
+        [HttpGet("Staff/list")]
+        public StaffListEnvelope ReasonStaffList()
+        {
+            StaffListEnvelope envelope = this._btx.GetSpStaffManager().GetDropdownList();
             return envelope;
         }
 

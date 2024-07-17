@@ -73,5 +73,9 @@ namespace BusinessTeir.BusinessObjects
         {
             GetMajorReleaseRepository().Delete(mrRecno);
         }
+        public MajorReleaseListEnvelope GetDropdownList()
+        {
+            return GetMajorReleaseRepository().GetDropdownListNo();
+        }
     }
 }

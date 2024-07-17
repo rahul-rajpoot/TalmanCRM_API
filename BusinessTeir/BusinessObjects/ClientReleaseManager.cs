@@ -25,6 +25,30 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    //SpMajorRelease spMajorRelease = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno.Equals(spClientRelease.CrMrrecno));
+                    //if (spMajorRelease != null)
+                    //{
+                    //    spClientRelease.CrGendesc = spMajorRelease.MrGendesc;
+                    //}
+                    spClientRelease.CrCrdate = DateTime.Now;
+                    spClientRelease.CrChgdate = DateTime.Now;
+                    spClientRelease.CrUpdate = DateTime.Now;
+                    if (spClientRelease.createcrEtdate != null)
+                    {
+                        spClientRelease.CrEtdate = (DateTime)spClientRelease.createcrEtdate;
+                    }
+                    if (spClientRelease.createcrEldate != null)
+                    {
+                        spClientRelease.CrEldate = (DateTime)spClientRelease.createcrEldate;
+                    }
+                    if (spClientRelease.createcrAtdate != null)
+                    {
+                        spClientRelease.CrAtdate = (DateTime)spClientRelease.createcrAtdate;
+                    }
+                    if (spClientRelease.createcrAldate != null)
+                    {
+                        spClientRelease.CrAldate = (DateTime)spClientRelease.createcrAldate;
+                    }
                     GetClientReleaseRepository().Create(spClientRelease);
                     transaction.Commit();
                 }
@@ -41,6 +65,34 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    //SpMajorRelease spMajorRelease = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno.Equals(spClientRelease.CrMrrecno));
+                    //if (spMajorRelease != null)
+                    //{
+                    //    spClientRelease.CrGendesc = spMajorRelease.MrGendesc;
+                    //}
+                    spClientRelease.CrCrdate = DateTime.Now;
+                    spClientRelease.CrChgdate = DateTime.Now;
+                    spClientRelease.CrUpdate = DateTime.Now;
+                    if (spClientRelease.createcrEtdate != null)
+                    {
+                        spClientRelease.CrEtdate = (DateTime)spClientRelease.createcrEtdate;
+                    }
+                    if (spClientRelease.createcrEldate != null)
+                    {
+                        spClientRelease.CrEldate = (DateTime)spClientRelease.createcrEldate;
+                    }
+                    if (spClientRelease.createcrAtdate != null)
+                    {
+                        spClientRelease.CrAtdate = (DateTime)spClientRelease.createcrAtdate;
+                    }
+                    if (spClientRelease.createcrAldate != null)
+                    {
+                        spClientRelease.CrAldate = (DateTime)spClientRelease.createcrAldate;
+                    }
+                    if (spClientRelease.createcrCrdate != null)
+                    {
+                        spClientRelease.CrCrdate = (DateTime)spClientRelease.createcrCrdate;
+                    }
                     GetClientReleaseRepository().Update(spClientRelease);
                     transaction.Commit();
                 }

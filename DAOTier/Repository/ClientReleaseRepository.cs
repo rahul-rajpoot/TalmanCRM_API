@@ -22,26 +22,32 @@ namespace DAOTeir.Repository
 
             foreach (var item in list)
             {
-                SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.CrCurecno));
-                if (spClient != null)
+                //SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.CrCurecno));
+                //if (spClient != null)
+                //{
+                //    item.clientReleaseCuNo = spClient.CuNo;
+                //}
+                SpClient spClients = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.CrCurecno));
+                if (spClients != null)
                 {
-                    item.clientReleaseCuNo = spClient.CuNo;
+                    item.cuName = spClients.CuName;
                 }
-                SpClient spClients = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.CrSfrecno));
-                if (spClient != null)
+                SpStaff spstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(item.CrSfrecno));
+                if (spstaff != null)
                 {
-                    item.staff = spClient.CuName;
+                    item.sfNo = spstaff.SfNo;
                 }
-                SpClient spClients1 = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.CrSfrecno));
-                if (spClient != null)
-                {
-                    item.clientReleaseCuName = spClient.CuName;
-                }
-                /*SpMajorRelease spMajorRelease = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno.Equals(item.CrMrrecno));
-                if (spMajorRelease != null)
-                {
-                    item.release = spMajorRelease.MrRelno;
-                }*/
+                //SpClient spClients1 = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.CrSfrecno));
+                //if (spClient != null)
+                //{
+                //    item.clientReleaseCuName = spClient.CuName;
+                //}
+                /*item.CrMrrecnoNavigation = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno.Equals(item.CrMrrecno));
+                 if (item.CrMrrecnoNavigation != null)
+                 {
+                     item.mrGendesc = item.CrMrrecnoNavigation.MrGendesc;
+                     item.mrRelno = item.CrMrrecnoNavigation.MrRelno;
+                 }*/
                 /* SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.CrCurecno));
                  if (spClient != null)
                  {
