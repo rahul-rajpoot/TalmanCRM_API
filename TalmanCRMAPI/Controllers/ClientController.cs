@@ -53,6 +53,13 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetClientManager().Delete(cuNo);
         }*/
+
+        [HttpGet("GetDetailByCuRecno/{cuRecno}")]
+        public List<SpClient> GetDetailByCtCuRecno(int cuRecno)
+        {
+            return this._btx.GetClientManager().GetDetailByCtCuRecno(cuRecno);
+        }
+
         [HttpPost]
         [Route("delete/{cuRecno}")]
         public void delete(int cuRecno)

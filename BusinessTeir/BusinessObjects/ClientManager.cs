@@ -64,5 +64,9 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetClientRepository().GetDropdownList();
         }
+        public List<SpClient> GetDetailByCtCuRecno(int cuRecno)
+        {
+            return GetClientRepository().GetDetailByCtCuRecno(cuRecno);
+        }
     }
 }

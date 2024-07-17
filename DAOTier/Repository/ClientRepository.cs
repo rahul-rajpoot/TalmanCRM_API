@@ -19,7 +19,6 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<SpClient> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
-           
             return new ClientListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpClient> GetQueryCriterion(ClientListHelper listHelper)
@@ -45,7 +44,16 @@ namespace DAOTeir.Repository
         }
         public SpClient Get(string? cuNo)
         {
-            SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuNo == cuNo);           
+            SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuNo == cuNo);
+            if (spClient != null)
+            {
+                spClient.SpClientSystems = this._ctx.SpClientSystems.Where(x => x.CsCurecno.Equals(spClient.CuRecno)).ToList();
+                /*if (spClient.SpClientSystems == null)
+                {
+                    spClient.SpClientSystems = new List<SpClientSystem>();
+                }*/
+            }
+            
             return spClient;
         }
         public SpClient Create(SpClient spClient)
@@ -63,6 +71,12 @@ namespace DAOTeir.Repository
         {
             List<SpClient> list = this._ctx.SpClients.ToList();
             return new ClientListEnvelope(list.Count, list);
+        }
+
+        public List<SpClient> GetDetailByCtCuRecno(int cuRecno)
+        {
+            List<SpClient> list = this._ctx.SpClients.Where(x => x.CuNo.Equals(cuRecno)).ToList();
+            return list;
         }
         public void Delete(int cuRecno)
         {
