@@ -5,8 +5,8 @@ namespace EmailService
     {
         static void Main(string[] args)
         {
-            //SendEmailService sendEmailService = new SendEmailService();
-            //sendEmailService.GetEmailList();
+            SendEmailService sendEmailService = new SendEmailService();
+            sendEmailService.GetEmailList();
         }
     }
 }

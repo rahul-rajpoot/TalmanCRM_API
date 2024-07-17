@@ -75,6 +75,10 @@ namespace Business.Facade
         public SpModificationManager GetSpModificationManager()
         {
             return new SpModificationManager(this._signedInUserPrivilege);
+        }        
+        public ContractManager GetContractManager()
+        {
+            return new ContractManager(this._signedInUserPrivilege);
         }
     }
 }

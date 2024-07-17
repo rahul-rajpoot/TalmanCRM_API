@@ -19,6 +19,10 @@ public partial class localdbContext : DbContext
 
     public virtual DbSet<CodeVersion> CodeVersions { get; set; }
 
+    public virtual DbSet<Emailqueue> Emailqueues { get; set; }
+
+    public virtual DbSet<EmailqueueAttachment> EmailqueueAttachments { get; set; }
+
     public virtual DbSet<Login> Logins { get; set; }
 
     public virtual DbSet<SpApplication> SpApplications { get; set; }
@@ -114,18 +118,15 @@ public partial class localdbContext : DbContext
     public virtual DbSet<Sptstlog> Sptstlogs { get; set; }
 
     public virtual DbSet<Spusrt> Spusrts { get; set; }
-    public virtual DbSet<FilterAttachment>  FilterAttachments { get; set; }
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Data Source=.;Initial Catalog=TASP;Integrated Security=True;Encrypt=True;Trust Server Certificate=True");
+        => optionsBuilder.UseSqlServer("Data Source=DESKTOP-SGUUPR2\\MSSQLSERVER01;Initial Catalog=TASP;Integrated Security=True;Trust Server Certificate=True");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<ClientsSlareport>(entity =>
         {
-
-            modelBuilder.Entity<FilterAttachment>().HasNoKey();
-
             entity
                 .HasNoKey()
                 .ToTable("ClientsSLAReport");
@@ -171,6 +172,60 @@ public partial class localdbContext : DbContext
                 .IsUnicode(false)
                 .IsFixedLength()
                 .HasColumnName("cv_version");
+        });
+
+        modelBuilder.Entity<Emailqueue>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__Emailque__3213E83F6F35093F");
+
+            entity.ToTable("Emailqueue");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.BccEmail).HasColumnName("bcc_email");
+            entity.Property(e => e.Body).HasColumnName("body");
+            entity.Property(e => e.CcEmail).HasColumnName("cc_email");
+            entity.Property(e => e.CreatedBy).HasColumnName("created_by");
+            entity.Property(e => e.FromEmail).HasColumnName("from_email");
+            entity.Property(e => e.FromName).HasColumnName("from_name");
+            entity.Property(e => e.IsHtmlContent)
+                .HasDefaultValue(false)
+                .HasColumnName("is_html_content");
+            entity.Property(e => e.LastFailTime)
+                .HasColumnType("datetime")
+                .HasColumnName("last_fail_time");
+            entity.Property(e => e.LastUpdated)
+                .HasColumnType("datetime")
+                .HasColumnName("last_updated");
+            entity.Property(e => e.QueueTime)
+                .HasColumnType("datetime")
+                .HasColumnName("queue_time");
+            entity.Property(e => e.ReplyTo).HasColumnName("reply_to");
+            entity.Property(e => e.SentFailCount)
+                .HasDefaultValue(0)
+                .HasColumnName("sent_fail_count");
+            entity.Property(e => e.SentFailedError).HasColumnName("sent_failed_error");
+            entity.Property(e => e.SentTime)
+                .HasColumnType("datetime")
+                .HasColumnName("sent_time");
+            entity.Property(e => e.Status)
+                .HasDefaultValue(0)
+                .HasColumnName("status");
+            entity.Property(e => e.Subject).HasColumnName("subject");
+            entity.Property(e => e.TemplateId).HasColumnName("template_id");
+            entity.Property(e => e.TemplateType).HasColumnName("template_type");
+            entity.Property(e => e.ToEmail).HasColumnName("to_email");
+        });
+
+        modelBuilder.Entity<EmailqueueAttachment>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__Emailque__3213E83F51613EE1");
+
+            entity.ToTable("Emailqueue_Attachment");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.AttachmentContent).HasColumnName("attachment_content");
+            entity.Property(e => e.AttachmentName).HasColumnName("attachment_name");
+            entity.Property(e => e.EmailqueueId).HasColumnName("emailqueue_id");
         });
 
         modelBuilder.Entity<Login>(entity =>

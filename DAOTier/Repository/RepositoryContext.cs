@@ -81,5 +81,9 @@ namespace DAOTeir.Repository
         {
             return new SpModificationRepository(this._ctx);
         }
+        public ContractRepository GetContractRepository()
+        {
+            return new ContractRepository(this._ctx);
+        }
     }
 }
