@@ -75,5 +75,9 @@ namespace BusinessTeir.BusinessObjects
         {
             GetProjectRepository().Delete(PjRecno);
         }
+        public ProjectListEnvelope GetDropdownList()
+        {
+            return GetProjectRepository().GetDropdownList();
+        }
     }
 }
