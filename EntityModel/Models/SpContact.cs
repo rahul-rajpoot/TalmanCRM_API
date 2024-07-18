@@ -79,6 +79,34 @@ public partial class SpContact
 
     public bool CtManflg { get; set; }
 
+    public string? CtCrmlogid { get; set; }
+
+    public string? CtCrmpaswrd { get; set; }
+
+    public int? CtCrmstatus { get; set; }
+
+    public string? CtTalmanlogid { get; set; }
+
+    public string? CtTalmanpaswrd { get; set; }
+
+    public int? CtTalmanstatus { get; set; }
+
+    public DateOnly? CtDiscdate { get; set; }
+
+    public string? CtDiscby { get; set; }
+
+    public DateOnly? CtEditcdate { get; set; }
+
+    public string? CtEditcby { get; set; }
+
+    public DateOnly? CtGrantcdate { get; set; }
+
+    public string? CtGrantby { get; set; }
+
+    public bool? CtCrmstatusf { get; set; }
+
+    public bool? CtTalmanstatusf { get; set; }
+
     public virtual SpClient CtCurecnoNavigation { get; set; } = null!;
 
     public virtual ICollection<SpReportsEmailList> SpReportsEmailLists { get; set; } = new List<SpReportsEmailList>();

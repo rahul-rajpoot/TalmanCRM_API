@@ -41,6 +41,8 @@ public partial class SpSoftwareMaster
 
     public string SmType { get; set; } = null!;
 
+    public DateTime SmDateadd { get; set; }
+
     public string SmVersno { get; set; } = null!;
 
     public DateTime SmDatevup { get; set; }
@@ -48,10 +50,6 @@ public partial class SpSoftwareMaster
     public DateTime SmDatefil { get; set; }
 
     public DateTime SmDatelck { get; set; }
-
-    public DateTime SmUpddate { get; set; }
-
-    public DateTime SmDateadd { get; set; }
 
     public DateTime SmDateul { get; set; }
 
@@ -92,6 +90,8 @@ public partial class SpSoftwareMaster
     public int SmRecno { get; set; }
 
     public DateTime SmChgdate { get; set; }
+
+    public DateTime SmUpddate { get; set; }
 
     public int SmAmrecno { get; set; }
 

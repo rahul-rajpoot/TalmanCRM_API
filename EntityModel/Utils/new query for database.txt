@@ -57,4 +57,94 @@ CREATE TABLE [dbo].[Emailqueue]
     created_by NVARCHAR(MAX)
 )
 
+----------------------------------
+create table StagingSupportEmail by dharmendra  
+
+CREATE TABLE [dbo].[StagingSupportEmail]
+(
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    from_email NVARCHAR(MAX),
+    from_name NVARCHAR(MAX),
+    to_email NVARCHAR(MAX),
+    reply_to NVARCHAR(MAX),
+    cc_email NVARCHAR(MAX),
+    bcc_email NVARCHAR(MAX),
+    subject NVARCHAR(MAX),
+    body NVARCHAR(MAX),
+    queue_time DATETIME,
+    status INT DEFAULT 0,
+    sent_time DATETIME,
+    sent_failed_error NVARCHAR(MAX),
+    sent_fail_count INT DEFAULT 0,
+    last_fail_time DATETIME,
+    template_type NVARCHAR(MAX),
+    template_id INT,
+    last_updated DATETIME,
+    is_html_content BIT DEFAULT 0,
+    created_by NVARCHAR(MAX)
+)
+
+------------------------------------
+create table StagingSupportEmail by dharmendra 
+
+
+CREATE TABLE [dbo].[StagingSupportEmail_Attachment]
+(
+   id INT IDENTITY(1,1) PRIMARY KEY,
+    emailqueue_id INT,
+    attachment_name NVARCHAR(MAX),
+    attachment_content VARBINARY(MAX)
+)
+
+--------------------------------
+create table StagingSupportEmail by dharmendra 
+
+CREATE TABLE Quotations (
+    Rec_no INT IDENTITY(1,1) PRIMARY KEY,
+    Client INT,
+    Client_Contact NVARCHAR(255),
+    Quote_No NVARCHAR(255),
+    Quotation_Date DATETIME,
+    Created_By INT,
+    Review_By INT,
+    Review_Date DATETIME,
+    Title NVARCHAR(255),
+    Description NVARCHAR(MAX),
+    Charges DECIMAL(18, 2),
+    Delivery_Day INT,
+    Status NVARCHAR(50),
+    Sr_RecNo INT,
+    Mod_RecNo INT
+);
+
+-----------------------------------------
+add column in spContact by arti
+
+ALTER TABLE spContacts ADD  ct_crmlogid varchar (30) ;
+ALTER TABLE spContacts ADD  ct_crmpaswrd varchar (30);
+ALTER TABLE spContacts ADD  ct_crmstatus int ;
+
+ALTER TABLE spContacts ADD  ct_talmanlogid varchar (30) ;
+ALTER TABLE spContacts ADD  ct_talmanpaswrd varchar (30) ;
+ALTER TABLE spContacts ADD  ct_talmanstatus int ;
+
+ALTER TABLE spContacts ADD  ct_discdate DATE ;
+ALTER TABLE spContacts ADD  ct_discby varchar (50) ;
+
+ALTER TABLE spContacts ADD  ct_editcdate DATE ;
+ALTER TABLE spContacts ADD  ct_editcby varchar(50) ;
+        
+ALTER TABLE spContacts ADD  ct_grantcdate DATE ;
+ALTER TABLE spContacts ADD  ct_grantby varchar(50) ;
+
+
+ALTER TABLE spContacts ADD  ct_crmstatusf bit  ;
+ALTER TABLE spContacts ADD  ct_talmanstatusf bit  ;
+
+--------------------------------------------------
+add column in spSupportRequests by anil
+
+ALTER TABLE spSupportRequests ADD  sr_description varchar ;
+ALTER TABLE spSupportRequests ADD  sr_type int ;
+        
 
