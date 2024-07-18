@@ -19,6 +19,14 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<SpClient> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+            /*foreach (var item in list)
+            {
+
+
+
+                item.obslute = item.CuObsolF == 0 ? false:true ;
+                
+            }*/
             return new ClientListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpClient> GetQueryCriterion(ClientListHelper listHelper)

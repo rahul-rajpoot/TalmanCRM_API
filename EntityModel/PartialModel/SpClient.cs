@@ -14,5 +14,8 @@ namespace EntityModel.Models
         }
         [NotMapped]
         public string system { get; set; }
+
+        [NotMapped]
+        public bool? obslute { get; set; }
     }
 }
