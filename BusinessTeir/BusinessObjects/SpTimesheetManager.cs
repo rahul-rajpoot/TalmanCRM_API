@@ -2,6 +2,8 @@
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using System.Security.Cryptography.X509Certificates;
+using System.Text;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -59,14 +61,38 @@ namespace BusinessTeir.BusinessObjects
         public List<SpTimesheet> GetListBySrNo(int srNo)
         {
            List<SpTimesheet> spTimesheetList = GetSpTimesheetRepository().GetListBySrNo(srNo);
-            foreach(var spTimesheet in spTimesheetList)
+            foreach(SpTimesheet spTimesheet in spTimesheetList)
             {
                 if (spTimesheet.TsSfrecno!=null)
                 {
-
+                    SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno== spTimesheet.TsSfrecno);
+                    spTimesheet.StaffnameAvtar = GenerateShortName(spStaff.SfName);
+                    spTimesheet.StaffName = spStaff.SfName;
                 }
             }
             return spTimesheetList;
+        }
+        public static string GenerateShortName(string fullName)
+        {
+            StringBuilder shortNameBuilder = new StringBuilder();
+
+            // Split the full name into parts (assuming it's in "First Last" format)
+            string[] parts = fullName.Split(' ');
+
+            foreach (string part in parts)
+            {
+                // Append the first character of each part to the short name
+                if (!string.IsNullOrWhiteSpace(part))
+                {
+                    shortNameBuilder.Append(part[0]);
+                }
+                if (shortNameBuilder.Length >= 2)
+                {
+                    break;
+                }
+            }
+
+            return shortNameBuilder.ToString();
         }
     }
 }

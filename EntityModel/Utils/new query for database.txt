@@ -1,0 +1,60 @@
+Login table create by anil instructed by mansi ma'am
+
+CREATE TABLE [dbo].[Login](
+ [recNo] [bigint] IDENTITY(1,1) NOT NULL,
+ [loginId] [varchar](20) NOT NULL,
+ [password] [varchar](20) NOT NULL,
+ [status] [int] NOT NULL,
+ [name] [varchar](20) NOT NULL,
+ [auth_token] [varchar](100) NOT NULL,
+CONSTRAINT [PK_Login] PRIMARY KEY CLUSTERED 
+(
+ [recNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+******************************
+
+insert query for add admin user 
+INSERT INTO  [dbo].[Login]
+VALUES ('admin', 'admin01', 0, 'admin','fbb4848d-9a12-4a13-b143-bcf91805012c');
+
+-----------------------------------------------------
+create email attechment table by rajat instructed by mansi ma'am.
+
+CREATE TABLE [dbo].[Emailqueue_Attachment]
+(
+   id INT IDENTITY(1,1) PRIMARY KEY,
+    emailqueue_id INT,
+    attachment_name NVARCHAR(MAX),
+    attachment_content VARBINARY(MAX)
+)
+
+------------------------------------------------------
+create email table by rajal instructed by mansi ma'am
+
+CREATE TABLE [dbo].[Emailqueue]
+(
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    from_email NVARCHAR(MAX),
+    from_name NVARCHAR(MAX),
+    to_email NVARCHAR(MAX),
+    reply_to NVARCHAR(MAX),
+    cc_email NVARCHAR(MAX),
+    bcc_email NVARCHAR(MAX),
+    subject NVARCHAR(MAX),
+    body NVARCHAR(MAX),
+    queue_time DATETIME,
+    status INT DEFAULT 0,
+    sent_time DATETIME,
+    sent_failed_error NVARCHAR(MAX),
+    sent_fail_count INT DEFAULT 0,
+    last_fail_time DATETIME,
+    template_type NVARCHAR(MAX),
+    template_id INT,
+    last_updated DATETIME,
+    is_html_content BIT DEFAULT 0,
+    created_by NVARCHAR(MAX)
+)
+
+
