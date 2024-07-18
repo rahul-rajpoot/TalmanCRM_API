@@ -109,18 +109,22 @@ namespace BusinessTeir.BusinessObjects
             SpClientRelease spClientRelease = GetClientReleaseRepository().Get(crRecno);          
             return spClientRelease;
         }
-       /* public List<SpContact> GetDetailByCtCuRecno(int ctCurecno)
-        {
-            return GetContactRepository().GetDetailByCtCuRecno(ctCurecno);
-        }
+        /* public List<SpContact> GetDetailByCtCuRecno(int ctCurecno)
+         {
+             return GetContactRepository().GetDetailByCtCuRecno(ctCurecno);
+         }
 
-        public List<SpContact> GetDropdownList()
+         public List<SpContact> GetDropdownList()
+         {
+             return GetContactRepository().GetDropdownList();
+         }
+         public void Delete(int ctRecno)
+         {
+             GetContactRepository().Delete(ctRecno);
+         }*/
+        public void Delete(int crRecno)
         {
-            return GetContactRepository().GetDropdownList();
+            GetClientReleaseRepository().Delete(crRecno);
         }
-        public void Delete(int ctRecno)
-        {
-            GetContactRepository().Delete(ctRecno);
-        }*/
     }
 }

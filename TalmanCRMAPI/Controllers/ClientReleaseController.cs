@@ -64,7 +64,12 @@ namespace TalmanCRMAPI.Controllers
             StaffListEnvelope envelope = this._btx.GetSpStaffManager().GetDropdownList();
             return envelope;
         }
-
+        [HttpPost]
+        [Route("Delete/{crRecno}")]
+        public void deleteStaff(int crRecno)
+        {
+            this._btx.GetSpClientReleaseManager().Delete(crRecno);
+        }
     }
 }
 
