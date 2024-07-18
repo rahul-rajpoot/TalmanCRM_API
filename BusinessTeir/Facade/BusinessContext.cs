@@ -80,5 +80,9 @@ namespace Business.Facade
         {
             return new ContractManager(this._signedInUserPrivilege);
         }
+        public InvoiceManager GetInvoiceManager()
+        {
+            return new InvoiceManager(this._signedInUserPrivilege);
+        }
     }
 }

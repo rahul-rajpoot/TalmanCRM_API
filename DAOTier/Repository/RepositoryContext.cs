@@ -85,5 +85,9 @@ namespace DAOTeir.Repository
         {
             return new ContractRepository(this._ctx);
         }
+        public InvoiceRepository GetInvoiceRepository()
+        {
+            return new InvoiceRepository(this._ctx);
+        }
     }
 }
