@@ -51,10 +51,36 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
+        public void Delete(SpUserTable spUser)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    GetUserRepository().Delete(spUser);
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while Delete User it's dependents in DB: " + e.StackTrace);
+                }
+            }
+        }
+        public UserListEnvelope GetDropdownList()
+        {
+            return GetUserRepository().GetDropdownList();
+        }
+
         public SpUserTable Get(int UtRecno)
         {
             SpUserTable spUser = GetUserRepository().Get(UtRecno);          
             return spUser;
+        }
+
+        public void Delete(int utRecno)
+        {
+            throw new NotImplementedException();
         }
     }
 }

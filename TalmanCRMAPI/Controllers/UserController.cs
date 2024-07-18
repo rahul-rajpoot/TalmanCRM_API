@@ -31,17 +31,24 @@ namespace TalmanCRMAPI.Controllers
         }
         [HttpPost]
         [Route("Update/")]
-        public SpUserTable UpdateUser([FromBody] SpUserTable cargo)
+        public SpUserTable UpdateUser([FromBody] SpUserTable spUser)
         {
-            this._btx.GetSpUserTablesManager().Update(cargo);
-            return cargo;
+            this._btx.GetSpUserTablesManager().Update(spUser);
+            return spUser;
         }
-        /*[HttpPost]
-        [Route("deleteCargo/{id}")]
-        public void deleteCargo(Guid id)
+        [HttpPost]
+        [Route("Delete/")]
+        public SpUserTable DeleteUser([FromBody] SpUserTable spUser)
         {
-            this._btx.GetSupportRequestsManager().Delete(id);
-        }*/
+            this._btx.GetSpUserTablesManager().Delete(spUser);
+            return spUser;
+        }
+        [HttpGet("User/list")]
+        public UserListEnvelope ReasonList()
+        {
+            UserListEnvelope envelope = this._btx.GetSpUserTablesManager().GetDropdownList();
+            return envelope;
+        }
     }
 }
 
