@@ -90,22 +90,19 @@ namespace BusinessTeir.BusinessObjects
             {
 
                 try
-                {
-
+               {
                     spSoftwareMaster.SmUpdate = DateTime.Now;
-                    spSoftwareMaster.SmChgdate = DateTime.Now;
-                    spSoftwareMaster.SmUpddate = DateTime.Now;
-
-                 /*   spSoftwareMaster.SmDatefil = (DateTime)spSoftwareMaster.createSmDatefil;
-                  // spSoftwareMaster.SmChgdate = (DateTime)spSoftwareMaster.createSmChgdate;
-                    spSoftwareMaster.SmDateul = (DateTime)spSoftwareMaster.createSmDateul;
-                    spSoftwareMaster.SmCrdate = (DateTime)spSoftwareMaster.createSmCrdate;
-                    spSoftwareMaster.SmDatelck = (DateTime)spSoftwareMaster.createSmDatelck;
-                    spSoftwareMaster.SmFiledt = (DateTime)spSoftwareMaster.createSmFiledt;
-                 //   spSoftwareMaster.SmUpddate = (DateTime)spSoftwareMaster.createSmUpddate;
                     spSoftwareMaster.SmDateadd = (DateTime)spSoftwareMaster.createSmDateadd;
                     spSoftwareMaster.SmDatevup = (DateTime)spSoftwareMaster.createSmDatevup;
-                    GetSoftwareMasterRepository().Update(spSoftwareMaster);*/
+                    spSoftwareMaster.SmDatefil = (DateTime)spSoftwareMaster.createSmDatefil;
+                    spSoftwareMaster.SmDatelck = (DateTime)spSoftwareMaster.createSmDatelck;
+                    spSoftwareMaster.SmDateul = (DateTime)spSoftwareMaster.createSmDateul;
+                    spSoftwareMaster.SmFiledt = (DateTime)spSoftwareMaster.createSmFiledt;
+                    spSoftwareMaster.SmChgdate = (DateTime)spSoftwareMaster.createSmChgdate;
+                    spSoftwareMaster.SmUpddate = (DateTime)spSoftwareMaster.createSmUpddate;
+                    spSoftwareMaster.SmCrdate = (DateTime)spSoftwareMaster.createSmCrdate;
+
+                    GetSoftwareMasterRepository().Update(spSoftwareMaster);
                     transaction.Commit();
                 }
                 catch (Exception e)

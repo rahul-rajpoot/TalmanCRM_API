@@ -61,11 +61,12 @@ namespace DAOTeir.Repository
             this._ctx.SpMajorReleases.Update(spMajorRelease);
             this._ctx.SaveChanges();
         }
-        public List<SpMajorRelease> GetDropdownList()
+        public MajorReleaseListEnvelope GetDropdownList()
         {
             List<SpMajorRelease> list = this._ctx.SpMajorReleases.ToList();
-            return list;
+            return new MajorReleaseListEnvelope(list.Count, list); ;
         }
+
         public void Delete(int mrRecno)
         {
             try

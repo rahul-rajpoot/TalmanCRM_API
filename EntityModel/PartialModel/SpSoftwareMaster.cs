@@ -7,7 +7,9 @@ namespace EntityModel.Models
 {
     public partial class SpSoftwareMaster
     {
-            [NotMapped]
+            [NotMapped] 
+            public string? ff_include { get; set; }
+            [NotMapped] 
             public string? smCode { get; set; }
             [NotMapped]
             public string? tfOwnsfrn { get; set; }

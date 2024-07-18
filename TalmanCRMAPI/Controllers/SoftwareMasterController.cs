@@ -63,6 +63,13 @@ namespace TalmanCRMAPI.Controllers
             StaffListEnvelope envelope = this._btx.GetSpStaffManager().GetDropdownList();
             return envelope;
         }
+
+        [HttpGet("Major/list")]
+        public MajorReleaseListEnvelope MajorReleaseList()
+        {
+            MajorReleaseListEnvelope envelope = this._btx.GetMajorReleaseManager().GetDropdownList();
+            return envelope;
+        }
     }
 }
 
