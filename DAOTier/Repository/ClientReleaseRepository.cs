@@ -129,5 +129,24 @@ namespace DAOTeir.Repository
             }
         }
 */
+
+        public void Delete(int crRecno)
+        {
+            try
+            {
+                var spClientRelease = this._ctx.SpClientReleases.FirstOrDefault(c => c.CrRecno == crRecno);
+
+                if (spClientRelease != null)
+                {
+                    this._ctx.SpClientReleases.Remove(spClientRelease);
+                    this._ctx.SaveChanges();
+                }
+            }
+            catch (Exception e)
+            {
+                throw new Exception("Problem while deleting contact from DB: " + e.Message, e);
+            }
+
+        }
     }
 }
