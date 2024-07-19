@@ -107,5 +107,9 @@ namespace BusinessTeir.BusinessObjects
             
             return spAttachmentList;
         }
+        public void Delete(int atRecno)
+        {
+            GetAttachmentRepository().Delete(atRecno);
+        }
     }
 }

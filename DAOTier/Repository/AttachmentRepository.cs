@@ -96,6 +96,22 @@ namespace DAOTeir.Repository
             List<SpAttachment> SpAttachmentList = this._ctx.SpAttachments.Where(x => x.AtSrrecno == srNo).ToList();
             return SpAttachmentList;
         }
+        public void Delete(int atRecno)
+        {
+            try
+            {
+                var attachment = this._ctx.SpAttachments.FirstOrDefault(c => c.AtRecno == atRecno);
 
+                if (attachment != null)
+                {
+                    this._ctx.SpAttachments.Remove(attachment);
+                    this._ctx.SaveChanges();
+                }
+            }
+            catch (Exception e)
+            {
+                throw new Exception("Problem while deleting Attachment from DB: " + e.Message, e);
+            }
+        }
     }
 }

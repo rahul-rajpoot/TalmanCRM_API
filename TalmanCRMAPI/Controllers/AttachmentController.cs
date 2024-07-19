@@ -44,12 +44,12 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetAttachmentManager().Update(spAttachment);
             return spAttachment;
         }
-        /*[HttpPost]
-        [Route("deleteCargo/{id}")]
-        public void deleteCargo(Guid id)
+        [HttpPost]
+        [Route("delete/{atRecno}")]
+        public void deleteCargo(int atRecno)
         {
-            this._btx.GetSupportRequestsManager().Delete(id);
-        }*/
+            this._btx.GetAttachmentManager().Delete(atRecno);
+        }
 
         [HttpGet("getSRAttachmentList/{srNo}")]
         public List<SpAttachment> getSRAttachmentList(int srNo)
