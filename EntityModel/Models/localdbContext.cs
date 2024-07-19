@@ -21,6 +21,8 @@ public partial class localdbContext : DbContext
 
     public virtual DbSet<Login> Logins { get; set; }
 
+    public virtual DbSet<PrintingLog> PrintingLogs { get; set; }
+
     public virtual DbSet<Quotation> Quotations { get; set; }
 
     public virtual DbSet<SpApplication> SpApplications { get; set; }
@@ -202,31 +204,60 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.Status).HasColumnName("status");
         });
 
+        modelBuilder.Entity<PrintingLog>(entity =>
+        {
+            entity.HasKey(e => e.LineNo).HasName("printing_log_pkey");
+
+            entity.ToTable("Printing_Log");
+
+            entity.Property(e => e.LineNo).HasColumnName("line_no");
+            entity.Property(e => e.Message)
+                .HasColumnType("text")
+                .HasColumnName("message");
+            entity.Property(e => e.Path)
+                .HasColumnType("text")
+                .HasColumnName("path");
+            entity.Property(e => e.StackTrace)
+                .HasColumnType("text")
+                .HasColumnName("stack_trace");
+            entity.Property(e => e.Time)
+                .HasColumnType("datetime")
+                .HasColumnName("time");
+        });
+
         modelBuilder.Entity<Quotation>(entity =>
         {
-            entity.HasKey(e => e.RecNo).HasName("PK__Quotatio__81BCA0254F333E4E");
+            entity.HasKey(e => e.RecNo).HasName("PK__Quotatio__97D3B39FB8AB53BF");
 
-            entity.Property(e => e.RecNo).HasColumnName("Rec_no");
-            entity.Property(e => e.Charges).HasColumnType("decimal(18, 2)");
-            entity.Property(e => e.ClientContact)
-                .HasMaxLength(255)
-                .HasColumnName("Client_Contact");
-            entity.Property(e => e.CreatedBy).HasColumnName("Created_By");
-            entity.Property(e => e.DeliveryDay).HasColumnName("Delivery_Day");
-            entity.Property(e => e.ModRecNo).HasColumnName("Mod_RecNo");
+            entity.Property(e => e.RecNo).HasColumnName("rec_no");
+            entity.Property(e => e.Charges)
+                .HasColumnType("decimal(18, 2)")
+                .HasColumnName("charges");
+            entity.Property(e => e.CreatedBy).HasColumnName("created_by");
+            entity.Property(e => e.CuCtRecno).HasColumnName("cu_ct_recno");
+            entity.Property(e => e.CuRecNo).HasColumnName("cu_rec_no");
+            entity.Property(e => e.DeliveryDays).HasColumnName("delivery_days");
+            entity.Property(e => e.Description)
+                .HasColumnType("text")
+                .HasColumnName("description");
+            entity.Property(e => e.MoRecno).HasColumnName("mo_recno");
             entity.Property(e => e.QuotationDate)
                 .HasColumnType("datetime")
-                .HasColumnName("Quotation_Date");
+                .HasColumnName("quotation_date");
             entity.Property(e => e.QuoteNo)
-                .HasMaxLength(255)
-                .HasColumnName("Quote_No");
-            entity.Property(e => e.ReviewBy).HasColumnName("Review_By");
+                .HasMaxLength(20)
+                .IsUnicode(false)
+                .HasColumnName("quote_no");
+            entity.Property(e => e.ReviewBy).HasColumnName("review_by");
             entity.Property(e => e.ReviewDate)
                 .HasColumnType("datetime")
-                .HasColumnName("Review_Date");
-            entity.Property(e => e.SrRecNo).HasColumnName("Sr_RecNo");
-            entity.Property(e => e.Status).HasMaxLength(50);
-            entity.Property(e => e.Title).HasMaxLength(255);
+                .HasColumnName("review_date");
+            entity.Property(e => e.SrRecno).HasColumnName("sr_recno");
+            entity.Property(e => e.Status).HasColumnName("status");
+            entity.Property(e => e.Title)
+                .HasMaxLength(100)
+                .IsUnicode(false)
+                .HasColumnName("title");
         });
 
         modelBuilder.Entity<SpApplication>(entity =>
@@ -4446,17 +4477,30 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<StagingSupportEmail>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__StagingS__3213E83F8CA3CFE0");
+            entity.HasKey(e => e.Id).HasName("PK__StagingS__3213E83FAA13E537");
 
             entity.ToTable("StagingSupportEmail");
 
             entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.BccEmail).HasColumnName("bcc_email");
-            entity.Property(e => e.Body).HasColumnName("body");
-            entity.Property(e => e.CcEmail).HasColumnName("cc_email");
-            entity.Property(e => e.CreatedBy).HasColumnName("created_by");
-            entity.Property(e => e.FromEmail).HasColumnName("from_email");
-            entity.Property(e => e.FromName).HasColumnName("from_name");
+            entity.Property(e => e.BccEmail)
+                .HasColumnType("text")
+                .HasColumnName("bcc_email");
+            entity.Property(e => e.Body)
+                .HasColumnType("text")
+                .HasColumnName("body");
+            entity.Property(e => e.CcEmail)
+                .HasColumnType("text")
+                .HasColumnName("cc_email");
+            entity.Property(e => e.CreatedBy)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("created_by");
+            entity.Property(e => e.FromEmail)
+                .HasColumnType("text")
+                .HasColumnName("from_email");
+            entity.Property(e => e.FromName)
+                .HasColumnType("text")
+                .HasColumnName("from_name");
             entity.Property(e => e.IsHtmlContent)
                 .HasDefaultValue(false)
                 .HasColumnName("is_html_content");
@@ -4469,32 +4513,49 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.QueueTime)
                 .HasColumnType("datetime")
                 .HasColumnName("queue_time");
-            entity.Property(e => e.ReplyTo).HasColumnName("reply_to");
+            entity.Property(e => e.ReplyTo)
+                .HasColumnType("text")
+                .HasColumnName("reply_to");
             entity.Property(e => e.SentFailCount)
                 .HasDefaultValue(0)
                 .HasColumnName("sent_fail_count");
-            entity.Property(e => e.SentFailedError).HasColumnName("sent_failed_error");
+            entity.Property(e => e.SentFailedError)
+                .HasMaxLength(100)
+                .IsUnicode(false)
+                .HasColumnName("sent_failed_error");
             entity.Property(e => e.SentTime)
                 .HasColumnType("datetime")
                 .HasColumnName("sent_time");
             entity.Property(e => e.Status)
                 .HasDefaultValue(0)
                 .HasColumnName("status");
-            entity.Property(e => e.Subject).HasColumnName("subject");
+            entity.Property(e => e.Subject)
+                .HasColumnType("text")
+                .HasColumnName("subject");
             entity.Property(e => e.TemplateId).HasColumnName("template_id");
-            entity.Property(e => e.TemplateType).HasColumnName("template_type");
-            entity.Property(e => e.ToEmail).HasColumnName("to_email");
+            entity.Property(e => e.TemplateType)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("template_type");
+            entity.Property(e => e.ToEmail)
+                .HasColumnType("text")
+                .HasColumnName("to_email");
         });
 
         modelBuilder.Entity<StagingSupportEmailAttachment>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__StagingS__3213E83F91F39C6C");
+            entity.HasKey(e => e.Id).HasName("PK__StagingS__3213E83FD345C2F4");
 
             entity.ToTable("StagingSupportEmail_Attachment");
 
             entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.AttachmentContent).HasColumnName("attachment_content");
-            entity.Property(e => e.AttachmentName).HasColumnName("attachment_name");
+            entity.Property(e => e.AttachmentContent)
+                .HasMaxLength(1)
+                .HasColumnName("attachment_content");
+            entity.Property(e => e.AttachmentName)
+                .HasMaxLength(100)
+                .IsUnicode(false)
+                .HasColumnName("attachment_name");
             entity.Property(e => e.EmailqueueId).HasColumnName("emailqueue_id");
         });
 

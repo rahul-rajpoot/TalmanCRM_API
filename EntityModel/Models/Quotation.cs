@@ -7,9 +7,9 @@ public partial class Quotation
 {
     public int RecNo { get; set; }
 
-    public int? Client { get; set; }
+    public int? CuRecNo { get; set; }
 
-    public string? ClientContact { get; set; }
+    public int? CuCtRecno { get; set; }
 
     public string? QuoteNo { get; set; }
 
@@ -27,11 +27,11 @@ public partial class Quotation
 
     public decimal? Charges { get; set; }
 
-    public int? DeliveryDay { get; set; }
+    public int? DeliveryDays { get; set; }
 
-    public string? Status { get; set; }
+    public int? Status { get; set; }
 
-    public int? SrRecNo { get; set; }
+    public int? SrRecno { get; set; }
 
-    public int? ModRecNo { get; set; }
+    public int? MoRecno { get; set; }
 }
