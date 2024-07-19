@@ -42,20 +42,20 @@ public class AuthTokenMiddleware
                 {
                     authToken = authToken;
                 }
-                //Igxxusere igxxusere = new AuthManager().GetByAuthToken(authToken);
-                
-                //if (igxxusere == null)
-                //{
-                //    context.Response.StatusCode = 401;
-                //    await context.Response.WriteAsync("Unauthorized client");
-                //    return;
-                //}
+                Login login = new AuthManager().GetByAuthToken(authToken);
+/*
+                if (login == null)
+                {
+                    context.Response.StatusCode = 401;
+                    await context.Response.WriteAsync("Unauthorized client");
+                    return;
+                }*/
 
                 //List<Igxxurole> roles = new AuthManager().GetRoles(igxxusere.UserId);
                 //if (roles != null)
                 //{
                 //    Igxxurole? customerRole = roles.FirstOrDefault(x => x.RoleName.Equals( Role.Customer ));
-                    
+
                 //    if (customerRole != null)
                 //    {
                 //        igxxusere.isCustomer = true;
@@ -68,22 +68,10 @@ public class AuthTokenMiddleware
 
                 SignedInUserPrivilege authPrivilages = new SignedInUserPrivilege()
                 {
-                //    userId = igxxusere.UserId,
-                //    username = igxxusere.UserName,
-                //    email = igxxusere.EmailAddress,
-                //    depotCode = igxxusere.DepotCode,
-                //    isAccountManager = igxxusere.IsAccountManager ?? false,
-                //    isVerticalManager = igxxusere.IsVerticalManager ?? false,
-                //    isNationalManager = igxxusere.IsNationalManager,
-                //    isCustomer = igxxusere.isCustomer ?? false,
-                //    isDepotUser = igxxusere.IsDepotUser == null || igxxusere.IsDepotUser == 0 ? false : true,
-                //    roles = roles,
-                //    groups = groups,
-                //    accessPermissions = accessPermissions
+                   /* name = login.LoginId,
+                    loginId = login.Name,
+                    authToken = login.AuthToken,*/
                 };
-
-
-                
                 context.Items.Add("BusinessContext", new BusinessContext(authPrivilages));
             }
         }
