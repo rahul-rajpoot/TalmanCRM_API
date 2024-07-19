@@ -126,6 +126,8 @@ ALTER TABLE spContacts ADD  ct_talmanstatusf bit  ;
 
 ALTER TABLE spSupportRequests ADD  sr_description text ;
 ALTER TABLE spSupportRequests ADD  sr_type int ;
+ALTER TABLE spTimesheet
+ADD ts_internal_only BIT NOT NULL CONSTRAINT DF_internal_only DEFAULT 0;
 
 
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------

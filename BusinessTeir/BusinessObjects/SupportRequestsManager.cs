@@ -144,7 +144,7 @@ namespace BusinessTeir.BusinessObjects
             }
             return spSupportRequest;
         }
-        public void saveDescription(SpSupportRequest spSupportRequest)
+        public SpSupportRequest saveDescription(SpSupportRequest spSupportRequest)
         {
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
@@ -163,6 +163,7 @@ namespace BusinessTeir.BusinessObjects
                     transaction.Rollback();
                     throw new Exception("Problem while Update Support Requests it's dependents in DB: " + e.StackTrace);
                 }
+                return spSupportRequest;
             }
         }
     }

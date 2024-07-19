@@ -2956,8 +2956,7 @@ public partial class localdbContext : DbContext
                 .IsFixedLength()
                 .HasColumnName("sr_depinv");
             entity.Property(e => e.SrDescription)
-                .HasMaxLength(1)
-                .IsUnicode(false)
+                .HasColumnType("text")
                 .HasColumnName("sr_description");
             entity.Property(e => e.SrDetdesc)
                 .HasDefaultValue("")
@@ -3202,6 +3201,7 @@ public partial class localdbContext : DbContext
             entity.HasIndex(e => e.TsSttime, "TS_STTIME");
 
             entity.Property(e => e.TsRecno).HasColumnName("ts_recno");
+            entity.Property(e => e.InternullOnly).HasColumnName("internull_only");
             entity.Property(e => e.TsCategry)
                 .HasMaxLength(10)
                 .IsUnicode(false)

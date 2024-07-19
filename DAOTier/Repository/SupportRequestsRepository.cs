@@ -96,10 +96,11 @@ namespace DAOTeir.Repository
             this._ctx.SaveChanges();
             return spSupportRequest;
         }
-        public void Update(SpSupportRequest spSupportRequest)
+        public SpSupportRequest Update(SpSupportRequest spSupportRequest)
         {
             this._ctx.SpSupportRequests.Update(spSupportRequest);
             this._ctx.SaveChanges();
+            return spSupportRequest;
         }
     }
 }
