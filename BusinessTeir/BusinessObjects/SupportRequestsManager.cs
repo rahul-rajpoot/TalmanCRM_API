@@ -144,5 +144,26 @@ namespace BusinessTeir.BusinessObjects
             }
             return spSupportRequest;
         }
+        public void saveDescription(SpSupportRequest spSupportRequest)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                   var supportRequest = GetSupportRequestsRepository().GetbySrRecno(spSupportRequest.SrRecno);
+                    if (supportRequest != null)
+                    {
+                        supportRequest.SrDescription = spSupportRequest.SrDescription;
+                    }
+                    GetSupportRequestsRepository().Update(supportRequest);
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while Update Support Requests it's dependents in DB: " + e.StackTrace);
+                }
+            }
+        }
     }
 }

@@ -143,8 +143,9 @@ ALTER TABLE spContacts ADD  ct_talmanstatusf bit  ;
 --------------------------------------------------
 add column in spSupportRequests by anil
 
-ALTER TABLE spSupportRequests ADD  sr_description varchar ;
+ALTER TABLE spSupportRequests ADD  sr_description text;
 ALTER TABLE spSupportRequests ADD  sr_type int ;
+ALTER TABLE spTimesheet ADD  internull_only bit ;
 
 
 ---------------------------------------------------

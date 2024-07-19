@@ -83,6 +83,13 @@ namespace DAOTeir.Repository
             
             return spSupportRequest;
         }
+        public SpSupportRequest GetbySrRecno(int? srRecno)
+        {
+
+            SpSupportRequest spSupportRequest = this._ctx.SpSupportRequests.FirstOrDefault(x => x.SrRecno == srRecno);
+
+            return spSupportRequest;
+        }
         public SpSupportRequest Create(SpSupportRequest spSupportRequest)
         {
             this._ctx.SpSupportRequests.Add(spSupportRequest);

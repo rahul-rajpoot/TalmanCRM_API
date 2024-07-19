@@ -42,6 +42,14 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetSupportRequestsManager().Delete(id);
         }*/
+
+        [HttpPost]
+        [Route("saveDescription/")]
+        public SpSupportRequest SaveDescription([FromBody] SpSupportRequest spSupportRequest)
+        {
+            this._btx.GetSupportRequestsManager().saveDescription(spSupportRequest);
+            return spSupportRequest;
+        }
     }
 }
 
