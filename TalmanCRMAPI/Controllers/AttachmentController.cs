@@ -50,6 +50,12 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetSupportRequestsManager().Delete(id);
         }*/
+
+        [HttpGet("getSRAttachmentList/{srNo}")]
+        public List<SpAttachment> getSRAttachmentList(int srNo)
+        {
+            return this._btx.GetAttachmentManager().GetListBySrNo(srNo);
+        }
     }
 }
 

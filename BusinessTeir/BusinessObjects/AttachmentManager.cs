@@ -3,6 +3,7 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using System.Net.Mail;
+using System.Text;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -28,14 +29,49 @@ namespace BusinessTeir.BusinessObjects
             }
             return GetAttachmentRepository().GetFilteredListEnvelope(listHelper);
         }
+        public class FileByteWriterExample
+        {
+            public static void Main()
+            {
+                string filePath = @"C:\Path\To\Your\File.bin"; // Replace with your desired file path
+
+                // Example byte array (you can replace this with your actual byte data)
+                byte[] byteData = { 0x48, 0x65, 0x6C, 0x6C, 0x6F, 0x20, 0x57, 0x6F, 0x72, 0x6C, 0x64 };
+
+                // Write byte data to file
+                try
+                {
+                    using (FileStream fileStream = new FileStream(filePath, FileMode.Create))
+                    using (BinaryWriter writer = new BinaryWriter(fileStream))
+                    {
+                        writer.Write(byteData);
+                    }
+
+                    Console.WriteLine("Byte data has been successfully written to file.");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error writing file: {ex.Message}");
+                }
+            }
+        }
         public void Create(SpAttachment spAttachment)
         {
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
-                {
-                    GetAttachmentRepository().Create(spAttachment);                    
+                { 
+                    string filePath = @"C:\SrAttachment\"; // Replace with your desired file path
+
+                    GetAttachmentRepository().Create(spAttachment);
+                    filePath = filePath + spAttachment.AtRecno+"_"+spAttachment.AtFname ;
+                    using (FileStream fileStream = new FileStream(filePath, FileMode.Create))
+                    using (BinaryWriter writer = new BinaryWriter(fileStream))
+                    {
+                        writer.Write(spAttachment.AttachmentContent);
+                    }
                     transaction.Commit();
+
                 }
                 catch (Exception e)
                 {
@@ -64,6 +100,12 @@ namespace BusinessTeir.BusinessObjects
         {
             SpAttachment spAttachment = GetAttachmentRepository().Get(AtRecno);          
             return spAttachment;
+        }
+        public List<SpAttachment> GetListBySrNo(int srNo)
+        {
+            List<SpAttachment> spAttachmentList = GetAttachmentRepository().GetListBySrNo(srNo);
+            
+            return spAttachmentList;
         }
     }
 }

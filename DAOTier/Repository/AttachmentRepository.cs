@@ -91,7 +91,11 @@ namespace DAOTeir.Repository
             return null; /*new FilterAttachmentListEnvelope(totalRecordCount, filterAttachments);*/
         }
 
-
+        public List<SpAttachment> GetListBySrNo(int srNo)
+        {
+            List<SpAttachment> SpAttachmentList = this._ctx.SpAttachments.Where(x => x.AtSrrecno == srNo).ToList();
+            return SpAttachmentList;
+        }
 
     }
 }
