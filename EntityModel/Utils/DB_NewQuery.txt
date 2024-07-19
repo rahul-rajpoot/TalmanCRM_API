@@ -1,0 +1,143 @@
+
+CREATE TABLE [dbo].[Login](
+ [recNo] [bigint] IDENTITY(1,1) NOT NULL,
+ [loginId] [varchar](50) NOT NULL,
+ [password] [varchar](20) NOT NULL,
+ [status] [int] NOT NULL,
+ [name] [varchar](100) NOT NULL,
+ [auth_token] [varchar](100) NOT NULL,
+CONSTRAINT [PK_Login] PRIMARY KEY CLUSTERED 
+(
+ [recNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+INSERT INTO  [dbo].[Login]
+VALUES ('admin', 'admin01', 0, 'Administrator','fbb4848d-9a12-4a13-b143-bcf91805012c');
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+CREATE TABLE [dbo].[Emailqueue]
+(
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    from_email text,
+    from_name text,
+    to_email text,
+    reply_to text,
+    cc_email text,
+    bcc_email text,
+    subject text,
+    body text,
+    queue_time DATETIME,
+    status INT DEFAULT 0,
+    sent_time DATETIME,
+    sent_failed_error varchar(100),
+    sent_fail_count INT DEFAULT 0,
+    last_fail_time DATETIME,
+    template_type varchar(100),
+    template_id INT,
+    last_updated DATETIME,
+    is_html_content BIT DEFAULT 0,
+    created_by varchar(100)
+)
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+CREATE TABLE [dbo].[Emailqueue_Attachment]
+(
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    emailqueue_id INT,
+    attachment_name varchar(100),
+    attachment_content varbinary,
+)
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+CREATE TABLE [dbo].[StagingSupportEmail]
+(
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    from_email text,
+    from_name text,
+    to_email text,
+    cc_email text,
+    subject text,
+    body text,
+    staging_time DATETIME,
+    status INT DEFAULT 0,
+    is_html_content BIT DEFAULT 0,
+);
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+CREATE TABLE [dbo].[StagingSupportEmail_Attachment]
+(
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    staging_support_email_id INT,
+    attachment_name varchar(100),
+    attachment_content varbinary,
+);
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+CREATE TABLE Quotations (
+    rec_no INT IDENTITY(1,1) PRIMARY KEY,
+    cu_rec_no INT,
+    cu_ct_recno INT,
+    quote_no varchar(20),
+    quotation_date DATETIME,
+    created_by INT,
+    review_by INT,
+    review_date DATETIME,
+    title varchar(100),
+    description TEXT,
+    charges DECIMAL(18, 2),
+    delivery_days INT,
+    status INT,
+    sr_recno INT,
+    mo_recno INT
+);
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+ALTER TABLE spContacts ADD  ct_crmlogid varchar (50) ;
+ALTER TABLE spContacts ADD  ct_crmpaswrd varchar (20);
+ALTER TABLE spContacts ADD  ct_crmstatus int ;
+
+ALTER TABLE spContacts ADD  ct_talmanlogid varchar (50) ;
+ALTER TABLE spContacts ADD  ct_talmanpaswrd varchar (20) ;
+ALTER TABLE spContacts ADD  ct_talmanstatus int ;
+
+ALTER TABLE spContacts ADD  ct_discdate DATE ;
+ALTER TABLE spContacts ADD  ct_discby varchar (50) ;
+
+ALTER TABLE spContacts ADD  ct_editcdate DATE ;
+ALTER TABLE spContacts ADD  ct_editcby varchar(50) ;
+        
+ALTER TABLE spContacts ADD  ct_grantcdate DATE ;
+ALTER TABLE spContacts ADD  ct_grantby varchar(50) ;
+
+
+ALTER TABLE spContacts ADD  ct_crmstatusf bit  ;
+ALTER TABLE spContacts ADD  ct_talmanstatusf bit  ;
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+ALTER TABLE spSupportRequests ADD  sr_description text ;
+ALTER TABLE spSupportRequests ADD  sr_type int ;
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+CREATE TABLE Printing_Log
+(
+    line_no INT NOT NULL IDENTITY(1,1),
+    message text,
+    stack_trace text,
+    time DATETIME,
+    path text,
+    CONSTRAINT printing_log_pkey PRIMARY KEY (line_no)
+);
+        
+
