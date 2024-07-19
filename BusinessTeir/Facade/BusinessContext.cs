@@ -84,5 +84,10 @@ namespace Business.Facade
         {
             return new InvoiceManager(this._signedInUserPrivilege);
         }
+        public QuotationManager GetQuotationManager()
+        {
+            return new QuotationManager(this._signedInUserPrivilege);
+        }
+
     }
 }

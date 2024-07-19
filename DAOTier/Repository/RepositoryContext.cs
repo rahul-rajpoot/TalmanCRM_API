@@ -89,5 +89,9 @@ namespace DAOTeir.Repository
         {
             return new InvoiceRepository(this._ctx);
         }
+        public QuotationRepository GetQuotationRepository()
+        {
+            return new QuotationRepository(this._ctx);
+        }
     }
 }
