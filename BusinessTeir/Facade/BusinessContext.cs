@@ -88,6 +88,9 @@ namespace Business.Facade
         {
             return new QuotationManager(this._signedInUserPrivilege);
         }
-
+        public SpClientSystemManager GetSpClientSystemManager()
+        {
+            return new SpClientSystemManager(this._signedInUserPrivilege);
+        }
     }
 }
