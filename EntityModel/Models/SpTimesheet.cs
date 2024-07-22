@@ -45,7 +45,7 @@ public partial class SpTimesheet
 
     public string TsGendesc { get; set; } = null!;
 
-    public bool? InternullOnly { get; set; }
+    public bool TsInternalOnly { get; set; }
 
     public virtual ICollection<Sphol> Sphols { get; set; } = new List<Sphol>();
 }
