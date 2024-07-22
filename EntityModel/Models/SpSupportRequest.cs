@@ -101,9 +101,9 @@ public partial class SpSupportRequest
 
     public int SrSgrecno { get; set; }
 
-    public string? SrDescription { get; set; }
-
     public int? SrType { get; set; }
+
+    public string? SrDescription { get; set; }
 
     public virtual ICollection<SpSrbudgetHour> SpSrbudgetHours { get; set; } = new List<SpSrbudgetHour>();
 

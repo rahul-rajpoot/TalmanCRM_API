@@ -79,15 +79,7 @@ public partial class SpContact
 
     public bool CtManflg { get; set; }
 
-    public string? CtCrmlogid { get; set; }
-
-    public string? CtCrmpaswrd { get; set; }
-
     public int? CtCrmstatus { get; set; }
-
-    public string? CtTalmanlogid { get; set; }
-
-    public string? CtTalmanpaswrd { get; set; }
 
     public int? CtTalmanstatus { get; set; }
 
@@ -106,6 +98,14 @@ public partial class SpContact
     public bool? CtCrmstatusf { get; set; }
 
     public bool? CtTalmanstatusf { get; set; }
+
+    public string? CtCrmlogid { get; set; }
+
+    public string? CtCrmpaswrd { get; set; }
+
+    public string? CtTalmanlogid { get; set; }
+
+    public string? CtTalmanpaswrd { get; set; }
 
     public virtual SpClient CtCurecnoNavigation { get; set; } = null!;
 

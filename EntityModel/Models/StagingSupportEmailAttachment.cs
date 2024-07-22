@@ -7,7 +7,7 @@ public partial class StagingSupportEmailAttachment
 {
     public int Id { get; set; }
 
-    public int? EmailqueueId { get; set; }
+    public int? StagingSupportEmailId { get; set; }
 
     public string? AttachmentName { get; set; }
 

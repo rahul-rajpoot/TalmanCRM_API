@@ -19,6 +19,10 @@ public partial class localdbContext : DbContext
 
     public virtual DbSet<CodeVersion> CodeVersions { get; set; }
 
+    public virtual DbSet<Emailqueue> Emailqueues { get; set; }
+
+    public virtual DbSet<EmailqueueAttachment> EmailqueueAttachments { get; set; }
+
     public virtual DbSet<Login> Logins { get; set; }
 
     public virtual DbSet<PrintingLog> PrintingLogs { get; set; }
@@ -178,6 +182,90 @@ public partial class localdbContext : DbContext
                 .HasColumnName("cv_version");
         });
 
+        modelBuilder.Entity<Emailqueue>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__Emailque__3213E83F88868CD8");
+
+            entity.ToTable("Emailqueue");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.BccEmail)
+                .HasColumnType("text")
+                .HasColumnName("bcc_email");
+            entity.Property(e => e.Body)
+                .HasColumnType("text")
+                .HasColumnName("body");
+            entity.Property(e => e.CcEmail)
+                .HasColumnType("text")
+                .HasColumnName("cc_email");
+            entity.Property(e => e.CreatedBy)
+                .HasMaxLength(100)
+                .IsUnicode(false)
+                .HasColumnName("created_by");
+            entity.Property(e => e.FromEmail)
+                .HasColumnType("text")
+                .HasColumnName("from_email");
+            entity.Property(e => e.FromName)
+                .HasColumnType("text")
+                .HasColumnName("from_name");
+            entity.Property(e => e.IsHtmlContent)
+                .HasDefaultValue(false)
+                .HasColumnName("is_html_content");
+            entity.Property(e => e.LastFailTime)
+                .HasColumnType("datetime")
+                .HasColumnName("last_fail_time");
+            entity.Property(e => e.LastUpdated)
+                .HasColumnType("datetime")
+                .HasColumnName("last_updated");
+            entity.Property(e => e.QueueTime)
+                .HasColumnType("datetime")
+                .HasColumnName("queue_time");
+            entity.Property(e => e.ReplyTo)
+                .HasColumnType("text")
+                .HasColumnName("reply_to");
+            entity.Property(e => e.SentFailCount)
+                .HasDefaultValue(0)
+                .HasColumnName("sent_fail_count");
+            entity.Property(e => e.SentFailedError)
+                .HasMaxLength(100)
+                .IsUnicode(false)
+                .HasColumnName("sent_failed_error");
+            entity.Property(e => e.SentTime)
+                .HasColumnType("datetime")
+                .HasColumnName("sent_time");
+            entity.Property(e => e.Status)
+                .HasDefaultValue(0)
+                .HasColumnName("status");
+            entity.Property(e => e.Subject)
+                .HasColumnType("text")
+                .HasColumnName("subject");
+            entity.Property(e => e.TemplateId).HasColumnName("template_id");
+            entity.Property(e => e.TemplateType)
+                .HasMaxLength(100)
+                .IsUnicode(false)
+                .HasColumnName("template_type");
+            entity.Property(e => e.ToEmail)
+                .HasColumnType("text")
+                .HasColumnName("to_email");
+        });
+
+        modelBuilder.Entity<EmailqueueAttachment>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__Emailque__3213E83FC3DBC9B1");
+
+            entity.ToTable("Emailqueue_Attachment");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.AttachmentContent)
+                .HasMaxLength(1)
+                .HasColumnName("attachment_content");
+            entity.Property(e => e.AttachmentName)
+                .HasMaxLength(100)
+                .IsUnicode(false)
+                .HasColumnName("attachment_name");
+            entity.Property(e => e.EmailqueueId).HasColumnName("emailqueue_id");
+        });
+
         modelBuilder.Entity<Login>(entity =>
         {
             entity.HasKey(e => e.RecNo);
@@ -190,11 +278,11 @@ public partial class localdbContext : DbContext
                 .IsUnicode(false)
                 .HasColumnName("auth_token");
             entity.Property(e => e.LoginId)
-                .HasMaxLength(20)
+                .HasMaxLength(50)
                 .IsUnicode(false)
                 .HasColumnName("loginId");
             entity.Property(e => e.Name)
-                .HasMaxLength(20)
+                .HasMaxLength(100)
                 .IsUnicode(false)
                 .HasColumnName("name");
             entity.Property(e => e.Password)
@@ -227,7 +315,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<Quotation>(entity =>
         {
-            entity.HasKey(e => e.RecNo).HasName("PK__Quotatio__97D3B39FB8AB53BF");
+            entity.HasKey(e => e.RecNo).HasName("PK__Quotatio__97D3B39FBBDAA683");
 
             entity.Property(e => e.RecNo).HasColumnName("rec_no");
             entity.Property(e => e.Charges)
@@ -1225,11 +1313,11 @@ public partial class localdbContext : DbContext
                 .IsFixedLength()
                 .HasColumnName("ct_crm");
             entity.Property(e => e.CtCrmlogid)
-                .HasMaxLength(30)
+                .HasMaxLength(50)
                 .IsUnicode(false)
                 .HasColumnName("ct_crmlogid");
             entity.Property(e => e.CtCrmpaswrd)
-                .HasMaxLength(30)
+                .HasMaxLength(20)
                 .IsUnicode(false)
                 .HasColumnName("ct_crmpaswrd");
             entity.Property(e => e.CtCrmstatus).HasColumnName("ct_crmstatus");
@@ -1322,11 +1410,11 @@ public partial class localdbContext : DbContext
                 .IsFixedLength()
                 .HasColumnName("ct_state");
             entity.Property(e => e.CtTalmanlogid)
-                .HasMaxLength(30)
+                .HasMaxLength(50)
                 .IsUnicode(false)
                 .HasColumnName("ct_talmanlogid");
             entity.Property(e => e.CtTalmanpaswrd)
-                .HasMaxLength(30)
+                .HasMaxLength(20)
                 .IsUnicode(false)
                 .HasColumnName("ct_talmanpaswrd");
             entity.Property(e => e.CtTalmanstatus).HasColumnName("ct_talmanstatus");
@@ -4477,24 +4565,17 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<StagingSupportEmail>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__StagingS__3213E83FAA13E537");
+            entity.HasKey(e => e.Id).HasName("PK__StagingS__3213E83FFF1D02C3");
 
             entity.ToTable("StagingSupportEmail");
 
             entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.BccEmail)
-                .HasColumnType("text")
-                .HasColumnName("bcc_email");
             entity.Property(e => e.Body)
                 .HasColumnType("text")
                 .HasColumnName("body");
             entity.Property(e => e.CcEmail)
                 .HasColumnType("text")
                 .HasColumnName("cc_email");
-            entity.Property(e => e.CreatedBy)
-                .HasMaxLength(50)
-                .IsUnicode(false)
-                .HasColumnName("created_by");
             entity.Property(e => e.FromEmail)
                 .HasColumnType("text")
                 .HasColumnName("from_email");
@@ -4504,39 +4585,15 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.IsHtmlContent)
                 .HasDefaultValue(false)
                 .HasColumnName("is_html_content");
-            entity.Property(e => e.LastFailTime)
+            entity.Property(e => e.StagingTime)
                 .HasColumnType("datetime")
-                .HasColumnName("last_fail_time");
-            entity.Property(e => e.LastUpdated)
-                .HasColumnType("datetime")
-                .HasColumnName("last_updated");
-            entity.Property(e => e.QueueTime)
-                .HasColumnType("datetime")
-                .HasColumnName("queue_time");
-            entity.Property(e => e.ReplyTo)
-                .HasColumnType("text")
-                .HasColumnName("reply_to");
-            entity.Property(e => e.SentFailCount)
-                .HasDefaultValue(0)
-                .HasColumnName("sent_fail_count");
-            entity.Property(e => e.SentFailedError)
-                .HasMaxLength(100)
-                .IsUnicode(false)
-                .HasColumnName("sent_failed_error");
-            entity.Property(e => e.SentTime)
-                .HasColumnType("datetime")
-                .HasColumnName("sent_time");
+                .HasColumnName("staging_time");
             entity.Property(e => e.Status)
                 .HasDefaultValue(0)
                 .HasColumnName("status");
             entity.Property(e => e.Subject)
                 .HasColumnType("text")
                 .HasColumnName("subject");
-            entity.Property(e => e.TemplateId).HasColumnName("template_id");
-            entity.Property(e => e.TemplateType)
-                .HasMaxLength(50)
-                .IsUnicode(false)
-                .HasColumnName("template_type");
             entity.Property(e => e.ToEmail)
                 .HasColumnType("text")
                 .HasColumnName("to_email");
@@ -4544,7 +4601,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<StagingSupportEmailAttachment>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__StagingS__3213E83FD345C2F4");
+            entity.HasKey(e => e.Id).HasName("PK__StagingS__3213E83F40ED4471");
 
             entity.ToTable("StagingSupportEmail_Attachment");
 
@@ -4556,7 +4613,7 @@ public partial class localdbContext : DbContext
                 .HasMaxLength(100)
                 .IsUnicode(false)
                 .HasColumnName("attachment_name");
-            entity.Property(e => e.EmailqueueId).HasColumnName("emailqueue_id");
+            entity.Property(e => e.StagingSupportEmailId).HasColumnName("staging_support_email_id");
         });
 
         OnModelCreatingPartial(modelBuilder);
