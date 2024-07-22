@@ -1,7 +1,8 @@
-﻿using BusinessTeir.Framework.Utils;
+using BusinessTeir.Framework.Utils;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using NPOI.OpenXmlFormats.Spreadsheet;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
@@ -27,7 +28,29 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                    GetSpTimesheetRepository().Create(spTimesheet);                    
+                    if (TimeSpan.TryParse(spTimesheet.EndTime, out TimeSpan endTime))
+                    {
+                        // Create a new DateTime by combining date part from TsChgdate and time part from timeToAdd
+                        spTimesheet.TsChgdate = new DateTime(
+                        spTimesheet.TsChgdate.Year, spTimesheet.TsChgdate.Month, spTimesheet.TsChgdate.Day,
+                            endTime.Hours, endTime.Minutes, endTime.Seconds
+                        );
+
+                        if (TimeSpan.TryParse(spTimesheet.StartTime, out TimeSpan stratTime))
+                        {
+                            // Create a new DateTime by combining date part from TsChgdate and time part from timeToAdd
+                            spTimesheet.TsSttime = new DateTime(
+                            spTimesheet.TsSttime.Year, spTimesheet.TsSttime.Month, spTimesheet.TsSttime.Day,
+                                stratTime.Hours, stratTime.Minutes, stratTime.Seconds
+                            );
+
+                        }
+                    }
+                    TimeSpan timeSpan = spTimesheet.TsChgdate - spTimesheet.TsSttime;
+                    spTimesheet.TsMinutes = timeSpan.Minutes;
+                    spTimesheet.TsCrdate = DateTime.Now;
+                    spTimesheet.TsCrlogin = "";
+                    GetSpTimesheetRepository().Create(spTimesheet);
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -43,6 +66,28 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    if (TimeSpan.TryParse(spTimesheet.EndTime, out TimeSpan endTime))
+                    {
+                        // Create a new DateTime by combining date part from TsChgdate and time part from timeToAdd
+                        spTimesheet.TsChgdate = new DateTime(
+                        spTimesheet.TsChgdate.Year, spTimesheet.TsChgdate.Month, spTimesheet.TsChgdate.Day,
+                            endTime.Hours, endTime.Minutes, endTime.Seconds
+                        );
+
+                        if (TimeSpan.TryParse(spTimesheet.StartTime, out TimeSpan stratTime))
+                        {
+                            // Create a new DateTime by combining date part from TsChgdate and time part from timeToAdd
+                            spTimesheet.TsSttime = new DateTime(
+                            spTimesheet.TsSttime.Year, spTimesheet.TsSttime.Month, spTimesheet.TsSttime.Day,
+                                stratTime.Hours, stratTime.Minutes, stratTime.Seconds
+                            );
+
+                        }
+                    }
+                    TimeSpan timeSpan = spTimesheet.TsChgdate - spTimesheet.TsSttime;
+                    spTimesheet.TsMinutes = timeSpan.Minutes;
+                    spTimesheet.TsUpdate=DateTime.Now;
+                    spTimesheet.TsUplogin = "";
                     GetSpTimesheetRepository().Update(spTimesheet);
                     transaction.Commit();
                 }
@@ -55,20 +100,22 @@ namespace BusinessTeir.BusinessObjects
         }
         public SpTimesheet Get(int SfRecno)
         {
-            SpTimesheet spTimesheet = GetSpTimesheetRepository().Get(SfRecno);          
+            SpTimesheet spTimesheet = GetSpTimesheetRepository().Get(SfRecno);
             return spTimesheet;
         }
         public List<SpTimesheet> GetListBySrNo(int srNo)
         {
-           List<SpTimesheet> spTimesheetList = GetSpTimesheetRepository().GetListBySrNo(srNo);
-            foreach(SpTimesheet spTimesheet in spTimesheetList)
+            List<SpTimesheet> spTimesheetList = GetSpTimesheetRepository().GetListBySrNo(srNo);
+            foreach (SpTimesheet spTimesheet in spTimesheetList)
             {
-                if (spTimesheet.TsSfrecno!=null)
+                if (spTimesheet.TsSfrecno != null)
                 {
-                    SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno== spTimesheet.TsSfrecno);
+                    SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == spTimesheet.TsSfrecno);
                     spTimesheet.StaffnameAvtar = GenerateShortName(spStaff.SfName);
                     spTimesheet.StaffName = spStaff.SfName;
                 }
+                spTimesheet.StartTime= spTimesheet.TsSttime.TimeOfDay.Hours.ToString("00") + ":"+spTimesheet.TsSttime.TimeOfDay.Minutes.ToString("00");
+                spTimesheet.EndTime = spTimesheet.TsChgdate.TimeOfDay.Hours.ToString("00") + ":" + spTimesheet.TsChgdate.TimeOfDay.Minutes.ToString("00");
             }
             return spTimesheetList;
         }
