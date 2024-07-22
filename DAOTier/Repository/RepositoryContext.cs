@@ -97,5 +97,9 @@ namespace DAOTeir.Repository
         {
             return new SpClientSystemRepository(this._ctx);
         }
+        public ModSrLinkRepository GetModSrLinkRepository()
+        {
+            return new ModSrLinkRepository(this._ctx);
+        }
     }
 }

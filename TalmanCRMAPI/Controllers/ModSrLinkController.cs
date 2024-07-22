@@ -1,0 +1,48 @@
+﻿
+using DAOTier.ListEnvelopes;
+using DAOTier.ListHelpers;
+using EntityModel.Models;
+using Microsoft.AspNetCore.Mvc;
+using TalmanCRMAPI.Controllers;
+
+namespace TalmanCRMAPI.Controllers
+{
+    [Route("TalmanCrm24/Api/ModSrLink/")]
+    [ApiController]
+    public class ModSrLinkController : RootApiController
+    {                
+        [HttpGet("list")]
+        public ModSrLinkListEnvelope ModSrLinkList([FromQuery] ModSrLinkListHelper listHelper)
+        {
+            ModSrLinkListEnvelope envelope = this._btx.GetModSrLinkManager().GetListEnvelope(listHelper);
+            return envelope;
+        }
+        [HttpGet("{msRecno}")]
+        public SpModSrLink Getuser(int msRecno)
+        {
+            return this._btx.GetModSrLinkManager().Get(msRecno);
+        }
+        [HttpPost]
+        [Route("Create/")]
+        public SpModSrLink SaveUser([FromBody] SpModSrLink spModSrLink)
+        {
+            this._btx.GetModSrLinkManager().Create(spModSrLink);
+            return spModSrLink;
+        }
+        [HttpPost]
+        [Route("Update/")]
+        public SpModSrLink UpdateUser([FromBody] SpModSrLink spModSrLink)
+        {
+            this._btx.GetModSrLinkManager().Update(spModSrLink);
+            return spModSrLink;
+        }
+        /*[HttpPost]
+        [Route("Delete/")]
+        public SpUserTable DeleteUser([FromBody] SpUserTable spUser)
+        {
+            this._btx.GetSpUserTablesManager().Delete(spUser);
+            return spUser;
+        }*/
+    }
+}
+

@@ -71,7 +71,10 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetUserRepository().GetDropdownList();
         }
-
+        public UserListEnvelope GetBudgetTupeList()
+        {
+            return GetUserRepository().GetBudgetTupeList();
+        }
         public SpUserTable Get(int UtRecno)
         {
             SpUserTable spUser = GetUserRepository().Get(UtRecno);          

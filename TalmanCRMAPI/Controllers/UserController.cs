@@ -49,6 +49,12 @@ namespace TalmanCRMAPI.Controllers
             UserListEnvelope envelope = this._btx.GetSpUserTablesManager().GetDropdownList();
             return envelope;
         }
+        [HttpGet("budgetTupeList")]
+        public UserListEnvelope budgetTupeList()
+        {
+            UserListEnvelope envelope = this._btx.GetSpUserTablesManager().GetBudgetTupeList();
+            return envelope;
+        }
     }
 }
 

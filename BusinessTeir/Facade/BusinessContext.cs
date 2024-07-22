@@ -92,5 +92,9 @@ namespace Business.Facade
         {
             return new SpClientSystemManager(this._signedInUserPrivilege);
         }
+        public ModSrLinkManager GetModSrLinkManager()
+        {
+            return new ModSrLinkManager(this._signedInUserPrivilege);
+        }
     }
 }

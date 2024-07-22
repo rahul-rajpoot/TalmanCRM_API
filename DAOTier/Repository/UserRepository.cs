@@ -59,12 +59,17 @@ namespace DAOTeir.Repository
         {
             this._ctx.SpUserTables.Update(spUserTable);
             this._ctx.SaveChanges();
-        }public UserListEnvelope GetDropdownList()
+        }
+        public UserListEnvelope GetDropdownList()
         {
             List<SpUserTable> list = this._ctx.SpUserTables.ToList();
             return new UserListEnvelope(list.Count, list);
         }
-        
+        public UserListEnvelope GetBudgetTupeList()
+        {
+            List<SpUserTable> list = this._ctx.SpUserTables.Where(x=>x.UtName== "SR BUDHRS").ToList();
+            return new UserListEnvelope(list.Count, list);
+        }
         public void Delete(SpUserTable spUserTable)
         {
             this._ctx.SpUserTables.Remove(spUserTable);
