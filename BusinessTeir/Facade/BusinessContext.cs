@@ -96,5 +96,10 @@ namespace Business.Facade
         {
             return new ModSrLinkManager(this._signedInUserPrivilege);
         }
+        public SystemCodeManager GetSystemCodeManager()
+        {
+            return new SystemCodeManager(this._signedInUserPrivilege);
+        }
+
     }
 }

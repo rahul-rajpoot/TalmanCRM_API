@@ -101,5 +101,10 @@ namespace DAOTeir.Repository
         {
             return new ModSrLinkRepository(this._ctx);
         }
+        public SystemCodeRepository GetSystemCodeRepository()
+        {
+            return new SystemCodeRepository(this._ctx);
+        }
+
     }
 }

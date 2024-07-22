@@ -26,7 +26,7 @@ namespace DAOTeir.Repository
         {
             IQueryable<SpProject> query = this._ctx.SpProjects;
             var predicate = PredicateBuilder.True<SpProject>();
-            if (!String.IsNullOrEmpty(listHelper.PjNo))
+            if (!String.IsNullOrEmpty(listHelper.PjNo) && listHelper.PjNo!= "undefined")
             {
                 predicate = predicate.And(p => p.PjNo.Equals(listHelper.PjNo));
             }
