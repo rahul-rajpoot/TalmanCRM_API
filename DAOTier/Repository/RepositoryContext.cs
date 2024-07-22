@@ -93,5 +93,9 @@ namespace DAOTeir.Repository
         {
             return new QuotationRepository(this._ctx);
         }
+        public SpClientSystemRepository GetSpClientSystemRepository()
+        {
+            return new SpClientSystemRepository(this._ctx);
+        }
     }
 }
