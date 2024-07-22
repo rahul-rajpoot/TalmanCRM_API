@@ -10,4 +10,6 @@ public partial class Quotation
     public string ClientName { get;set; }
     [NotMapped]
     public string CreatedByName { get; set; }
+    [NotMapped]
+    public string program { get; set; }
 }

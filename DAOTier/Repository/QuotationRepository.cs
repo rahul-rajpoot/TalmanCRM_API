@@ -54,23 +54,23 @@ namespace DAOTeir.Repository
             return query;
             
         }
-        //public SpInvoice Get(int Id)
-        //{
+        public Quotation Get(int Id)
+        {
 
-        //    SpInvoice spInvoice = this._ctx.SpInvoices.FirstOrDefault(x => x.InRecno == Id);
-            
-        //    return spInvoice;
-        //}
-        //public SpInvoice Create(SpInvoice spInvoice)
-        //{
-        //    this._ctx.SpInvoices.Add(spInvoice);
-        //    this._ctx.SaveChanges();
-        //    return spInvoice;
-        //}
-        //public void Update(SpInvoice spInvoice)
-        //{
-        //    this._ctx.SpInvoices.Update(spInvoice);
-        //    this._ctx.SaveChanges();
-        //}
+            Quotation quotation = this._ctx.Quotations.FirstOrDefault(x => x.RecNo == Id);
+
+            return quotation;
+        }
+        public Quotation Create(Quotation quotation)
+        {
+            this._ctx.Quotations.Add(quotation);
+            this._ctx.SaveChanges();
+            return quotation;
+        }
+        public void Update(Quotation quotation)
+        {
+            this._ctx.Quotations.Update(quotation);
+            this._ctx.SaveChanges();
+        }
     }
 }

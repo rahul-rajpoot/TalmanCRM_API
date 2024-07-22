@@ -19,42 +19,44 @@ namespace BusinessTeir.BusinessObjects
             }
             return GetQuotationRepository().GetListEnvelope(listHelper);
         }
-        //public void Create(SpInvoice spInvoice)
-        //{
-        //    using (var transaction = this._ctx.Database.BeginTransaction())
-        //    {
-        //        try
-        //        {
-        //            GetInvoiceRepository().Create(spInvoice);                    
-        //            transaction.Commit();
-        //        }
-        //        catch (Exception e)
-        //        {
-        //            transaction.Rollback();
-        //            throw new Exception("Problem while creating User it's dependents in DB: " + e.StackTrace);
-        //        }
-        //    }
-        //}
-        //public void Update(SpInvoice spInvoice)
-        //{
-        //    using (var transaction = this._ctx.Database.BeginTransaction())
-        //    {
-        //        try
-        //        {
-        //            GetInvoiceRepository().Update(spInvoice);
-        //            transaction.Commit();
-        //        }
-        //        catch (Exception e)
-        //        {
-        //            transaction.Rollback();
-        //            throw new Exception("Problem while Update User it's dependents in DB: " + e.StackTrace);
-        //        }
-        //    }
-        //}
-        //public SpInvoice Get(int InRecno)
-        //{
-        //    SpInvoice spInvoice = GetInvoiceRepository().Get(InRecno);          
-        //    return spInvoice;
-        //}
+        public Quotation Get(int Recno)
+        {
+            Quotation quotation = GetQuotationRepository().Get(Recno);
+            return quotation;
+        }
+        public void Create(Quotation quotation)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    quotation.QuotationDate = DateTime.Now;
+                    GetQuotationRepository().Create(quotation);
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while creating Quotation it's dependents in DB: " + e.StackTrace);
+                }
+            }
+        }
+        public void Update(Quotation quotation)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    GetQuotationRepository().Update(quotation);
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while Update Quotation it's dependents in DB: " + e.StackTrace);
+                }
+            }
+        }
+       
     }
 }
