@@ -36,6 +36,9 @@ namespace BusinessTeir.BusinessObjects
                 try
                 {
                     quotation.QuotationDate = DateTime.Now;
+                    quotation.CreatedBy = this._signedInUserPrivilege.recno;
+                    quotation.QuoteNo = quotation.RecNo.ToString();
+                    quotation.Status = 1;
                     GetQuotationRepository().Create(quotation);
                     transaction.Commit();
                 }

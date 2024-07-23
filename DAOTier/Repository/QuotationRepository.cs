@@ -30,6 +30,15 @@ namespace DAOTeir.Repository
                 if (staff != null) {
                     quatation.CreatedByName= staff.SfName;
                 }
+                SpContact? contact= this._ctx.SpContacts.FirstOrDefault(x=>x.CtRecno.Equals(quatation.CuCtRecno));
+                if (contact != null) {
+                    quatation.contactName = contact.CtName;
+                }
+                SpContact? contact = this._ctx.SpContacts.FirstOrDefault(x => x.CtRecno.Equals(quatation.CuCtRecno));
+                if (contact != null)
+                {
+                    quatation.contactName = contact.CtName;
+                }
             }
             return new QuotationListEnvelope(totalRecordCount, list);
         }

@@ -12,4 +12,8 @@ public partial class Quotation
     public string CreatedByName { get; set; }
     [NotMapped]
     public string program { get; set; }
+    [NotMapped]
+    public string contactName { get; set; }
+    [NotMapped]
+    public string reviewbyName { get; set; }
 }
