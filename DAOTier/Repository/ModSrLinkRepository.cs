@@ -60,5 +60,10 @@ namespace DAOTeir.Repository
             this._ctx.SpModSrLinks.Remove(spModSrLink);
             this._ctx.SaveChanges();
         }
+        public List<SpModSrLink> GetListBySrNo(string srNo)
+        {
+            List<SpModSrLink> spModSrLinkList = this._ctx.SpModSrLinks.Where(x => x.MsSrno == srNo).ToList();
+            return spModSrLinkList;
+        }
     }
 }

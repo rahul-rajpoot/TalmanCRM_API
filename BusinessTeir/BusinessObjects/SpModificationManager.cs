@@ -61,5 +61,10 @@ namespace BusinessTeir.BusinessObjects
         {
             GetSpModificationRepository().Delete(MoRecno);
         }
+
+        public List<SpModification> GetAllList() 
+        {
+            return GetSpModificationRepository().GetDropdownList();
+        }
     }
 }

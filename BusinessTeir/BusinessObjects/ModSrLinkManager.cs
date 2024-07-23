@@ -53,10 +53,7 @@ namespace BusinessTeir.BusinessObjects
         }
         public SpModSrLink Get(int Id)
         {
-
-            SpModSrLink spModSrLink = this._ctx.SpModSrLinks.FirstOrDefault(x => x.MsRecno == Id);
-
-            return spModSrLink;
+            return GetModSrLinkRepository().Get(Id);
         }
         public void Delete(SpModSrLink  spModSrLink)
         {
@@ -73,6 +70,32 @@ namespace BusinessTeir.BusinessObjects
                     throw new Exception("Problem while Delete User it's dependents in DB: " + e.StackTrace);
                 }
             }*/
+        }
+        public List<SpModSrLink> GetSRModLinkbySrNo(string srNo)
+        {
+            List<SpModSrLink> spModSrLinkList = GetModSrLinkRepository().GetListBySrNo(srNo);
+            foreach (SpModSrLink spModSrLink in spModSrLinkList)
+            {
+                if (spModSrLink != null)
+                {
+                    SpModification spModification = GetSpModificationRepository().GetByMoNo(spModSrLink.MsMono);
+                    if (spModification != null)
+                    {
+                        spModSrLink.ModName= spModification.MoGendesc;
+                    }
+                    SpStaff spStaff = GetStaffRepository().Get(spModification.MoAsgsfrn);
+                    if (spStaff != null)
+                    {
+                        spModSrLink.assign= spStaff.SfNo;
+                    }
+                    SpSoftwareMaster spSoftwareMaster = GetSoftwareMasterRepository().Get(spModification.MoSmrecno);
+                    if (spSoftwareMaster != null)
+                    {
+                        spModSrLink.program = spSoftwareMaster.SmInname;
+                    }
+                }
+            }
+            return spModSrLinkList;
         }
     }
 }

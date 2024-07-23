@@ -43,6 +43,11 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetSpUserTablesManager().Delete(spUser);
             return spUser;
         }*/
+        [HttpGet("GetSRModLinkbySrNo/{srNo}")]
+        public List<SpModSrLink> GetSRModLinkbySrNo(string srNo)
+        {
+            return this._btx.GetModSrLinkManager().GetSRModLinkbySrNo(srNo);
+        }
     }
 }
 

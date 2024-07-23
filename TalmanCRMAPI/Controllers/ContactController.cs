@@ -55,7 +55,12 @@ namespace TalmanCRMAPI.Controllers
             ClientListEnvelope envelope = this._btx.GetClientManager().GetDropdownList();
             return envelope;
         }
-
+        [HttpGet("listByClientRecNo/{cuRecno}")]
+        public List<SpContact> listByClientRecNo(int cuRecno)
+        {
+            List<SpContact> list = this._btx.GetSpContactsManager().GetDetailByCtCuRecno(cuRecno);
+            return list;
+        }
     }
 }
 

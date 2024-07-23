@@ -41,6 +41,10 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetSpModificationManager().Delete(MoRecno);
         }
-
+        [HttpGet("allList")]
+        public List<SpModification> GetAllList()
+        {
+            return this._btx.GetSpModificationManager().GetAllList();
+        }
     }
 }

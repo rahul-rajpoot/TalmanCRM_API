@@ -87,9 +87,12 @@ namespace DAOTeir.Repository
         }
         public SpModification Get(int Id)
         {
-
             SpModification spModification = this._ctx.SpModifications.FirstOrDefault(x => x.MoRecno == Id);
-
+            return spModification;
+        }
+        public SpModification GetByMoNo(string MoNo)
+        {
+            SpModification spModification = this._ctx.SpModifications.FirstOrDefault(x => x.MoNo == MoNo);
             return spModification;
         }
         public SpModification Create(SpModification spModification)
