@@ -8,12 +8,14 @@ namespace EntityModel.Models
     public partial class SpClientRelease
     {
 
-        //[NotMapped]
-        //public string mrGendesc { get; set; }
+        [NotMapped]
+        public string mrGendesc { get; set; }
         [NotMapped]
         public string cuName { get; set; }
-        //[NotMapped]
-        //public string mrRelno { get; set; }
+        [NotMapped]
+        public string cuNo { get; set; }
+        [NotMapped]
+        public string mrRelno { get; set; }
         [NotMapped]
         public string sfNo { get; set; }
         [NotMapped]
