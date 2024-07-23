@@ -9,5 +9,7 @@ namespace EntityModel.Models
     {
         [NotMapped]
         public DateTime? createMrCrdate { get; set; }
+        [NotMapped]
+        public string? RsVersno { get; set; }
     }
 }

@@ -77,5 +77,19 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetMajorReleaseRepository().GetDropdownListNo();
         }
+
+        public List<SpMajorRelease> GetList()
+        {
+            List<SpMajorRelease> list = GetMajorReleaseRepository().GetList();
+            foreach (SpMajorRelease spMajorRelease in list)
+            {
+                SpReleaseSoftware  spReleaseSoftware = this._ctx.SpReleaseSoftwares.Where(x => x.RsMrrecno.Equals(spMajorRelease.MrRecno)).FirstOrDefault();
+                if (spReleaseSoftware != null)
+                {
+                    spMajorRelease.RsVersno = spReleaseSoftware.RsVersno;
+                }
+            }
+            return list;
+        }
     }    
 }

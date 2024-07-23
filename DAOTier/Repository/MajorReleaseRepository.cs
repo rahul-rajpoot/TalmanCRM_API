@@ -89,5 +89,31 @@ namespace DAOTeir.Repository
             List<SpMajorRelease> list = this._ctx.SpMajorReleases.ToList();
             return new MajorReleaseListEnvelope(list.Count, list);
         }
+
+        public List<SpMajorRelease> GetList()
+        {
+            var query = from mr in this._ctx.SpMajorReleases
+                        join rs in this._ctx.SpReleaseSoftwares
+                            on mr.MrRecno equals rs.RsMrrecno
+                        join sm in this._ctx.SpSoftwareMasters
+                            on rs.RsSmrecno equals sm.SmRecno
+                        select new
+                        {
+                            //SoftwareMaster = sm,
+                            MajorRelease = mr,
+                            //ReleaseSoftware = rs
+                        };
+
+            var queryResults = query.ToList();
+
+            // Now, if you want to return a list of SpSoftwareMaster objects:
+            List<SpMajorRelease> results = queryResults
+                                              .Select(result => result.MajorRelease)
+                                              .ToList();
+            results = results.OrderByDescending(x=> x.MrReldate).ToList();
+            return results;
+            List<SpMajorRelease> list = this._ctx.SpMajorReleases.ToList();
+            return list;
+        }
     }
 }

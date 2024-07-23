@@ -43,5 +43,12 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetMajorReleaseManager().Delete(MrRecno);
         }
 
+        [HttpGet("MajorRelease/list")]
+        public List<SpMajorRelease> GetList()
+        {
+            List<SpMajorRelease> list = this._btx.GetMajorReleaseManager().GetList();
+            return list;
+        }
+
     }
 }
