@@ -1,0 +1,266 @@
+﻿using Business.Facade;
+using BusinessTeir.Framework.Utils;
+using EntityModel.Models;
+using iTextSharp.text;
+using iTextSharp.text.pdf;
+using iTextSharp.text.xml;
+using NPOI.SS.UserModel;
+
+namespace BusinessTeir.ExportImport.Export.Quotations
+{
+    public class QuotePrint : PdfPageEventHelper
+    {
+        private BusinessContext _btx;
+        private localdbContext _ctx;
+        private SignedInUserPrivilege _signedInUserPrivilege;
+        public QuotePrint(BusinessContext btx, localdbContext ctx, SignedInUserPrivilege signedInUserPrivilege)
+        {
+            this._btx = btx;
+            this._ctx = ctx;
+            this._signedInUserPrivilege = signedInUserPrivilege;
+        }
+        #region Declaration
+        public Document _document;
+        public PdfPTable _pdfTableDetails = new PdfPTable(2);
+        public PdfPTable _PdfTableBody = new PdfPTable(1);
+        public PdfPTable _footerPara2 = new PdfPTable(2);
+        public PdfPTable _footerPara = new PdfPTable(1);
+        public PdfPTable _headerTable = new PdfPTable(1);
+        public PdfPTable _detailTable = new PdfPTable(6);
+        public PdfPCell _pdfPCell;
+
+        public MemoryStream _memoryStream = new MemoryStream();
+        #endregion
+        public byte[] PrintQuote(List<Quotation> quote)
+        {
+            #region
+            _document = new Document(PageSize.A4, 68f, 50f, 30f, 30f);
+            _document.SetPageSize(PageSize.A4);
+            PdfWriter writer = PdfWriter.GetInstance(_document, _memoryStream);
+            _document.Open();
+
+            writer.PageEvent = new QuotationFooter();
+
+            _pdfTableDetails.WidthPercentage = 100;
+            _PdfTableBody.WidthPercentage = 100;
+            _footerPara2.WidthPercentage = 100;
+            _footerPara.WidthPercentage = 100;
+            _headerTable.WidthPercentage = 100;
+            _detailTable.WidthPercentage = 100;
+
+            _pdfTableDetails.SetWidths(new float[] { 7f, 93f });
+            _footerPara.SetWidths(new float[] { 100f });
+            _PdfTableBody.SetWidths(new float[] { 100f });
+            _footerPara2.SetWidths(new float[] { 10f, 90f });
+            _headerTable.SetWidths(new float[] { 100 });
+            _detailTable.SetWidths(new float[] { 8f, 17f, 14f, 14f, 14f, 33f });
+
+
+            #endregion
+            foreach (Quotation quotation in quote) {
+
+                this.headerDetails(quotation);
+            }
+            //this.headerDetails(quote);
+            //this.TableDetails(sellingSeasonProg);
+            //this.footerDetails();
+            _document.Close();
+            return _memoryStream.ToArray();
+        }
+        private void headerDetails(Quotation quote)
+        {
+            Font font1 = FontFactory.GetFont("verdena", 23, Font.BOLD, new BaseColor(31, 73, 125));
+            Font font2 = FontFactory.GetFont("verdena", 24, Font.NORMAL, new BaseColor(31, 73, 125));
+            Font font3 = FontFactory.GetFont("verdena", 22, Font.NORMAL, new BaseColor(31, 73, 125));
+            Font font4 = FontFactory.GetFont("verdena", 9, Font.NORMAL, new BaseColor(31, 73, 125));
+            Font font5 = FontFactory.GetFont("verdena", 10, Font.NORMAL, new BaseColor(31, 73, 125));
+            Font font6 = FontFactory.GetFont("verdena", 10, Font.BOLD, new BaseColor(31, 73, 125));
+
+
+            string path1 = null;
+            string filePath1 = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/Talman.png";
+            path1 = filePath1;
+            string imgCombine1 = System.IO.Path.Combine(filePath1);
+            iTextSharp.text.Image img1 = iTextSharp.text.Image.GetInstance(imgCombine1);
+            img1.SetAbsolutePosition(350, 750);
+            _document.Add(img1);
+
+            PdfPCell cellHeader1 = new PdfPCell(new Phrase("QUOTE " + quote.QuoteNo, font1));
+            cellHeader1.Border = 0;
+            cellHeader1.PaddingTop = 135;
+            _headerTable.AddCell(cellHeader1);
+
+            PdfPCell cellHeader2 = new PdfPCell(new Phrase("BKB Limited", font2));
+            cellHeader2.Border = 0;
+            cellHeader2.PaddingTop = 15;
+            _headerTable.AddCell(cellHeader2);
+
+            PdfPCell cellHeader3 = new PdfPCell(new Phrase(quote.Title, font3));
+            cellHeader3.Border = 0;
+            cellHeader3.PaddingTop = 15;
+            _headerTable.AddCell(cellHeader3);
+
+            _document.Add(_headerTable);
+
+            PdfPCell cellTo = new PdfPCell(new Phrase("To:", font4));
+            cellTo.Border = 0;
+            cellTo.PaddingTop = 40;
+            _pdfTableDetails.AddCell(cellTo);
+
+            PdfPCell cellToData = new PdfPCell(new Phrase("Corné Van Wyk", font4));
+            cellToData.Border = 0;
+            cellToData.PaddingTop = 40;
+            _pdfTableDetails.AddCell(cellToData);
+
+            PdfPCell cellFrom = new PdfPCell(new Phrase("From:", font4));
+            cellFrom.Border = 0;
+            cellFrom.PaddingTop = 5;
+            _pdfTableDetails.AddCell(cellFrom);
+
+            PdfPCell cellFromData = new PdfPCell(new Phrase("Vivek Kulshreshtha", font4));
+            cellFromData.Border = 0;
+            cellFromData.PaddingTop = 5;
+            _pdfTableDetails.AddCell(cellFromData);
+
+            PdfPCell cellCC = new PdfPCell(new Phrase("CC:", font4));
+            cellCC.Border = 0;
+            cellCC.PaddingTop = 5;
+            _pdfTableDetails.AddCell(cellCC);
+
+            PdfPCell cellCCValue = new PdfPCell(new Phrase("Quotes, Kelly Devine", font4));
+            cellCCValue.Border = 0;
+            cellCCValue.PaddingTop = 5;
+            _pdfTableDetails.AddCell(cellCCValue);
+
+            PdfPCell cellDate = new PdfPCell(new Phrase("Date:", font4));
+            cellDate.Border = 0;
+            cellDate.PaddingTop = 5;
+            _pdfTableDetails.AddCell(cellDate);
+
+            PdfPCell cellDateValue = new PdfPCell(new Phrase(quote.QuotationDate?.ToString("dd-MMMM-yy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), font4));
+            cellDateValue.Border = 0;
+            cellDateValue.PaddingTop = 5;
+            _pdfTableDetails.AddCell(cellDateValue);
+
+
+            PdfPCell cellRef = new PdfPCell(new Phrase("Ref:", font4));
+            cellRef.Border = 0;
+            cellRef.PaddingTop = 5;
+            _pdfTableDetails.AddCell(cellRef);
+
+            PdfPCell cellRefValue = new PdfPCell(new Phrase("SR 106971", font5));
+            cellRefValue.Border = 0;
+            cellRefValue.PaddingTop = 5;
+            _pdfTableDetails.AddCell(cellRefValue);
+
+            PdfPCell cellRe = new PdfPCell(new Phrase("Re:", font4));
+            cellRe.Border = 0;
+            cellRe.PaddingTop = 5;
+            _pdfTableDetails.AddCell(cellRe);
+
+            PdfPCell cellReValue = new PdfPCell(new Phrase("QUOTE NO: "+quote.QuoteNo, font5));
+            cellReValue.Border = 0;
+            cellReValue.PaddingTop = 5;
+            _pdfTableDetails.AddCell(cellReValue);
+
+            _document.Add(_pdfTableDetails);
+
+            PdfPCell cellProjTitle = new PdfPCell(new Phrase("Project Title", font6));
+            cellProjTitle.Border = 0;
+            cellProjTitle.PaddingTop = 30;
+            _PdfTableBody.AddCell(cellProjTitle);
+
+            PdfPCell cellProjTitleValue = new PdfPCell(new Phrase(quote.Title, font5));
+            cellProjTitleValue.Border = 0;
+            cellProjTitleValue.PaddingTop = 10;
+            _PdfTableBody.AddCell(cellProjTitleValue);
+
+            PdfPCell cellFunDesc = new PdfPCell(new Phrase("Functional Description", font6));
+            cellFunDesc.Border = 0;
+            cellFunDesc.PaddingTop = 10;
+            _PdfTableBody.AddCell(cellFunDesc);
+
+            PdfPCell cellFunDesc1 = new PdfPCell(new Phrase(quote.Description, font5));
+            cellFunDesc1.Border = 0;
+            cellFunDesc1.PaddingTop = 10;
+            _PdfTableBody.AddCell(cellFunDesc1);
+
+            _document.Add(_PdfTableBody);
+
+            //this.addCostDeliveryTerms();
+
+            //Font font5 = FontFactory.GetFont("verdena", 10, Font.NORMAL, new BaseColor(31, 73, 125));
+            //Font font6 = FontFactory.GetFont("verdena", 10, Font.BOLD, new BaseColor(31, 73, 125));
+
+            PdfPTable costDeliveryTable = new PdfPTable(1);
+            costDeliveryTable.WidthPercentage = 100;
+
+            PdfPCell cellCostHeader = new PdfPCell(new Phrase("COST DELIVERY & TERMS", font6));
+            cellCostHeader.Border = 0;
+            cellCostHeader.PaddingTop = 30;
+            costDeliveryTable.AddCell(cellCostHeader);
+
+            PdfPCell cellCostDetails = new PdfPCell(new Phrase("Total for program- initial discussions testing and delivery:       AUD $"+quote.Charges + " GST", font5));
+            cellCostDetails.Border = 0;
+            cellCostDetails.PaddingTop = 10;
+            costDeliveryTable.AddCell(cellCostDetails);
+
+            PdfPCell cellDeliveryHeader = new PdfPCell(new Phrase("Delivery", font6));
+            cellDeliveryHeader.Border = 0;
+            cellDeliveryHeader.PaddingTop = 10;
+            costDeliveryTable.AddCell(cellDeliveryHeader);
+
+            PdfPCell cellDeliveryDetails = new PdfPCell(new Phrase("Your prompt acceptance will see delivery in approximately 3 weeks from receipt of your acceptance.", font5));
+            cellDeliveryDetails.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+            cellDeliveryDetails.Border = 0;
+            cellDeliveryDetails.PaddingTop = 10;
+            costDeliveryTable.AddCell(cellDeliveryDetails);
+
+            _document.Add(costDeliveryTable);
+
+            _document.Add(new Paragraph("\n\nTerms\n\n", font6));
+
+            _document.Add(new Paragraph(" •     THE PRICES QUOTED ARE IN AUSTRALIAN DOLLARS", font5));
+            _document.Add(new Paragraph(" •     This quote is valid for 30 days.", font5));
+            _document.Add(new Paragraph(" •     To accept this quotation, please email this page back to Talman at \n         quotes@talman.com.au \n\n", font5));
+            _document.Add(new Paragraph("                  Noting: ‘We accept the above quotation’.\n\n", font5));
+            _document.Add(new Paragraph(" •     Later changes to the specification may result in the need to re-quote this project.", font5));
+            _document.Add(new Paragraph(" •     Unless specifically advised otherwise, amounts over $1,000 require a 50% \n        deposit on acceptance. Work will commence on receipt of this deposit.", font6));
+            _document.Add(new Paragraph(" •     Cancellation of this acceptance will result in charges for the work completed to date.", font5));
+            _document.Add(new Paragraph(" •     Should the project require client acceptance testing and the client is unable to conduct\n         this testing within 30 days from delivery of software, then from an accounting/billing point\n         of view the project will be deemed completed and an invoice will be issued for any\n         outstanding amounts.", font5));
+
+        }       
+    }
+    public partial class QuotationFooter : PdfPageEventHelper
+    {
+        public override void OnEndPage(PdfWriter writer, Document document)
+        {
+
+            Font item = FontFactory.GetFont("HELVETICA", 6, Font.NORMAL, new BaseColor(0, 0, 0));
+            Font pageNo = FontFactory.GetFont("HELVETICA", 8, Font.NORMAL, new BaseColor(0, 0, 0));
+            //  String text = "Page " + writer.PageNumber + " of ";
+            var dateAndTime = DateTime.Now;
+            PdfPTable footerTbl = new PdfPTable(1);
+            footerTbl.SetWidths(new float[] { 100 });
+            footerTbl.TotalWidth = 525;
+
+            //PdfPCell cell = new PdfPCell(new Phrase("Unit 3, 7 Packard Avenue Castle Hill 2154 NSW Australia\nph: +61 (02) 8831 6391 fax: +61 (02) 8212 5586 www.talman.com.au ABN 72 001 967 184", item));
+            //cell.Border = 0;
+            //cell.HorizontalAlignment = Element.ALIGN_CENTER;
+            //cell.BorderWidthTop = 1;
+            //footerTbl.AddCell(cell);            
+            
+
+            string path = null;
+            string filePath = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/talman-quote-footer.png";
+            path = filePath;
+            string imgCombine = System.IO.Path.Combine(filePath);
+            Image img1 = Image.GetInstance(imgCombine);
+            img1.SetAbsolutePosition(-120, 0);
+            document.Add(img1);
+
+
+            footerTbl.WriteSelectedRows(0, -1, 40, 40, writer.DirectContent);
+        }
+    }
+}

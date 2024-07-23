@@ -1,5 +1,7 @@
-﻿using BusinessTeir.Framework.Utils;
+﻿using Business.Facade;
+using BusinessTeir.Framework.Utils;
 using DAOTier.ListEnvelopes;
+using BusinessTeir.ExportImport.Export.Quotations;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 
@@ -7,9 +9,11 @@ namespace BusinessTeir.BusinessObjects
 {
     public class QuotationManager : RootManager
     {
+        protected BusinessContext _btx;
         public QuotationManager(SignedInUserPrivilege signedInUserPrivilege)
         {
             this._signedInUserPrivilege = signedInUserPrivilege;
+            _btx = new BusinessContext(this._signedInUserPrivilege);
         }
         public QuotationListEnvelope GetListEnvelope(QuotationListHelper listHelper)
         {
@@ -57,6 +61,16 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
-       
+        public byte[] PrintQuote(QuotationListHelper listHelper)
+        {
+            List<Quotation> quote = GetQuotationRepository().GetQuotationList(listHelper);
+
+            return new QuotePrint(this._btx, this._ctx, this._signedInUserPrivilege).PrintQuote(quote);
+        }
+        public void printlog(PrintingLog printing)
+        {
+            GetQuotationRepository().printlog(printing);
+        }
+
     }
 }

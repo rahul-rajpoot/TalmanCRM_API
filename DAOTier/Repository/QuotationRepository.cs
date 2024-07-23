@@ -72,5 +72,15 @@ namespace DAOTeir.Repository
             this._ctx.Quotations.Update(quotation);
             this._ctx.SaveChanges();
         }
+        public List<Quotation> GetQuotationList(QuotationListHelper listHelper)
+        {
+            IQueryable<Quotation> query = GetQueryCriterion(listHelper);
+            return query.OrderByDescending(x => x.RecNo).ToList();
+        }
+        public void printlog(PrintingLog printingLog)
+        {
+            this._ctx.PrintingLogs.Add(printingLog);
+            this._ctx.SaveChanges();
+        }
     }
 }
