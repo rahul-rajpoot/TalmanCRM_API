@@ -1,4 +1,4 @@
-﻿using DAOTeir.Framework.Utils;
+using DAOTeir.Framework.Utils;
 using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
@@ -19,6 +19,14 @@ namespace DAOTeir.Repository
             int totalRecordCount = query.Count();
             List<SpUserTable> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
            
+            return new UserListEnvelope(totalRecordCount, list);
+        }
+        public UserListEnvelope GetAllList(UserListHelper listHelper)
+        {
+            var query = GetQueryCriterion(listHelper);
+            int totalRecordCount = query.Count();
+            List<SpUserTable> list = query.ToList();
+
             return new UserListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpUserTable> GetQueryCriterion(UserListHelper listHelper)

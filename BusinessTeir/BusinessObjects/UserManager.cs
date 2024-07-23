@@ -1,4 +1,4 @@
-﻿using BusinessTeir.Framework.Utils;
+using BusinessTeir.Framework.Utils;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -18,6 +18,14 @@ namespace BusinessTeir.BusinessObjects
                 listHelper = new UserListHelper();
             }
             return GetUserRepository().GetListEnvelope(listHelper);
+        }
+        public UserListEnvelope GetAllList(UserListHelper listHelper)
+        {
+            if (listHelper == null)
+            {
+                listHelper = new UserListHelper();
+            }
+            return GetUserRepository().GetAllList(listHelper);
         }
         public void Create(SpUserTable spUser)
         {
