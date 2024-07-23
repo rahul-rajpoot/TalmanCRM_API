@@ -1,8 +1,10 @@
 ﻿
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.AspNetCore.Mvc;
+using NodaTime;
 
 namespace TalmanCRMAPI.Controllers
 {
@@ -35,6 +37,28 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetInvoiceManager().Update(spInvoice);
             return spInvoice;
         }
+        [HttpGet]
+        [Route("PrintInvoice/{inRecno}")]
+        public ErrorMessageException PrintInvoice(int inRecno, [FromQuery] InvoiceListHelper listHelper)
+        {
+            try
+            {
+                listHelper.InRecno = inRecno;
+                return this._btx.GetInvoiceManager().PrintInvoice(listHelper);
+            }
+            catch (Exception ex)
+            {
+                ErrorMessageException response = new ErrorMessageException();
+                PrintingLog printingLog = new PrintingLog();
+                printingLog.Path = ex.InnerException.ToString();
+                printingLog.Message = ex.Message;
+                printingLog.StackTrace = ex.StackTrace;
+                printingLog.Time = DateTime.Now;
+                this._btx.GetQuotationManager().printlog(printingLog);
+                response.errorMsg = ex.InnerException.ToString();
+                return response;
+            }
+        }        
     }
 }
 

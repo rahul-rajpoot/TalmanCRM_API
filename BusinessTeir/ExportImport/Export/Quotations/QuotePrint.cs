@@ -6,7 +6,7 @@ using iTextSharp.text.pdf;
 using iTextSharp.text.xml;
 using NPOI.SS.UserModel;
 
-namespace BusinessTeir.ExportImport.Export.Quotations
+namespace BusinessTeir.ExportImport.Export.Invoicing
 {
     public class QuotePrint : PdfPageEventHelper
     {
@@ -210,7 +210,7 @@ namespace BusinessTeir.ExportImport.Export.Quotations
             cellDeliveryHeader.PaddingTop = 10;
             costDeliveryTable.AddCell(cellDeliveryHeader);
 
-            PdfPCell cellDeliveryDetails = new PdfPCell(new Phrase("Your prompt acceptance will see delivery in approximately 3 weeks from receipt of your acceptance.", font5));
+            PdfPCell cellDeliveryDetails = new PdfPCell(new Phrase("Your prompt acceptance will see delivery in approximately "+quote.DeliveryDays + " business days from receipt of your acceptance.", font5));
             cellDeliveryDetails.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
             cellDeliveryDetails.Border = 0;
             cellDeliveryDetails.PaddingTop = 10;

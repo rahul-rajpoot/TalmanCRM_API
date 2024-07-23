@@ -38,7 +38,7 @@ namespace DAOTeir.Repository
                 predicate = predicate.And(p => p.InNo.ToLower().Contains(listHelper.QuickSearch.ToLower()) 
                 || p.InGendesc.ToLower().Contains(listHelper.QuickSearch.ToLower()));
             }
-            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "SyRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
+            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "InNo" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
             
         }
@@ -59,6 +59,11 @@ namespace DAOTeir.Repository
         {
             this._ctx.SpInvoices.Update(spInvoice);
             this._ctx.SaveChanges();
+        }
+        public List<SpInvoice> GetInvoiceList(InvoiceListHelper listHelper)
+        {
+            IQueryable<SpInvoice> query = GetQueryCriterion(listHelper);
+            return query.OrderByDescending(x => x.InRecno).ToList();
         }
     }
 }

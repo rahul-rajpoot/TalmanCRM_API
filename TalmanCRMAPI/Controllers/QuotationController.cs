@@ -1,4 +1,5 @@
-﻿using DAOTier.ListEnvelopes;
+﻿using DAOTier.Exceptions;
+using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -36,7 +37,7 @@ namespace TalmanCRMAPI.Controllers
         }
         [HttpGet]
         [Route("PrintQuote/{recNo}")]
-        public byte[] PrintQuote(int recNo, [FromQuery] QuotationListHelper listHelper)
+        public ErrorMessageException PrintQuote(int recNo, [FromQuery] QuotationListHelper listHelper)
         {
             try
             {
@@ -45,15 +46,15 @@ namespace TalmanCRMAPI.Controllers
             }
             catch (Exception ex)
             {
-                PrintingLog printingLog = new PrintingLog
-                {
-                    Path = ex.InnerException?.ToString(),
-                    Message = ex.Message,
-                    StackTrace = ex.StackTrace,
-                    Time = DateTime.Now
-                };
+                ErrorMessageException response = new ErrorMessageException();
+                PrintingLog printingLog = new PrintingLog();
+                printingLog.Path = ex.InnerException.ToString();
+                printingLog.Message = ex.Message;
+                printingLog.StackTrace = ex.StackTrace;
+                printingLog.Time = DateTime.Now;
                 this._btx.GetQuotationManager().printlog(printingLog);
-                return null;
+                response.errorMsg = ex.InnerException.ToString();
+                return response;
             }
         }
     }

@@ -1,9 +1,10 @@
 ﻿using Business.Facade;
 using BusinessTeir.Framework.Utils;
 using DAOTier.ListEnvelopes;
-using BusinessTeir.ExportImport.Export.Quotations;
+using BusinessTeir.ExportImport.Export.Invoicing;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using DAOTier.Exceptions;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -61,11 +62,16 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
-        public byte[] PrintQuote(QuotationListHelper listHelper)
+        public ErrorMessageException PrintQuote(QuotationListHelper listHelper)
         {
+            ErrorMessageException response = new ErrorMessageException();
+
             List<Quotation> quote = GetQuotationRepository().GetQuotationList(listHelper);
 
-            return new QuotePrint(this._btx, this._ctx, this._signedInUserPrivilege).PrintQuote(quote);
+            response.body= new QuotePrint(this._btx, this._ctx, this._signedInUserPrivilege).PrintQuote(quote);
+
+            response.success = true;
+            return response;
         }
         public void printlog(PrintingLog printing)
         {
