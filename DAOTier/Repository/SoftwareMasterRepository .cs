@@ -107,5 +107,29 @@ namespace DAOTeir.Repository
                 throw new Exception("Problem while deleting contact from DB: " + e.Message, e);
             }
         }
+
+        public List<SpSoftwareMaster> LinkedSoft1List()
+        {
+            var query = from sm in this._ctx.SpSoftwareMasters
+                        join app in this._ctx.SpApplications
+                        on sm.SmAmrecno equals app.AmRecno
+                        where sm.SmHoldF == false
+                        select new
+                        {
+                            SoftwareMaster = sm,
+                            /*Application = app*/
+                        };
+
+            var queryResults = query.ToList();
+
+            // Now, if you want to return a list of SpSoftwareMaster objects:
+            List<SpSoftwareMaster> results = queryResults
+                                              .Select(result => result.SoftwareMaster)
+                                              .ToList();
+            return results;
+
+
+
+        }
     }
 }

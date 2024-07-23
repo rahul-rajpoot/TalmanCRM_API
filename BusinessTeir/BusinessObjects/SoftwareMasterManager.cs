@@ -122,5 +122,10 @@ namespace BusinessTeir.BusinessObjects
         {
             GetSoftwareMasterRepository().Delete(smRecno);
         }
+
+        public List<SpSoftwareMaster> LinkedSoft1()
+        {
+            return GetSoftwareMasterRepository().LinkedSoft1List();
+        }
     }
 }

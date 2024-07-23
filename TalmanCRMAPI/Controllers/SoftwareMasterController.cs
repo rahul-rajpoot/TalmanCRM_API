@@ -70,6 +70,12 @@ namespace TalmanCRMAPI.Controllers
             MajorReleaseListEnvelope envelope = this._btx.GetMajorReleaseManager().GetDropdownList();
             return envelope;
         }
+        [HttpGet("LinkedSoft1/list")]
+        public List<SpSoftwareMaster> LinkedSoft1()
+        {
+            List<SpSoftwareMaster> envelope = this._btx.GetSoftwareMasterManager().LinkedSoft1();
+            return envelope;
+        }
     }
 }
 
