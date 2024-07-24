@@ -85,9 +85,14 @@ namespace BusinessTeir.BusinessObjects
                         }
                     }
                     TimeSpan timeSpan = spTimesheet.TsChgdate - spTimesheet.TsSttime;
-                    spTimesheet.TsMinutes = timeSpan.Minutes;
+                    spTimesheet.TsMinutes = (decimal)timeSpan.TotalMinutes;
                     spTimesheet.TsUpdate=DateTime.Now;
                     spTimesheet.TsUplogin = "";
+                    if (spTimesheet.TsCrlogin == null)
+                    {
+                        spTimesheet.TsCrlogin = "";
+                        spTimesheet.TsCrdate = DateTime.Now;    
+                    }
                     GetSpTimesheetRepository().Update(spTimesheet);
                     transaction.Commit();
                 }
