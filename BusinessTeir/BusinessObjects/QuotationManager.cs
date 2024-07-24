@@ -37,9 +37,10 @@ namespace BusinessTeir.BusinessObjects
                 {
                     quotation.QuotationDate = DateTime.Now;
                     quotation.CreatedBy = this._signedInUserPrivilege.recno;
-                    quotation.QuoteNo = quotation.RecNo.ToString();
                     quotation.Status = 1;
                     GetQuotationRepository().Create(quotation);
+                    quotation.QuoteNo = "Q"+quotation.RecNo.ToString();
+                    GetQuotationRepository().Update(quotation);
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -80,6 +81,10 @@ namespace BusinessTeir.BusinessObjects
         {
             GetQuotationRepository().printlog(printing);
         }
+        //public void changeStatus(int recNo)
+        //{
+        //    GetQuotationRepository().changeStatus(recNo);
+        //}
 
     }
 }

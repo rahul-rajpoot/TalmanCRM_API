@@ -57,5 +57,11 @@ namespace TalmanCRMAPI.Controllers
                 return response;
             }
         }
+        //[HttpPost]
+        //[Route("changeStatusCancel/{recNo}/{status}")]
+        //public void DeleteKindOfPackage(int recNo, int status)
+        //{
+        //    this._btx.GetQuotationManager().changeStatus(recNo);
+        //}
     }
 }

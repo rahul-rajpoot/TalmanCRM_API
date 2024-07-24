@@ -91,6 +91,8 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             Font font5 = FontFactory.GetFont("verdena", 10, Font.NORMAL, new BaseColor(31, 73, 125));
             Font font6 = FontFactory.GetFont("verdena", 10, Font.BOLD, new BaseColor(31, 73, 125));
 
+            SpClient client = _btx.GetClientManager().GetClientRepository().GetBySuRecno((int)quote.CuRecNo);
+
             string path1 = null;
             string filePath1 = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/Talman-Quote.png";
             path1 = filePath1;
@@ -103,8 +105,8 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellHeader1.Border = 0;
             cellHeader1.PaddingTop = 135;
             _headerTable.AddCell(cellHeader1);
-
-            PdfPCell cellHeader2 = new PdfPCell(new Phrase("BKB Limited", font2));
+          
+            PdfPCell cellHeader2 = new PdfPCell(new Phrase(client.CuName, font2));
             cellHeader2.Border = 0;
             cellHeader2.PaddingTop = 15;
             _headerTable.AddCell(cellHeader2);
@@ -164,7 +166,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellRef.PaddingTop = 5;
             _pdfTableDetails.AddCell(cellRef);
 
-            PdfPCell cellRefValue = new PdfPCell(new Phrase("SR 106971", font5));
+            PdfPCell cellRefValue = new PdfPCell(new Phrase("SR "+quote.SrRecno??"", font5));
             cellRefValue.Border = 0;
             cellRefValue.PaddingTop = 5;
             _pdfTableDetails.AddCell(cellRefValue);

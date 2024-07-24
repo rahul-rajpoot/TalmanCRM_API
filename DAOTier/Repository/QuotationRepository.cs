@@ -3,6 +3,7 @@ using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAOTeir.Repository
 {
@@ -26,9 +27,9 @@ namespace DAOTeir.Repository
                 {
                     quatation.ClientName = spClient.CuName;
                 }
-                SpStaff? staff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(quatation.CreatedBy));
-                if (staff != null) {
-                    quatation.CreatedByName= staff.SfName;
+                Login? login = this._ctx.Logins.FirstOrDefault(x => x.RecNo.Equals(quatation.CreatedBy));
+                if (login != null) {
+                    quatation.CreatedByName= login.Name;
                 }
                 SpContact? contact= this._ctx.SpContacts.FirstOrDefault(x=>x.CtRecno.Equals(quatation.CuCtRecno));
                 if (contact != null) {
@@ -87,5 +88,23 @@ namespace DAOTeir.Repository
             this._ctx.PrintingLogs.Add(printingLog);
             this._ctx.SaveChanges();
         }
+        //public void changeStatus(int recNo)
+        //{
+        //    using (var transaction = this._ctx.Database.BeginTransaction())
+        //    {
+        //        try
+        //        {
+        //            string query = string.Format("UPDATE [dbo].[Selling_Season_Program] SET status = '3' WHERE recNo = {0}", recNo);
+        //            this._ctx.Database.ExecuteSqlRaw(query);
+        //            this._ctx.SaveChanges();
+        //            transaction.Commit();
+        //        }
+        //        catch (Exception e)
+        //        {
+        //            transaction.Rollback();
+        //            throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+        //        }
+        //    }
+        //}
     }
 }
