@@ -47,5 +47,7 @@ public partial class SpTimesheet
 
     public bool TsInternalOnly { get; set; }
 
+    public string? TsSource { get; set; }
+
     public virtual ICollection<Sphol> Sphols { get; set; } = new List<Sphol>();
 }

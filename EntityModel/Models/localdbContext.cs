@@ -23,11 +23,19 @@ public partial class localdbContext : DbContext
 
     public virtual DbSet<EmailqueueAttachment> EmailqueueAttachments { get; set; }
 
+    public virtual DbSet<Invoice> Invoices { get; set; }
+
+    public virtual DbSet<InvoiceItem> InvoiceItems { get; set; }
+
+    public virtual DbSet<Item> Items { get; set; }
+
     public virtual DbSet<Login> Logins { get; set; }
 
     public virtual DbSet<PrintingLog> PrintingLogs { get; set; }
 
     public virtual DbSet<Quotation> Quotations { get; set; }
+
+    public virtual DbSet<Setting> Settings { get; set; }
 
     public virtual DbSet<SpApplication> SpApplications { get; set; }
 
@@ -79,6 +87,8 @@ public partial class localdbContext : DbContext
 
     public virtual DbSet<SpStaff> SpStaffs { get; set; }
 
+    public virtual DbSet<SpStaffrole> SpStaffroles { get; set; }
+
     public virtual DbSet<SpSupportRequest> SpSupportRequests { get; set; }
 
     public virtual DbSet<SpSystemTable> SpSystemTables { get; set; }
@@ -129,7 +139,7 @@ public partial class localdbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Data Source=.;Initial Catalog=TASP;Integrated Security=True;Encrypt=True;Trust Server Certificate=True");
+        => optionsBuilder.UseSqlServer("Data Source=DESKTOP-UVLERFA\\MSSQLSERVER2014;Initial Catalog=TASP;Integrated Security=True;Encrypt=True;Trust Server Certificate=True");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -184,7 +194,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<Emailqueue>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Emailque__3213E83F88868CD8");
+            entity.HasKey(e => e.Id).HasName("PK__Emailque__3213E83FF45490AD");
 
             entity.ToTable("Emailqueue");
 
@@ -251,7 +261,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<EmailqueueAttachment>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Emailque__3213E83FC3DBC9B1");
+            entity.HasKey(e => e.Id).HasName("PK__Emailque__3213E83FCE645828");
 
             entity.ToTable("Emailqueue_Attachment");
 
@@ -264,6 +274,144 @@ public partial class localdbContext : DbContext
                 .IsUnicode(false)
                 .HasColumnName("attachment_name");
             entity.Property(e => e.EmailqueueId).HasColumnName("emailqueue_id");
+        });
+
+        modelBuilder.Entity<Invoice>(entity =>
+        {
+            entity.HasKey(e => e.InvoiceNumber).HasName("PK__invoice__8081A63B9DB20CE7");
+
+            entity.ToTable("invoice");
+
+            entity.Property(e => e.InvoiceNumber)
+                .HasMaxLength(31)
+                .IsUnicode(false)
+                .HasColumnName("invoice_number");
+            entity.Property(e => e.BillBuildingName)
+                .HasMaxLength(100)
+                .IsUnicode(false)
+                .HasColumnName("bill_building_name");
+            entity.Property(e => e.BillCountry)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("bill_country");
+            entity.Property(e => e.BillEmail)
+                .HasMaxLength(70)
+                .IsUnicode(false)
+                .HasColumnName("bill_email");
+            entity.Property(e => e.BillFax)
+                .HasMaxLength(30)
+                .IsUnicode(false)
+                .HasColumnName("bill_fax");
+            entity.Property(e => e.BillPhone)
+                .HasMaxLength(30)
+                .IsUnicode(false)
+                .HasColumnName("bill_phone");
+            entity.Property(e => e.BillPostcode)
+                .HasMaxLength(9)
+                .IsUnicode(false)
+                .HasColumnName("bill_postcode");
+            entity.Property(e => e.BillState)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("bill_state");
+            entity.Property(e => e.BillStreetName)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .HasColumnName("bill_street_name");
+            entity.Property(e => e.CuRecNo).HasColumnName("cu_rec_no");
+            entity.Property(e => e.Currency)
+                .HasMaxLength(3)
+                .IsUnicode(false)
+                .HasColumnName("currency");
+            entity.Property(e => e.DueDate)
+                .HasColumnType("datetime")
+                .HasColumnName("due_date");
+            entity.Property(e => e.InvoiceDate)
+                .HasColumnType("datetime")
+                .HasColumnName("invoice_date");
+            entity.Property(e => e.InvoiceGst)
+                .HasColumnType("numeric(18, 0)")
+                .HasColumnName("invoice_gst");
+            entity.Property(e => e.InvoiceTotalExGst)
+                .HasColumnType("numeric(18, 0)")
+                .HasColumnName("invoice_total_ex_gst");
+            entity.Property(e => e.InvoiceTotalInclGst)
+                .HasColumnType("numeric(18, 0)")
+                .HasColumnName("invoice_total_incl_gst");
+            entity.Property(e => e.IssueDate)
+                .HasColumnType("datetime")
+                .HasColumnName("issue_date");
+            entity.Property(e => e.OutstandingAmount)
+                .HasColumnType("numeric(18, 0)")
+                .HasColumnName("outstanding_amount");
+            entity.Property(e => e.PaidAmount)
+                .HasColumnType("numeric(18, 0)")
+                .HasColumnName("paid_amount");
+            entity.Property(e => e.QuoteRecNo).HasColumnName("quote_rec_no");
+            entity.Property(e => e.SrRecNo).HasColumnName("sr_rec_no");
+            entity.Property(e => e.Status).HasColumnName("status");
+            entity.Property(e => e.TotalCreditAmount)
+                .HasColumnType("numeric(18, 0)")
+                .HasColumnName("total_credit_amount");
+        });
+
+        modelBuilder.Entity<InvoiceItem>(entity =>
+        {
+            entity.HasKey(e => e.RecNo).HasName("PK__invoice___97D3B39F947D4814");
+
+            entity.ToTable("invoice_item");
+
+            entity.Property(e => e.RecNo).HasColumnName("rec_no");
+            entity.Property(e => e.InvoiceNumber)
+                .HasMaxLength(31)
+                .IsUnicode(false)
+                .HasColumnName("invoice_number");
+            entity.Property(e => e.ItemCode)
+                .HasMaxLength(10)
+                .IsUnicode(false)
+                .HasColumnName("item_code");
+            entity.Property(e => e.ItemDescription)
+                .HasColumnType("text")
+                .HasColumnName("item_description");
+            entity.Property(e => e.LineTotalExTax)
+                .HasColumnType("money")
+                .HasColumnName("line_total_ex_tax");
+            entity.Property(e => e.LineTotalIncTax)
+                .HasColumnType("numeric(18, 0)")
+                .HasColumnName("line_total_inc_tax");
+            entity.Property(e => e.LineType).HasColumnName("line_type");
+            entity.Property(e => e.Quantity).HasColumnName("quantity");
+            entity.Property(e => e.UnitPriceExTax)
+                .HasColumnType("numeric(18, 0)")
+                .HasColumnName("unit_price_ex_tax");
+            entity.Property(e => e.UnitPriceIncTax)
+                .HasColumnType("numeric(18, 0)")
+                .HasColumnName("unit_price_inc_tax");
+        });
+
+        modelBuilder.Entity<Item>(entity =>
+        {
+            entity.HasKey(e => e.RecNo).HasName("PK__item__97D3B39F614BE767");
+
+            entity.ToTable("item");
+
+            entity.Property(e => e.RecNo).HasColumnName("rec_no");
+            entity.Property(e => e.Code)
+                .HasMaxLength(10)
+                .IsUnicode(false)
+                .HasColumnName("code");
+            entity.Property(e => e.Description)
+                .HasMaxLength(1000)
+                .IsUnicode(false)
+                .HasColumnName("description");
+            entity.Property(e => e.Name)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("name");
+            entity.Property(e => e.Status).HasColumnName("status");
+            entity.Property(e => e.UnitPriceExTax)
+                .HasColumnType("numeric(13, 2)")
+                .HasColumnName("unit_price_ex_tax");
         });
 
         modelBuilder.Entity<Login>(entity =>
@@ -315,9 +463,13 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<Quotation>(entity =>
         {
-            entity.HasKey(e => e.RecNo).HasName("PK__Quotatio__97D3B39FBBDAA683");
+            entity.HasKey(e => e.RecNo).HasName("PK__Quotatio__97D3B39FFEFE18D9");
 
             entity.Property(e => e.RecNo).HasColumnName("rec_no");
+            entity.Property(e => e.ApprovedBy).HasColumnName("approved_by");
+            entity.Property(e => e.ApprovedOn)
+                .HasColumnType("datetime")
+                .HasColumnName("approved_on");
             entity.Property(e => e.Charges)
                 .HasColumnType("decimal(18, 2)")
                 .HasColumnName("charges");
@@ -328,7 +480,14 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.Description)
                 .HasColumnType("text")
                 .HasColumnName("description");
+            entity.Property(e => e.FinalizedBy).HasColumnName("finalized_by");
+            entity.Property(e => e.FinalizedOn)
+                .HasColumnType("datetime")
+                .HasColumnName("finalized_on");
             entity.Property(e => e.MoRecno).HasColumnName("mo_recno");
+            entity.Property(e => e.Notes)
+                .HasColumnType("text")
+                .HasColumnName("notes");
             entity.Property(e => e.QuotationDate)
                 .HasColumnType("datetime")
                 .HasColumnName("quotation_date");
@@ -336,16 +495,36 @@ public partial class localdbContext : DbContext
                 .HasMaxLength(20)
                 .IsUnicode(false)
                 .HasColumnName("quote_no");
+            entity.Property(e => e.ResponceRecordedBy).HasColumnName("responce_recorded_by");
+            entity.Property(e => e.ResponceRecordedOn)
+                .HasColumnType("datetime")
+                .HasColumnName("responce_recorded_on");
             entity.Property(e => e.ReviewBy).HasColumnName("review_by");
             entity.Property(e => e.ReviewDate)
                 .HasColumnType("datetime")
                 .HasColumnName("review_date");
+            entity.Property(e => e.SendDate)
+                .HasColumnType("datetime")
+                .HasColumnName("send_date");
             entity.Property(e => e.SrRecno).HasColumnName("sr_recno");
             entity.Property(e => e.Status).HasColumnName("status");
             entity.Property(e => e.Title)
                 .HasMaxLength(100)
                 .IsUnicode(false)
                 .HasColumnName("title");
+        });
+
+        modelBuilder.Entity<Setting>(entity =>
+        {
+            entity.HasKey(e => e.RecNo).HasName("PK__setting__97D3B39F85F251EE");
+
+            entity.ToTable("setting");
+
+            entity.Property(e => e.RecNo).HasColumnName("rec_no");
+            entity.Property(e => e.NextInvoiceNumber)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("next_invoice_number");
         });
 
         modelBuilder.Entity<SpApplication>(entity =>
@@ -2838,6 +3017,14 @@ public partial class localdbContext : DbContext
             entity.HasIndex(e => e.SfNo, "uix_SF_NO").IsUnique();
 
             entity.Property(e => e.SfRecno).HasColumnName("sf_recno");
+            entity.Property(e => e.AuthToken)
+                .HasMaxLength(100)
+                .IsUnicode(false)
+                .HasColumnName("auth_token");
+            entity.Property(e => e.Password)
+                .HasMaxLength(20)
+                .IsUnicode(false)
+                .HasColumnName("password");
             entity.Property(e => e.SfBrthday)
                 .HasDefaultValueSql("('')")
                 .HasColumnType("datetime")
@@ -2952,6 +3139,37 @@ public partial class localdbContext : DbContext
                 .IsFixedLength()
                 .HasColumnName("sf_uplogin");
             entity.Property(e => e.SfUpsfrn).HasColumnName("sf_upsfrn");
+            entity.Property(e => e.Status)
+                .HasDefaultValue(1)
+                .HasColumnName("status");
+        });
+
+        modelBuilder.Entity<SpStaffrole>(entity =>
+        {
+            entity.HasKey(e => e.FrRecno).HasName("PK__spStaffr__57359D785B98F545");
+
+            entity.ToTable("spStaffroles");
+
+            entity.Property(e => e.FrRecno).HasColumnName("fr_recno");
+            entity.Property(e => e.FrCrdate)
+                .HasColumnType("datetime")
+                .HasColumnName("fr_crdate");
+            entity.Property(e => e.FrCrlogin)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("fr_crlogin");
+            entity.Property(e => e.FrRole)
+                .HasMaxLength(10)
+                .IsUnicode(false)
+                .HasColumnName("fr_role");
+            entity.Property(e => e.FrSfrecno).HasColumnName("fr_sfrecno");
+            entity.Property(e => e.FrUpdate)
+                .HasColumnType("datetime")
+                .HasColumnName("fr_update");
+            entity.Property(e => e.FrUplogin)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("fr_uplogin");
         });
 
         modelBuilder.Entity<SpSupportRequest>(entity =>
@@ -3133,6 +3351,10 @@ public partial class localdbContext : DbContext
                 .HasColumnName("sr_reqdate");
             entity.Property(e => e.SrSeq).HasColumnName("sr_seq");
             entity.Property(e => e.SrSgrecno).HasColumnName("sr_sgrecno");
+            entity.Property(e => e.SrSource)
+                .HasMaxLength(10)
+                .IsUnicode(false)
+                .HasColumnName("sr_source");
             entity.Property(e => e.SrStat)
                 .HasMaxLength(10)
                 .IsUnicode(false)
@@ -3333,6 +3555,10 @@ public partial class localdbContext : DbContext
                 .HasColumnType("text")
                 .HasColumnName("ts_notes");
             entity.Property(e => e.TsSfrecno).HasColumnName("ts_sfrecno");
+            entity.Property(e => e.TsSource)
+                .HasMaxLength(10)
+                .IsUnicode(false)
+                .HasColumnName("ts_source");
             entity.Property(e => e.TsSrrecno).HasColumnName("ts_srrecno");
             entity.Property(e => e.TsSttime)
                 .HasDefaultValueSql("(getdate())")
@@ -4565,7 +4791,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<StagingSupportEmail>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__StagingS__3213E83FFF1D02C3");
+            entity.HasKey(e => e.Id).HasName("PK__StagingS__3213E83FE9411ABE");
 
             entity.ToTable("StagingSupportEmail");
 
@@ -4601,7 +4827,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<StagingSupportEmailAttachment>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__StagingS__3213E83F40ED4471");
+            entity.HasKey(e => e.Id).HasName("PK__StagingS__3213E83F71A9DB72");
 
             entity.ToTable("StagingSupportEmail_Attachment");
 

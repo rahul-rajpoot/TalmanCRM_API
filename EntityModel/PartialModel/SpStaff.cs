@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using NodaTime;
@@ -21,5 +21,13 @@ namespace EntityModel.Models
         
         [NotMapped]
         public DateTime? createSfCrdate { get; set; }
+
+        public string? StatusDesc(int status)
+        {
+            if (status == 1) return "Active";
+            if (status == 2) return "Suspended";
+            if (status == 3) return "Inactive";
+            return null;
+        }
     }
 }

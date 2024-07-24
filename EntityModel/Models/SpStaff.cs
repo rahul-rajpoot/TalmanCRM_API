@@ -61,6 +61,12 @@ public partial class SpStaff
 
     public string SfIp { get; set; } = null!;
 
+    public string? Password { get; set; }
+
+    public string? AuthToken { get; set; }
+
+    public int Status { get; set; }
+
     public virtual ICollection<SpClientVisit> SpClientVisits { get; set; } = new List<SpClientVisit>();
 
     public virtual ICollection<SpControl> SpControls { get; set; } = new List<SpControl>();

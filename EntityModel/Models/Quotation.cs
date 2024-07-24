@@ -34,4 +34,20 @@ public partial class Quotation
     public int? SrRecno { get; set; }
 
     public int? MoRecno { get; set; }
+
+    public DateTime? SendDate { get; set; }
+
+    public int? ApprovedBy { get; set; }
+
+    public DateTime? ApprovedOn { get; set; }
+
+    public int? ResponceRecordedBy { get; set; }
+
+    public DateTime? ResponceRecordedOn { get; set; }
+
+    public string? Notes { get; set; }
+
+    public int? FinalizedBy { get; set; }
+
+    public DateTime? FinalizedOn { get; set; }
 }
