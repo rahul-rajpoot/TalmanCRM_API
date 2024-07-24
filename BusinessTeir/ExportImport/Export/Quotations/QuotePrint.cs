@@ -55,17 +55,32 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             _headerTable.SetWidths(new float[] { 100 });
             _detailTable.SetWidths(new float[] { 8f, 17f, 14f, 14f, 14f, 33f });
 
-
             #endregion
             foreach (Quotation quotation in quote) {
 
                 this.headerDetails(quotation);
-            }
-            //this.headerDetails(quote);
-            //this.TableDetails(sellingSeasonProg);
-            //this.footerDetails();
+            }            
             _document.Close();
             return _memoryStream.ToArray();
+        }
+        public static string GetOrdinalSuffix(int day)
+        {
+            if (day % 10 == 1 && day != 11) return "st";
+            if (day % 10 == 2 && day != 12) return "nd";
+            if (day % 10 == 3 && day != 13) return "rd";
+            return "th";
+        }
+
+        public static string FormatDateWithOrdinal(DateTime? date)
+        {
+            if (!date.HasValue)
+                return "";
+
+            int day = date.Value.Day;
+            string month = date.Value.ToString("MMMM");
+            string year = date.Value.ToString("yyyy");
+            string ordinalSuffix = GetOrdinalSuffix(day);
+            return $"{day}{ordinalSuffix} {month}, {year}";
         }
         private void headerDetails(Quotation quote)
         {
@@ -76,16 +91,15 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             Font font5 = FontFactory.GetFont("verdena", 10, Font.NORMAL, new BaseColor(31, 73, 125));
             Font font6 = FontFactory.GetFont("verdena", 10, Font.BOLD, new BaseColor(31, 73, 125));
 
-
             string path1 = null;
-            string filePath1 = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/Talman.png";
+            string filePath1 = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/Talman-Quote.png";
             path1 = filePath1;
             string imgCombine1 = System.IO.Path.Combine(filePath1);
             iTextSharp.text.Image img1 = iTextSharp.text.Image.GetInstance(imgCombine1);
-            img1.SetAbsolutePosition(350, 750);
+            img1.SetAbsolutePosition(320, 720);
             _document.Add(img1);
 
-            PdfPCell cellHeader1 = new PdfPCell(new Phrase("QUOTE " + quote.QuoteNo, font1));
+            PdfPCell cellHeader1 = new PdfPCell(new Phrase("QUOTE " + (quote.QuoteNo ?? ""), font1));
             cellHeader1.Border = 0;
             cellHeader1.PaddingTop = 135;
             _headerTable.AddCell(cellHeader1);
@@ -95,7 +109,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellHeader2.PaddingTop = 15;
             _headerTable.AddCell(cellHeader2);
 
-            PdfPCell cellHeader3 = new PdfPCell(new Phrase(quote.Title, font3));
+            PdfPCell cellHeader3 = new PdfPCell(new Phrase(quote.Title ?? "", font3));
             cellHeader3.Border = 0;
             cellHeader3.PaddingTop = 15;
             _headerTable.AddCell(cellHeader3);
@@ -137,7 +151,9 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellDate.PaddingTop = 5;
             _pdfTableDetails.AddCell(cellDate);
 
-            PdfPCell cellDateValue = new PdfPCell(new Phrase(quote.QuotationDate?.ToString("dd-MMMM-yy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), font4));
+            DateTime? quotationDate = quote.QuotationDate;
+            string formattedDate = FormatDateWithOrdinal(quotationDate);
+            PdfPCell cellDateValue = new PdfPCell(new Phrase(formattedDate, font4));
             cellDateValue.Border = 0;
             cellDateValue.PaddingTop = 5;
             _pdfTableDetails.AddCell(cellDateValue);
@@ -158,7 +174,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellRe.PaddingTop = 5;
             _pdfTableDetails.AddCell(cellRe);
 
-            PdfPCell cellReValue = new PdfPCell(new Phrase("QUOTE NO: "+quote.QuoteNo, font5));
+            PdfPCell cellReValue = new PdfPCell(new Phrase("QUOTE NO: "+(quote.QuoteNo ?? "") , font5));
             cellReValue.Border = 0;
             cellReValue.PaddingTop = 5;
             _pdfTableDetails.AddCell(cellReValue);
@@ -170,7 +186,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellProjTitle.PaddingTop = 30;
             _PdfTableBody.AddCell(cellProjTitle);
 
-            PdfPCell cellProjTitleValue = new PdfPCell(new Phrase(quote.Title, font5));
+            PdfPCell cellProjTitleValue = new PdfPCell(new Phrase(quote.Title ?? "", font5));
             cellProjTitleValue.Border = 0;
             cellProjTitleValue.PaddingTop = 10;
             _PdfTableBody.AddCell(cellProjTitleValue);
@@ -180,17 +196,12 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellFunDesc.PaddingTop = 10;
             _PdfTableBody.AddCell(cellFunDesc);
 
-            PdfPCell cellFunDesc1 = new PdfPCell(new Phrase(quote.Description, font5));
+            PdfPCell cellFunDesc1 = new PdfPCell(new Phrase(quote.Description ?? "", font5));
             cellFunDesc1.Border = 0;
             cellFunDesc1.PaddingTop = 10;
             _PdfTableBody.AddCell(cellFunDesc1);
 
-            _document.Add(_PdfTableBody);
-
-            //this.addCostDeliveryTerms();
-
-            //Font font5 = FontFactory.GetFont("verdena", 10, Font.NORMAL, new BaseColor(31, 73, 125));
-            //Font font6 = FontFactory.GetFont("verdena", 10, Font.BOLD, new BaseColor(31, 73, 125));
+            _document.Add(_PdfTableBody);            
 
             PdfPTable costDeliveryTable = new PdfPTable(1);
             costDeliveryTable.WidthPercentage = 100;
@@ -200,7 +211,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellCostHeader.PaddingTop = 30;
             costDeliveryTable.AddCell(cellCostHeader);
 
-            PdfPCell cellCostDetails = new PdfPCell(new Phrase("Total for program- initial discussions testing and delivery:       AUD $"+quote.Charges + " GST", font5));
+            PdfPCell cellCostDetails = new PdfPCell(new Phrase("Total for program- initial discussions testing and delivery:       AUD $"+quote.Charges + " + GST", font5));
             cellCostDetails.Border = 0;
             cellCostDetails.PaddingTop = 10;
             costDeliveryTable.AddCell(cellCostDetails);
@@ -236,31 +247,45 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
         public override void OnEndPage(PdfWriter writer, Document document)
         {
 
-            Font item = FontFactory.GetFont("HELVETICA", 6, Font.NORMAL, new BaseColor(0, 0, 0));
-            Font pageNo = FontFactory.GetFont("HELVETICA", 8, Font.NORMAL, new BaseColor(0, 0, 0));
-            //  String text = "Page " + writer.PageNumber + " of ";
+            Font item = FontFactory.GetFont("Calibri", 8, Font.NORMAL, new BaseColor(31, 73, 125));
+            Font urlFont = FontFactory.GetFont("Calibri", 8, Font.UNDERLINE, new BaseColor(0, 0, 255));
+
             var dateAndTime = DateTime.Now;
             PdfPTable footerTbl = new PdfPTable(1);
             footerTbl.SetWidths(new float[] { 100 });
             footerTbl.TotalWidth = 525;
 
-            //PdfPCell cell = new PdfPCell(new Phrase("Unit 3, 7 Packard Avenue Castle Hill 2154 NSW Australia\nph: +61 (02) 8831 6391 fax: +61 (02) 8212 5586 www.talman.com.au ABN 72 001 967 184", item));
-            //cell.Border = 0;
-            //cell.HorizontalAlignment = Element.ALIGN_CENTER;
-            //cell.BorderWidthTop = 1;
-            //footerTbl.AddCell(cell);            
-            
+            PdfPTable footerTbl1 = new PdfPTable(1);
+            footerTbl1.SetWidths(new float[] { 100 });
+            footerTbl1.TotalWidth = 525;
+
+            PdfPCell cell1 = new PdfPCell(new Phrase("Unit 3, 7 Packard Avenue Castle Hill 2154 NSW Australia", item));
+            cell1.Border = 0;
+            cell1.HorizontalAlignment = Element.ALIGN_CENTER;
+            cell1.PaddingTop = 10;
+            footerTbl.AddCell(cell1);
+
+            Phrase contactInfoPhrase = new Phrase();
+            contactInfoPhrase.Add(new Chunk("ph: +61 (02) 8831 6391 fax: +61 (02) 8212 5586 ", item));
+            contactInfoPhrase.Add(new Chunk("www.talman.com.au", urlFont));
+            contactInfoPhrase.Add(new Chunk(" ABN 72 001 967 184", item));
+
+            PdfPCell cell2 = new PdfPCell(new Phrase(contactInfoPhrase));
+            cell2.Border = 0;
+            cell2.HorizontalAlignment = Element.ALIGN_CENTER;
+            cell2.PaddingTop = 20;
+            footerTbl1.AddCell(cell2);
 
             string path = null;
-            string filePath = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/talman-quote-footer.png";
+            string filePath = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/footer.png";
             path = filePath;
             string imgCombine = System.IO.Path.Combine(filePath);
             Image img1 = Image.GetInstance(imgCombine);
-            img1.SetAbsolutePosition(-120, 0);
+            img1.SetAbsolutePosition(0, -2);
             document.Add(img1);
 
-
             footerTbl.WriteSelectedRows(0, -1, 40, 40, writer.DirectContent);
+            footerTbl1.WriteSelectedRows(0, -1, 40, 40, writer.DirectContent);
         }
     }
 }
