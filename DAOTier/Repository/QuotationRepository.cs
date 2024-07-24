@@ -20,7 +20,7 @@ namespace DAOTeir.Repository
             int totalRecordCount = query.Count();
             List<Quotation> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
 
-            foreach (var quatation in list) {
+            foreach (Quotation quatation in list) {
                 SpClient? spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(quatation.CuRecNo));
                 if (spClient != null)
                 {
@@ -34,11 +34,7 @@ namespace DAOTeir.Repository
                 if (contact != null) {
                     quatation.contactName = contact.CtName;
                 }
-                SpContact? contact = this._ctx.SpContacts.FirstOrDefault(x => x.CtRecno.Equals(quatation.CuCtRecno));
-                if (contact != null)
-                {
-                    quatation.contactName = contact.CtName;
-                }
+                
             }
             return new QuotationListEnvelope(totalRecordCount, list);
         }
