@@ -26,30 +26,24 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                    if (spSupportRequest.createSrIndate!=null) 
-                    {
-                        spSupportRequest.SrIndate = (DateTime)spSupportRequest.createSrIndate;
-                    }              
+                    spSupportRequest.SrIndate = DateTime.Now;
                     spSupportRequest.SrDateupd = DateTime.Now;
                     spSupportRequest.SrDepdate = DateTime.Now;
                     spSupportRequest.SrInvdate = DateTime.Now;
                     spSupportRequest.SrCrdate = DateTime.Now;
                     spSupportRequest.SrChgdate=DateTime.Now;
-                    if (spSupportRequest.createSrOutdate != null)
-                    {
-                        spSupportRequest.SrOutdate = (DateTime)spSupportRequest.createSrOutdate;
-                    }
-                    if(spSupportRequest.createSrReqdate != null)
-                    {
-                        spSupportRequest.SrReqdate = (DateTime)spSupportRequest.createSrReqdate;
-                    }
+                    spSupportRequest.SrOutdate = DateTime.Now;
+                    spSupportRequest.SrReqdate = DateTime.Now;
                     spSupportRequest.SrEdelvd = DateTime.Now; 
                     if (spSupportRequest.createSrNactd != null)
                     {
                         spSupportRequest.SrNactd = (DateTime)spSupportRequest.createSrNactd;
                     }
                     spSupportRequest.SrInvno = "        ";
-                    GetSupportRequestsRepository().Create(spSupportRequest);                    
+                    spSupportRequest.SrNo = " ";
+                    var supportRequests = GetSupportRequestsRepository().Create(spSupportRequest);
+                    supportRequests.SrNo = supportRequests.SrRecno.ToString();
+                    GetSupportRequestsRepository().Update(supportRequests);
                     transaction.Commit();
                 }
                 catch (Exception e)
