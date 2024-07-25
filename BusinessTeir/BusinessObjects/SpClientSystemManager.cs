@@ -47,7 +47,7 @@ namespace BusinessTeir.BusinessObjects
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while Update Staff it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while Update ClientSystem it's dependents in DB: " + e.StackTrace);
                 }
             }
         }

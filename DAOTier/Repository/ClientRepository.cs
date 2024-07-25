@@ -55,14 +55,30 @@ namespace DAOTeir.Repository
             SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuNo == cuNo);
             if (spClient != null)
             {
-                spClient.SpClientSystems = this._ctx.SpClientSystems.Where(x => x.CsCurecno.Equals(spClient.CuRecno)).ToList();
+                //spClient.SpClientSystems = this._ctx.SpClientSystems.Where(x => x.CsCurecno.Equals(spClient.CuRecno)).ToList();
                 /*if (spClient.SpClientSystems == null)
                 {
                     spClient.SpClientSystems = new List<SpClientSystem>();
                 }*/
+                /*List<string> SytemList = new List<string>();
+                var list = this._ctx.SpClientSystems.Where(x => x.CsCurecno.Equals(spClient.CuRecno)).ToList();
+                if(list.Count > 0)
+                {
+                    
+                    foreach (SpClientSystem system in list)
+                    {
+                        SytemList.Add(system.CsSystype); 
+                    }
+                }
+                spClient.system = commaSeperated(SytemList);*/
             }
             
             return spClient;
+        }
+
+        public string commaSeperated(List<string> list)
+        {
+            return string.Join(", ", list);
         }
         public SpClient Create(SpClient spClient)
         {
