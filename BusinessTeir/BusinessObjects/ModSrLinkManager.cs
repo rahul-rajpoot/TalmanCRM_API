@@ -25,6 +25,8 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    spModSrLink.MsChgdate = DateTime.Now;
+                    spModSrLink.MsCrdate = DateTime.Now;
                     GetModSrLinkRepository().Create(spModSrLink);                    
                     transaction.Commit();
                 }

@@ -63,5 +63,11 @@ namespace TalmanCRMAPI.Controllers
         //{
         //    this._btx.GetQuotationManager().changeStatus(recNo);
         //}
+
+        [HttpGet("getQuotationListbySrNo/{srRecno}")]
+        public List<Quotation> GetQuotationListBySrRecno(int srRecno)
+        {
+            return this._btx.GetQuotationManager().GetQuotationListBySrRecno(srRecno);
+        }
     }
 }
