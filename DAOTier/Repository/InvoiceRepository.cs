@@ -55,5 +55,10 @@ namespace DAOTeir.Repository
             this._ctx.Invoices.Update(invoice);
             this._ctx.SaveChanges();
         }
+        public List<Invoice> GetInvoiceList(InvoiceListHelper listHelper)
+        {
+            IQueryable<Invoice> query = GetQueryCriterion(listHelper);
+            return query.OrderByDescending(x => x.InvoiceNumber).ToList();
+        }
     }
 }

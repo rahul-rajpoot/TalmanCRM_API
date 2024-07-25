@@ -3,8 +3,6 @@ using BusinessTeir.Framework.Utils;
 using EntityModel.Models;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
-using iTextSharp.text.xml;
-using NPOI.SS.UserModel;
 
 namespace BusinessTeir.ExportImport.Export.Invoicing
 {
@@ -23,15 +21,12 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
         public Document _document;
         public PdfPTable _pdfTableDetails = new PdfPTable(2);
         public PdfPTable _PdfTableBody = new PdfPTable(1);
-        public PdfPTable _footerPara2 = new PdfPTable(2);
-        public PdfPTable _footerPara = new PdfPTable(1);
         public PdfPTable _headerTable = new PdfPTable(1);
-        public PdfPTable _detailTable = new PdfPTable(6);
         public PdfPCell _pdfPCell;
 
         public MemoryStream _memoryStream = new MemoryStream();
         #endregion
-        public byte[] PrintInvoice(List<SpInvoice> invoice)
+        public byte[] PrintInvoice(List<Invoice> invoice)
         {
             #region
             _document = new Document(PageSize.A4, 68f, 50f, 30f, 30f);
@@ -43,28 +38,37 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
 
             _pdfTableDetails.WidthPercentage = 100;
             _PdfTableBody.WidthPercentage = 100;
-            _footerPara2.WidthPercentage = 100;
-            _footerPara.WidthPercentage = 100;
             _headerTable.WidthPercentage = 100;
-            _detailTable.WidthPercentage = 100;
 
             _pdfTableDetails.SetWidths(new float[] { 7f, 93f });
-            _footerPara.SetWidths(new float[] { 100f });
             _PdfTableBody.SetWidths(new float[] { 100f });
-            _footerPara2.SetWidths(new float[] { 10f, 90f });
             _headerTable.SetWidths(new float[] { 100 });
-            _detailTable.SetWidths(new float[] { 8f, 17f, 14f, 14f, 14f, 33f });
-
 
             #endregion
-            foreach (SpInvoice spInvoice in invoice) {
+            foreach (Invoice invoice1 in invoice) {
 
-                this.headerDetails(spInvoice);
+                this.headerDetails(invoice1);
             }            
             _document.Close();
             return _memoryStream.ToArray();
         }
-        private void headerDetails(SpInvoice invoice)
+        public static string GetOrdinalSuffix(int day)
+        {
+            if (day % 10 == 1 && day != 11) return "st";
+            if (day % 10 == 2 && day != 12) return "nd";
+            if (day % 10 == 3 && day != 13) return "rd";
+            return "th";
+        }
+
+        public static string FormatDateWithOrdinal(DateTime date)
+        {
+            int day = date.Day;
+            string month = date.ToString("MMMM");
+            string year = date.ToString("yyyy");
+            string ordinalSuffix = GetOrdinalSuffix(day);
+            return $"{day}{ordinalSuffix} {month}, {year}";
+        }
+        private void headerDetails(Invoice invoice)
         {
             Font font1 = FontFactory.GetFont("verdena", 23, Font.BOLD, new BaseColor(31, 73, 125));
             Font font2 = FontFactory.GetFont("verdena", 24, Font.NORMAL, new BaseColor(31, 73, 125));
@@ -72,7 +76,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             Font font4 = FontFactory.GetFont("verdena", 9, Font.NORMAL, new BaseColor(31, 73, 125));
             Font font5 = FontFactory.GetFont("verdena", 10, Font.NORMAL, new BaseColor(31, 73, 125));
             Font font6 = FontFactory.GetFont("verdena", 10, Font.BOLD, new BaseColor(31, 73, 125));
-
+            Font urlFont = FontFactory.GetFont("verdena", 10, Font.UNDERLINE, new BaseColor(31, 73, 125));
 
             string path1 = null;
             string filePath1 = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/talman-logo.png";
@@ -134,7 +138,9 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellDate.PaddingTop = 5;
             _pdfTableDetails.AddCell(cellDate);
 
-            PdfPCell cellDateValue = new PdfPCell(new Phrase(invoice.InRecno.ToString("dd-MMMM-yy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), font4));
+            DateTime invoiceDate = invoice.InvoiceDate;
+            string formattedDate = FormatDateWithOrdinal(invoiceDate);
+            PdfPCell cellDateValue = new PdfPCell(new Phrase(formattedDate, font4));
             cellDateValue.Border = 0;
             cellDateValue.PaddingTop = 5;
             _pdfTableDetails.AddCell(cellDateValue);
@@ -154,7 +160,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellRe.PaddingTop = 5;
             _pdfTableDetails.AddCell(cellRe);
 
-            PdfPCell cellReValue = new PdfPCell(new Phrase("QUOTE NO: " + invoice.InRecno, font5));
+            PdfPCell cellReValue = new PdfPCell(new Phrase("QUOTE NO: " + invoice.InvoiceNumber, font5));
             cellReValue.Border = 0;
             cellReValue.PaddingTop = 5;
             _pdfTableDetails.AddCell(cellReValue);
@@ -201,7 +207,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellFunDescA5.PaddingTop = 4;
             _PdfTableBody.AddCell(cellFunDescA5);
 
-            PdfPCell cellFunDescB1 = new PdfPCell(new Phrase("          b)    As per client image,  in the Proceeds  section at  the t op:", font5));
+            PdfPCell cellFunDescB1 = new PdfPCell(new Phrase("          b)    As per client image, in the Proceeds  section at  the t op:", font5));
             cellFunDescB1.Border = 0;
             cellFunDescB1.PaddingTop = 10;
             _PdfTableBody.AddCell(cellFunDescB1);
@@ -231,7 +237,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellFunDescC1.PaddingTop = 10;
             _PdfTableBody.AddCell(cellFunDescC1);
 
-            PdfPCell cellFunDescC2 = new PdfPCell(new Phrase("                 Move n et proceeds down and to the right ", font5));
+            PdfPCell cellFunDescC2 = new PdfPCell(new Phrase("                 Move net proceeds down and to the right ", font5));
             cellFunDescC2.Border = 0;
             cellFunDescC2.PaddingTop = 4;
             _PdfTableBody.AddCell(cellFunDescC2);
@@ -241,7 +247,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellFunDescC3.PaddingTop = 4;
             _PdfTableBody.AddCell(cellFunDescC3);
 
-            PdfPCell cellFunDescC4 = new PdfPCell(new Phrase("                 Change  ‘proceeds’ to ‘gross proceeds’ ", font5));
+            PdfPCell cellFunDescC4 = new PdfPCell(new Phrase("                 Change ‘proceeds’ to ‘gross proceeds’ ", font5));
             cellFunDescC4.Border = 0;
             cellFunDescC4.PaddingTop = 4;
             _PdfTableBody.AddCell(cellFunDescC4);
@@ -258,80 +264,137 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
 
             _document.Add(_PdfTableBody);
 
-            //this.addCostDeliveryTerms();
+            //_document.NewPage();            
 
-            //Font font5 = FontFactory.GetFont("verdena", 10, Font.NORMAL, new BaseColor(31, 73, 125));
-            //Font font6 = FontFactory.GetFont("verdena", 10, Font.BOLD, new BaseColor(31, 73, 125));
+            PdfPTable costDeliveryTable = new PdfPTable(1);
+            costDeliveryTable.WidthPercentage = 100;
 
-            //PdfPTable costDeliveryTable = new PdfPTable(1);
-            //costDeliveryTable.WidthPercentage = 100;
+            PdfPCell cellCostHeader = new PdfPCell(new Phrase("     3.  COST, DELIVERY & TERMS", font5));
+            cellCostHeader.Border = 0;
+            cellCostHeader.PaddingTop =15;
+            costDeliveryTable.AddCell(cellCostHeader);
 
-            //PdfPCell cellCostHeader = new PdfPCell(new Phrase("COST DELIVERY & TERMS", font6));
-            //cellCostHeader.Border = 0;
-            //cellCostHeader.PaddingTop = 30;
-            //costDeliveryTable.AddCell(cellCostHeader);
+            PdfPCell cellCostDetails = new PdfPCell(new Phrase("          Total for initial discussions, testing and delivery:       $ 525 + GST", font6));
+            cellCostDetails.Border = 0;
+            cellCostDetails.PaddingTop = 12;
+            costDeliveryTable.AddCell(cellCostDetails);
 
-            //PdfPCell cellCostDetails = new PdfPCell(new Phrase("Total for program- initial discussions testing and delivery:       AUD $"+ invoice.InChgdate + " GST", font5));
-            //cellCostDetails.Border = 0;
-            //cellCostDetails.PaddingTop = 10;
-            //costDeliveryTable.AddCell(cellCostDetails);
+            PdfPCell cellDeliveryHeader = new PdfPCell(new Phrase("          TERMS", font6));
+            cellDeliveryHeader.Border = 0;
+            cellDeliveryHeader.PaddingTop = 12;
+            costDeliveryTable.AddCell(cellDeliveryHeader);
 
-            //PdfPCell cellDeliveryHeader = new PdfPCell(new Phrase("Delivery", font6));
-            //cellDeliveryHeader.Border = 0;
-            //cellDeliveryHeader.PaddingTop = 10;
-            //costDeliveryTable.AddCell(cellDeliveryHeader);
+            PdfPCell cellPrice = new PdfPCell(new Phrase("     •    THE PRICES QUOTED ARE IN AUSTRALIAN DOLLARS", font5));
+            cellPrice.Border = 0;
+            cellPrice.PaddingTop = 12;
+            costDeliveryTable.AddCell(cellPrice);
 
-            //PdfPCell cellDeliveryDetails = new PdfPCell(new Phrase("Your prompt acceptance will see delivery in approximately 3 weeks from receipt of your acceptance.", font5));
-            //cellDeliveryDetails.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
-            //cellDeliveryDetails.Border = 0;
-            //cellDeliveryDetails.PaddingTop = 10;
-            //costDeliveryTable.AddCell(cellDeliveryDetails);
+            PdfPCell cellValidity = new PdfPCell(new Phrase("     •    This quote is valid for 30 days.", font5));
+            cellValidity.Border = 0;
+            costDeliveryTable.AddCell(cellValidity);
 
-            //_document.Add(costDeliveryTable);
+            PdfPCell cellEmail = new PdfPCell(new Phrase("     •    To accept this quotation, please email this page back to Talman at", font5));
+            cellEmail.Border = 0;
+            costDeliveryTable.AddCell(cellEmail);
 
-            //_document.Add(new Paragraph("\n\nTerms\n\n", font6));
+            PdfPCell cellEmailValue = new PdfPCell(new Phrase("quotes@talman.com.au", urlFont));
+            cellEmailValue.Border = 0;
+            cellEmailValue.PaddingLeft = 32f;
+            costDeliveryTable.AddCell(cellEmailValue);
 
-            //_document.Add(new Paragraph(" •     THE PRICES QUOTED ARE IN AUSTRALIAN DOLLARS", font5));
-            //_document.Add(new Paragraph(" •     This quote is valid for 30 days.", font5));
-            //_document.Add(new Paragraph(" •     To accept this quotation, please email this page back to Talman at \n         quotes@talman.com.au \n\n", font5));
-            //_document.Add(new Paragraph("                  Noting: ‘We accept the above quotation’.\n\n", font5));
-            //_document.Add(new Paragraph(" •     Later changes to the specification may result in the need to re-quote this project.", font5));
-            //_document.Add(new Paragraph(" •     Unless specifically advised otherwise, amounts over $1,000 require a 50% \n        deposit on acceptance. Work will commence on receipt of this deposit.", font6));
-            //_document.Add(new Paragraph(" •     Cancellation of this acceptance will result in charges for the work completed to date.", font5));
-            //_document.Add(new Paragraph(" •     Should the project require client acceptance testing and the client is unable to conduct\n         this testing within 30 days from delivery of software, then from an accounting/billing point\n         of view the project will be deemed completed and an invoice will be issued for any\n         outstanding amounts.", font5));
+            PdfPCell cellTerm5 = new PdfPCell(new Phrase("Noting: ‘We accept the above quotation’.", font5));
+            cellTerm5.Border = 0;
+            cellTerm5.PaddingTop = 12;
+            cellTerm5.PaddingLeft = 32;
+            costDeliveryTable.AddCell(cellTerm5);
 
+            PdfPCell cellTerm6 = new PdfPCell(new Phrase("•     Later changes to the specification may result in the need to re-quote this project.", font5));
+            cellTerm6.Border = 0;
+            cellTerm6.PaddingTop = 12;
+            cellTerm6.PaddingLeft = 16;
+            costDeliveryTable.AddCell(cellTerm6);
+
+            PdfPCell cellTerm7 = new PdfPCell(new Phrase("•     Unless specifically advised otherwise, amounts over $ 1,000 require a 50%", font6));
+            cellTerm7.Border = 0;
+            cellTerm7.PaddingLeft = 16;
+            costDeliveryTable.AddCell(cellTerm7);
+
+            PdfPCell cellTerm8 = new PdfPCell(new Phrase("deposit on acceptance. Work will commence on receipt of this deposit.", font6));
+            cellTerm8.Border = 0;
+            cellTerm8.PaddingLeft = 33;
+            costDeliveryTable.AddCell(cellTerm8);
+
+            PdfPCell cellTerm9 = new PdfPCell(new Phrase("•     Cancellation of this acceptance will result in charges for the work completed to date.", font5));
+            cellTerm9.Border = 0;
+            cellTerm9.PaddingLeft = 16;
+            costDeliveryTable.AddCell(cellTerm9);
+
+            PdfPCell cellTerm10 = new PdfPCell(new Phrase("•     Should the project require client acceptance testing and the client is unable to conduct", font5));
+            cellTerm10.Border = 0;
+            cellTerm10.PaddingLeft = 16;
+            costDeliveryTable.AddCell(cellTerm10);
+
+            PdfPCell cellTerm11 = new PdfPCell(new Phrase("this testing within 30 days from delivery of software, then from an accounting/billing", font5));
+            cellTerm11.Border = 0;
+            cellTerm11.PaddingLeft = 34;
+            costDeliveryTable.AddCell(cellTerm11);
+
+            PdfPCell cellTerm12 = new PdfPCell(new Phrase("point of view the project will be deemed completed and an invoice will be issued for", font5));
+            cellTerm12.Border = 0;
+            cellTerm12.PaddingLeft = 34;
+            costDeliveryTable.AddCell(cellTerm12);
+
+            PdfPCell cellTerm13 = new PdfPCell(new Phrase("any outstanding amounts.", font5));
+            cellTerm13.Border = 0;
+            cellTerm13.PaddingLeft = 34;
+            costDeliveryTable.AddCell(cellTerm13);
+
+            _document.Add(costDeliveryTable);
         }
     }
     public partial class InvoiceFooter : PdfPageEventHelper
     {
         public override void OnEndPage(PdfWriter writer, Document document)
         {
+            Font item = FontFactory.GetFont("Calibri", 8, Font.NORMAL, new BaseColor(31, 73, 125));
+            Font urlFont = FontFactory.GetFont("Calibri", 8, Font.UNDERLINE, new BaseColor(0, 0, 255));
 
-            Font item = FontFactory.GetFont("HELVETICA", 6, Font.NORMAL, new BaseColor(0, 0, 0));
-            Font pageNo = FontFactory.GetFont("HELVETICA", 8, Font.NORMAL, new BaseColor(0, 0, 0));
-            //  String text = "Page " + writer.PageNumber + " of ";
             var dateAndTime = DateTime.Now;
             PdfPTable footerTbl = new PdfPTable(1);
             footerTbl.SetWidths(new float[] { 100 });
             footerTbl.TotalWidth = 525;
 
-            //PdfPCell cell = new PdfPCell(new Phrase("Unit 3, 7 Packard Avenue Castle Hill 2154 NSW Australia\nph: +61 (02) 8831 6391 fax: +61 (02) 8212 5586 www.talman.com.au ABN 72 001 967 184", item));
-            //cell.Border = 0;
-            //cell.HorizontalAlignment = Element.ALIGN_CENTER;
-            //cell.BorderWidthTop = 1;
-            //footerTbl.AddCell(cell);            
+            PdfPTable footerTbl1 = new PdfPTable(1);
+            footerTbl1.SetWidths(new float[] { 100 });
+            footerTbl1.TotalWidth = 525;
 
+            PdfPCell cell1 = new PdfPCell(new Phrase("Unit 3, 7 Packard Avenue Castle Hill 2154 NSW Australia", item));
+            cell1.Border = 0;
+            cell1.HorizontalAlignment = Element.ALIGN_CENTER;
+            cell1.PaddingTop = 10;
+            footerTbl.AddCell(cell1);
+
+            Phrase contactInfoPhrase = new Phrase();
+            contactInfoPhrase.Add(new Chunk("ph: +61 (02) 8831 6391 fax: +61 (02) 8212 5586 ", item));
+            contactInfoPhrase.Add(new Chunk("www.talman.com.au", urlFont));
+            contactInfoPhrase.Add(new Chunk(" ABN 72 001 967 184", item));
+
+            PdfPCell cell2 = new PdfPCell(new Phrase(contactInfoPhrase));
+            cell2.Border = 0;
+            cell2.HorizontalAlignment = Element.ALIGN_CENTER;
+            cell2.PaddingTop = 20;
+            footerTbl1.AddCell(cell2);
 
             string path = null;
-            string filePath = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/footer-1.png";
+            string filePath = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/footer.png";
             path = filePath;
             string imgCombine = System.IO.Path.Combine(filePath);
             Image img1 = Image.GetInstance(imgCombine);
-            img1.SetAbsolutePosition(0, 0);
+            img1.SetAbsolutePosition(0, -2);
             document.Add(img1);
 
-
             footerTbl.WriteSelectedRows(0, -1, 40, 40, writer.DirectContent);
+            footerTbl1.WriteSelectedRows(0, -1, 40, 40, writer.DirectContent);
         }
     }
 }

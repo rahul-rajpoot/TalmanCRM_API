@@ -84,6 +84,8 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
 
             SpClient client = _btx.GetClientManager().GetClientRepository().GetBySuRecno((int)quote.CuRecNo);
 
+            SpContact contact = _btx.GetSpContactsManager().GetContactRepository().Get((int)quote.CuCtRecno);
+
             string path1 = null;
             string filePath1 = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/Talman-Quote.png";
             path1 = filePath1;
@@ -114,7 +116,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellTo.PaddingTop = 40;
             _pdfTableDetails.AddCell(cellTo);
 
-            PdfPCell cellToData = new PdfPCell(new Phrase("Corné Van Wyk", font4));
+            PdfPCell cellToData = new PdfPCell(new Phrase(contact.CtName ?? "", font4));
             cellToData.Border = 0;
             cellToData.PaddingTop = 40;
             _pdfTableDetails.AddCell(cellToData);
@@ -124,7 +126,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellFrom.PaddingTop = 5;
             _pdfTableDetails.AddCell(cellFrom);
 
-            PdfPCell cellFromData = new PdfPCell(new Phrase("Vivek Kulshreshtha", font4));
+            PdfPCell cellFromData = new PdfPCell(new Phrase(this._signedInUserPrivilege.name ?? "", font4));
             cellFromData.Border = 0;
             cellFromData.PaddingTop = 5;
             _pdfTableDetails.AddCell(cellFromData);
@@ -222,7 +224,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
 
             _document.Add(costDeliveryTable);
 
-            _document.NewPage();
+            //_document.NewPage();
 
             PdfPTable termsTable = new PdfPTable(1);
             termsTable.WidthPercentage = 100;
