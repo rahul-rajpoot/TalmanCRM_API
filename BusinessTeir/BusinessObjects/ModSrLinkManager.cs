@@ -115,8 +115,6 @@ namespace BusinessTeir.BusinessObjects
                             spModSrLink.ClientName = client.CuName;
                         }
                     }
-                    
-                    
                 }
             }
             return spModSrLinkList;
