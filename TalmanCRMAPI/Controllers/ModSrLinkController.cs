@@ -48,6 +48,11 @@ namespace TalmanCRMAPI.Controllers
         {
             return this._btx.GetModSrLinkManager().GetSRModLinkbySrNo(srNo);
         }
+        [HttpGet("GetSRModLinkbyMono/{Mono}")]
+        public List<SpModSrLink> GetSRModLinkbyMono(string Mono)
+        {
+            return this._btx.GetModSrLinkManager().GetSRModLinkbyMono(Mono);
+        }
     }
 }
 

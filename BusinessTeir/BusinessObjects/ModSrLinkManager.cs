@@ -99,5 +99,27 @@ namespace BusinessTeir.BusinessObjects
             }
             return spModSrLinkList;
         }
+        public List<SpModSrLink> GetSRModLinkbyMono(string Mono)
+        {
+            List<SpModSrLink> spModSrLinkList = GetModSrLinkRepository().GetListByMoNo(Mono);
+            foreach (SpModSrLink spModSrLink in spModSrLinkList)
+            {
+                if (spModSrLink != null)
+                {
+                    SpSupportRequest spSupportRequest = GetSupportRequestsRepository().Get(spModSrLink.MsSrno);
+                    if (spSupportRequest != null)
+                    {
+                        SpClient client = GetClientRepository().GetBySuRecno(spSupportRequest.SrCurecno);
+                        if (client != null)
+                        {
+                            spModSrLink.ClientName = client.CuName;
+                        }
+                    }
+                    
+                    
+                }
+            }
+            return spModSrLinkList;
+        }
     }
 }
