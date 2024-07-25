@@ -59,21 +59,9 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
-        public void Delete(SpUserTable spUser)
+        public void Delete(int UtRecno)
         {
-            using (var transaction = this._ctx.Database.BeginTransaction())
-            {
-                try
-                {
-                    GetUserRepository().Delete(spUser);
-                    transaction.Commit();
-                }
-                catch (Exception e)
-                {
-                    transaction.Rollback();
-                    throw new Exception("Problem while Delete User it's dependents in DB: " + e.StackTrace);
-                }
-            }
+            GetUserRepository().Delete(UtRecno);
         }
         public UserListEnvelope GetDropdownList()
         {
@@ -89,9 +77,9 @@ namespace BusinessTeir.BusinessObjects
             return spUser;
         }
 
-        public void Delete(int utRecno)
+       /* public void Delete(int utRecno)
         {
             throw new NotImplementedException();
-        }
+        }*/
     }
 }
