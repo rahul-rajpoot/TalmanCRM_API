@@ -5,40 +5,56 @@ namespace DAOTier.ListHelpers
 {
     public class InvoiceListHelper : ListHelper
     {
-        public int InRecno { get; set; }
+        public string InvoiceNumber { get; set; } = null!;
 
-        public string InNo { get; set; } = null!;
+        public DateTime? IssueDate { get; set; }
 
-        public DateTime InDate { get; set; }
+        public DateTime? InvoiceDate { get; set; }
 
-        public string InGendesc { get; set; } = null!;
+        public DateTime? DueDate { get; set; }
 
-        public string InDetdesc { get; set; } = null!;
+        public int? SrRecNo { get; set; }
 
-        public string InStatus { get; set; } = null!;
+        public string? SrNo { get; set; }
 
-        public decimal InAmount { get; set; }
+        public int? CuRecNo { get; set; }
 
-        public string InInvfile { get; set; } = null!;
+        public string? CuNo { get; set; }
 
-        public int InSrrecno { get; set; }
+        public int? QuoteRecNo { get; set; }
 
-        public int InSfrecno { get; set; }
+        public int Status { get; set; }
 
-        public DateTime InChgdate { get; set; }
+        public string Currency { get; set; } = null!;
 
-        public string InUplogin { get; set; } = null!;
+        public decimal InvoiceTotalExGst { get; set; }
 
-        public int InUpsfrn { get; set; }
+        public decimal InvoiceGst { get; set; }
 
-        public int InCrsfrn { get; set; }
+        public decimal InvoiceTotalInclGst { get; set; }
 
-        public DateTime InCrdate { get; set; }
+        public decimal PaidAmount { get; set; }
 
-        public DateTime InUpdate { get; set; }
+        public decimal TotalCreditAmount { get; set; }
 
-        public string InCrlogin { get; set; } = null!;
+        public decimal OutstandingAmount { get; set; }
 
-        public string QuickSearch { get; set; }
+        public string? BillBuildingName { get; set; }
+
+        public string? BillStreetName { get; set; }
+
+        public string? BillState { get; set; }
+
+        public string? BillPostcode { get; set; }
+
+        public string? BillCountry { get; set; }
+
+        public string? BillEmail { get; set; }
+
+        public string? BillPhone { get; set; }
+
+        public string? BillFax { get; set; }
+
+        public string? QuickSearch { get; set; }
     }
 }
