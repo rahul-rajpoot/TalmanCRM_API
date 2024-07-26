@@ -70,6 +70,10 @@ namespace DAOTeir.Repository
                  predicate = predicate.And(p => p.CtName.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.CtPostn.ToLower().Contains(listHelper.QuickSearch.ToLower())
                  || p.CtEmail.ToLower().Contains(listHelper.QuickSearch.ToLower()));*/
             //}
+            if (listHelper.CrCurecno > 0)
+            {
+                predicate = predicate.And(p => p.CrCurecno.Equals(listHelper.CrCurecno));
+            }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "CrRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
 

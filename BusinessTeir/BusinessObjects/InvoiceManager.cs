@@ -25,13 +25,13 @@ namespace BusinessTeir.BusinessObjects
             }
             return GetInvoiceRepository().GetListEnvelope(listHelper);
         }
-        public void Create(SpInvoice spInvoice)
+        public void Create(Invoice invoice)
         {
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
                 {
-                    GetInvoiceRepository().Create(spInvoice);                    
+                    GetInvoiceRepository().Create(invoice);
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -41,13 +41,13 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
-        public void Update(SpInvoice spInvoice)
+        public void Update(Invoice invoice)
         {
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
                 {
-                    GetInvoiceRepository().Update(spInvoice);
+                    GetInvoiceRepository().Update(invoice);
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -57,16 +57,16 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
-        public SpInvoice Get(int InRecno)
+        public Invoice Get(string InvoiceNumber)
         {
-            SpInvoice spInvoice = GetInvoiceRepository().Get(InRecno);          
-            return spInvoice;
+            Invoice invoice = GetInvoiceRepository().Get(InvoiceNumber);
+            return invoice;
         }
         public ErrorMessageException PrintInvoice(InvoiceListHelper listHelper)
         {
             ErrorMessageException response = new ErrorMessageException();
 
-            List<SpInvoice> invoices = GetInvoiceRepository().GetInvoiceList(listHelper);
+            List<Invoice> invoices = GetInvoiceRepository().GetInvoiceList(listHelper);
 
             response.body = new InvoicePrint(this._btx, this._ctx, this._signedInUserPrivilege).PrintInvoice(invoices);
 

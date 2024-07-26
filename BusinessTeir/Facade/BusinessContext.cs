@@ -100,6 +100,9 @@ namespace Business.Facade
         {
             return new SystemCodeManager(this._signedInUserPrivilege);
         }
-
+        public SrbudgetHourManager GetSrbudgetHourManager()
+        {
+            return new SrbudgetHourManager(this._signedInUserPrivilege);
+        }
     }
 }

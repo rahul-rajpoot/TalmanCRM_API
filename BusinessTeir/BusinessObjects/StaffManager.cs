@@ -27,10 +27,11 @@ namespace BusinessTeir.BusinessObjects
                 {
                     spStaff.SfChgdate = DateTime.Now;
                     spStaff.SfCrdate = DateTime.Now;
-                    if (spStaff.createSfBrthday != null)
-                    {
-                        spStaff.SfBrthday = (DateTime)spStaff.createSfBrthday;
-                    }
+                    spStaff.SfBrthday = Convert.ToDateTime("1899-12-30 00:00:00.000");
+                    //if (spStaff.createSfBrthday != null)
+                    //{
+                    //    spStaff.SfBrthday = (DateTime)spStaff.createSfBrthday;
+                    //}
                     if (spStaff.createSfStdate != null)
                     {
                         spStaff.SfStdate = (DateTime)spStaff.createSfStdate;
@@ -39,6 +40,9 @@ namespace BusinessTeir.BusinessObjects
                     {
                         spStaff.SfEndate = (DateTime)spStaff.createSfEndate;
                     }
+                    else { spStaff.SfEndate = Convert.ToDateTime("1899-12-30 00:00:00.000"); }
+
+
                     GetStaffRepository().Create(spStaff);                    
                     transaction.Commit();
                 }
@@ -83,6 +87,7 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
+
         public SpStaff Get(int SfRecno)
         {
             SpStaff spStaff = GetStaffRepository().Get(SfRecno);          
@@ -95,6 +100,18 @@ namespace BusinessTeir.BusinessObjects
         public void Delete(int SfRecno)
         {
             GetStaffRepository().Delete(SfRecno);
+        }
+        public void UpdateStatus(int id, int status)
+        {
+            GetStaffRepository().UpdateStatus(id, status);
+        }
+        public string CheckCodeEmail(string code, string email)
+        {
+            return GetStaffRepository().CheckCodeEmail(code, email);
+        }
+        public string CheckEmail(int recno,string email)
+        {
+            return GetStaffRepository().CheckEmail(recno,email);
         }
     }
 }

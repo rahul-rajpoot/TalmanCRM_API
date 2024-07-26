@@ -5,9 +5,9 @@ using EntityModel.Models;
 
 namespace BusinessTeir.BusinessObjects
 {
-    public class SpSrbudgetHourManager : RootManager
+    public class SrbudgetHourManager : RootManager
     {
-        public SpSrbudgetHourManager(SignedInUserPrivilege signedInUserPrivilege)
+        public SrbudgetHourManager(SignedInUserPrivilege signedInUserPrivilege)
         {
             this._signedInUserPrivilege = signedInUserPrivilege;
         }
@@ -55,6 +55,32 @@ namespace BusinessTeir.BusinessObjects
         {
             SpSrbudgetHour spSrbudgetHour = GetSrbudgetHourRepository().Get(ctRec);          
             return spSrbudgetHour;
+        }
+        public List<SpSrbudgetHour> GetSrbudgetHourbySrNo(int srRecno)
+        {
+            List<SpSrbudgetHour> spSpSrbudgetHourList = GetSrbudgetHourRepository().GetListBySrNo(srRecno);
+            /*foreach (SpSrbudgetHour spSrbudgetHour in spSpSrbudgetHourList)
+            {
+                if (spSrbudgetHour != null)
+                {
+                    SpModification spModification = GetSpModificationRepository().GetByMoNo(spModSrLink.MsMono);
+                    if (spModification != null)
+                    {
+                        spModSrLink.ModName = spModification.MoGendesc;
+                    }
+                    SpStaff spStaff = GetStaffRepository().Get(spModification.MoAsgsfrn);
+                    if (spStaff != null)
+                    {
+                        spModSrLink.assign = spStaff.SfNo;
+                    }
+                    SpSoftwareMaster spSoftwareMaster = GetSoftwareMasterRepository().Get(spModification.MoSmrecno);
+                    if (spSoftwareMaster != null)
+                    {
+                        spModSrLink.program = spSoftwareMaster.SmInname;
+                    }
+                }
+            }*/
+            return spSpSrbudgetHourList;
         }
     }
 }

@@ -3,8 +3,6 @@ using BusinessTeir.Framework.Utils;
 using EntityModel.Models;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
-using iTextSharp.text.xml;
-using NPOI.SS.UserModel;
 
 namespace BusinessTeir.ExportImport.Export.Invoicing
 {
@@ -23,10 +21,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
         public Document _document;
         public PdfPTable _pdfTableDetails = new PdfPTable(2);
         public PdfPTable _PdfTableBody = new PdfPTable(1);
-        public PdfPTable _footerPara2 = new PdfPTable(2);
-        public PdfPTable _footerPara = new PdfPTable(1);
         public PdfPTable _headerTable = new PdfPTable(1);
-        public PdfPTable _detailTable = new PdfPTable(6);
         public PdfPCell _pdfPCell;
 
         public MemoryStream _memoryStream = new MemoryStream();
@@ -43,17 +38,11 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
 
             _pdfTableDetails.WidthPercentage = 100;
             _PdfTableBody.WidthPercentage = 100;
-            _footerPara2.WidthPercentage = 100;
-            _footerPara.WidthPercentage = 100;
             _headerTable.WidthPercentage = 100;
-            _detailTable.WidthPercentage = 100;
 
             _pdfTableDetails.SetWidths(new float[] { 7f, 93f });
-            _footerPara.SetWidths(new float[] { 100f });
             _PdfTableBody.SetWidths(new float[] { 100f });
-            _footerPara2.SetWidths(new float[] { 10f, 90f });
             _headerTable.SetWidths(new float[] { 100 });
-            _detailTable.SetWidths(new float[] { 8f, 17f, 14f, 14f, 14f, 33f });
 
             #endregion
             foreach (Quotation quotation in quote) {
@@ -90,8 +79,12 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             Font font4 = FontFactory.GetFont("verdena", 9, Font.NORMAL, new BaseColor(31, 73, 125));
             Font font5 = FontFactory.GetFont("verdena", 10, Font.NORMAL, new BaseColor(31, 73, 125));
             Font font6 = FontFactory.GetFont("verdena", 10, Font.BOLD, new BaseColor(31, 73, 125));
+            Font urlFont = FontFactory.GetFont("verdena", 10, Font.UNDERLINE, new BaseColor(31, 73, 125));
+
 
             SpClient client = _btx.GetClientManager().GetClientRepository().GetBySuRecno((int)quote.CuRecNo);
+
+            SpContact contact = _btx.GetSpContactsManager().GetContactRepository().Get((int)quote.CuCtRecno);
 
             string path1 = null;
             string filePath1 = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/Talman-Quote.png";
@@ -123,7 +116,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellTo.PaddingTop = 40;
             _pdfTableDetails.AddCell(cellTo);
 
-            PdfPCell cellToData = new PdfPCell(new Phrase("Corné Van Wyk", font4));
+            PdfPCell cellToData = new PdfPCell(new Phrase(contact.CtName ?? "", font4));
             cellToData.Border = 0;
             cellToData.PaddingTop = 40;
             _pdfTableDetails.AddCell(cellToData);
@@ -133,7 +126,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellFrom.PaddingTop = 5;
             _pdfTableDetails.AddCell(cellFrom);
 
-            PdfPCell cellFromData = new PdfPCell(new Phrase("Vivek Kulshreshtha", font4));
+            PdfPCell cellFromData = new PdfPCell(new Phrase(this._signedInUserPrivilege.name ?? "", font4));
             cellFromData.Border = 0;
             cellFromData.PaddingTop = 5;
             _pdfTableDetails.AddCell(cellFromData);
@@ -231,17 +224,82 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
 
             _document.Add(costDeliveryTable);
 
-            _document.Add(new Paragraph("\n\nTerms\n\n", font6));
+            //_document.NewPage();
 
-            _document.Add(new Paragraph(" •     THE PRICES QUOTED ARE IN AUSTRALIAN DOLLARS", font5));
-            _document.Add(new Paragraph(" •     This quote is valid for 30 days.", font5));
-            _document.Add(new Paragraph(" •     To accept this quotation, please email this page back to Talman at \n         quotes@talman.com.au \n\n", font5));
-            _document.Add(new Paragraph("                  Noting: ‘We accept the above quotation’.\n\n", font5));
-            _document.Add(new Paragraph(" •     Later changes to the specification may result in the need to re-quote this project.", font5));
-            _document.Add(new Paragraph(" •     Unless specifically advised otherwise, amounts over $1,000 require a 50% \n        deposit on acceptance. Work will commence on receipt of this deposit.", font6));
-            _document.Add(new Paragraph(" •     Cancellation of this acceptance will result in charges for the work completed to date.", font5));
-            _document.Add(new Paragraph(" •     Should the project require client acceptance testing and the client is unable to conduct\n         this testing within 30 days from delivery of software, then from an accounting/billing point\n         of view the project will be deemed completed and an invoice will be issued for any\n         outstanding amounts.", font5));
+            PdfPTable termsTable = new PdfPTable(1);
+            termsTable.WidthPercentage = 100;
 
+            PdfPCell cellTerm = new PdfPCell(new Phrase("TERMS", font6));
+            cellTerm.Border = 0;
+            cellTerm.PaddingTop = 12;
+            //cellTerm.PaddingLeft = 30;
+            termsTable.AddCell(cellTerm);
+
+            PdfPCell cellTerm1 = new PdfPCell(new Phrase("•    THE PRICES QUOTED ARE IN AUSTRALIAN DOLLARS", font5));
+            cellTerm1.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+            cellTerm1.Border = 0;
+            cellTerm1.PaddingTop = 12;
+            termsTable.AddCell(cellTerm1);
+
+            PdfPCell cellTerm2 = new PdfPCell(new Phrase("•    This quote is valid for 30 days.", font5));
+            cellTerm2.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+            cellTerm2.Border = 0;
+            termsTable.AddCell(cellTerm2);
+
+            PdfPCell cellTerm3 = new PdfPCell(new Phrase("•    To accept this quotation, please email this page back to Talman at", font5));
+            cellTerm3.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+            cellTerm3.Border = 0;
+            termsTable.AddCell(cellTerm3);
+
+            PdfPCell cellTerm4 = new PdfPCell(new Phrase("quotes@talman.com.au", urlFont));
+            cellTerm4.Border = 0;
+            cellTerm4.PaddingLeft = 18f;
+            termsTable.AddCell(cellTerm4);
+
+            PdfPCell cellTerm5 = new PdfPCell(new Phrase("Noting: ‘We accept the above quotation’.", font5));
+            cellTerm5.Border = 0;
+            cellTerm5.PaddingTop = 12;
+            cellTerm5.PaddingLeft = 67;
+            termsTable.AddCell(cellTerm5);
+
+            PdfPCell cellTerm6 = new PdfPCell(new Phrase("•     Later changes to the specification may result in the need to re-quote this project.", font5));
+            cellTerm6.Border = 0;
+            cellTerm6.PaddingTop = 12;
+            termsTable.AddCell(cellTerm6);
+
+            PdfPCell cellTerm7 = new PdfPCell(new Phrase("•     Unless specifically advised otherwise, amounts over $ 1,000 require a 50%", font6));
+            cellTerm7.Border = 0;
+            termsTable.AddCell(cellTerm7);
+
+            PdfPCell cellTerm8 = new PdfPCell(new Phrase("deposit on acceptance. Work will commence on receipt of this deposit.", font6));
+            cellTerm8.Border = 0;
+            cellTerm8.PaddingLeft = 19;
+            termsTable.AddCell(cellTerm8);
+
+            PdfPCell cellTerm9 = new PdfPCell(new Phrase("•     Cancellation of this acceptance will result in charges for the work completed to date.", font5));
+            cellTerm9.Border = 0;
+            termsTable.AddCell(cellTerm9);
+
+            PdfPCell cellTerm10 = new PdfPCell(new Phrase("•     Should the project require client acceptance testing and the client is unable to conduct", font5));
+            cellTerm10.Border = 0;
+            termsTable.AddCell(cellTerm10);
+
+            PdfPCell cellTerm11 = new PdfPCell(new Phrase("this testing within 30 days from delivery of software, then from an accounting/billing", font5));
+            cellTerm11.Border = 0;
+            cellTerm11.PaddingLeft = 19;
+            termsTable.AddCell(cellTerm11);
+
+            PdfPCell cellTerm12 = new PdfPCell(new Phrase("point of view the project will be deemed completed and an invoice will be issued for", font5));
+            cellTerm12.Border = 0;
+            cellTerm12.PaddingLeft = 19;
+            termsTable.AddCell(cellTerm12);
+
+            PdfPCell cellTerm13 = new PdfPCell(new Phrase("any outstanding amounts.", font5));
+            cellTerm13.Border = 0;
+            cellTerm13.PaddingLeft = 19;
+            termsTable.AddCell(cellTerm13);
+
+            _document.Add(termsTable);           
         }       
     }
     public partial class QuotationFooter : PdfPageEventHelper

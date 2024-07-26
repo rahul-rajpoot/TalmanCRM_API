@@ -85,6 +85,9 @@ namespace BusinessTeir.BusinessObjects
         //{
         //    GetQuotationRepository().changeStatus(recNo);
         //}
-
+        public List<Quotation> GetQuotationListBySrRecno(int srNo)
+        {
+            return GetQuotationRepository().GetQuotationListBySrRecno(srNo); 
+        }
     }
 }
