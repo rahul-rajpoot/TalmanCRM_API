@@ -42,7 +42,7 @@ public class AuthTokenMiddleware
                 {
                     authToken = authToken;
                 }
-                Login login = new AuthManager().GetByAuthToken(authToken);
+                SpStaff login = new AuthManager().GetByAuthToken(authToken);
 /*
                 if (login == null)
                 {
@@ -68,9 +68,9 @@ public class AuthTokenMiddleware
 
                 SignedInUserPrivilege authPrivilages = new SignedInUserPrivilege()
                 {
-                   /* name = login.LoginId,
-                    loginId = login.Name,
-                    authToken = login.AuthToken,*/
+                //    name = login.LoginId,
+                //    loginId = login.Name,
+                //    authToken = login.AuthToken,
                 };
                 context.Items.Add("BusinessContext", new BusinessContext(authPrivilages));
             }
