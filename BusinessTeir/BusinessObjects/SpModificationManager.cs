@@ -1,4 +1,4 @@
-﻿using BusinessTeir.Framework.Utils;
+using BusinessTeir.Framework.Utils;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -25,6 +25,20 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    spModification.MoChgdate = DateTime.Now;
+                    spModification.MoCrdate = DateTime.Now;
+                    /* if (spModification.createSfBrthday != null)
+                     {
+                         spStaff.SfBrthday = (DateTime)spStaff.createSfBrthday;
+                     }
+                     if (spStaff.createSfStdate != null)
+                     {
+                         spStaff.SfStdate = (DateTime)spStaff.createSfStdate;
+                     }*/
+                    if (spModification.MoDatereq != null)
+                    {
+                        spModification.MoDatereq = (DateTime)spModification.MoDatereq;
+                    }
                     GetSpModificationRepository().Create(spModification);
                     transaction.Commit();
                 }
@@ -61,10 +75,13 @@ namespace BusinessTeir.BusinessObjects
         {
             GetSpModificationRepository().Delete(MoRecno);
         }
-
         public List<SpModification> GetAllList() 
         {
             return GetSpModificationRepository().GetDropdownList();
+        }
+        public List<SpSoftwareMaster> LinkedMod()
+        {
+            return GetSpModificationRepository().LinkedModList();
         }
     }
 }

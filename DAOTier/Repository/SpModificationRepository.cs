@@ -1,4 +1,4 @@
-﻿using DAOTeir.Framework.Utils;
+using DAOTeir.Framework.Utils;
 using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
@@ -127,6 +127,27 @@ namespace DAOTeir.Repository
             {
                 throw new Exception("Problem while deleting modification from DB: " + e.Message, e);
             }
+        }
+        public List<SpSoftwareMaster> LinkedModList()
+        {
+            var query = from sm in this._ctx.SpSoftwareMasters
+                        join app in this._ctx.SpApplications
+                        on sm.SmAmrecno equals app.AmRecno
+                        where sm.SmHoldF == false
+                        select new
+                        {
+                            SoftwareMaster = sm,
+                            /*Application = app*/
+                        };
+
+            var queryResults = query.ToList();
+
+            // Now, if you want to return a list of SpSoftwareMaster objects:
+            List<SpSoftwareMaster> results = queryResults
+                                              .Select(result => result.SoftwareMaster)
+                                              .ToList();
+            return results;
+
         }
     }
 }
