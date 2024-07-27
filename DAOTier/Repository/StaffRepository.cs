@@ -43,6 +43,21 @@ namespace DAOTeir.Repository
             return query;
 
         }
+        public SpStaff GetLogin(string loginId, string password)
+        {
+            return this._ctx.SpStaffs.FirstOrDefault(x => x.SfEmail.Equals(loginId) && x.Password.Equals(password));
+        }
+
+        public SpStaff GetByAuthToken(string authToken)
+        {
+            return this._ctx.SpStaffs.FirstOrDefault(x => x.AuthToken == authToken);
+        }
+        public void UpdateAuthToken(long loginid, string authToken)
+        {
+            string query = string.Format("UPDATE spStaff SET auth_token='{0}' WHERE sf_recno='{1}'", authToken, loginid);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
+        }
         public SpStaff Get(int sfRecno)
         {
 

@@ -1,4 +1,4 @@
-﻿
+
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -23,10 +23,10 @@ namespace TalmanCRMAPI.Controllers
         }
         [HttpPost]
         [Route("Create/")]
-        public SpModification SaveSpModification([FromBody] SpModification MoNo)
+        public SpModification SaveSpModification([FromBody] SpModification MoRecno)
         {
-            this._btx.GetSpModificationManager().Create(MoNo);
-            return MoNo;
+            this._btx.GetSpModificationManager().Create(MoRecno);
+            return MoRecno;
         }
         [HttpPost]
         [Route("Update/")]
@@ -46,5 +46,13 @@ namespace TalmanCRMAPI.Controllers
         {
             return this._btx.GetSpModificationManager().GetAllList();
         }
+        [HttpGet("SourceList")]
+        public List<SpSoftwareMaster> LinkedMod()
+        {
+            List<SpSoftwareMaster> envelope = this._btx.GetSpModificationManager().LinkedMod();
+            return envelope;
+        }
+
+
     }
 }

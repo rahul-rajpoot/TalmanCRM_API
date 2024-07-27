@@ -26,7 +26,7 @@ namespace EntityModel.Models
         {
             if (status == 1) return "Active";
             if (status == 2) return "Suspended";
-            if (status == 3) return "Inactive";
+            if (status == 3) return "Gone";
             return null;
         }
     }
