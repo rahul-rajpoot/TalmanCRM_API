@@ -1,4 +1,4 @@
-﻿using DAOTier.Repository;
+using DAOTier.Repository;
 using EntityModel.Models;
 using System;
 
@@ -109,7 +109,10 @@ namespace DAOTeir.Repository
         {
             return new ReleaseSoftwareRepository(this._ctx);
         }
-
+        public QuoteAuditLogRepository GetQuoteAuditLogRepository()
+        {
+            return new QuoteAuditLogRepository(this._ctx);
+        }
     }
 
  
