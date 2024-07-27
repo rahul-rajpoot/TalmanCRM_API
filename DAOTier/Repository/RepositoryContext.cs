@@ -105,6 +105,12 @@ namespace DAOTeir.Repository
         {
             return new SystemCodeRepository(this._ctx);
         }
+        public ReleaseSoftwareRepository GetReleaseSoftwareRepository()
+        {
+            return new ReleaseSoftwareRepository(this._ctx);
+        }
 
     }
+
+ 
 }
