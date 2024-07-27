@@ -38,10 +38,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.CtName.Equals(listHelper.CtName));
             }
-            if (listHelper.CtRecno >0)
+            /*if (listHelper.CtRecno >0)
             {
                 predicate = predicate.And(p => p.CtRecno.Equals(listHelper.CtRecno));
-            }
+            }*/
             if (listHelper.CtCurecno > 0)
             {
                 predicate = predicate.And(p => p.CtCurecno.Equals(listHelper.CtCurecno));

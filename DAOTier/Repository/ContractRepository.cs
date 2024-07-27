@@ -39,10 +39,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.CoName.Equals(listHelper.CoName));
             }
-            //if (listHelper.CtRecno >0)
-            //{
-            //    predicate = predicate.And(p => p.CtRecno.Equals(listHelper.CtRecno));
-            //}
+            if (listHelper.CoCurecno >0)
+            {
+                predicate = predicate.And(p => p.CoCurecno.Equals(listHelper.CoCurecno));
+            }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
                 predicate = predicate.And(p => p.CoName.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.CoType.ToLower().Contains(listHelper.QuickSearch.ToLower())
