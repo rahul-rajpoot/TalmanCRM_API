@@ -35,6 +35,8 @@ public partial class localdbContext : DbContext
 
     public virtual DbSet<Quotation> Quotations { get; set; }
 
+    public virtual DbSet<QuoteAuditLog> QuoteAuditLogs { get; set; }
+
     public virtual DbSet<Setting> Settings { get; set; }
 
     public virtual DbSet<SpApplication> SpApplications { get; set; }
@@ -466,10 +468,10 @@ public partial class localdbContext : DbContext
             entity.HasKey(e => e.RecNo).HasName("PK__Quotatio__97D3B39FBBDAA683");
 
             entity.Property(e => e.RecNo).HasColumnName("rec_no");
-            entity.Property(e => e.ApprovedBy).HasColumnName("approved_by");
-            entity.Property(e => e.ApprovedOn)
+            entity.Property(e => e.AcceptedBy).HasColumnName("accepted_by");
+            entity.Property(e => e.AcceptedOn)
                 .HasColumnType("datetime")
-                .HasColumnName("approved_on");
+                .HasColumnName("accepted_on");
             entity.Property(e => e.Charges)
                 .HasColumnType("decimal(18, 2)")
                 .HasColumnName("charges");
@@ -480,10 +482,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.Description)
                 .HasColumnType("text")
                 .HasColumnName("description");
-            entity.Property(e => e.FinalizedBy).HasColumnName("finalized_by");
-            entity.Property(e => e.FinalizedOn)
-                .HasColumnType("datetime")
-                .HasColumnName("finalized_on");
             entity.Property(e => e.MoRecno).HasColumnName("mo_recno");
             entity.Property(e => e.Notes)
                 .HasColumnType("text")
@@ -499,10 +497,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.ResponceRecordedOn)
                 .HasColumnType("datetime")
                 .HasColumnName("responce_recorded_on");
-            entity.Property(e => e.ReviewBy).HasColumnName("review_by");
-            entity.Property(e => e.ReviewDate)
-                .HasColumnType("datetime")
-                .HasColumnName("review_date");
             entity.Property(e => e.SendDate)
                 .HasColumnType("datetime")
                 .HasColumnName("send_date");
@@ -512,6 +506,24 @@ public partial class localdbContext : DbContext
                 .HasMaxLength(100)
                 .IsUnicode(false)
                 .HasColumnName("title");
+        });
+
+        modelBuilder.Entity<QuoteAuditLog>(entity =>
+        {
+            entity.HasKey(e => e.RecNo).HasName("PK__quote_au__97D3B39F307AEE9E");
+
+            entity.ToTable("quote_audit_log");
+
+            entity.Property(e => e.RecNo).HasColumnName("rec_no");
+            entity.Property(e => e.Action).HasColumnName("action");
+            entity.Property(e => e.ActionBy).HasColumnName("action_by");
+            entity.Property(e => e.ActionDateTime)
+                .HasColumnType("datetime")
+                .HasColumnName("action_date_time");
+            entity.Property(e => e.Message)
+                .HasColumnType("text")
+                .HasColumnName("message");
+            entity.Property(e => e.QuoteRecNo).HasColumnName("quote_rec_no");
         });
 
         modelBuilder.Entity<Setting>(entity =>
