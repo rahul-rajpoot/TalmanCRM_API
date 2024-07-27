@@ -117,6 +117,30 @@ public partial class SpModification
 
     public bool MoVdfstat { get; set; }
 
+    public string? MoChgbussrules { get; set; }
+
+    public string? MoUsertblset { get; set; }
+
+    public string? MoRepchg { get; set; }
+
+    public string? MoDatabasechg { get; set; }
+
+    public string? MoNewreq { get; set; }
+
+    public string? MoGlobalchg { get; set; }
+
+    public string? MoPrgname { get; set; }
+
+    public string? MoTestreq { get; set; }
+
+    public string? MoRepissue { get; set; }
+
+    public string? MoExpbehv { get; set; }
+
+    public string? MoOtherinfo { get; set; }
+
+    public string? MoScopewrk { get; set; }
+
     public virtual ICollection<Sptstlog> Sptstlogs { get; set; } = new List<Sptstlog>();
 
     public virtual ICollection<Spusrt> Spusrts { get; set; } = new List<Spusrt>();

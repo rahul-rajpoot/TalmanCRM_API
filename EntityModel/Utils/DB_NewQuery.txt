@@ -238,3 +238,29 @@ ADD send_date DATETIME,
 	notes TEXT,
 	finalized_by int,
 	finalized_on DATETIME;
+
+
+-----------------------------------------------------------------------------------
+
+Alter Table spTimesheet
+ADD comm_direction varchar(30) ;
+
+Alter Table spTimesheet
+ADD ts_cu_ctrecno int;
+
+
+--------------------------------------------------------------
+ALTER TABLE [TASP].[dbo].[spModifications]
+ADD 
+    mo_chgbussrules text,
+    mo_usertblset text,
+    mo_repchg text,
+    mo_databasechg text,
+    mo_newreq text,
+    mo_globalchg text,
+    mo_prgname text,
+    mo_testreq text,
+    mo_repissue text,
+    mo_expbehv text,
+    mo_otherinfo text,
+    mo_scopewrk text;

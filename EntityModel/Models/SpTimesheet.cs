@@ -49,5 +49,9 @@ public partial class SpTimesheet
 
     public string? TsSource { get; set; }
 
+    public string? CommDirection { get; set; }
+
+    public int? TsCuCtrecno { get; set; }
+
     public virtual ICollection<Sphol> Sphols { get; set; } = new List<Sphol>();
 }
