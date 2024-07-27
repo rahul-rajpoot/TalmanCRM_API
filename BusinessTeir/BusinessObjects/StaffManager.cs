@@ -2,6 +2,8 @@
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using System.Net.Mail;
+using System.Net;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -28,10 +30,7 @@ namespace BusinessTeir.BusinessObjects
                     spStaff.SfChgdate = DateTime.Now;
                     spStaff.SfCrdate = DateTime.Now;
                     spStaff.SfBrthday = Convert.ToDateTime("1899-12-30 00:00:00.000");
-                    //if (spStaff.createSfBrthday != null)
-                    //{
-                    //    spStaff.SfBrthday = (DateTime)spStaff.createSfBrthday;
-                    //}
+                    spStaff.Status = 1;
                     if (spStaff.createSfStdate != null)
                     {
                         spStaff.SfStdate = (DateTime)spStaff.createSfStdate;
@@ -41,9 +40,24 @@ namespace BusinessTeir.BusinessObjects
                         spStaff.SfEndate = (DateTime)spStaff.createSfEndate;
                     }
                     else { spStaff.SfEndate = Convert.ToDateTime("1899-12-30 00:00:00.000"); }
+                    int passwordLength = 8; // Set the desired length for the password
+                    string password = PasswordGenerator.GeneratePassword(passwordLength);
+                    spStaff.Password = password;
+                    var staff = GetStaffRepository().Create(spStaff);
 
-
-                    GetStaffRepository().Create(spStaff);                    
+                    Emailqueue emailqueue = new Emailqueue();
+                    SpStaff spStaffs = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == staff.SfRecno);
+                    if (spStaffs != null)
+                    {
+                        emailqueue.FromEmail = _signedInUserPrivilege.loginId;
+                        emailqueue.ToEmail = spStaff.SfEmail;
+                        emailqueue.CreatedBy = Convert.ToString(spStaffs.SfRecno);
+                        emailqueue.Body = "User Password is " + password;
+                        emailqueue.QueueTime = DateTime.Now;
+                        emailqueue.SentTime = DateTime.Now;
+                        emailqueue.Status = 0;
+                    }
+                    GetEmailqueueRepository().Create(emailqueue);
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -90,7 +104,7 @@ namespace BusinessTeir.BusinessObjects
 
         public SpStaff Get(int SfRecno)
         {
-            SpStaff spStaff = GetStaffRepository().Get(SfRecno);          
+            SpStaff spStaff = GetStaffRepository().Get(SfRecno);
             return spStaff;
         }
         public StaffListEnvelope GetDropdownList()
@@ -109,9 +123,44 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetStaffRepository().CheckCodeEmail(code, email);
         }
-        public string CheckEmail(int recno,string email)
+        public string CheckEmail(int recno, string email)
         {
-            return GetStaffRepository().CheckEmail(recno,email);
+
+            return GetStaffRepository().CheckEmail(recno, email);
         }
+
+        public void ResetPassword(int recno)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    int passwordLength = 8; // Set the desired length for the password
+                    string password = PasswordGenerator.GeneratePassword(passwordLength);
+                    GetStaffRepository().ResetPassword(recno, password);
+                    Emailqueue emailqueue = new Emailqueue();
+                    SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == recno);
+                    if (spStaff != null)
+                    {
+                        emailqueue.FromEmail = _signedInUserPrivilege.loginId;
+                        emailqueue.ToEmail = spStaff.SfEmail;
+                        emailqueue.CreatedBy = Convert.ToString(recno);
+                        emailqueue.Body = "User Password is " + password;
+                        emailqueue.QueueTime = DateTime.Now;
+                        emailqueue.SentTime = DateTime.Now;
+                        emailqueue.Status = 0;
+                    }
+                    GetEmailqueueRepository().Create(emailqueue);
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while reset password it's dependents in DB: " + e.StackTrace);
+                }
+            }
+
+        }
+
     }
 }

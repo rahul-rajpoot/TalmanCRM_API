@@ -113,7 +113,9 @@ namespace DAOTeir.Repository
         {
             return new QuoteAuditLogRepository(this._ctx);
         }
+        public EmailqueueRepository GetEmailqueueRepository()
+        {
+            return new EmailqueueRepository(this._ctx);
+        }
     }
-
- 
 }
