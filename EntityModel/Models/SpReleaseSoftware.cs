@@ -30,8 +30,4 @@ public partial class SpReleaseSoftware
     public DateTime RsUpdate { get; set; }
 
     public string RsCrlogin { get; set; } = null!;
-
-    public virtual SpMajorRelease RsMrrecnoNavigation { get; set; } = null!;
-
-    public virtual SpSoftwareMaster RsSmrecnoNavigation { get; set; } = null!;
 }

@@ -69,24 +69,25 @@ namespace DAOTeir.Repository
         public SpSoftwareMaster Get(int Id)
         {
             SpSoftwareMaster spSoftwareMaster = this._ctx.SpSoftwareMasters.FirstOrDefault(x => x.SmRecno == Id);
-            
+            if (spSoftwareMaster == null)
+            {
                 SpApplication? spApplication = this._ctx.SpApplications.FirstOrDefault(x => x.AmRecno.Equals(spSoftwareMaster.SmAmrecno));
                 if (spApplication != null)
                 {
-                spSoftwareMaster.smCode = spApplication.AmCode;
+                    spSoftwareMaster.smCode = spApplication.AmCode;
                 }
                 SpStaff? spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(spSoftwareMaster.SmOwnsfrn));
                 if (spStaff != null)
                 {
-                spSoftwareMaster.tfOwnsfrn = spStaff.SfNo;
+                    spSoftwareMaster.tfOwnsfrn = spStaff.SfNo;
                 }
 
                 SpStaff? spStaff1 = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(spSoftwareMaster.SmLcksfrn));
                 if (spStaff1 != null)
                 {
-                spSoftwareMaster.tfLcksfrn = spStaff1.SfNo;
+                    spSoftwareMaster.tfLcksfrn = spStaff1.SfNo;
                 }
-            
+            }
             return spSoftwareMaster;
         }
         public SpSoftwareMaster Create(SpSoftwareMaster spSoftwareMaster)

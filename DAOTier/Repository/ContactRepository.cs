@@ -27,6 +27,11 @@ namespace DAOTeir.Repository
                 {
                     contacts.sysType = spClientSystem.CsSystype;
                 }
+                SpClient? client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(contacts.CtCurecno));
+                if (client != null)
+                {
+                    contacts.clientName = client.CuName;
+                }
             }
             return new ContactListEnvelope(totalRecordCount, list);
         }

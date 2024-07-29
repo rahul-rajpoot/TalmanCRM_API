@@ -56,4 +56,6 @@ public partial class SpUserTable
     public DateTime UtCrdate { get; set; }
 
     public string UtCrlogin { get; set; } = null!;
+
+    public int? UtType { get; set; }
 }

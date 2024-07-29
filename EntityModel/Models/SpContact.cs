@@ -107,7 +107,5 @@ public partial class SpContact
 
     public string? CtTalmanpaswrd { get; set; }
 
-    public virtual SpClient CtCurecnoNavigation { get; set; } = null!;
-
     public virtual ICollection<SpReportsEmailList> SpReportsEmailLists { get; set; } = new List<SpReportsEmailList>();
 }

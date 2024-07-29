@@ -30,6 +30,4 @@ public partial class SpClientSystem
     public DateTime CsCrdate { get; set; }
 
     public string CsCrlogin { get; set; } = null!;
-
-    public virtual SpClient CsCurecnoNavigation { get; set; } = null!;
 }

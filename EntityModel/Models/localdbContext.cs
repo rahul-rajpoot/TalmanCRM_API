@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,6 +14,8 @@ public partial class localdbContext : DbContext
         : base(options)
     {
     }
+
+    public virtual DbSet<AspUser> AspUsers { get; set; }
 
     public virtual DbSet<ClientsSlareport> ClientsSlareports { get; set; }
 
@@ -141,10 +143,54 @@ public partial class localdbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Data Source=DESKTOP-UVLERFA\\MSSQLSERVER2014;Initial Catalog=TASP;Integrated Security=True;Encrypt=True;Trust Server Certificate=True");
+        => optionsBuilder.UseSqlServer("Data Source=DESKTOP-3HM7VPQ;Initial Catalog=TASP;Integrated Security=True;Trust Server Certificate=True");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<AspUser>(entity =>
+        {
+            entity.HasKey(e => e.RecNo).HasName("PK__AspUser__1B431FB12D98B446");
+
+            entity.ToTable("AspUser");
+
+            entity.Property(e => e.RecNo).HasColumnName("recNo");
+            entity.Property(e => e.AddedBy)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("addedBy");
+            entity.Property(e => e.ClientRecNo).HasColumnName("clientRecNo");
+            entity.Property(e => e.ContractRecNo).HasColumnName("contractRecNo");
+            entity.Property(e => e.CreditNoteNumber).HasColumnName("creditNoteNumber");
+            entity.Property(e => e.DateAdded)
+                .HasColumnType("datetime")
+                .HasColumnName("dateAdded");
+            entity.Property(e => e.DateDeleted)
+                .HasColumnType("datetime")
+                .HasColumnName("dateDeleted");
+            entity.Property(e => e.DeletedBy)
+                .HasMaxLength(30)
+                .IsUnicode(false)
+                .HasColumnName("deletedBy");
+            entity.Property(e => e.Email)
+                .HasColumnType("text")
+                .HasColumnName("email");
+            entity.Property(e => e.InvoiceNumber)
+                .HasMaxLength(30)
+                .IsUnicode(false)
+                .HasColumnName("invoiceNumber");
+            entity.Property(e => e.LoginId)
+                .HasMaxLength(100)
+                .IsUnicode(false)
+                .HasColumnName("loginId");
+            entity.Property(e => e.PersonName)
+                .HasMaxLength(100)
+                .IsUnicode(false)
+                .HasColumnName("personName");
+            entity.Property(e => e.Status)
+                .HasColumnType("text")
+                .HasColumnName("status");
+        });
+
         modelBuilder.Entity<ClientsSlareport>(entity =>
         {
             entity
@@ -1381,11 +1427,6 @@ public partial class localdbContext : DbContext
                 .IsFixedLength()
                 .HasColumnName("cs_uplogin");
             entity.Property(e => e.CsUpsfrn).HasColumnName("cs_upsfrn");
-
-            entity.HasOne(d => d.CsCurecnoNavigation).WithMany(p => p.SpClientSystems)
-                .HasForeignKey(d => d.CsCurecno)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("fk_cs_curecno_cu_recno");
         });
 
         modelBuilder.Entity<SpClientVisit>(entity =>
@@ -1640,11 +1681,6 @@ public partial class localdbContext : DbContext
                 .IsFixedLength()
                 .HasColumnName("ct_webdnn");
             entity.Property(e => e.CtXmasflg).HasColumnName("ct_xmasflg");
-
-            entity.HasOne(d => d.CtCurecnoNavigation).WithMany(p => p.SpContacts)
-                .HasForeignKey(d => d.CtCurecno)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("fk_ct_curecno_cu_recno");
         });
 
         modelBuilder.Entity<SpContactFlag>(entity =>
@@ -2081,6 +2117,7 @@ public partial class localdbContext : DbContext
                 .IsFixedLength()
                 .HasColumnName("mr_uplogin");
             entity.Property(e => e.MrUpsfrn).HasColumnName("mr_upsfrn");
+            entity.Property(e => e.Status).HasColumnName("status");
         });
 
         modelBuilder.Entity<SpModBudgetHour>(entity =>
@@ -2598,8 +2635,6 @@ public partial class localdbContext : DbContext
 
             entity.ToTable("spReleaseSoftware");
 
-            entity.HasIndex(e => e.RsChgdate, "RS_CHGDATE");
-
             entity.Property(e => e.RsRecno).HasColumnName("rs_recno");
             entity.Property(e => e.RsChgdate)
                 .HasDefaultValueSql("(getdate())")
@@ -2643,16 +2678,6 @@ public partial class localdbContext : DbContext
                 .HasDefaultValue("")
                 .IsFixedLength()
                 .HasColumnName("rs_versno");
-
-            entity.HasOne(d => d.RsMrrecnoNavigation).WithMany(p => p.SpReleaseSoftwares)
-                .HasForeignKey(d => d.RsMrrecno)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("fk_rs_mrrecno_mr_recno");
-
-            entity.HasOne(d => d.RsSmrecnoNavigation).WithMany(p => p.SpReleaseSoftwares)
-                .HasForeignKey(d => d.RsSmrecno)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("fk_rs_smrecno_sm_recno");
         });
 
         modelBuilder.Entity<SpReportsEmailList>(entity =>
@@ -3745,6 +3770,7 @@ public partial class localdbContext : DbContext
                 .HasDefaultValue("")
                 .IsFixedLength()
                 .HasColumnName("ut_text4");
+            entity.Property(e => e.UtType).HasColumnName("ut_type");
             entity.Property(e => e.UtUpdate)
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnType("datetime")

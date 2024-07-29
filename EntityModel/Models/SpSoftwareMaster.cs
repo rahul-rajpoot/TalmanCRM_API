@@ -123,8 +123,6 @@ public partial class SpSoftwareMaster
 
     public virtual ICollection<SpClientSoftware> SpClientSoftwares { get; set; } = new List<SpClientSoftware>();
 
-    public virtual ICollection<SpReleaseSoftware> SpReleaseSoftwares { get; set; } = new List<SpReleaseSoftware>();
-
     public virtual ICollection<SpZip> SpZips { get; set; } = new List<SpZip>();
 
     public virtual ICollection<Sptest> Sptests { get; set; } = new List<Sptest>();

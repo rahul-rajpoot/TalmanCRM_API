@@ -21,7 +21,7 @@ namespace DAOTeir.Repository
 
             foreach (var releasesoftwares in list)
             {
-                SpMajorRelease? SpMajorRelease = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno.Equals(releasesoftwares.RsRecno));
+                SpMajorRelease? SpMajorRelease = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno.Equals(releasesoftwares.RsMrrecno));
                 if (SpMajorRelease != null)
                 {
                     releasesoftwares.MajorReleaseRelno = SpMajorRelease.MrRelno;
