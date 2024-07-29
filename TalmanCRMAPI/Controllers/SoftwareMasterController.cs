@@ -16,10 +16,10 @@ namespace TalmanCRMAPI.Controllers
             SoftwareMasterListEnvelope envelope = this._btx.GetSoftwareMasterManager().GetListEnvelope(listHelper);
             return envelope;
         }
-        [HttpGet("{SmRecno}")]
-        public SpSoftwareMaster GetSoftwareMaster(int SmRecno)
+        [HttpGet("{RsRecno}")]
+        public SpSoftwareMaster GetSoftwareMaster(int RsRecno)
         {
-            return this._btx.GetSoftwareMasterManager().Get(SmRecno);
+            return this._btx.GetSoftwareMasterManager().Get(RsRecno);
         }
         [HttpPost]
         [Route("Create/")]

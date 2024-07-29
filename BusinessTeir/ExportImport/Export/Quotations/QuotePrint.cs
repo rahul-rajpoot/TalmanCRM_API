@@ -33,8 +33,9 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             _document.SetPageSize(PageSize.A4);
             PdfWriter writer = PdfWriter.GetInstance(_document, _memoryStream);
             _document.Open();
+            int quoteStatus = quote.FirstOrDefault()?.Status ?? 0;
 
-            writer.PageEvent = new QuotationFooter();
+            writer.PageEvent = new QuotationFooter(quoteStatus);
 
             _pdfTableDetails.WidthPercentage = 100;
             _PdfTableBody.WidthPercentage = 100;
@@ -81,10 +82,11 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             Font font6 = FontFactory.GetFont("verdena", 10, Font.BOLD, new BaseColor(31, 73, 125));
             Font urlFont = FontFactory.GetFont("verdena", 10, Font.UNDERLINE, new BaseColor(31, 73, 125));
 
-
             SpClient client = _btx.GetClientManager().GetClientRepository().GetBySuRecno((int)quote.CuRecNo);
 
             SpContact contact = _btx.GetSpContactsManager().GetContactRepository().Get((int)quote.CuCtRecno);
+
+            SpStaff staff = _btx.GetSpStaffManager().GetStaffRepository().Get((int)quote.CreatedBy);
 
             string path1 = null;
             string filePath1 = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/Talman-Quote.png";
@@ -152,7 +154,6 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellDateValue.Border = 0;
             cellDateValue.PaddingTop = 5;
             _pdfTableDetails.AddCell(cellDateValue);
-
 
             PdfPCell cellRef = new PdfPCell(new Phrase("Ref:", font4));
             cellRef.Border = 0;
@@ -304,9 +305,15 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
     }
     public partial class QuotationFooter : PdfPageEventHelper
     {
+        private int _quoteStatus;
+
+        public QuotationFooter(int quoteStatus)
+        {
+            _quoteStatus = quoteStatus;
+        }
+
         public override void OnEndPage(PdfWriter writer, Document document)
         {
-
             Font item = FontFactory.GetFont("Calibri", 8, Font.NORMAL, new BaseColor(31, 73, 125));
             Font urlFont = FontFactory.GetFont("Calibri", 8, Font.UNDERLINE, new BaseColor(0, 0, 255));
 
@@ -346,6 +353,17 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
 
             footerTbl.WriteSelectedRows(0, -1, 40, 40, writer.DirectContent);
             footerTbl1.WriteSelectedRows(0, -1, 40, 40, writer.DirectContent);
+
+            //Add watermark conditionally
+            if (_quoteStatus == 1 || _quoteStatus == 2)
+            {
+                PdfContentByte under = writer.DirectContentUnder;
+                Font watermarkFont = FontFactory.GetFont("Calibri", 30, Font.BOLD, new BaseColor(200, 200, 200));
+                Phrase watermarkPhrase = new Phrase("DRAFT", watermarkFont);
+                ColumnText.ShowTextAligned(under, Element.ALIGN_CENTER, watermarkPhrase,
+                                           297.5f, 421, 0); // Position and rotate the text
+            }
         }
     }
+
 }

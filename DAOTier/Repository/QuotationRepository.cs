@@ -1,4 +1,4 @@
-﻿using DAOTeir.Framework.Utils;
+using DAOTeir.Framework.Utils;
 using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
@@ -63,7 +63,7 @@ namespace DAOTeir.Repository
         public Quotation Get(int Id)
         {
 
-            Quotation quotation = this._ctx.Quotations.FirstOrDefault(x => x.RecNo == Id);
+            Quotation quotation = this._ctx.Quotations.AsNoTracking().FirstOrDefault(x => x.RecNo == Id);
 
             return quotation;
         }
@@ -76,6 +76,11 @@ namespace DAOTeir.Repository
         public void Update(Quotation quotation)
         {
             this._ctx.Quotations.Update(quotation);
+            this._ctx.SaveChanges();
+        }
+        public void CreateQuoteAuditLog(QuoteAuditLog quoteAuditLog)
+        {
+            this._ctx.QuoteAuditLogs.Add(quoteAuditLog);
             this._ctx.SaveChanges();
         }
         public List<Quotation> GetQuotationList(QuotationListHelper listHelper)

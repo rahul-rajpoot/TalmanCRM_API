@@ -1,4 +1,4 @@
-﻿using DAOTier.Exceptions;
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -68,6 +68,13 @@ namespace TalmanCRMAPI.Controllers
         public List<Quotation> GetQuotationListBySrRecno(int srRecno)
         {
             return this._btx.GetQuotationManager().GetQuotationListBySrRecno(srRecno);
+        }
+        [HttpPost]
+        [Route("UpdateStatus/")]
+        public Quotation UpdateStatus([FromBody] Quotation quotation)
+        {
+            return this._btx.GetQuotationManager().UpdateStatus(quotation);
+             ;
         }
     }
 }

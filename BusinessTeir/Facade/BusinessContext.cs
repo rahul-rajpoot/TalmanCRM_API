@@ -104,5 +104,14 @@ namespace Business.Facade
         {
             return new SrbudgetHourManager(this._signedInUserPrivilege);
         }
+        public ReleaseSoftwareManager GetReleaseSoftwareManager()
+        {
+            return new ReleaseSoftwareManager(this._signedInUserPrivilege);
+        }
+        public ItemManager GetItemManager()
+        {
+            return new ItemManager(this._signedInUserPrivilege);
+        }
+
     }
 }

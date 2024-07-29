@@ -108,34 +108,45 @@ namespace DAOTeir.Repository
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }
+        public void ResetPassword(int recno, string password)
+        {
+            DateTime sfupdate = DateTime.Now;
+            string query = string.Format("UPDATE spStaff SET password='{0}' , sf_update='{1}' , sf_upsfrn='{2}' WHERE sf_recno='{3}'", password, sfupdate.ToString("yyyy-MM-dd HH:mm:ss.fff"), recno, recno);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
+
+
+        }
+
         public string CheckCodeEmail(string code, string email)
         {
             var staffcode = this._ctx.SpStaffs.FirstOrDefault(c => c.SfNo == code);
             if (staffcode != null)
             {
-                return "Staff Code is already Exist";
+                return "Staff Code already exist.";
             }
             var staffemail = this._ctx.SpStaffs.FirstOrDefault(c => c.SfEmail == email);
             if (staffemail != null)
             {
-                return "Staff Email Id is already Exist";
+                return "Staff Email already exist.";
             }
             return "";
         }
-        public string CheckEmail(int recno,string email)
+        public string CheckEmail(int recno, string email)
         {
             var staff = this._ctx.SpStaffs.FirstOrDefault(c => c.SfRecno == recno);
             if (staff != null)
             {
-                if (staff.SfEmail==email)
-                { 
-                    return ""; 
+                if (staff.SfEmail == email)
+                {
+                    return "";
                 }
-                else { 
+                else
+                {
                     var staffemail = this._ctx.SpStaffs.FirstOrDefault(c => c.SfEmail == email);
                     if (staffemail != null)
                     {
-                        return "Staff Email Id is already Exist";
+                        return "Staff Email already exist.";
                     }
                 }
             }

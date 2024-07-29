@@ -3,6 +3,7 @@ using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 
 namespace DAOTeir.Repository
 {
@@ -70,6 +71,10 @@ namespace DAOTeir.Repository
                  predicate = predicate.And(p => p.CtName.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.CtPostn.ToLower().Contains(listHelper.QuickSearch.ToLower())
                  || p.CtEmail.ToLower().Contains(listHelper.QuickSearch.ToLower()));*/
             //}
+            if (listHelper.CrRecno > 0)
+            {
+                predicate = predicate.And(p => p.CrRecno.Equals(listHelper.CrRecno));
+            }
             if (listHelper.CrCurecno > 0)
             {
                 predicate = predicate.And(p => p.CrCurecno.Equals(listHelper.CrCurecno));

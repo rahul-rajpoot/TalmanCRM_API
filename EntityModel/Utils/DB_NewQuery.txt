@@ -80,25 +80,6 @@ CREATE TABLE [dbo].[StagingSupportEmail_Attachment]
     attachment_content varbinary,
 );
 
------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-CREATE TABLE Quotations (
-    rec_no INT IDENTITY(1,1) PRIMARY KEY,
-    cu_rec_no INT,
-    cu_ct_recno INT,
-    quote_no varchar(20),
-    quotation_date DATETIME,
-    created_by INT,
-    review_by INT,
-    review_date DATETIME,
-    title varchar(100),
-    description TEXT,
-    charges DECIMAL(18, 2),
-    delivery_days INT,
-    status INT,
-    sr_recno INT,
-    mo_recno INT
-);
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ALTER TABLE spContacts ADD  ct_crmlogid varchar (50) ;
@@ -228,13 +209,65 @@ CREATE TABLE item
     unit_price_ex_tax numeric(13,2) NOT NULL,
     status integer NOT NULL,
 );
-------------------------------------------------------------------------------------------------------------------------------------------------------
-ALTER TABLE Quotations
-ADD send_date DATETIME,
-    approved_by int,
-	approved_on DATETIME,
-	responce_recorded_by int,
-	responce_recorded_on DATETIME,
-	notes TEXT,
-	finalized_by int,
-	finalized_on DATETIME;
+
+
+-----------------------------------------------------------------------------------
+
+Alter Table spTimesheet
+ADD comm_direction varchar(30) ;
+
+Alter Table spTimesheet
+ADD ts_cu_ctrecno int;
+
+
+--------------------------------------------------------------
+ALTER TABLE [TASP].[dbo].[spModifications]
+ADD 
+    mo_chgbussrules text,
+    mo_usertblset text,
+    mo_repchg text,
+    mo_databasechg text,
+    mo_newreq text,
+    mo_globalchg text,
+    mo_prgname text,
+    mo_testreq text,
+    mo_repissue text,
+    mo_expbehv text,
+    mo_otherinfo text,
+    mo_scopewrk text;
+
+
+------------------------------------------------------------------------
+    CREATE TABLE Quotations (
+    rec_no INT IDENTITY(1,1) PRIMARY KEY,
+    cu_rec_no INT,
+    cu_ct_recno INT,
+    quote_no varchar(20),
+    quotation_date DATETIME,
+    created_by INT,
+    title varchar(100),
+    description TEXT,
+    charges DECIMAL(18, 2),
+    delivery_days INT,
+    status INT,
+    sr_recno INT,
+    mo_recno INT,
+    responce_recorded_by int,
+    responce_recorded_on DATETIME,
+    notes TEXT,
+    send_date DATETIME,
+    accepted_by int,
+    accepted_on DATETIME
+);
+
+--------------------------------------------------------------------------------------------------------------------------------------------------
+CREATE TABLE quote_audit_log
+(
+     rec_no INT IDENTITY(1,1) PRIMARY KEY,
+     quote_rec_no int,
+     action int,
+     message text,
+     action_by int,
+     action_date_time DateTime
+);
+
