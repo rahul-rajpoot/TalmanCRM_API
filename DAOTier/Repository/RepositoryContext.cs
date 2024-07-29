@@ -117,5 +117,9 @@ namespace DAOTeir.Repository
         {
             return new EmailqueueRepository(this._ctx);
         }
+        public ItemRepository GetItemRepository()
+        {
+            return new ItemRepository(this._ctx);
+        }
     }
 }

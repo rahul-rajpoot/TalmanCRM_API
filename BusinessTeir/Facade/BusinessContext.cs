@@ -108,5 +108,10 @@ namespace Business.Facade
         {
             return new ReleaseSoftwareManager(this._signedInUserPrivilege);
         }
+        public ItemManager GetItemManager()
+        {
+            return new ItemManager(this._signedInUserPrivilege);
+        }
+
     }
 }
