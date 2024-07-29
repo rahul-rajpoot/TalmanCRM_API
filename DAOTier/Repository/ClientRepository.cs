@@ -41,6 +41,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.CuNo.Equals(listHelper.CuNo));
             }
+            if (listHelper.CuObsolF != null)
+            {
+                predicate = predicate.And(p => p.CuObsolF.Equals(listHelper.CuObsolF));
+            }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
                 predicate = predicate.And(p => p.CuNo.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.CuName.ToLower().Contains(listHelper.QuickSearch.ToLower())
