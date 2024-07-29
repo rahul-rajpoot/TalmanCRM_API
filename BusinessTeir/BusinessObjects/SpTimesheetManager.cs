@@ -118,6 +118,12 @@ namespace BusinessTeir.BusinessObjects
                     SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == spTimesheet.TsSfrecno);
                     spTimesheet.StaffnameAvtar = GenerateShortName(spStaff.SfName);
                     spTimesheet.StaffName = spStaff.SfName;
+                    SpContact ClientContact = this._ctx.SpContacts.FirstOrDefault(x => x.CtRecno == spTimesheet.TsCuCtrecno);
+                    if (ClientContact != null)
+                    {
+                        spTimesheet.ClientNameAvtar = GenerateShortName(ClientContact.CtName);
+                        spTimesheet.ClientName = ClientContact.CtName;
+                    }
                 }
                 spTimesheet.StartTime= spTimesheet.TsSttime.TimeOfDay.Hours.ToString("00") + ":"+spTimesheet.TsSttime.TimeOfDay.Minutes.ToString("00");
                 spTimesheet.EndTime = spTimesheet.TsChgdate.TimeOfDay.Hours.ToString("00") + ":" + spTimesheet.TsChgdate.TimeOfDay.Minutes.ToString("00");
