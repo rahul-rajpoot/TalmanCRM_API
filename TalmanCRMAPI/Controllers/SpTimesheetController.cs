@@ -48,6 +48,11 @@ namespace TalmanCRMAPI.Controllers
         {
             return this._btx.GetSpTimesheetManager().GetListBySrNo(srNo);
         }
+        [HttpGet("GetTimesheetListbyMoRecno/{MoRecno}")]
+        public List<SpTimesheet> GetTimesheetListbyMono(int MoRecno)
+        {
+            return this._btx.GetSpTimesheetManager().GetListByMono(MoRecno);
+        }
     }
 }
 

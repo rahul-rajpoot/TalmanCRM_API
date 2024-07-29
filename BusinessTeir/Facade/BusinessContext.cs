@@ -112,6 +112,10 @@ namespace Business.Facade
         {
             return new ItemManager(this._signedInUserPrivilege);
         }
+        public ModStatusHistoryManager GetModStatusHistoryManager()
+        {
+            return new ModStatusHistoryManager(this._signedInUserPrivilege);
+        }
 
     }
 }

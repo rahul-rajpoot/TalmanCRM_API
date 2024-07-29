@@ -121,5 +121,10 @@ namespace DAOTeir.Repository
         {
             return new ItemRepository(this._ctx);
         }
+        public ModStatusHistoryRepository GetModStatusHistoryRepository()
+        {
+            return new ModStatusHistoryRepository(this._ctx);
+        }
+
     }
 }

@@ -61,5 +61,12 @@ namespace DAOTeir.Repository
             List<SpTimesheet> spTimesheetList = this._ctx.SpTimesheets.Where(x => x.TsSrrecno == srNo).ToList();
             return spTimesheetList;
         }
+
+
+        public List<SpTimesheet> GetListByMoNo(int MoRecno)
+        {
+            List<SpTimesheet> spTimesheetList = this._ctx.SpTimesheets.Where(x => x.TsMorecno == MoRecno).ToList();
+            return spTimesheetList;
+        }
     }
 }
