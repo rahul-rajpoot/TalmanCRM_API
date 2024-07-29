@@ -71,9 +71,9 @@ namespace DAOTeir.Repository
             this._ctx.SaveChanges();
         }
 
-        public List<SpContract> GetDetailByCtCuRecno(int ctCurecno)
+        public List<SpContract> GetDetailByCoCuRecno(int coCurecno)
         {
-            List<SpContract> list = this._ctx.SpContracts.Where(x => x.CoCurecno.Equals(ctCurecno)).ToList();
+            List<SpContract> list = this._ctx.SpContracts.Where(x => x.CoCurecno.Equals(coCurecno)).ToList();
             return list;
         }
         //public List<SpContact> GetDropdownList()

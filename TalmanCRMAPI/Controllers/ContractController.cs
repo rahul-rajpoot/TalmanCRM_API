@@ -37,10 +37,10 @@ namespace TalmanCRMAPI.Controllers
         //    return cargo;
         //}
 
-        [HttpGet("GetDetailByCtCuRecno/{ctCurecno}")]
-        public List<SpContract> GetDetailByCtCuRecno(int ctCurecno)
+        [HttpGet("GetDetailByCoCuRecno/{coCurecno}")]
+        public List<SpContract> GetDetailByCoCuRecno(int coCurecno)
         {
-            return this._btx.GetContractManager().GetDetailByCtCuRecno(ctCurecno);
+            return this._btx.GetContractManager().GetDetailByCoCuRecno(coCurecno);
         }
 
         //[HttpPost]
