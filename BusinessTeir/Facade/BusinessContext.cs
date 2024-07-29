@@ -116,6 +116,9 @@ namespace Business.Facade
         {
             return new ModStatusHistoryManager(this._signedInUserPrivilege);
         }
-
+        public AspUserManager GetAspUserManager()
+        {
+            return new AspUserManager(this._signedInUserPrivilege);
+        }
     }
 }

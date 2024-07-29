@@ -49,6 +49,7 @@ namespace DAOTeir.Repository
         {
             return new ClientRepository(this._ctx);
         }
+
         public ApplicationRepository GetApplicationRepository()
         {
             return new ApplicationRepository(this._ctx);
@@ -124,6 +125,10 @@ namespace DAOTeir.Repository
         public ModStatusHistoryRepository GetModStatusHistoryRepository()
         {
             return new ModStatusHistoryRepository(this._ctx);
+        }
+        public AspUserRepository GetAspUserRepository()
+        {
+            return new AspUserRepository(this._ctx);
         }
 
     }

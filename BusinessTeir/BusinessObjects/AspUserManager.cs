@@ -1,0 +1,61 @@
+﻿using BusinessTeir.Framework.Utils;
+using DAOTeir.ListHelpers;
+using DAOTier.ListEnvelopes;
+using DAOTier.ListHelpers;
+using EntityModel.Models;
+
+namespace BusinessTeir.BusinessObjects
+{
+    public class AspUserManager : RootManager
+    {
+        public AspUserManager(SignedInUserPrivilege signedInUserPrivilege)
+        {
+            this._signedInUserPrivilege = signedInUserPrivilege;
+        }
+        public AspUserListEnvelope GetListEnvelope(AspUserListHelper listHelper)
+        {
+            if (listHelper == null)
+            {
+                listHelper = new AspUserListHelper();
+            }
+            return GetAspUserRepository().GetListEnvelope(listHelper);
+        }
+        public void Create(AspUser aspUser)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                { 
+                    GetAspUserRepository().Create(aspUser);                    
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while creating Client  it's dependents in DB: " + e.StackTrace);
+                }
+            }
+        }
+        public void Update(AspUser aspUser)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    GetAspUserRepository().Update(aspUser);
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while Update Client  it's dependents in DB: " + e.StackTrace);
+                }
+            }
+        }
+        public AspUser Get(int Recno)
+        {
+            AspUser aspUser = GetAspUserRepository().Get(Recno);          
+            return aspUser;
+        }
+    }
+}
