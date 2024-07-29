@@ -70,10 +70,6 @@ namespace BusinessTeir.BusinessObjects
                         spSoftwareMaster.SmDatevup = (DateTime)spSoftwareMaster.createSmDatevup;
                     }
 
-
-
-
-
                     GetSoftwareMasterRepository().Create(spSoftwareMaster);
                     transaction.Commit();
                 }

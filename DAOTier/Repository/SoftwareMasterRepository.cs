@@ -29,10 +29,6 @@ namespace DAOTeir.Repository
                 {
                     softwaremasters.smCode = spApplication.AmCode;
                 }
-            }
-
-            foreach (var softwaremasters in list)
-            {
                 SpStaff? spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(softwaremasters.SmOwnsfrn));
                 if (spStaff != null)
                 {
@@ -45,7 +41,6 @@ namespace DAOTeir.Repository
                     softwaremasters.tfLcksfrn = spStaff1.SfNo;
                 }
             }
-
             return new SoftwareMasterListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpSoftwareMaster> GetQueryCriterion(SoftwareMasterListHelper listHelper)
@@ -73,9 +68,25 @@ namespace DAOTeir.Repository
         }
         public SpSoftwareMaster Get(int Id)
         {
-
             SpSoftwareMaster spSoftwareMaster = this._ctx.SpSoftwareMasters.FirstOrDefault(x => x.SmRecno == Id);
+            
+                SpApplication? spApplication = this._ctx.SpApplications.FirstOrDefault(x => x.AmRecno.Equals(spSoftwareMaster.SmAmrecno));
+                if (spApplication != null)
+                {
+                spSoftwareMaster.smCode = spApplication.AmCode;
+                }
+                SpStaff? spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(spSoftwareMaster.SmOwnsfrn));
+                if (spStaff != null)
+                {
+                spSoftwareMaster.tfOwnsfrn = spStaff.SfNo;
+                }
 
+                SpStaff? spStaff1 = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(spSoftwareMaster.SmLcksfrn));
+                if (spStaff1 != null)
+                {
+                spSoftwareMaster.tfLcksfrn = spStaff1.SfNo;
+                }
+            
             return spSoftwareMaster;
         }
         public SpSoftwareMaster Create(SpSoftwareMaster spSoftwareMaster)

@@ -43,11 +43,10 @@ namespace TalmanCRMAPI.Controllers
             return spUser;
         }
         [HttpPost]
-        [Route("Delete/")]
-        public SpUserTable DeleteUser([FromBody] SpUserTable spUser)
+        [Route("DeleteUser/{utRecno}")]
+        public void deleteUser(int utRecno)
         {
-            this._btx.GetSpUserTablesManager().Delete(spUser);
-            return spUser;
+            this._btx.GetSpUserTablesManager().Delete(utRecno);
         }
         [HttpGet("User/list")]
         public UserListEnvelope ReasonList()

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -16,4 +16,18 @@ public partial class Quotation
     public string contactName { get; set; }
     [NotMapped]
     public string reviewbyName { get; set; }
+    [NotMapped]
+  public List<QuoteAuditLog>? quoteAuditLogs { get; set; }
+    public string StatusDesc(int? status)
+    {
+        if (status == 1) return "Draft";
+        if (status == 2) return "Send for Approval";
+        if (status == 3) return "Approved";
+        if (status == 4) return "Send to Client";
+        if (status == 5) return "Rejected";
+        if (status == 6) return "Accepted";
+        if (status == 7) return "Canceled";
+        if (status == 8) return "Expired";
+        return null;
+    }
 }
