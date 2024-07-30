@@ -80,7 +80,7 @@ namespace BusinessTeir.BusinessObjects
             {
                 if (spModSrLink != null)
                 {
-                    SpModification spModification = GetSpModificationRepository().GetByMoNo(spModSrLink.MsMono);
+                    SpModification spModification = GetModificationRepository().GetByMoNo(spModSrLink.MsMono);
                     if (spModification != null)
                     {
                         spModSrLink.ModName= spModification.MoGendesc;
