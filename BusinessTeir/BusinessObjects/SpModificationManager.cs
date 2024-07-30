@@ -27,6 +27,7 @@ namespace BusinessTeir.BusinessObjects
                 {
                     spModification.MoChgdate = DateTime.Now;
                     spModification.MoCrdate = DateTime.Now;
+
                     /* if (spModification.createSfBrthday != null)
                      {
                          spStaff.SfBrthday = (DateTime)spStaff.createSfBrthday;
@@ -39,6 +40,12 @@ namespace BusinessTeir.BusinessObjects
                     {
                         spModification.MoDatereq = (DateTime)spModification.MoDatereq;
                     }
+                   
+                    if (spModification.MoAvadate != null)
+                    {
+                        spModification.MoAvadate = (DateTime)spModification.MoAvadate;
+                    }
+
                     GetSpModificationRepository().Create(spModification);
                     transaction.Commit();
                 }
