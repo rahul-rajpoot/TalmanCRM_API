@@ -1,4 +1,4 @@
-﻿using BusinessTeir.BusinessObjects;
+using BusinessTeir.BusinessObjects;
 using BusinessTeir.Framework.Utils;
 using System;
 
@@ -72,9 +72,9 @@ namespace Business.Facade
         {
             return new ClientVisitManager(this._signedInUserPrivilege);
         }
-        public SpModificationManager GetSpModificationManager()
+        public ModificationManager GetModificationManager()
         {
-            return new SpModificationManager(this._signedInUserPrivilege);
+            return new ModificationManager(this._signedInUserPrivilege);
         }        
         public ContractManager GetContractManager()
         {

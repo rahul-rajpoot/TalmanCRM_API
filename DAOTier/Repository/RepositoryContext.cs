@@ -78,9 +78,9 @@ namespace DAOTeir.Repository
         {
             return new ClientVisitRepository(this._ctx);
         }
-        public SpModificationRepository GetSpModificationRepository()
+        public ModificationRepository GetModificationRepository()
         {
-            return new SpModificationRepository(this._ctx);
+            return new ModificationRepository(this._ctx);
         }
         public ContractRepository GetContractRepository()
         {
