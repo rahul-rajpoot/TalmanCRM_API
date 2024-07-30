@@ -49,6 +49,24 @@ namespace TalmanCRMAPI.Controllers
             List<SpMajorRelease> list = this._btx.GetMajorReleaseManager().GetList();
             return list;
         }
+        [HttpPost]
+        [Route("changeStatusSheduled/{mrRecno}")]
+        public void changeStatusSheduled(int mrRecno)
+        {
+            this._btx.GetMajorReleaseManager().changeStatusSheduled(mrRecno);
+        }
+        [HttpPost]
+        [Route("changeStatusCancelled/{mrRecno}")]
+        public void changeStatusCancelled(int mrRecno)
+        {
+            this._btx.GetMajorReleaseManager().changeStatusCancelled(mrRecno);
+        }
+        [HttpPost]
+        [Route("changeStatusReleased/{mrRecno}")]
+        public void changeStatusReleased(int mrRecno)
+        {
+            this._btx.GetMajorReleaseManager().changeStatusReleased(mrRecno);
+        }
 
     }
 }

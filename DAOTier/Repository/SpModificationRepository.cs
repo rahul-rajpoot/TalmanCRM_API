@@ -75,7 +75,7 @@ namespace DAOTeir.Repository
             var predicate = PredicateBuilder.True<SpModification>();
             if (!String.IsNullOrEmpty(listHelper.MoNo))
             {
-                predicate = predicate.And(p => p.MoRecno.Equals(listHelper.MoRecno));
+                predicate = predicate.And(p => p.MoNo.Equals(listHelper.MoNo));
             }
             if (listHelper.MoRecno > 0)
             {

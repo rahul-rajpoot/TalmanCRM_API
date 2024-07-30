@@ -91,5 +91,17 @@ namespace BusinessTeir.BusinessObjects
             }
             return list;
         }
+        public void changeStatusSheduled(int mrRecno)
+        {
+            GetMajorReleaseRepository().changeStatusSheduled(mrRecno);
+        }
+        public void changeStatusCancelled(int mrRecno)
+        {
+            GetMajorReleaseRepository().changeStatusCancelled(mrRecno);
+        }
+        public void changeStatusReleased(int mrRecno)
+        {
+            GetMajorReleaseRepository().changeStatusReleased(mrRecno);
+        }
     }    
 }
