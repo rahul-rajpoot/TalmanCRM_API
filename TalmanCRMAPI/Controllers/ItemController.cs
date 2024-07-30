@@ -1,4 +1,4 @@
-﻿
+
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -15,6 +15,12 @@ namespace TalmanCRMAPI.Controllers
         public ItemListEnvelope ItemList([FromQuery] ItemListHelper listHelper) 
         {
             ItemListEnvelope envelope = this._btx.GetItemManager().GetListEnvelope(listHelper);
+            return envelope;
+        }
+        [HttpGet("Alllist")]
+        public  ItemListEnvelope AllItemList([FromQuery] ItemListHelper listHelper)
+        {
+            ItemListEnvelope envelope = this._btx.GetItemManager().AllItemList(listHelper);
             return envelope;
         }
         [HttpGet("{recNo}")]

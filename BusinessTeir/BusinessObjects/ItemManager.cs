@@ -1,4 +1,4 @@
-﻿using BusinessTeir.Framework.Utils;
+using BusinessTeir.Framework.Utils;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -41,6 +41,11 @@ namespace BusinessTeir.BusinessObjects
         public void DeleteItem(int recno)
         {
             GetItemRepository().DeleteItem(recno);
+        }
+
+        public ItemListEnvelope AllItemList(ItemListHelper listHelper)
+        {
+          return  GetItemRepository().AllItemList(listHelper);
         }
     }
 }

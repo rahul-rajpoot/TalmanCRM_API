@@ -1,10 +1,13 @@
-﻿using Business.Facade;
+using Business.Facade;
 using BusinessTeir.Framework.Utils;
 using DAOTier.ListEnvelopes;
 using BusinessTeir.ExportImport.Export.Invoicing;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using DAOTier.Exceptions;
+using Microsoft.EntityFrameworkCore;
+using NodaTime;
+using System.Text.RegularExpressions;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -23,7 +26,14 @@ namespace BusinessTeir.BusinessObjects
             {
                 listHelper = new InvoiceListHelper();
             }
-            return GetInvoiceRepository().GetListEnvelope(listHelper);
+            InvoiceListEnvelope invoiceListEnvelope= GetInvoiceRepository().GetListEnvelope(listHelper);
+
+            foreach (Invoice invoice in invoiceListEnvelope.results)
+            {
+                List<InvoiceItem> invoiceItems = GetInvoiceItemRepository().GetListByInvoiceNumber(invoice.InvoiceNumber);
+                invoice.invoiceItemList = invoiceItems;
+            }
+            return invoiceListEnvelope;
         }
         public void Create(Invoice invoice)
         {
@@ -31,7 +41,38 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    string query = String.Format("SELECT * FROM Setting where next_invoice_number =(Select Max(next_invoice_number) from Setting)");
+                    Setting db_setting = this._ctx.Settings.FromSqlRaw(query).FirstOrDefault();
+                    if (invoice.InvoiceNumber == null)
+                    {
+                        invoice.InvoiceNumber = db_setting.NextInvoiceNumber;
+                    }
+                    Setting setting = new Setting();
+                    string input = db_setting.NextInvoiceNumber;
+                    string pattern = @"\d+";
+                    Match match = Regex.Match(input, pattern);
+                    if (match.Success)
+                    {
+                        int num = int.Parse(match.Value);
+                        num++;
+                        string newNum = num.ToString("D6");
+                        string output = Regex.Replace(input, pattern, newNum);
+                        Console.WriteLine(output);
+                        setting.NextInvoiceNumber = output;
+                    }
+                    GetSettingRepository().Create(setting);
+                    invoice.IssueDate = DateTime.Now;
+                    invoice.OutstandingAmount = invoice.InvoiceTotalInclGst - invoice.PaidAmount;
+                    invoice.Status = 0;
+                    invoice.Currency = "$";
                     GetInvoiceRepository().Create(invoice);
+                    this._ctx.Database.ExecuteSqlRaw(string.Format("delete from invoice_item where  invoice_number ='{0}'", invoice.InvoiceNumber));
+                    this._ctx.SaveChanges();
+                    foreach (InvoiceItem item in invoice.invoiceItemList)
+                    {
+                        item.InvoiceNumber = invoice.InvoiceNumber;
+                        GetInvoiceItemRepository().Create(item);
+                    }
                     transaction.Commit();
                 }
                 catch (Exception e)

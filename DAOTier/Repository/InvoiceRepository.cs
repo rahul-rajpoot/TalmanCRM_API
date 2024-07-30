@@ -1,4 +1,4 @@
-﻿using DAOTeir.Framework.Utils;
+using DAOTeir.Framework.Utils;
 using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;

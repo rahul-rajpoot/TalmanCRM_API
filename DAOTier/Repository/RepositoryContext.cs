@@ -130,6 +130,14 @@ namespace DAOTeir.Repository
         {
             return new AspUserRepository(this._ctx);
         }
+        public SettingRepository GetSettingRepository()
+        {
+            return new SettingRepository(this._ctx);
+        }
+        public InvoiceItemRepository GetInvoiceItemRepository()
+        {
+            return new InvoiceItemRepository(this._ctx);
+        }
 
     }
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using NodaTime;
@@ -8,7 +8,7 @@ namespace EntityModel.Models
     public partial class Invoice
     {
         [NotMapped]
-        public List<Invoiceitem>? invoiceItemList { get; set; }
+        public List<InvoiceItem>? invoiceItemList { get; set; }
         [NotMapped]
         public DateTime FormattedInvoicedate { get; set; }
         [NotMapped]

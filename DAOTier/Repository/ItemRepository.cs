@@ -1,4 +1,4 @@
-﻿using DAOTeir.Framework.Utils;
+using DAOTeir.Framework.Utils;
 using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
@@ -155,6 +155,14 @@ namespace DAOTeir.Repository
             string query = string.Format("delete from item where recno={0}", recno);
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
+        }
+
+        public ItemListEnvelope AllItemList(ItemListHelper listHelper)
+        {
+            var query = GetQueryCriterion(listHelper);
+            int totalRecordCount = query.Count();
+            List<Item> list = query.ToList();
+            return new ItemListEnvelope(totalRecordCount, list);
         }
     }
 }
