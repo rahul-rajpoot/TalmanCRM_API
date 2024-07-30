@@ -69,7 +69,7 @@ namespace DAOTeir.Repository
         public SpSoftwareMaster Get(int Id)
         {
             SpSoftwareMaster spSoftwareMaster = this._ctx.SpSoftwareMasters.FirstOrDefault(x => x.SmRecno == Id);
-            if (spSoftwareMaster == null)
+            if (spSoftwareMaster != null)
             {
                 SpApplication? spApplication = this._ctx.SpApplications.FirstOrDefault(x => x.AmRecno.Equals(spSoftwareMaster.SmAmrecno));
                 if (spApplication != null)
