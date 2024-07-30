@@ -270,4 +270,41 @@ CREATE TABLE quote_audit_log
      action_by int,
      action_date_time DateTime
 );
+------------------------------------------------------------------------------------------------------
 
+ALTER TABLE spContacts
+DROP CONSTRAINT fk_ct_curecno_cu_recno;
+
+ALTER TABLE spClientSystems
+DROP CONSTRAINT fk_cs_curecno_cu_recno;
+
+ALTER TABLE spReleaseSoftware
+DROP CONSTRAINT fk_rs_mrrecno_mr_recno;
+
+ALTER TABLE spReleaseSoftware
+ DROP CONSTRAINT fk_rs_smrecno_sm_recno;
+
+  Alter Table spMajorReleases
+ADD status int
+-------------------------------------------
+CREATE TABLE [dbo].[AspUser]
+(
+    recNo INT IDENTITY(1,1) PRIMARY KEY,
+    clientRecNo int,
+    contractRecNo int,    
+    personName varchar (100),
+    loginId varchar (100),
+    email text,
+    status text,
+    dateAdded DATETIME,
+    addedBy varchar(50),
+	invoiceNumber varchar(30),
+	dateDeleted DATETIME,
+	deletedBy varchar(30),
+	creditNoteNumber int
+    
+)
+
+-------------------------------------------------------------------------------------------
+
+ALTER TABLE spUserTable ADD ut_type INT NULL;
