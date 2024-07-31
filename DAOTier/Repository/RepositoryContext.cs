@@ -21,6 +21,11 @@ namespace DAOTeir.Repository
             return new SupportRequestsRepository(this._ctx);
         }
 
+        public StagingSupportEmailRepository GetStagingSupportEmailRepository() { 
+        
+        return new StagingSupportEmailRepository(this._ctx);
+        }
+
         public ContactRepository GetContactRepository()
         {
             return new ContactRepository(this._ctx);

@@ -9,131 +9,76 @@ using Microsoft.Graph;
 using Microsoft.Graph.Models;
 using System.Timers;
 using Microsoft.Win32;
+using EntityModel.Models;
 
 
 namespace EmailService
 {
-    public class StagingSupportEmailService : RootManager
+    public class StagingSupportEmailService
     {
 
-        private readonly System.Timers.Timer _timer;
-        private bool _isFetchingEmails;
+        private readonly localdbContext _dbContext;
 
 
-        public StagingSupportEmailService()
+        public StagingSupportEmailService(localdbContext dbContext)
         {
-            _timer = new System.Timers.Timer(1000) { AutoReset = true };
-            _timer.Elapsed += async (sender, e) => await TimerElapsed(sender, e);
-            _isFetchingEmails = false;
-        }
-
-        private async Task TimerElapsed(object sender, ElapsedEventArgs e)
-        {
-            await TestMethod();
-
-
-            //handling fetching email first to avoid overlaping of async and timerelapsed period
-            //if (_isFetchingEmails)
-            //{
-            //    return;
-            //}
-
-            //_isFetchingEmails= true;
-
-            //try
-            //{
-            //    await GetEmailFromMailBox();
-            //}
-            //catch (Exception ex) { 
-            
-            //    Console.WriteLine(ex.Message);
-
-            //}
-            //finally
-            //{
-            //    _isFetchingEmails = false;
-            //}
-
-
+            _dbContext = dbContext;
         }
 
 
-        public void Start()
+        public void Start(IList<Message> messages)
         {
-            _timer.Start();
+            Task.Run(async () =>
+            {
+                while (true)
+                {
+                    await this.ProcessEmailsAsync(messages);
+                    await Task.Delay(TimeSpan.FromMinutes(10));
+                }
+            });
         }
 
+
+        //this method is required by Topself. donot remove it
         public void Stop()
         {
 
-            _timer.Stop();
+
         }
 
-
-        public static async Task TestMethod()
+        //method to save the messages fetched from outlook to database.
+        public async Task ProcessEmailsAsync(IList<Message> messages)
         {
-     
-            String[] lines = new string[] { DateTime.Now.ToString() };
-            File.AppendAllLines(@"C:\emailServiceDemo\EmailServiceOutput.txt", lines);
-            //Console.WriteLine("TestMethod started.");
+            if (messages == null || !messages.Any()) return;
 
-            //await Task.Delay(2000); // Delay for 2000 milliseconds (2 seconds)
-
-            //Console.WriteLine("TestMethod completed.");
-        }
-
-        public async Task GetEmailFromMailBox()
-        {
-                var scopes = new[] { "https://graph.microsoft.com/.default" };
-
-                // Values from app registration
-                var clientId = "2c0635c3-f79f-4935-8c9b-9adbc0b722e"; // YOUR_CLIENT_ID
-                var tenantId = "0abc52f0-1146-4b5b-adde-800b7e35b1a4"; // YOUR_TENANT_ID
-                var user = "admin@M365CP83120220.onmicrosoft.com"; // your mailbox to be monitored
-                var certificatepath = "c:\\script\\pnp.pfx";
-                var clientCertificate = new X509Certificate2(certificatepath);
-                var intervaltime = 150; // time in minutes interval when
-                var lastruntime = DateTime.UtcNow.AddMinutes(-intervaltime);
-
-                //using Azure.Identity
-                var options = new ClientCertificateCredentialOptions
+            foreach (var message in messages)
+            {
+                //Checking the duplicate messages
+                if (!_dbContext.StagingSupportEmails.Any(e => e.OutlookMessageId == message.Id))
                 {
-                    AuthorityHost = AzureAuthorityHosts.AzurePublicCloud,
-                };
-
-                var clientCertCredential = new ClientCertificateCredential(
-                    tenantId, clientId, clientCertificate, options);
-
-                var graphClient = new GraphServiceClient(clientCertCredential, scopes);
-
-                var result = await graphClient.Users[user].Messages.GetAsync((requestConfiguration) =>
-                {
-                    requestConfiguration.QueryParameters.Select = new string[] { "From", "isRead", "receivedDateTime", "Subject", "Body" };
-                    requestConfiguration.QueryParameters.Filter = $"receivedDateTime ge {lastruntime.ToString("yyyy-MM-ddTHH:mm:ssZ")}";
-                    requestConfiguration.QueryParameters.Orderby = new[] { "receivedDateTime DESC" };
-                });
-
-                if (result != null)
-                {
-                    var messages = result.Value;
-
-                    foreach (var message in messages)
+                    var email = new StagingSupportEmail
                     {
-                        if (message.ReceivedDateTime >= lastruntime)
-                        {
-                            Console.WriteLine($"{message.ReceivedDateTime?.ToString("yyyy-MM-dd HH:mm:ss")}");
-                            Console.WriteLine($"{message.From?.EmailAddress?.Address}");
-                            Console.WriteLine($"{message.Subject}");
-                            Console.WriteLine($"{message.Body?.Content}");
-                            Console.WriteLine();
-                        }
-                    }
+                        OutlookMessageId = message?.Id,
+                        FromEmail = message.From?.EmailAddress?.Address,
+                        FromName = message.From?.EmailAddress?.Name,
+                        // ToEmail = string.Join(",", message.ToRecipients.Select(r => r.EmailAddress.Address)),
+                        // CcEmail = string.Join(",", message.CcRecipients.Select(r => r.EmailAddress.Address)),
+                        Subject = message.Subject,
+                        Body = message.Body?.Content,
+                        StagingTime = message.ReceivedDateTime?.UtcDateTime,
+                        // Status = 1,
+                        IsHtmlContent = message.Body?.ContentType == BodyType.Html
+                    };
+
+                    _dbContext.StagingSupportEmails.Add(email);
                 }
 
-                // Commit the transaction if needed
-                // transaction.Commit();
+            }
 
-            
+            await _dbContext.SaveChangesAsync();
+
+
         }
+
     }
 }

@@ -7,6 +7,7 @@ public partial class StagingSupportEmail
 {
     public int Id { get; set; }
 
+    public string OutlookMessageId { get; set; }
     public string? FromEmail { get; set; }
 
     public string? FromName { get; set; }

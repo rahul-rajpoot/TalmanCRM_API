@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.35" />
     <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="4.10.0" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.10.0" />
     <PackageReference Include="Microsoft.CodeAnalysis.VisualBasic" Version="4.10.0" />
@@ -29,6 +30,10 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BusinessTeir\BusinessTeir.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="certificate\" />
   </ItemGroup>
 
 </Project>

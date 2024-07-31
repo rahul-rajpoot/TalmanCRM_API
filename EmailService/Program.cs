@@ -1,4 +1,5 @@
 ﻿
+using EntityModel.Models;
 using Topshelf;
 
 namespace EmailService
@@ -7,17 +8,37 @@ namespace EmailService
     {
         static void Main(string[] args)
         {
-            //SendEmailService sendEmailService = new SendEmailService();
-            // sendEmailService.GetEmailList().GetAwaiter().GetResult();
+
+            var localdb = new localdbContext();
+
+            var emailFetcher = new EmailFetcher();
+
+            var stagingSupportEmailService = new StagingSupportEmailService(localdb);
+
+
+            var intervaltime = 150; // time in minutes interval
+            var lastruntime = DateTime.UtcNow.AddMinutes(-intervaltime);
+
+
+            var messages = emailFetcher.FetchEmailsAsync(lastruntime).GetAwaiter().GetResult();
+
+
+            //for testing the start method
+            // stagingSupportEmailService.Start(messages);
+
 
             var exitCode = HostFactory.Run(x =>
             {
-                x.Service<StagingSupportEmailService>(s => {
-                
-                    s.ConstructUsing(emailService=>new StagingSupportEmailService());
-                    s.WhenStarted(emailService=> emailService.Start());
+
+                x.Service<StagingSupportEmailService>(s =>
+                {
+
+                    s.ConstructUsing(emailService => new StagingSupportEmailService(localdb));
+                    s.WhenStarted(emailService => emailService.Start(messages));
                     s.WhenStopped(emailService => emailService.Stop());
                 });
+
+
 
                 x.RunAsLocalSystem();
 
@@ -29,7 +50,7 @@ namespace EmailService
             });
 
             int exitCodeValue = (int)Convert.ChangeType(exitCode, exitCode.GetTypeCode());
-            Environment.ExitCode= exitCodeValue;
+            Environment.ExitCode = exitCodeValue;
         }
     }
 }

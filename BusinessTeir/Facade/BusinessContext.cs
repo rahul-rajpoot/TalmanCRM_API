@@ -20,6 +20,12 @@ namespace Business.Facade
         {
             return new SupportRequestsManager(this._signedInUserPrivilege);
         }
+
+        public StagingEmailManager GetStagingEmailManager() { 
+        return new StagingEmailManager(this._signedInUserPrivilege);
+        
+        }
+
         public SpContactsManager GetSpContactsManager()
         {
             return new SpContactsManager(this._signedInUserPrivilege);
