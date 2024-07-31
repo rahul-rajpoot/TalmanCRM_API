@@ -14,7 +14,7 @@ namespace EntityModel.Models
         [NotMapped]
         public DateTime FormattedDuedate { get; set; }
         [NotMapped]
-        public string? AccountName { get; set; }
+        public string? ClientName { get; set; }
         //[NotMapped]
         //public List<Payment>? paymentList { get; set; }
         //[NotMapped]

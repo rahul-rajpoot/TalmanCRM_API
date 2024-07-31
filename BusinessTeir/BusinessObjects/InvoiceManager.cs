@@ -30,6 +30,8 @@ namespace BusinessTeir.BusinessObjects
 
             foreach (Invoice invoice in invoiceListEnvelope.results)
             {
+                SpClient spClient = GetClientRepository().GetBySuRecno(invoice.CuRecNo);
+                invoice.ClientName =spClient.CuName;
                 List<InvoiceItem> invoiceItems = GetInvoiceItemRepository().GetListByInvoiceNumber(invoice.InvoiceNumber);
                 invoice.invoiceItemList = invoiceItems;
             }
@@ -89,6 +91,13 @@ namespace BusinessTeir.BusinessObjects
                 try
                 {
                     GetInvoiceRepository().Update(invoice);
+                    this._ctx.Database.ExecuteSqlRaw(string.Format("delete from invoice_item where  invoice_number ='{0}'", invoice.InvoiceNumber));
+                    this._ctx.SaveChanges();
+                    foreach (InvoiceItem item in invoice.invoiceItemList)
+                    {
+                        item.InvoiceNumber = invoice.InvoiceNumber;
+                        GetInvoiceItemRepository().Create(item);
+                    }
                     transaction.Commit();
                 }
                 catch (Exception e)

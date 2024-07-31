@@ -41,7 +41,7 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.CuNo.Equals(listHelper.CuNo));
             }
-            if (listHelper.CuObsolF != null)
+            if (listHelper.CuObsolF == true)
             {
                 predicate = predicate.And(p => p.CuObsolF.Equals(listHelper.CuObsolF));
             }
@@ -122,7 +122,7 @@ namespace DAOTeir.Repository
                 throw new Exception("Problem while deleting Client from DB: " + e.Message, e);
             }
         }
-        public SpClient GetBySuRecno(int cuRecno)
+        public SpClient GetBySuRecno(int? cuRecno)
         {
             SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == cuRecno);
             return spClient;
