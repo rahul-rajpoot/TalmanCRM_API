@@ -59,15 +59,15 @@ namespace DAOTeir.Repository
             
         //    return spContact;
         //}
-        public SpContact Create(SpContact spContact)
+        public SpContract Create(SpContract spContract)
         {
-            this._ctx.SpContacts.Add(spContact);
+            this._ctx.SpContracts.Add(spContract);
             this._ctx.SaveChanges();
-            return spContact;
+            return spContract;
         }
-        public void Update(SpContact spContact)
+        public void Update(SpContract spContract)
         {
-            this._ctx.SpContacts.Update(spContact);
+            this._ctx.SpContracts.Update(spContract);
             this._ctx.SaveChanges();
         }
 
