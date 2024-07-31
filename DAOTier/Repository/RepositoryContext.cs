@@ -138,6 +138,5 @@ namespace DAOTeir.Repository
         {
             return new InvoiceItemRepository(this._ctx);
         }
-
     }
 }

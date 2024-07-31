@@ -31,6 +31,7 @@ namespace DAOTeir.Repository
                 if (client != null)
                 {
                     contacts.clientName = client.CuName;
+                    contacts.ClientNo = client.CuNo;
                 }
             }
             return new ContactListEnvelope(totalRecordCount, list);

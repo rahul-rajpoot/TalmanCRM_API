@@ -9,7 +9,8 @@ namespace EntityModel.Models
     {
         [NotMapped]
         public string? clientName { get; set; }
-
+        [NotMapped]
+        public string? ClientNo { get; set; }
         [NotMapped]
         public string regncode { get; set; }
 
