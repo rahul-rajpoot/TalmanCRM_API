@@ -32,13 +32,14 @@ namespace DAOTeir.Repository
                         {
                             record.srNo = supportRequest.SrNo;
                             record.srStatus=supportRequest.SrStat;
+                            SpClient clients = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(supportRequest.SrCurecno));
+                            if (clients != null)
+                            {
+                                record.client = clients.CuNo;
+                            }
 
                         }
-                        SpClient clients = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(supportRequest.SrCurecno));
-                        if (clients != null)
-                        {
-                            record.client = clients.CuNo;
-                        }
+                        
                     }
                     SpSoftwareMaster softwareMaster = this._ctx.SpSoftwareMasters.FirstOrDefault(x=>x.SmRecno.Equals(record.MoSmrecno));
                     if (softwareMaster != null)
