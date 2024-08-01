@@ -20,6 +20,15 @@ namespace DAOTeir.Repository
             List<SpTimesheet> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
             foreach (SpTimesheet spTimesheet in list)
             {
+                if(spTimesheet.TsSrrecno != null) 
+                {
+                    SpSupportRequest supportRequest = this._ctx.SpSupportRequests.FirstOrDefault(x => x.SrRecno == spTimesheet.TsSrrecno);
+                    if (supportRequest != null)
+                    {
+                        SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(supportRequest.SrCurecno));
+                        spTimesheet.ClientNo = client.CuName;
+                    }
+                }
                 if (spTimesheet.TsSfrecno != null)
                 {
                     SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == spTimesheet.TsSfrecno);
@@ -31,7 +40,8 @@ namespace DAOTeir.Repository
                     }
                 }
                 spTimesheet.StartTime = spTimesheet.TsSttime.TimeOfDay.Hours.ToString("00") + ":" + spTimesheet.TsSttime.TimeOfDay.Minutes.ToString("00");
-                spTimesheet.EndTime = spTimesheet.TsChgdate.TimeOfDay.Hours.ToString("00") + ":" + spTimesheet.TsChgdate.TimeOfDay.Minutes.ToString("00");
+                decimal totalMinutes = this.ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime) + spTimesheet.TsMinutes;
+                spTimesheet.EndTime =this.DecimalMinutesToTime(totalMinutes);
             }
                 return new SpTimesheetListEnvelope(totalRecordCount, list);
         }
@@ -81,6 +91,46 @@ namespace DAOTeir.Repository
         {
             List<SpTimesheet> spTimesheetList = this._ctx.SpTimesheets.Where(x => x.TsMorecno == MoRecno).ToList();
             return spTimesheetList;
+        }
+        public decimal ConvertTimeStringToDecimalMinutes(string timeString)
+        {
+            try
+            {
+                string[] timeParts = timeString.Split(':');
+
+                if (timeParts.Length != 2)
+                {
+                    throw new FormatException("Invalid time format. Expected format is hh:mm.");
+                }
+
+                int hours = int.Parse(timeParts[0]);
+                int minutes = int.Parse(timeParts[1]);
+
+                if (hours < 0 || hours >= 24 || minutes < 0 || minutes >= 60)
+                {
+                    throw new ArgumentOutOfRangeException("Hours should be between 0 and 23 and minutes between 0 and 59.");
+                }
+
+                decimal totalMinutes = hours * 60 + minutes;
+                return totalMinutes;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+                return -1; // or another value indicating error
+            }
+        }
+        public string DecimalMinutesToTime(decimal decimalMinutes)
+        {
+            // Extract hours and minutes
+            int totalMinutes = (int)Math.Round(decimalMinutes);
+            int hours = totalMinutes / 60;
+            int minutes = totalMinutes % 60;
+
+            // Format hours and minutes to ensure two digits
+            string timeStr = $"{hours:D2}:{minutes:D2}";
+
+            return timeStr;
         }
     }
 }

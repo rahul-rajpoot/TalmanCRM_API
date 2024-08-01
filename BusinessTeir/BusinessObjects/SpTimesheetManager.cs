@@ -28,26 +28,17 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                    if (TimeSpan.TryParse(spTimesheet.EndTime, out TimeSpan endTime))
-                    {
-                        // Create a new DateTime by combining date part from TsChgdate and time part from timeToAdd
-                        spTimesheet.TsChgdate = new DateTime(
-                        spTimesheet.TsChgdate.Year, spTimesheet.TsChgdate.Month, spTimesheet.TsChgdate.Day,
-                            endTime.Hours, endTime.Minutes, endTime.Seconds
-                        );
-
-                        if (TimeSpan.TryParse(spTimesheet.StartTime, out TimeSpan stratTime))
-                        {
-                            // Create a new DateTime by combining date part from TsChgdate and time part from timeToAdd
-                            spTimesheet.TsSttime = new DateTime(
-                            spTimesheet.TsSttime.Year, spTimesheet.TsSttime.Month, spTimesheet.TsSttime.Day,
-                                stratTime.Hours, stratTime.Minutes, stratTime.Seconds
-                            );
-
-                        }
-                    }
-                    TimeSpan timeSpan = spTimesheet.TsChgdate - spTimesheet.TsSttime;
-                    spTimesheet.TsMinutes = timeSpan.Minutes;
+                   if (TimeSpan.TryParse(spTimesheet.StartTime, out TimeSpan stratTime))
+                   {
+                      // Create a new DateTime by combining date part from TsChgdate and time part from timeToAdd
+                      spTimesheet.TsSttime = new DateTime(
+                      spTimesheet.TsSttime.Year, spTimesheet.TsSttime.Month, spTimesheet.TsSttime.Day,
+                      stratTime.Hours, stratTime.Minutes, stratTime.Seconds);
+                   }
+                    
+                    decimal startTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime);
+                    decimal endTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.EndTime);
+                    spTimesheet.TsMinutes  = startTimeInDecimal - (endTimeInDecimal);
                     spTimesheet.TsCrdate = DateTime.Now;
                     spTimesheet.TsCrlogin = "";
                     GetSpTimesheetRepository().Create(spTimesheet);
@@ -66,26 +57,18 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                    if (TimeSpan.TryParse(spTimesheet.EndTime, out TimeSpan endTime))
+
+                    if (TimeSpan.TryParse(spTimesheet.StartTime, out TimeSpan stratTime))
                     {
                         // Create a new DateTime by combining date part from TsChgdate and time part from timeToAdd
-                        spTimesheet.TsChgdate = new DateTime(
-                        spTimesheet.TsChgdate.Year, spTimesheet.TsChgdate.Month, spTimesheet.TsChgdate.Day,
-                            endTime.Hours, endTime.Minutes, endTime.Seconds
-                        );
-
-                        if (TimeSpan.TryParse(spTimesheet.StartTime, out TimeSpan stratTime))
-                        {
-                            // Create a new DateTime by combining date part from TsChgdate and time part from timeToAdd
-                            spTimesheet.TsSttime = new DateTime(
-                            spTimesheet.TsSttime.Year, spTimesheet.TsSttime.Month, spTimesheet.TsSttime.Day,
-                                stratTime.Hours, stratTime.Minutes, stratTime.Seconds
-                            );
-
-                        }
+                        spTimesheet.TsSttime = new DateTime(
+                        spTimesheet.TsSttime.Year, spTimesheet.TsSttime.Month, spTimesheet.TsSttime.Day,
+                        stratTime.Hours, stratTime.Minutes, stratTime.Seconds);
                     }
-                    TimeSpan timeSpan = spTimesheet.TsChgdate - spTimesheet.TsSttime;
-                    spTimesheet.TsMinutes = (decimal)timeSpan.TotalMinutes;
+
+                    decimal startTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime);
+                    decimal endTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.EndTime);
+                    spTimesheet.TsMinutes = startTimeInDecimal - (endTimeInDecimal);
                     spTimesheet.TsUpdate=DateTime.Now;
                     spTimesheet.TsUplogin = "";
                     if (spTimesheet.TsCrlogin == null)
@@ -126,7 +109,8 @@ namespace BusinessTeir.BusinessObjects
                     }
                 }
                 spTimesheet.StartTime= spTimesheet.TsSttime.TimeOfDay.Hours.ToString("00") + ":"+spTimesheet.TsSttime.TimeOfDay.Minutes.ToString("00");
-                spTimesheet.EndTime = spTimesheet.TsChgdate.TimeOfDay.Hours.ToString("00") + ":" + spTimesheet.TsChgdate.TimeOfDay.Minutes.ToString("00");
+                decimal totalMinutes = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime) + spTimesheet.TsMinutes;
+                spTimesheet.EndTime = GetSpTimesheetRepository().DecimalMinutesToTime(totalMinutes);
             }
             return spTimesheetList;
         }
@@ -164,7 +148,8 @@ namespace BusinessTeir.BusinessObjects
                     spTimesheet.StaffName = spStaff.SfName;
                 }
                 spTimesheet.StartTime = spTimesheet.TsSttime.TimeOfDay.Hours.ToString("00") + ":" + spTimesheet.TsSttime.TimeOfDay.Minutes.ToString("00");
-                spTimesheet.EndTime = spTimesheet.TsChgdate.TimeOfDay.Hours.ToString("00") + ":" + spTimesheet.TsChgdate.TimeOfDay.Minutes.ToString("00");
+                decimal totalMinutes = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime) + spTimesheet.TsMinutes;
+                spTimesheet.EndTime = GetSpTimesheetRepository().DecimalMinutesToTime(totalMinutes);
             }
             return spTimesheetList;
         }

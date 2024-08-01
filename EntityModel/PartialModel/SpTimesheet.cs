@@ -20,5 +20,7 @@ namespace EntityModel.Models
         public string? ClientNameAvtar { get; set; }
         [NotMapped]
         public string? ClientName { get; set; }
+        [NotMapped]
+        public string? ClientNo { get; set; }
     }
 }
