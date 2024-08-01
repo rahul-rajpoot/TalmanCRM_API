@@ -17,9 +17,8 @@ namespace DAOTeir.Repository
         }
         public ClientReleaseListEnvelope GetListEnvelope(ClientReleaseListHelper listHelper)
         {
-            var query = GetQueryCriterion(listHelper);
-            int totalRecordCount = query.Count();
-            List<SpClientRelease> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+            var query = GetQueryCriterion(listHelper);            
+            List<SpClientRelease> list = query.ToList();
 
             foreach (var item in list)
             {
@@ -52,7 +51,7 @@ namespace DAOTeir.Repository
                 //    item.mrRelno = spMajorRelease.MrRelno;
                 //}
             }
-            return new ClientReleaseListEnvelope(totalRecordCount, list);
+            return new ClientReleaseListEnvelope(0, list);
         }
         private IQueryable<SpClientRelease> GetQueryCriterion(ClientReleaseListHelper listHelper)
         {
@@ -152,6 +151,24 @@ namespace DAOTeir.Repository
                 throw new Exception("Problem while deleting contact from DB: " + e.Message, e);
             }
 
+        }
+        public void updateSchedule(int crRecno)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[spClientReleases] SET crEldate = 3 WHERE mr_recno = {0}", crRecno);
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
         }
     }
 }

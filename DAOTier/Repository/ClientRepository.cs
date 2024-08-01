@@ -132,5 +132,10 @@ namespace DAOTeir.Repository
             SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == cuRecno);
             return spClient;
         }
+        public ClientReleaseListEnvelope ClientListByReleaseNo(ClientReleaseListHelper listHelper)
+        {
+            List<SpClientRelease> list = this._ctx.SpClientReleases.Where(x=>x.CrMrrecno == listHelper.CrMrrecno).ToList();
+            return new ClientReleaseListEnvelope(list.Count, list);
+        }
     }
 }

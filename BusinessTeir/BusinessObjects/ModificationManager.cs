@@ -121,5 +121,10 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetModificationRepository().LinkedModList();
         }
+        public ModificationListEnvelope ModificationListByReleaseNo(ModificationListHelper listHelper)
+        {
+            return GetModificationRepository().ModificationListByReleaseNo(listHelper);
+        }
+
     }
 }

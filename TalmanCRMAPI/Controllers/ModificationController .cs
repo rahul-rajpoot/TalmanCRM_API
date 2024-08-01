@@ -52,6 +52,13 @@ namespace TalmanCRMAPI.Controllers
             List<SpSoftwareMaster> envelope = this._btx.GetModificationManager().LinkedMod();
             return envelope;
         }
+        [HttpGet("ModificationListByReleaseNo")]
+        public ModificationListEnvelope ModificationListByReleaseNo([FromQuery] ModificationListHelper listHelper)
+        {
+            ModificationListEnvelope envelope = this._btx.GetModificationManager().ModificationListByReleaseNo(listHelper);
+            return envelope;
+        }
+
 
 
     }
