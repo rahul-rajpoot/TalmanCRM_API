@@ -47,8 +47,13 @@ namespace DAOTeir.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.CuRecno.ToString().Equals(listHelper.QuickSearch));
+                predicate = predicate.And(p => p.CuName.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.CuAdd1.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.CuAdd2.StartsWith(listHelper.QuickSearch) || p.CuTown.StartsWith(listHelper.QuickSearch) || p.CuNo.StartsWith(listHelper.QuickSearch));
             }
+
+            //if (!String.IsNullOrEmpty(listHelper.QuickSearch))
+            //{
+            //    predicate = predicate.And(p => p.CuRecno.ToString().Equals(listHelper.QuickSearch));
+            //}
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "CuNo" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
             

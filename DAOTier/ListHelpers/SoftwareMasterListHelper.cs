@@ -1,5 +1,6 @@
 ﻿using DAOTeir.ListHelpers;
 using EntityModel.Models;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace DAOTier.ListHelpers
 {
@@ -120,6 +121,8 @@ namespace DAOTier.ListHelpers
         public string SmCrlogin { get; set; } = null!;
 
         public bool SmVdfstat { get; set; }
+
+        public int ReleaseNo { get; set; }
 
         public virtual ICollection<SpClientSoftware> SpClientSoftwares { get; set; } = new List<SpClientSoftware>();
 
