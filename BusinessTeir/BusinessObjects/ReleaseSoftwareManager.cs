@@ -2,30 +2,31 @@
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using Microsoft.CodeAnalysis;
 
 namespace BusinessTeir.BusinessObjects
 {
-    public class SpModificationManager : RootManager
+    public class ReleaseSoftwareManager : RootManager
     {
-        public SpModificationManager(SignedInUserPrivilege signedInUserPrivilege)
+        public ReleaseSoftwareManager(SignedInUserPrivilege signedInUserPrivilege)
         {
             this._signedInUserPrivilege = signedInUserPrivilege;
         }
-        public SpModificationListEnvelope GetListEnvelope(SpModificationListHelper listHelper)
+        public ReleaseSoftwareListEnvelope GetListEnvelope(ReleaseSoftwareListHelper listHelper)
         {
             if (listHelper == null)
             {
-                listHelper = new SpModificationListHelper();
+                listHelper = new ReleaseSoftwareListHelper();
             }
-            return GetSpModificationRepository().GetListEnvelope(listHelper);
+            return GetReleaseSoftwareRepository().GetListEnvelope(listHelper);
         }
-        public void Create(SpModification spModification)
+        public void Create(SpReleaseSoftware spReleaseSoftware)
         {
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
                 {
-                    GetSpModificationRepository().Create(spModification);
+                    GetReleaseSoftwareRepository().Create(spReleaseSoftware);
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -35,14 +36,14 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
-        public void Update(SpModification spModification)
+        public void Update(SpReleaseSoftware spReleaseSoftware)
         {
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
+
                 try
                 {
-                    GetSpModificationRepository().Update(spModification);
-                    transaction.Commit();
+                  
                 }
                 catch (Exception e)
                 {
@@ -51,20 +52,16 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
-        public SpModification Get(int MoRecno)
+        public SpReleaseSoftware Get(int RsRecno)
         {
-            SpModification spModification = GetSpModificationRepository().Get(MoRecno);
-            return spModification;
+            SpReleaseSoftware spReleaseSoftware = GetReleaseSoftwareRepository().Get(RsRecno);
+            return spReleaseSoftware;
         }
 
-        public void Delete(int MoRecno)
-        {
-            GetSpModificationRepository().Delete(MoRecno);
-        }
+        //public void Delete(int RsRecno)
+        //{
+        //    GetReleaseSoftwareRepository().Delete(RsRecno);
+        //}
 
-        public List<SpModification> GetAllList() 
-        {
-            return GetSpModificationRepository().GetDropdownList();
-        }
     }
 }

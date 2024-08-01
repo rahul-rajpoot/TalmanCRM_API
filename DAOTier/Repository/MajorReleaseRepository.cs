@@ -3,6 +3,8 @@ using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using static System.Net.Mime.MediaTypeNames;
+using DAOTeir.ListHelpers;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAOTeir.Repository
 {
@@ -105,15 +107,67 @@ namespace DAOTeir.Repository
                         };
 
             var queryResults = query.ToList();
-
             // Now, if you want to return a list of SpSoftwareMaster objects:
             List<SpMajorRelease> results = queryResults
                                               .Select(result => result.MajorRelease)
                                               .ToList();
             results = results.OrderByDescending(x=> x.MrReldate).ToList();
             return results;
-            List<SpMajorRelease> list = this._ctx.SpMajorReleases.ToList();
-            return list;
+        
+        }
+        public void changeStatusSheduled(int mrRecno)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[spMajorReleases] SET status = 1 WHERE mr_recno = {0}", mrRecno);
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
+        }
+        public void changeStatusCancelled(int mrRecno)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[spMajorReleases] SET status = 2 WHERE mr_recno = {0}", mrRecno);
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
+        }
+        public void changeStatusReleased(int mrRecno)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[spMajorReleases] SET status = 3 WHERE mr_recno = {0}", mrRecno);
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
         }
     }
 }

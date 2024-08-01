@@ -1,4 +1,4 @@
-﻿using BusinessTeir.BusinessObjects;
+using BusinessTeir.BusinessObjects;
 using BusinessTeir.Framework.Utils;
 using System;
 
@@ -78,9 +78,9 @@ namespace Business.Facade
         {
             return new ClientVisitManager(this._signedInUserPrivilege);
         }
-        public SpModificationManager GetSpModificationManager()
+        public ModificationManager GetModificationManager()
         {
-            return new SpModificationManager(this._signedInUserPrivilege);
+            return new ModificationManager(this._signedInUserPrivilege);
         }        
         public ContractManager GetContractManager()
         {
@@ -106,6 +106,25 @@ namespace Business.Facade
         {
             return new SystemCodeManager(this._signedInUserPrivilege);
         }
-
+        public SrbudgetHourManager GetSrbudgetHourManager()
+        {
+            return new SrbudgetHourManager(this._signedInUserPrivilege);
+        }
+        public ReleaseSoftwareManager GetReleaseSoftwareManager()
+        {
+            return new ReleaseSoftwareManager(this._signedInUserPrivilege);
+        }
+        public ItemManager GetItemManager()
+        {
+            return new ItemManager(this._signedInUserPrivilege);
+        }
+        public ModStatusHistoryManager GetModStatusHistoryManager()
+        {
+            return new ModStatusHistoryManager(this._signedInUserPrivilege);
+        }
+        public AspUserManager GetAspUserManager()
+        {
+            return new AspUserManager(this._signedInUserPrivilege);
+        }
     }
 }

@@ -85,9 +85,14 @@ namespace BusinessTeir.BusinessObjects
                         }
                     }
                     TimeSpan timeSpan = spTimesheet.TsChgdate - spTimesheet.TsSttime;
-                    spTimesheet.TsMinutes = timeSpan.Minutes;
+                    spTimesheet.TsMinutes = (decimal)timeSpan.TotalMinutes;
                     spTimesheet.TsUpdate=DateTime.Now;
                     spTimesheet.TsUplogin = "";
+                    if (spTimesheet.TsCrlogin == null)
+                    {
+                        spTimesheet.TsCrlogin = "";
+                        spTimesheet.TsCrdate = DateTime.Now;    
+                    }
                     GetSpTimesheetRepository().Update(spTimesheet);
                     transaction.Commit();
                 }
@@ -113,6 +118,12 @@ namespace BusinessTeir.BusinessObjects
                     SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == spTimesheet.TsSfrecno);
                     spTimesheet.StaffnameAvtar = GenerateShortName(spStaff.SfName);
                     spTimesheet.StaffName = spStaff.SfName;
+                    SpContact ClientContact = this._ctx.SpContacts.FirstOrDefault(x => x.CtRecno == spTimesheet.TsCuCtrecno);
+                    if (ClientContact != null)
+                    {
+                        spTimesheet.ClientNameAvtar = GenerateShortName(ClientContact.CtName);
+                        spTimesheet.ClientName = ClientContact.CtName;
+                    }
                 }
                 spTimesheet.StartTime= spTimesheet.TsSttime.TimeOfDay.Hours.ToString("00") + ":"+spTimesheet.TsSttime.TimeOfDay.Minutes.ToString("00");
                 spTimesheet.EndTime = spTimesheet.TsChgdate.TimeOfDay.Hours.ToString("00") + ":" + spTimesheet.TsChgdate.TimeOfDay.Minutes.ToString("00");
@@ -141,5 +152,23 @@ namespace BusinessTeir.BusinessObjects
 
             return shortNameBuilder.ToString();
         }
+        public List<SpTimesheet> GetListByMono(int MoRecno)
+        {
+            List<SpTimesheet> spTimesheetList = GetSpTimesheetRepository().GetListByMoNo(MoRecno);
+            foreach (SpTimesheet spTimesheet in spTimesheetList)
+            {
+                if (spTimesheet.TsSfrecno != null)
+                {
+                    SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == spTimesheet.TsSfrecno);
+                    spTimesheet.StaffnameAvtar = GenerateShortName(spStaff.SfName);
+                    spTimesheet.StaffName = spStaff.SfName;
+                }
+                spTimesheet.StartTime = spTimesheet.TsSttime.TimeOfDay.Hours.ToString("00") + ":" + spTimesheet.TsSttime.TimeOfDay.Minutes.ToString("00");
+                spTimesheet.EndTime = spTimesheet.TsChgdate.TimeOfDay.Hours.ToString("00") + ":" + spTimesheet.TsChgdate.TimeOfDay.Minutes.ToString("00");
+            }
+            return spTimesheetList;
+        }
+
+
     }
 }

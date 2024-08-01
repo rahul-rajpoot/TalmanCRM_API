@@ -1,4 +1,4 @@
-﻿using DAOTeir.Framework.Utils;
+using DAOTeir.Framework.Utils;
 using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
@@ -69,8 +69,8 @@ namespace DAOTeir.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.SrNo.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.SrContact.ToLower().Contains(listHelper.QuickSearch.ToLower())
-                || p.SrDetdesc.ToLower().Contains(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.SrRecno.ToString().Contains(listHelper.QuickSearch) || p.SrContact.Contains(listHelper.QuickSearch)
+                || p.SrDetdesc.Contains(listHelper.QuickSearch));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "srIndate" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
@@ -85,9 +85,7 @@ namespace DAOTeir.Repository
         }
         public SpSupportRequest GetbySrRecno(int? srRecno)
         {
-
             SpSupportRequest spSupportRequest = this._ctx.SpSupportRequests.FirstOrDefault(x => x.SrRecno == srRecno);
-
             return spSupportRequest;
         }
         public SpSupportRequest Create(SpSupportRequest spSupportRequest)

@@ -1,4 +1,4 @@
-﻿using DAOTeir.Framework.Utils;
+using DAOTeir.Framework.Utils;
 using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
@@ -41,10 +41,13 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.CuNo.Equals(listHelper.CuNo));
             }
+            if (listHelper.CuObsolF == true)
+            {
+                predicate = predicate.And(p => p.CuObsolF.Equals(listHelper.CuObsolF));
+            }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.CuNo.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.CuName.ToLower().Contains(listHelper.QuickSearch.ToLower())
-                || p.CuCtry.ToLower().Contains(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.CuRecno.ToString().Equals(listHelper.QuickSearch));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "CuNo" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
@@ -55,14 +58,30 @@ namespace DAOTeir.Repository
             SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuNo == cuNo);
             if (spClient != null)
             {
-                spClient.SpClientSystems = this._ctx.SpClientSystems.Where(x => x.CsCurecno.Equals(spClient.CuRecno)).ToList();
+                //spClient.SpClientSystems = this._ctx.SpClientSystems.Where(x => x.CsCurecno.Equals(spClient.CuRecno)).ToList();
                 /*if (spClient.SpClientSystems == null)
                 {
                     spClient.SpClientSystems = new List<SpClientSystem>();
                 }*/
+                /*List<string> SytemList = new List<string>();
+                var list = this._ctx.SpClientSystems.Where(x => x.CsCurecno.Equals(spClient.CuRecno)).ToList();
+                if(list.Count > 0)
+                {
+                    
+                    foreach (SpClientSystem system in list)
+                    {
+                        SytemList.Add(system.CsSystype); 
+                    }
+                }
+                spClient.system = commaSeperated(SytemList);*/
             }
             
             return spClient;
+        }
+
+        public string commaSeperated(List<string> list)
+        {
+            return string.Join(", ", list);
         }
         public SpClient Create(SpClient spClient)
         {
@@ -103,7 +122,7 @@ namespace DAOTeir.Repository
                 throw new Exception("Problem while deleting Client from DB: " + e.Message, e);
             }
         }
-        public SpClient GetBySuRecno(int cuRecno)
+        public SpClient GetBySuRecno(int? cuRecno)
         {
             SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == cuRecno);
             return spClient;

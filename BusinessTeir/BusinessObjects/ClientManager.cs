@@ -24,14 +24,17 @@ namespace BusinessTeir.BusinessObjects
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
-                {
-                    GetClientRepository().Create(spClient);                    
+                { 
+                    spClient.CuNo = "-";
+                   var client= GetClientRepository().Create(spClient);
+                    spClient.CuNo= client.CuRecno.ToString();
+                    GetClientRepository().Update(client);
                     transaction.Commit();
                 }
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while creating Support  it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while creating Client  it's dependents in DB: " + e.StackTrace);
                 }
             }
         }

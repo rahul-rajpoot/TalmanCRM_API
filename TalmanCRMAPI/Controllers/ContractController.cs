@@ -22,25 +22,23 @@ namespace TalmanCRMAPI.Controllers
         //{
         //    return this._btx.GetSpContactsManager().Get(CtRecno);
         //}
-        //[HttpPost]
-        //[Route("Create/")]
-        //public SpContact SaveCargo([FromBody] SpContact spContact)
-        //{
-        //    this._btx.GetSpContactsManager().Create(spContact);
-        //    return spContact;
-        //}
-        //[HttpPost]
-        //[Route("Update/")]
-        //public SpContact UpdateContact([FromBody] SpContact cargo)
-        //{
-        //    this._btx.GetSpContactsManager().Update(cargo);
-        //    return cargo;
-        //}
-
-        [HttpGet("GetDetailByCtCuRecno/{ctCurecno}")]
-        public List<SpContract> GetDetailByCtCuRecno(int ctCurecno)
+        [Route("Create/")]
+        public SpContract SaveClientVisit([FromBody] SpContract spContract)
         {
-            return this._btx.GetContractManager().GetDetailByCtCuRecno(ctCurecno);
+            this._btx.GetContractManager().Create(spContract);
+            return spContract;
+        }
+        [HttpPost]
+        [Route("Update/")]
+        public SpContract UpdateContract([FromBody] SpContract spContract)
+        {
+            this._btx.GetContractManager().Update(spContract);
+            return spContract;
+        }
+        [HttpGet("GetDetailByCoCuRecno/{coCurecno}")]
+        public List<SpContract> GetDetailByCoCuRecno(int coCurecno)
+        {
+            return this._btx.GetContractManager().GetDetailByCoCuRecno(coCurecno);
         }
 
         //[HttpPost]

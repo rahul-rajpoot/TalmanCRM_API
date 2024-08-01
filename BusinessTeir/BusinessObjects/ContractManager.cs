@@ -19,6 +19,38 @@ namespace BusinessTeir.BusinessObjects
             }
             return GetContractRepository().GetListEnvelope(listHelper);
         }
+        public void Create(SpContract spContract)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    GetContractRepository().Create(spContract);
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while creating Visit it's dependents in DB: " + e.StackTrace);
+                }
+            }
+        }
+        public void Update(SpContract spContract)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    GetContractRepository().Update(spContract);
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while Update Aplication it's dependents in DB: " + e.StackTrace);
+                }
+            }
+        }
         //public void Create(SpContract spContact)
         //{
         //    using (var transaction = this._ctx.Database.BeginTransaction())
@@ -67,9 +99,9 @@ namespace BusinessTeir.BusinessObjects
         //    SpContact spContact = GetContactRepository().Get(ctRec);          
         //    return spContact;
         //}
-        public List<SpContract> GetDetailByCtCuRecno(int ctCurecno)
+        public List<SpContract> GetDetailByCoCuRecno(int coCurecno)
         {
-            return GetContractRepository().GetDetailByCtCuRecno(ctCurecno);
+            return GetContractRepository().GetDetailByCoCuRecno(coCurecno);
         }
 
         //public List<SpContact> GetDropdownList()

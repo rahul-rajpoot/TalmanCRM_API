@@ -1,10 +1,12 @@
-﻿using Business.Facade;
+using Business.Facade;
 using BusinessTeir.Framework.Utils;
 using DAOTier.ListEnvelopes;
 using BusinessTeir.ExportImport.Export.Invoicing;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using DAOTier.Exceptions;
+using Microsoft.CodeAnalysis.VisualBasic.Syntax;
+using System.Transactions;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -27,6 +29,27 @@ namespace BusinessTeir.BusinessObjects
         public Quotation Get(int Recno)
         {
             Quotation quotation = GetQuotationRepository().Get(Recno);
+            SpClient? spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(quotation.CuRecNo));
+            if (spClient != null)
+            {
+                quotation.ClientName = spClient.CuName;
+            }
+            Login? login = this._ctx.Logins.FirstOrDefault(x => x.RecNo.Equals(quotation.CreatedBy));
+            if (login != null)
+            {
+                quotation.CreatedByName = login.Name;
+            }
+            SpContact? contact = this._ctx.SpContacts.FirstOrDefault(x => x.CtRecno.Equals(quotation.CuCtRecno));
+            if (contact != null)
+            {
+                quotation.contactName = contact.CtName;
+            }
+            List<QuoteAuditLog> list = GetQuoteAuditLogRepository().GetListByQuoteRecNo(Recno);
+            if (list.Count > 0)
+            {
+                quotation.quoteAuditLogs = new List<QuoteAuditLog>();
+                quotation.quoteAuditLogs.AddRange(list);
+            }
             return quotation;
         }
         public void Create(Quotation quotation)
@@ -37,9 +60,10 @@ namespace BusinessTeir.BusinessObjects
                 {
                     quotation.QuotationDate = DateTime.Now;
                     quotation.CreatedBy = this._signedInUserPrivilege.recno;
-                    quotation.QuoteNo = quotation.RecNo.ToString();
                     quotation.Status = 1;
                     GetQuotationRepository().Create(quotation);
+                    quotation.QuoteNo = "Q" + quotation.RecNo.ToString();
+                    GetQuotationRepository().Update(quotation);
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -71,7 +95,7 @@ namespace BusinessTeir.BusinessObjects
 
             List<Quotation> quote = GetQuotationRepository().GetQuotationList(listHelper);
 
-            response.body= new QuotePrint(this._btx, this._ctx, this._signedInUserPrivilege).PrintQuote(quote);
+            response.body = new QuotePrint(this._btx, this._ctx, this._signedInUserPrivilege).PrintQuote(quote);
 
             response.success = true;
             return response;
@@ -80,6 +104,47 @@ namespace BusinessTeir.BusinessObjects
         {
             GetQuotationRepository().printlog(printing);
         }
+        public List<Quotation> GetQuotationListBySrRecno(int srNo)
+        {
+            return GetQuotationRepository().GetQuotationListBySrRecno(srNo);
+        }
 
+        public Quotation UpdateStatus(Quotation quotation)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    var db_quotation = GetQuotationRepository().Get(quotation.RecNo);
+                    if (db_quotation != null)
+                    {
+                        quotation.ResponceRecordedBy = _signedInUserPrivilege.recno;
+                        quotation.ResponceRecordedOn = DateTime.Now;
+                        if (quotation.Status == 4)
+                        {
+                            quotation.SendDate = DateTime.Now;
+                            quotation.QuotationDate = DateTime.Now;
+                        }
+                        GetQuotationRepository().Update(quotation);
+                    }
+                    QuoteAuditLog quoteAuditLog = new QuoteAuditLog();
+                    quoteAuditLog.QuoteRecNo = quotation.RecNo;
+                    quoteAuditLog.Action = quotation.Status;
+                    quoteAuditLog.Message = quotation.StatusDesc(quotation.Status) + " By " + _signedInUserPrivilege.name;
+                    quoteAuditLog.ActionBy = _signedInUserPrivilege.recno;
+                    quoteAuditLog.ActionDateTime = DateTime.Now;
+                    GetQuoteAuditLogRepository().CreateQuoteAuditLog(quoteAuditLog);
+                    transaction.Commit();
+                    return quotation;
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating");
+                    return null;
+                }
+
+            }
+        }
     }
 }

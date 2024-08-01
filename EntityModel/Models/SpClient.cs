@@ -177,11 +177,7 @@ public partial class SpClient
 
     public virtual ICollection<SpClientSoftware> SpClientSoftwares { get; set; } = new List<SpClientSoftware>();
 
-    public virtual ICollection<SpClientSystem> SpClientSystems { get; set; } = new List<SpClientSystem>();
-
     public virtual ICollection<SpClientVisit> SpClientVisits { get; set; } = new List<SpClientVisit>();
-
-    public virtual ICollection<SpContact> SpContacts { get; set; } = new List<SpContact>();
 
     public virtual ICollection<Spodet> Spodets { get; set; } = new List<Spodet>();
 

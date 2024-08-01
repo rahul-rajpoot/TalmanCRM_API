@@ -70,7 +70,7 @@ namespace DAOTeir.Repository
         }
         public UserListEnvelope GetDropdownList()
         {
-            List<SpUserTable> list = this._ctx.SpUserTables.ToList();
+           List<SpUserTable> list = this._ctx.SpUserTables.Where(x=>x.UtName=="Table Name"). ToList();
             return new UserListEnvelope(list.Count, list);
         }
         public UserListEnvelope GetBudgetTupeList()
@@ -78,10 +78,23 @@ namespace DAOTeir.Repository
             List<SpUserTable> list = this._ctx.SpUserTables.Where(x=>x.UtName== "SR BUDHRS").ToList();
             return new UserListEnvelope(list.Count, list);
         }
-        public void Delete(SpUserTable spUserTable)
+        public void Delete(int utRecno)
         {
-            this._ctx.SpUserTables.Remove(spUserTable);
-            this._ctx.SaveChanges();
+            try
+            {
+                var user = this._ctx.SpUserTables.FirstOrDefault(c => c.UtRecno == utRecno);
+
+                if (user != null)
+                {
+                    this._ctx.SpUserTables.Remove(user);
+                    this._ctx.SaveChanges();
+                }
+            }
+            catch (Exception e)
+            {
+                throw new Exception("Problem while deleting contact from DB: " + e.Message, e);
+            }
+
         }
     }
 }

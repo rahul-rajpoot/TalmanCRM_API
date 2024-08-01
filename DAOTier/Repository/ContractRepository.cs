@@ -39,10 +39,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.CoName.Equals(listHelper.CoName));
             }
-            //if (listHelper.CtRecno >0)
-            //{
-            //    predicate = predicate.And(p => p.CtRecno.Equals(listHelper.CtRecno));
-            //}
+            if (listHelper.CoCurecno >0)
+            {
+                predicate = predicate.And(p => p.CoCurecno.Equals(listHelper.CoCurecno));
+            }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
                 predicate = predicate.And(p => p.CoName.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.CoType.ToLower().Contains(listHelper.QuickSearch.ToLower())
@@ -59,21 +59,21 @@ namespace DAOTeir.Repository
             
         //    return spContact;
         //}
-        public SpContact Create(SpContact spContact)
+        public SpContract Create(SpContract spContract)
         {
-            this._ctx.SpContacts.Add(spContact);
+            this._ctx.SpContracts.Add(spContract);
             this._ctx.SaveChanges();
-            return spContact;
+            return spContract;
         }
-        public void Update(SpContact spContact)
+        public void Update(SpContract spContract)
         {
-            this._ctx.SpContacts.Update(spContact);
+            this._ctx.SpContracts.Update(spContract);
             this._ctx.SaveChanges();
         }
 
-        public List<SpContract> GetDetailByCtCuRecno(int ctCurecno)
+        public List<SpContract> GetDetailByCoCuRecno(int coCurecno)
         {
-            List<SpContract> list = this._ctx.SpContracts.Where(x => x.CoCurecno.Equals(ctCurecno)).ToList();
+            List<SpContract> list = this._ctx.SpContracts.Where(x => x.CoCurecno.Equals(coCurecno)).ToList();
             return list;
         }
         //public List<SpContact> GetDropdownList()

@@ -3,14 +3,16 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 using TalmanCRMAPI.Controllers;
+using static Microsoft.CodeAnalysis.CSharp.SyntaxTokenParser;
 
 namespace TalmanCRMAPI.Controllers
 {
     [Route("TalmanCrm24/Api/Staff/")]
     [ApiController]
     public class StaffController : RootApiController
-    {                
+    {
         [HttpGet("list")]
         public StaffListEnvelope StaffsList([FromQuery] StaffListHelper listHelper)
         {
@@ -48,6 +50,40 @@ namespace TalmanCRMAPI.Controllers
             StaffListEnvelope envelope = this._btx.GetSpStaffManager().GetDropdownList();
             return envelope;
         }
+
+        [HttpPost]
+        [Route("StatusChange/{id}/{status}")]
+        public void StatusChange(int id, int status)
+        {
+            this._btx.GetSpStaffManager().UpdateStatus(id, status);
+        }
+
+        [HttpGet]
+        [Route("CheckCodeEmail/{code}/{email}")]
+        public IActionResult CheckCodeEmail(string code, string email)
+        {
+            string test = this._btx.GetSpStaffManager().CheckCodeEmail(code, email);
+            var serializedResult = JsonConvert.SerializeObject(test);
+            return Ok(serializedResult);
+        }
+
+        [HttpGet]
+        [Route("CheckEmail/{recno}/{email}")]
+        public IActionResult CheckEmail(int recno, string email)
+        {
+            string test = this._btx.GetSpStaffManager().CheckEmail(recno, email);
+            var serializedResult = JsonConvert.SerializeObject(test);
+            return Ok(serializedResult);
+        }
+
+        [HttpPost]
+        [Route("ResetStaffPassword/{recno}")]
+        public void ResetPassword(int recno)
+        {
+            this._btx.GetSpStaffManager().ResetPassword(recno);
+
+        }
     }
+
 }
 

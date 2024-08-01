@@ -105,6 +105,8 @@ public partial class SpSupportRequest
 
     public string? SrDescription { get; set; }
 
+    public string? SrSource { get; set; }
+
     public virtual ICollection<SpSrbudgetHour> SpSrbudgetHours { get; set; } = new List<SpSrbudgetHour>();
 
     public virtual ICollection<SpSrstatusHistory> SpSrstatusHistories { get; set; } = new List<SpSrstatusHistory>();

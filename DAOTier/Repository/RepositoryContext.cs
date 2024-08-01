@@ -1,4 +1,4 @@
-﻿using DAOTier.Repository;
+using DAOTier.Repository;
 using EntityModel.Models;
 using System;
 
@@ -54,6 +54,7 @@ namespace DAOTeir.Repository
         {
             return new ClientRepository(this._ctx);
         }
+
         public ApplicationRepository GetApplicationRepository()
         {
             return new ApplicationRepository(this._ctx);
@@ -82,9 +83,9 @@ namespace DAOTeir.Repository
         {
             return new ClientVisitRepository(this._ctx);
         }
-        public SpModificationRepository GetSpModificationRepository()
+        public ModificationRepository GetModificationRepository()
         {
-            return new SpModificationRepository(this._ctx);
+            return new ModificationRepository(this._ctx);
         }
         public ContractRepository GetContractRepository()
         {
@@ -110,6 +111,37 @@ namespace DAOTeir.Repository
         {
             return new SystemCodeRepository(this._ctx);
         }
-
+        public ReleaseSoftwareRepository GetReleaseSoftwareRepository()
+        {
+            return new ReleaseSoftwareRepository(this._ctx);
+        }
+        public QuoteAuditLogRepository GetQuoteAuditLogRepository()
+        {
+            return new QuoteAuditLogRepository(this._ctx);
+        }
+        public EmailqueueRepository GetEmailqueueRepository()
+        {
+            return new EmailqueueRepository(this._ctx);
+        }
+        public ItemRepository GetItemRepository()
+        {
+            return new ItemRepository(this._ctx);
+        }
+        public ModStatusHistoryRepository GetModStatusHistoryRepository()
+        {
+            return new ModStatusHistoryRepository(this._ctx);
+        }
+        public AspUserRepository GetAspUserRepository()
+        {
+            return new AspUserRepository(this._ctx);
+        }
+        public SettingRepository GetSettingRepository()
+        {
+            return new SettingRepository(this._ctx);
+        }
+        public InvoiceItemRepository GetInvoiceItemRepository()
+        {
+            return new InvoiceItemRepository(this._ctx);
+        }
     }
 }

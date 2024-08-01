@@ -1,9 +1,9 @@
-﻿using DAOTeir.ListHelpers;
+using DAOTeir.ListHelpers;
 using EntityModel.Models;
 
 namespace DAOTier.ListHelpers
 {
-    public class SpModificationListHelper : ListHelper
+    public class ModificationListHelper : ListHelper
     {
         public string MoNo { get; set; } = null!;
 
@@ -116,5 +116,29 @@ namespace DAOTier.ListHelpers
         public string? MoHlpdoco { get; set; }
 
         public bool MoVdfstat { get; set; }
+
+        public bool MoChgbussrules { get; set; }
+
+        public bool MoUsertblset { get; set; }
+
+        public bool MoRepchg { get; set; }
+
+        public bool MoDatabasechg { get; set; }
+
+        public bool MoNewreq { get; set; }
+
+        public bool MoGlobalchg { get; set; }
+
+        public bool MoPrgname { get; set; }
+
+        public bool MoTestreq { get; set; }
+
+        public bool MoRepissue { get; set; }
+
+        public bool MoExpbehv { get; set; }
+
+        public bool MoOtherinfo { get; set; }
+
+        public bool MoScopewrk { get; set; }
     }
 }

@@ -16,6 +16,9 @@ namespace EntityModel.Models
         public string? StartTime { get; set; }
         [NotMapped]
         public string? EndTime { get; set; }
-
+        [NotMapped]
+        public string? ClientNameAvtar { get; set; }
+        [NotMapped]
+        public string? ClientName { get; set; }
     }
 }

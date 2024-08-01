@@ -60,5 +60,10 @@ namespace DAOTeir.Repository
             this._ctx.SpSrbudgetHours.Update(spSrbudgetHour);
             this._ctx.SaveChanges();
         }
+        public List<SpSrbudgetHour> GetListBySrNo(int srRecno)
+        {
+            List<SpSrbudgetHour> spSrbudgetHourList = this._ctx.SpSrbudgetHours.Where(x => x.SbSrrecno == srRecno).ToList();
+            return spSrbudgetHourList;
+        }
     }
 }

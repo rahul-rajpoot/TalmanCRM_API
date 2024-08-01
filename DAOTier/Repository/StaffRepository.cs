@@ -1,7 +1,8 @@
-﻿using DAOTeir.Framework.Utils;
+using DAOTeir.Framework.Utils;
 using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAOTeir.Repository
 {
@@ -18,7 +19,7 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<SpStaff> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
-           
+
             return new StaffListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpStaff> GetQueryCriterion(StaffListHelper listHelper)
@@ -29,7 +30,7 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.SfName.Equals(listHelper.SfName));
             }
-            if (listHelper.SfRecno >0)
+            if (listHelper.SfRecno > 0)
             {
                 predicate = predicate.And(p => p.SfRecno.Equals(listHelper.SfRecno));
             }
@@ -40,13 +41,28 @@ namespace DAOTeir.Repository
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "SfRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
-            
+
+        }
+        public SpStaff GetLogin(string loginId, string password)
+        {
+            return this._ctx.SpStaffs.FirstOrDefault(x => x.SfEmail.Equals(loginId) && x.Password.Equals(password));
+        }
+
+        public SpStaff GetByAuthToken(string authToken)
+        {
+            return this._ctx.SpStaffs.FirstOrDefault(x => x.AuthToken == authToken);
+        }
+        public void UpdateAuthToken(long loginid, string authToken)
+        {
+            string query = string.Format("UPDATE spStaff SET auth_token='{0}' WHERE sf_recno='{1}'", authToken, loginid);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
         }
         public SpStaff Get(int sfRecno)
         {
 
             SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == sfRecno);
-            
+
             return spStaff;
         }
         public SpStaff Create(SpStaff spStaff)
@@ -82,6 +98,59 @@ namespace DAOTeir.Repository
                 throw new Exception("Problem while deleting contact from DB: " + e.Message, e);
             }
 
-        }  
+        }
+
+        public void UpdateStatus(int id, int status)
+        {
+            DateTime sfendate = DateTime.Now;
+
+            string query = string.Format("UPDATE spStaff SET status='{0}' , sf_endate='{1}' WHERE sf_recno='{2}'", status, sfendate.ToString("yyyy-MM-dd"), id);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
+        }
+        public void ResetPassword(int recno, string password)
+        {
+            DateTime sfupdate = DateTime.Now;
+            string query = string.Format("UPDATE spStaff SET password='{0}' , sf_update='{1}' , sf_upsfrn='{2}' WHERE sf_recno='{3}'", password, sfupdate.ToString("yyyy-MM-dd HH:mm:ss.fff"), recno, recno);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
+
+
+        }
+
+        public string CheckCodeEmail(string code, string email)
+        {
+            var staffcode = this._ctx.SpStaffs.FirstOrDefault(c => c.SfNo == code);
+            if (staffcode != null)
+            {
+                return "Staff Code already exist.";
+            }
+            var staffemail = this._ctx.SpStaffs.FirstOrDefault(c => c.SfEmail == email);
+            if (staffemail != null)
+            {
+                return "Staff Email already exist.";
+            }
+            return "";
+        }
+        public string CheckEmail(int recno, string email)
+        {
+            var staff = this._ctx.SpStaffs.FirstOrDefault(c => c.SfRecno == recno);
+            if (staff != null)
+            {
+                if (staff.SfEmail == email)
+                {
+                    return "";
+                }
+                else
+                {
+                    var staffemail = this._ctx.SpStaffs.FirstOrDefault(c => c.SfEmail == email);
+                    if (staffemail != null)
+                    {
+                        return "Staff Email already exist.";
+                    }
+                }
+            }
+            return "";
+        }
     }
 }

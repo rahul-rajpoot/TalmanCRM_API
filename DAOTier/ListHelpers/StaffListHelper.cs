@@ -61,6 +61,12 @@ namespace DAOTier.ListHelpers
 
         public string SfIp { get; set; } = null!;
 
+        public string? Password { get; set; }
+
+        public string? AuthToken { get; set; }
+
+        public int Status { get; set; }
+
         public string QuickSearch { get; set; }
     }
 }

@@ -1,4 +1,4 @@
-﻿using DAOTeir.Framework.Utils;
+using DAOTeir.Framework.Utils;
 using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
@@ -7,15 +7,15 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace DAOTeir.Repository
 {
-    public class SpModificationRepository
+    public class ModificationRepository
     {
         private localdbContext _ctx;
 
-        public SpModificationRepository(localdbContext ctx)
+        public ModificationRepository(localdbContext ctx)
         {
             this._ctx = ctx;
         }
-        public SpModificationListEnvelope GetListEnvelope(SpModificationListHelper listHelper)
+        public ModificationListEnvelope GetListEnvelope(ModificationListHelper listHelper)
         {
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
@@ -67,19 +67,23 @@ namespace DAOTeir.Repository
                     }
                 }
             }
-            return new SpModificationListEnvelope(totalRecordCount, list);
+            return new ModificationListEnvelope(totalRecordCount, list);
         }
-        private IQueryable<SpModification> GetQueryCriterion(SpModificationListHelper listHelper)
+        private IQueryable<SpModification> GetQueryCriterion(ModificationListHelper listHelper)
         {
             IQueryable<SpModification> query = this._ctx.SpModifications;
             var predicate = PredicateBuilder.True<SpModification>();
             if (!String.IsNullOrEmpty(listHelper.MoNo))
             {
-                predicate = predicate.And(p => p.MoRecno.Equals(listHelper.MoRecno));
+                predicate = predicate.And(p => p.MoNo.Equals(listHelper.MoNo));
             }
             if (listHelper.MoRecno > 0)
             {
                 predicate = predicate.And(p => p.MoRecno.Equals(listHelper.MoRecno));
+            }
+            if (listHelper.MoMrrecno > 0)
+            {
+                predicate = predicate.And(p => p.MoMrrecno.Equals(listHelper.MoMrrecno));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "MoUpdate" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
@@ -127,6 +131,27 @@ namespace DAOTeir.Repository
             {
                 throw new Exception("Problem while deleting modification from DB: " + e.Message, e);
             }
+        }
+        public List<SpSoftwareMaster> LinkedModList()
+        {
+            var query = from sm in this._ctx.SpSoftwareMasters
+                        join app in this._ctx.SpApplications
+                        on sm.SmAmrecno equals app.AmRecno
+                        where sm.SmHoldF == false
+                        select new
+                        {
+                            SoftwareMaster = sm,
+                            /*Application = app*/
+                        };
+
+            var queryResults = query.ToList();
+
+            // Now, if you want to return a list of SpSoftwareMaster objects:
+            List<SpSoftwareMaster> results = queryResults
+                                              .Select(result => result.SoftwareMaster)
+                                              .ToList();
+            return results;
+
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using DAOTier.Exceptions;
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -56,6 +56,25 @@ namespace TalmanCRMAPI.Controllers
                 response.errorMsg = ex.InnerException.ToString();
                 return response;
             }
+        }
+        //[HttpPost]
+        //[Route("changeStatusCancel/{recNo}/{status}")]
+        //public void DeleteKindOfPackage(int recNo, int status)
+        //{
+        //    this._btx.GetQuotationManager().changeStatus(recNo);
+        //}
+
+        [HttpGet("getQuotationListbySrNo/{srRecno}")]
+        public List<Quotation> GetQuotationListBySrRecno(int srRecno)
+        {
+            return this._btx.GetQuotationManager().GetQuotationListBySrRecno(srRecno);
+        }
+        [HttpPost]
+        [Route("UpdateStatus/")]
+        public Quotation UpdateStatus([FromBody] Quotation quotation)
+        {
+            return this._btx.GetQuotationManager().UpdateStatus(quotation);
+             ;
         }
     }
 }

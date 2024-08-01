@@ -8,13 +8,13 @@ using System.Threading.Tasks;
 
 namespace DAOTier.ListEnvelopes
 {
-    public class SpModificationListEnvelope : GridListEnvelope
+    public class AspUserListEnvelope : GridListEnvelope
     {
-        public SpModificationListEnvelope(int _totalCount, IEnumerable<SpModification> _results)
+        public AspUserListEnvelope(int _totalCount, IEnumerable<AspUser> _results)
         {
             this.totalCount = _totalCount;
             this.results = _results;
         }
-        public IEnumerable<SpModification> results { get; set; }
+        public IEnumerable<AspUser> results { get; set; }
     }
 }

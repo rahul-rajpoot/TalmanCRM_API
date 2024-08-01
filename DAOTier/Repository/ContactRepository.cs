@@ -27,6 +27,12 @@ namespace DAOTeir.Repository
                 {
                     contacts.sysType = spClientSystem.CsSystype;
                 }
+                SpClient? client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(contacts.CtCurecno));
+                if (client != null)
+                {
+                    contacts.clientName = client.CuName;
+                    contacts.ClientNo = client.CuNo;
+                }
             }
             return new ContactListEnvelope(totalRecordCount, list);
         }
@@ -38,10 +44,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.CtName.Equals(listHelper.CtName));
             }
-            if (listHelper.CtRecno >0)
+            /*if (listHelper.CtRecno >0)
             {
                 predicate = predicate.And(p => p.CtRecno.Equals(listHelper.CtRecno));
-            }
+            }*/
             if (listHelper.CtCurecno > 0)
             {
                 predicate = predicate.And(p => p.CtCurecno.Equals(listHelper.CtCurecno));

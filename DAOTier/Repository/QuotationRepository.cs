@@ -1,8 +1,9 @@
-﻿using DAOTeir.Framework.Utils;
+using DAOTeir.Framework.Utils;
 using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAOTeir.Repository
 {
@@ -26,9 +27,9 @@ namespace DAOTeir.Repository
                 {
                     quatation.ClientName = spClient.CuName;
                 }
-                SpStaff? staff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(quatation.CreatedBy));
-                if (staff != null) {
-                    quatation.CreatedByName= staff.SfName;
+                Login? login = this._ctx.Logins.FirstOrDefault(x => x.RecNo.Equals(quatation.CreatedBy));
+                if (login != null) {
+                    quatation.CreatedByName= login.Name;
                 }
                 SpContact? contact= this._ctx.SpContacts.FirstOrDefault(x=>x.CtRecno.Equals(quatation.CuCtRecno));
                 if (contact != null) {
@@ -62,7 +63,7 @@ namespace DAOTeir.Repository
         public Quotation Get(int Id)
         {
 
-            Quotation quotation = this._ctx.Quotations.FirstOrDefault(x => x.RecNo == Id);
+            Quotation quotation = this._ctx.Quotations.AsNoTracking().FirstOrDefault(x => x.RecNo == Id);
 
             return quotation;
         }
@@ -77,6 +78,11 @@ namespace DAOTeir.Repository
             this._ctx.Quotations.Update(quotation);
             this._ctx.SaveChanges();
         }
+        public void CreateQuoteAuditLog(QuoteAuditLog quoteAuditLog)
+        {
+            this._ctx.QuoteAuditLogs.Add(quoteAuditLog);
+            this._ctx.SaveChanges();
+        }
         public List<Quotation> GetQuotationList(QuotationListHelper listHelper)
         {
             IQueryable<Quotation> query = GetQueryCriterion(listHelper);
@@ -86,6 +92,29 @@ namespace DAOTeir.Repository
         {
             this._ctx.PrintingLogs.Add(printingLog);
             this._ctx.SaveChanges();
+        }
+        //public void changeStatus(int recNo)
+        //{
+        //    using (var transaction = this._ctx.Database.BeginTransaction())
+        //    {
+        //        try
+        //        {
+        //            string query = string.Format("UPDATE [dbo].[Selling_Season_Program] SET status = '3' WHERE recNo = {0}", recNo);
+        //            this._ctx.Database.ExecuteSqlRaw(query);
+        //            this._ctx.SaveChanges();
+        //            transaction.Commit();
+        //        }
+        //        catch (Exception e)
+        //        {
+        //            transaction.Rollback();
+        //            throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+        //        }
+        //    }
+        //}
+
+        public List<Quotation> GetQuotationListBySrRecno(int srRecno)
+        {
+            return this._ctx.Quotations.Where(x=>x.SrRecno.Equals(srRecno)).ToList();
         }
     }
 }

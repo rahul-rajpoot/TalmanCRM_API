@@ -80,25 +80,6 @@ CREATE TABLE [dbo].[StagingSupportEmail_Attachment]
     attachment_content varbinary,
 );
 
------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-CREATE TABLE Quotations (
-    rec_no INT IDENTITY(1,1) PRIMARY KEY,
-    cu_rec_no INT,
-    cu_ct_recno INT,
-    quote_no varchar(20),
-    quotation_date DATETIME,
-    created_by INT,
-    review_by INT,
-    review_date DATETIME,
-    title varchar(100),
-    description TEXT,
-    charges DECIMAL(18, 2),
-    delivery_days INT,
-    status INT,
-    sr_recno INT,
-    mo_recno INT
-);
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ALTER TABLE spContacts ADD  ct_crmlogid varchar (50) ;
@@ -141,5 +122,189 @@ CREATE TABLE Printing_Log
     path text,
     CONSTRAINT printing_log_pkey PRIMARY KEY (line_no)
 );
-        
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Alter Table spStaff
+ADD password varchar(20) ,
+auth_token varchar(100),
+status int NOT NULL Default(1);
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Alter Table spTimesheet
+ADD ts_source varchar(10) ;
 
+Alter Table spSupportRequests
+ADD sr_source varchar(10) ;
+------------------------------------------------------------------------------------------------------
+CREATE TABLE [dbo].[spStaffroles]
+(
+    fr_recno INT IDENTITY(1,1) PRIMARY KEY,
+	fr_sfrecno INT,
+	fr_role varchar(10),
+	fr_update DATETIME,
+	fr_uplogin varchar(50),
+	fr_crdate DATETIME,
+	fr_crlogin varchar(50)
+);
+---------------------------------------------------------------------------------------
+<--- Create Invoice Number --->
+
+CREATE TABLE setting
+(
+    rec_no integer IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    next_invoice_number VARCHAR(50)  NOT NULL,
+);
+
+<--- Create Invoice --->
+
+CREATE TABLE invoice
+(
+    invoice_number varchar(31) NOT NULL PRIMARY KEY,
+    issue_date datetime NOT NULL,
+    invoice_date datetime NOT NULL,
+    due_date datetime NOT NULL,
+    sr_rec_no integer,
+    cu_rec_no integer,
+    quote_rec_no integer,
+    status integer NOT NULL,
+    currency varchar(3) NOT NULL,
+    invoice_total_ex_gst numeric NOT NULL,
+    invoice_gst numeric NOT NULL,
+    invoice_total_incl_gst numeric NOT NULL,
+    paid_amount numeric NOT NULL,
+    total_credit_amount numeric NOT NULL,
+    outstanding_amount numeric NOT NULL,
+    bill_building_name varchar(100),
+    bill_street_name varchar,
+    bill_state varchar(50),
+    bill_postcode varchar(9),
+    bill_country varchar(50),
+    bill_email varchar(70),
+    bill_phone varchar(30),
+    bill_fax varchar(30)
+);
+	
+<--- Create Invoice Item --->
+	
+CREATE TABLE invoice_item
+(
+    rec_no integer IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    invoice_number varchar(31) NOT NULL,
+    line_type integer NOT NULL,
+    item_code varchar(10) NOT NULL,
+    item_description text,
+    unit_price_ex_tax numeric,
+    quantity integer,
+    line_total_ex_tax money,
+    unit_price_inc_tax numeric,
+    line_total_inc_tax numeric
+);
+	
+<--- Create Item --->
+	
+CREATE TABLE item
+(
+    rec_no integer IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    code varchar(10) NOT NULL,
+    name varchar(50) NOT NULL,
+    description varchar(1000) NOT NULL,
+    unit_price_ex_tax numeric(13,2) NOT NULL,
+    status integer NOT NULL,
+);
+
+
+-----------------------------------------------------------------------------------
+
+Alter Table spTimesheet
+ADD comm_direction varchar(30) ;
+
+Alter Table spTimesheet
+ADD ts_cu_ctrecno int;
+
+
+--------------------------------------------------------------
+ALTER TABLE [TASP].[dbo].[spModifications]
+ADD 
+    mo_chgbussrules text,
+    mo_usertblset text,
+    mo_repchg text,
+    mo_databasechg text,
+    mo_newreq text,
+    mo_globalchg text,
+    mo_prgname text,
+    mo_testreq text,
+    mo_repissue text,
+    mo_expbehv text,
+    mo_otherinfo text,
+    mo_scopewrk text;
+
+
+------------------------------------------------------------------------
+    CREATE TABLE Quotations (
+    rec_no INT IDENTITY(1,1) PRIMARY KEY,
+    cu_rec_no INT,
+    cu_ct_recno INT,
+    quote_no varchar(20),
+    quotation_date DATETIME,
+    created_by INT,
+    title varchar(100),
+    description TEXT,
+    charges DECIMAL(18, 2),
+    delivery_days INT,
+    status INT,
+    sr_recno INT,
+    mo_recno INT,
+    responce_recorded_by int,
+    responce_recorded_on DATETIME,
+    notes TEXT,
+    send_date DATETIME,
+    accepted_by int,
+    accepted_on DATETIME
+);
+
+--------------------------------------------------------------------------------------------------------------------------------------------------
+CREATE TABLE quote_audit_log
+(
+     rec_no INT IDENTITY(1,1) PRIMARY KEY,
+     quote_rec_no int,
+     action int,
+     message text,
+     action_by int,
+     action_date_time DateTime
+);
+------------------------------------------------------------------------------------------------------
+
+ALTER TABLE spContacts
+DROP CONSTRAINT fk_ct_curecno_cu_recno;
+
+ALTER TABLE spClientSystems
+DROP CONSTRAINT fk_cs_curecno_cu_recno;
+
+ALTER TABLE spReleaseSoftware
+DROP CONSTRAINT fk_rs_mrrecno_mr_recno;
+
+ALTER TABLE spReleaseSoftware
+ DROP CONSTRAINT fk_rs_smrecno_sm_recno;
+
+  Alter Table spMajorReleases
+ADD status int
+-------------------------------------------
+CREATE TABLE [dbo].[AspUser]
+(
+    recNo INT IDENTITY(1,1) PRIMARY KEY,
+    clientRecNo int,
+    contractRecNo int,    
+    personName varchar (100),
+    loginId varchar (100),
+    email text,
+    status text,
+    dateAdded DATETIME,
+    addedBy varchar(50),
+	invoiceNumber varchar(30),
+	dateDeleted DATETIME,
+	deletedBy varchar(30),
+	creditNoteNumber int
+    
+)
+
+-------------------------------------------------------------------------------------------
+
+ALTER TABLE spUserTable ADD ut_type INT NULL;

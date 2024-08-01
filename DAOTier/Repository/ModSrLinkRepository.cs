@@ -65,5 +65,10 @@ namespace DAOTeir.Repository
             List<SpModSrLink> spModSrLinkList = this._ctx.SpModSrLinks.Where(x => x.MsSrno == srNo).ToList();
             return spModSrLinkList;
         }
+        public List<SpModSrLink> GetListByMoNo(string Mono)
+        {
+            List<SpModSrLink> spModSrLinkList = this._ctx.SpModSrLinks.Where(x => x.MsMono == Mono).ToList();
+            return spModSrLinkList;
+        }
     }
 }
