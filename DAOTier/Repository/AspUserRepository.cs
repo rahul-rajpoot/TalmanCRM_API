@@ -39,10 +39,14 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.ClientRecNo.Equals(listHelper.ClientRecNo));
             }
+            if (listHelper.ContractRecNo > 0)
+            {
+                predicate = predicate.And(p => p.ContractRecNo.Equals(listHelper.ContractRecNo));
+            }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.PersonName.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.LoginId.ToLower().Contains(listHelper.QuickSearch.ToLower())
-                || p.Status.ToLower().Contains(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.PersonName.ToLower().Contains(listHelper.QuickSearch.ToLower()) 
+                || p.Email.ToLower().Contains(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "RecNo" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
@@ -67,10 +71,63 @@ namespace DAOTeir.Repository
             this._ctx.AspUsers.Update(aspUsers);
             this._ctx.SaveChanges();
         }
-        
-        
 
-        
-        
+
+        public void changeStatusInSetup(int recNo)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[AspUser] SET status ='{1}'  WHERE recNo = {0}", recNo, "In Setup");
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
+        }
+        public void changeStatusActive(int recNo)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[AspUser] SET status ='{1}'  WHERE recNo = {0}", recNo, "Active");
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
+        }
+        public void changeStatusDeleted(int recNo)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[AspUser] SET status = '{1}' WHERE recNo = {0}", recNo, "Deleted");
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
+        }
+
+
     }
 }

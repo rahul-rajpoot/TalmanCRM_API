@@ -25,7 +25,11 @@ namespace BusinessTeir.BusinessObjects
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
-                { 
+
+                {
+                    var contract = GetContractRepository().Get(aspUser.ContractRecNo);
+                    contract.CoUsers = contract.CoUsers + 1;
+                    GetContractRepository().Update(contract);
                     GetAspUserRepository().Create(aspUser);                    
                     transaction.Commit();
                 }
@@ -56,6 +60,44 @@ namespace BusinessTeir.BusinessObjects
         {
             AspUser aspUser = GetAspUserRepository().Get(Recno);          
             return aspUser;
+        }
+
+        public void changeStatusInSetup(int recNo)
+        {
+            GetAspUserRepository().changeStatusInSetup(recNo);
+        }
+        public void changeStatusActive(int recNo)
+        {
+            GetAspUserRepository().changeStatusActive(recNo);
+        }
+        public void changeStatusDeleted(int recNo)
+        {
+            GetAspUserRepository().changeStatusDeleted(recNo);
+        }
+        public void CreateMultipleUser(SpContract contracts)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    var contractuserCount = 0;
+                    foreach (AspUser usrer in contracts.licencUserList)
+                    {
+
+                        contractuserCount = contractuserCount + 1;
+                        GetAspUserRepository().Create(usrer);
+                    }
+                    var contract = GetContractRepository().Get(contracts.CoRecno);
+                    contract.CoUsers = contract.CoUsers + contractuserCount;
+                    GetContractRepository().Update(contract);
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while creating Client  it's dependents in DB: " + e.StackTrace);
+                }
+            }
         }
     }
 }

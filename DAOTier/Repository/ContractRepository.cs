@@ -52,13 +52,11 @@ namespace DAOTeir.Repository
             return query;
             
         }
-        //public SpContact Get(int Id)
-        //{
-
-        //    SpContact spContact = this._ctx.SpContacts.FirstOrDefault(x => x.CtRecno == Id);
-            
-        //    return spContact;
-        //}
+        public SpContract Get(int? Id)
+        {
+            SpContract spContract = this._ctx.SpContracts.FirstOrDefault(x => x.CoRecno == Id);
+            return spContract;
+        }
         public SpContract Create(SpContract spContract)
         {
             this._ctx.SpContracts.Add(spContract);

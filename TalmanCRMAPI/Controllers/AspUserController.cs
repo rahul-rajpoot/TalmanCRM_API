@@ -30,14 +30,38 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetAspUserManager().Create(aspUser);
             return aspUser;
         }
-        
+
         [HttpPost("Update")]
         public void Update([FromBody] AspUser aspUser)
         {
             this._btx.GetAspUserManager().Update(aspUser);
         }
-       
-       
+
+        [HttpPost]
+        [Route("changeStatusInSetup/{recNo}")]
+        public void changeStatusInSetup(int recNo)
+        {
+            this._btx.GetAspUserManager().changeStatusInSetup(recNo);
+        }
+        [HttpPost]
+        [Route("changeStatusActive/{recNo}")]
+        public void changeStatusActive(int recNo)
+        {
+            this._btx.GetAspUserManager().changeStatusActive(recNo);
+        }
+        [HttpPost]
+        [Route("changeStatusDeleted/{recNo}")]
+        public void changeStatusDeleted(int recNo)
+        {
+            this._btx.GetAspUserManager().changeStatusDeleted(recNo);
+        }
+
+        [HttpPost]
+        [Route("addMultipleUser/")]
+        public SpContract saveCargo([FromBody] SpContract contract)
+        {
+            this._btx.GetAspUserManager().CreateMultipleUser(contract);
+            return contract;
+        }
     }
 }
-
