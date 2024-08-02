@@ -147,5 +147,10 @@ namespace DAOTeir.Repository
         {
             return new CpiIncreementRepository(this._ctx);
         }
+        public DocumentfileRepository GetDocumentfileRepository()
+        {
+            return new DocumentfileRepository(this._ctx);
+        }
+
     }
 }

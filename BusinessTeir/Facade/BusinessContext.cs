@@ -135,5 +135,9 @@ namespace Business.Facade
         {
             return new CpiIncreementManager(this._signedInUserPrivilege);
         }
+        public DocumentfileManager GetDocumentfileManager()
+        {
+            return new DocumentfileManager(this._signedInUserPrivilege);
+        }
     }
 }
