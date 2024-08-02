@@ -125,6 +125,120 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetModificationRepository().ModificationListByReleaseNo(listHelper);
         }
+        public SpModification saveDescription(SpModification spModification)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    SpModification modification = GetModificationRepository().GetbyMoRecno(spModification.MoRecno);
+                    if (spModification.isField.Equals("Description")){
+                        if (modification != null)
+                        {
+                            modification.MoChgbussrules = spModification.MoChgbussrules; 
+                        }
+
+                    }
+                    if (spModification.isField.Equals("Usersetting"))
+                    {
+                        if (modification != null)
+                        {
+                            modification.MoUsertblset = spModification.MoUsertblset;
+                        }
+
+                    }
+                    if (spModification.isField.Equals("Reportchanges"))
+                    {
+                        if (modification != null)
+                        {
+                            modification.MoRepchg = spModification.MoRepchg;
+                        }
+
+                    }
+                    if (spModification.isField.Equals("Databasechange"))
+                    {
+                        if (modification != null)
+                        {
+                            modification.MoDatabasechg = spModification.MoDatabasechg;
+                        }
+
+                    }
+                    if (spModification.isField.Equals("Newrequirements"))
+                    {
+                        if (modification != null)
+                        {
+                            modification.MoNewreq = spModification.MoNewreq;
+                        }
+
+                    }
+                    if (spModification.isField.Equals("Globalchange"))
+                    {
+                        if (modification != null)
+                        {
+                            modification.MoGlobalchg = spModification.MoGlobalchg;
+                        }
+
+                    }
+                    if (spModification.isField.Equals("Programname"))
+                    {
+                        if (modification != null)
+                        {
+                            modification.MoPrgname = spModification.MoPrgname;
+                        }
+
+                    }
+                    if (spModification.isField.Equals("Testingrequirements"))
+                    {
+                        if (modification != null)
+                        {
+                            modification.MoTestreq = spModification.MoTestreq;
+                        }
+
+                    }
+                    if (spModification.isField.Equals("Reproduceissue"))
+                    {
+                        if (modification != null)
+                        {
+                            modification.MoRepissue = spModification.MoRepissue;
+                        }
+
+                    }
+                    if (spModification.isField.Equals("Expectedbehaviour"))
+                    {
+                        if (modification != null)
+                        {
+                            modification.MoExpbehv = spModification.MoExpbehv;
+                        }
+
+                    }
+                    if (spModification.isField.Equals("Otherinformation"))
+                    {
+                        if (modification != null)
+                        {
+                            modification.MoOtherinfo = spModification.MoOtherinfo;
+                        }
+
+                    }
+                    if (spModification.isField.Equals("Workinvolved"))
+                    {
+                        if (modification != null)
+                        {
+                            modification.MoScopewrk = spModification.MoScopewrk;
+                        }
+
+                    }
+
+                    GetModificationRepository().Update(modification);
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while Update Support Requests it's dependents in DB: " + e.StackTrace);
+                }
+                return spModification;
+            }
+        }
 
     }
 }

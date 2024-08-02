@@ -208,5 +208,10 @@ namespace DAOTeir.Repository
 
             return new ModificationListEnvelope(0, list);
         }
+        public SpModification GetbyMoRecno(int? moRecno) 
+        {
+            SpModification spModification = this._ctx.SpModifications.FirstOrDefault(x => x.MoRecno == moRecno);
+            return spModification;
+        }
     }
 }

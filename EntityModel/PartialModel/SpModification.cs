@@ -21,5 +21,8 @@ namespace EntityModel.Models
         public string? client { get; set; }
         [NotMapped]
         public string? relNo { get; set; }
+        [NotMapped]
+        public string? isField { get; set; }
+        
     }
 }
