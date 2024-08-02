@@ -1,4 +1,5 @@
 ﻿
+using Dapper;
 using EntityModel.Models;
 using Topshelf;
 
@@ -11,20 +12,17 @@ namespace EmailService
 
             var localdb = new localdbContext();
 
-            var emailFetcher = new EmailFetcher();
+            var stagingEmailService = new StagingSupportEmailService();
 
-            var stagingSupportEmailService = new StagingSupportEmailService(localdb);
+            
 
 
             var intervaltime = 150; // time in minutes interval
             var lastruntime = DateTime.UtcNow.AddMinutes(-intervaltime);
 
 
-            var messages = emailFetcher.FetchEmailsAsync(lastruntime).GetAwaiter().GetResult();
-
-
-            //for testing the start method
-            // stagingSupportEmailService.Start(messages);
+            //for testing , comment out the hostfactory function and uncomment this to run 
+          //  stagingEmailService.FetchAndProcessEmailsAsync(lastruntime).GetAwaiter().GetResult();
 
 
             var exitCode = HostFactory.Run(x =>
@@ -33,8 +31,8 @@ namespace EmailService
                 x.Service<StagingSupportEmailService>(s =>
                 {
 
-                    s.ConstructUsing(emailService => new StagingSupportEmailService(localdb));
-                    s.WhenStarted(emailService => emailService.Start(messages));
+                    s.ConstructUsing(emailService => new StagingSupportEmailService());
+                    s.WhenStarted(emailService => emailService.Start(lastruntime));
                     s.WhenStopped(emailService => emailService.Stop());
                 });
 

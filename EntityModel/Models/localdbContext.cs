@@ -143,7 +143,7 @@ public partial class localdbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Data Source=DESKTOP-3HM7VPQ;Initial Catalog=TASP;Integrated Security=True;Trust Server Certificate=True");
+        => optionsBuilder.UseSqlServer("Data Source=DESKTOP-UHSHGGV\\;Initial Catalog=TASP;Integrated Security=True;Encrypt=True;Trust Server Certificate=True");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -4903,6 +4903,12 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.ToEmail)
                 .HasColumnType("text")
                 .HasColumnName("to_email");
+            entity.Property(e => e.OutlookMessageId)
+             .HasColumnName("outlook_message_id");
+
+           // entity.HasMany(e => e.Attachments).WithOne().HasForeignKey(a=>a.StagingSupportEmailId).OnDelete(DeleteBehavior.Cascade);
+   
+           
         });
 
         modelBuilder.Entity<StagingSupportEmailAttachment>(entity =>
@@ -4913,13 +4919,17 @@ public partial class localdbContext : DbContext
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.AttachmentContent)
-                .HasMaxLength(1)
+                
                 .HasColumnName("attachment_content");
             entity.Property(e => e.AttachmentName)
                 .HasMaxLength(100)
                 .IsUnicode(false)
                 .HasColumnName("attachment_name");
             entity.Property(e => e.StagingSupportEmailId).HasColumnName("staging_support_email_id");
+            entity.Property(e => e.AttachmentPath)
+                 .HasColumnName("attachment_path");
+            entity.Property(e => e.OutlookMessageId)
+             .HasColumnName("outlook_message_id");
         });
 
         OnModelCreatingPartial(modelBuilder);
