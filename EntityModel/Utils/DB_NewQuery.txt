@@ -308,3 +308,71 @@ CREATE TABLE [dbo].[AspUser]
 -------------------------------------------------------------------------------------------
 
 ALTER TABLE spUserTable ADD ut_type INT NULL;
+
+
+----------------------------------------------------------------------------------------------
+CREATE TABLE [dbo].[documentfile](
+	recno int IDENTITY(1,1) NOT FOR REPLICATION NOT NULL,
+	client_recno int,
+	title varchar(100) NOT NULL,
+	file_name varchar(255),
+	file_url varchar(255),
+	file_extension varchar(50),
+	category_name varchar(255),
+	creation_date datetime,
+	last_modified_date datetime,
+	createdby_recno int,
+	createdby_name varchar(50),
+	file_size integer,
+	tags text,
+	ispublic integer NOT NULL DEFAULT 0,
+	islink bit,
+	entity_type integer DEFAULT 0,
+ CONSTRAINT [pk_recno] PRIMARY KEY CLUSTERED 
+(
+	[recno] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY];
+
+--------------------------------------------------------------------------------------------------
+ALTER TABLE spClientReleases
+ADD 
+    isSend BIT,
+    sendDate DATETIME,
+    LiveBy INT;
+
+
+-------------------------------------------------------------------------------------------------
+
+CREATE TABLE cpiIncreements(
+	rec_no INT IDENTITY(1,1) NOT FOR REPLICATION NOT NULL,
+	years INT,
+	cpi_increement DECIMAL(20,2),
+	client_recNo int,
+	create_date datetime,
+	created_by_recno int,
+	last_update_date datetime,
+	last_update_by int
+
+ CONSTRAINT [pk_rec_no] PRIMARY KEY CLUSTERED 
+(
+	[rec_no] ASC
+) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY];
+
+
+---------------------------------------------------------------------------------------------------
+ALTER TABLE spModifications
+ADD mo_netstat bit;
+
+ALTER TABLE spModifications
+ADD mo_netstat bit;
+
+ALTER TABLE spClients  ADD release_install_by varchar (20);
+ALTER TABLE spClients  ADD overCpiIncr bit ;
+
+
+-----------------------------------------------------------------------------------------------------
+ALTER TABLE spModifications
+ADD mo_netstat bit;
+
