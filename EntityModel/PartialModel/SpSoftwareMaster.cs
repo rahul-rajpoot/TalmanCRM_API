@@ -42,6 +42,6 @@ namespace EntityModel.Models
             [NotMapped]
 
             public DateTime? createSmDatevup { get; set; }
-        
+            
     }
 }

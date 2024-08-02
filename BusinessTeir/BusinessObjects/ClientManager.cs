@@ -1,4 +1,5 @@
 ﻿using BusinessTeir.Framework.Utils;
+using DAOTeir.ListHelpers;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -70,6 +71,10 @@ namespace BusinessTeir.BusinessObjects
         public List<SpClient> GetDetailByCtCuRecno(int cuRecno)
         {
             return GetClientRepository().GetDetailByCtCuRecno(cuRecno);
+        }
+        public ClientReleaseListEnvelope ClientListByReleaseNo(ClientReleaseListHelper listHelper)
+        {
+            return GetClientRepository().ClientListByReleaseNo(listHelper);
         }
     }
 }

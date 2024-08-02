@@ -70,6 +70,19 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetSpClientReleaseManager().Delete(crRecno);
         }
+        [HttpGet("ClientListByReleaseNo")]
+        public ClientReleaseListEnvelope ClientListByReleaseNo([FromQuery] ClientReleaseListHelper listHelper)
+        {
+            ClientReleaseListEnvelope envelope = this._btx.GetClientManager().ClientListByReleaseNo(listHelper);
+            return envelope;
+        }
+        [HttpPost]
+        [Route("updateSchedule/")]
+        public SpClientRelease updateSchedule([FromBody] SpClientRelease spClientRelease)
+        {
+            this._btx.GetSpClientReleaseManager().updateSchedule(spClientRelease);
+            return spClientRelease;
+        }       
     }
 }
 

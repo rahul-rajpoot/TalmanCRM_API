@@ -41,30 +41,41 @@ namespace DAOTeir.Repository
                     softwaremasters.tfLcksfrn = spStaff1.SfNo;
                 }
             }
-            return new SoftwareMasterListEnvelope(totalRecordCount, list);
+            return new SoftwareMasterListEnvelope(0, list);
         }
         private IQueryable<SpSoftwareMaster> GetQueryCriterion(SoftwareMasterListHelper listHelper)
         {
             IQueryable<SpSoftwareMaster> query = this._ctx.SpSoftwareMasters;
             var predicate = PredicateBuilder.True<SpSoftwareMaster>();
-            if (!String.IsNullOrEmpty(listHelper.SmGendesc))
+
+            if (!string.IsNullOrEmpty(listHelper.SmGendesc))
             {
                 predicate = predicate.And(p => p.SmGendesc.Equals(listHelper.SmGendesc));
             }
-            if (listHelper.SmRecno >0)
-            {
-                predicate = predicate.And(p => p.SmRecno.Equals(listHelper.SmRecno));
-            }
-            if (!String.IsNullOrEmpty(listHelper.QuickSearch))
-            {
-                predicate = predicate.And(p => p.SmGendesc.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.SmType.ToLower().Contains(listHelper.QuickSearch.ToLower())
-                || p.SmVersno.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.SmInloc.ToLower().Contains(listHelper.QuickSearch.ToLower()));
-                
-                    
-            }
-            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "SmRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
-            return query;
 
+            if (listHelper.SmRecno > 0)
+            {
+                predicate = predicate.And(p => p.SmRecno == listHelper.SmRecno);
+            }
+
+            //if (listHelper.ReleaseNo > 0)
+            //{
+            //    List<int> softwareMasterRecNoList = this.getSmRecNoFromReletedModification(listHelper.ReleaseNo);
+            //    predicate = predicate.And(p => softwareMasterRecNoList.Contains(p.SmRecno));
+            //}
+
+            if (!string.IsNullOrEmpty(listHelper.QuickSearch))
+            {
+                var search = listHelper.QuickSearch.ToLower();
+                predicate = predicate.And(p =>
+                    p.SmGendesc.ToLower().Contains(search) ||
+                    p.SmType.ToLower().Contains(search) ||
+                    p.SmVersno.ToLower().Contains(search) ||
+                    p.SmInloc.ToLower().Contains(search));
+            }
+
+            query = OrderByExt.OrderBy(query.Where(predicate), string.IsNullOrEmpty(listHelper.orderByParam) ? "SmRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
+            return query;
         }
         public SpSoftwareMaster Get(int Id)
         {
@@ -167,6 +178,13 @@ namespace DAOTeir.Repository
 
 
 
+        }
+
+        public List<int> getSmRecNoFromReletedModification(int releaseNo)
+        {
+            var modificationList = this._ctx.SpModifications.Where(x => x.MoMrrecno==releaseNo).ToList();
+            List<int> getsmRecNo = modificationList.Select(p=>p.MoSmrecno).ToList();
+            return getsmRecNo;
         }
     }
 }

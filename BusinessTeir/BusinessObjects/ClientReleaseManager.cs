@@ -125,6 +125,23 @@ namespace BusinessTeir.BusinessObjects
         public void Delete(int crRecno)
         {
             GetClientReleaseRepository().Delete(crRecno);
+        }        
+        public void updateSchedule(SpClientRelease spClientRelease)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {                   
+                                    
+                    GetClientReleaseRepository().Update(spClientRelease);
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while Update Client Release it's dependents in DB: " + e.StackTrace);
+                }
+            }
         }
     }
 }

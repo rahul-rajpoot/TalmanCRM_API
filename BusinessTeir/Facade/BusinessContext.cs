@@ -126,5 +126,10 @@ namespace Business.Facade
         {
             return new AspUserManager(this._signedInUserPrivilege);
         }
+
+        public InvoiceItemManager GetInvoiceItemManager()
+        {
+            return new InvoiceItemManager(this._signedInUserPrivilege);
+        }
     }
 }

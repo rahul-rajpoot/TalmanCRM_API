@@ -3,6 +3,8 @@ using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using Microsoft.EntityFrameworkCore;
+using DAOTier.UtilDtos;
+using System.Text.RegularExpressions;
 
 namespace DAOTeir.Repository
 {
@@ -24,11 +26,16 @@ namespace DAOTeir.Repository
         }
         private IQueryable<SpStaff> GetQueryCriterion(StaffListHelper listHelper)
         {
+            this.SetAdvancedGridFilters(listHelper);
             IQueryable<SpStaff> query = this._ctx.SpStaffs;
             var predicate = PredicateBuilder.True<SpStaff>();
-            if (!String.IsNullOrEmpty(listHelper.SfName))
+            if (!String.IsNullOrEmpty(listHelper.SfName) && listHelper.SfName!="null")
             {
                 predicate = predicate.And(p => p.SfName.Equals(listHelper.SfName));
+            }
+            if (!String.IsNullOrEmpty(listHelper.SfNo) && listHelper.SfNo != "null")
+            {
+                predicate = predicate.And(p => p.SfNo.Equals(listHelper.SfNo));
             }
             if (listHelper.SfRecno > 0)
             {
@@ -151,6 +158,42 @@ namespace DAOTeir.Repository
                 }
             }
             return "";
+        }
+        private void SetAdvancedGridFilters(StaffListHelper listHelper)
+        {
+            if (string.IsNullOrEmpty(listHelper.advancedFilters)) return;
+
+            List<GridFilter> filters = new List<GridFilter>();
+
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("[", "");
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
+
+
+            foreach (Match match in Regex.Matches(listHelper.advancedFilters, @"\{[^}]+\}"))
+            {
+                if (match.Value.StartsWith("{"))
+                {
+                    string param = match.Value.Trim().Replace("{", "").Replace("}", "");
+                    string[] tokens = param.Split(',');
+                    if (tokens.Length < 2) continue;
+                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+                }
+            }
+
+            foreach (GridFilter filter in filters)
+            {
+                switch (filter.property)
+                {
+                    case "staffCode":
+                     listHelper.SfNo = filter.value;
+                      break;
+                    case "staffName":
+                        listHelper.SfName = filter.value;
+                        break;
+                    default:
+                        break;
+                }
+            }
         }
     }
 }

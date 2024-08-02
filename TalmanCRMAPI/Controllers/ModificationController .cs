@@ -23,17 +23,17 @@ namespace TalmanCRMAPI.Controllers
         }
         [HttpPost]
         [Route("Create/")]
-        public SpModification SaveModification([FromBody] SpModification MoRecno)
+        public SpModification SaveModification([FromBody] SpModification spModification)
         {
-            this._btx.GetModificationManager().Create(MoRecno);
-            return MoRecno;
+            this._btx.GetModificationManager().Create(spModification);
+            return spModification;
         }
         [HttpPost]
         [Route("Update/")]
-        public SpModification UpdateModification([FromBody] SpModification MoRecno)
+        public SpModification UpdateModification([FromBody] SpModification spModification)
         {
-            this._btx.GetModificationManager().Update(MoRecno);
-            return MoRecno;
+            this._btx.GetModificationManager().Update(spModification);
+            return spModification;
         }
         [HttpPost]
         [Route("delete/{MoRecno}")]
@@ -52,6 +52,13 @@ namespace TalmanCRMAPI.Controllers
             List<SpSoftwareMaster> envelope = this._btx.GetModificationManager().LinkedMod();
             return envelope;
         }
+        [HttpGet("ModificationListByReleaseNo")]
+        public ModificationListEnvelope ModificationListByReleaseNo([FromQuery] ModificationListHelper listHelper)
+        {
+            ModificationListEnvelope envelope = this._btx.GetModificationManager().ModificationListByReleaseNo(listHelper);
+            return envelope;
+        }
+
 
 
     }
