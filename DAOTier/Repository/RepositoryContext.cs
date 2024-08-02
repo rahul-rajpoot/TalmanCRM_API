@@ -143,5 +143,9 @@ namespace DAOTeir.Repository
         {
             return new InvoiceItemRepository(this._ctx);
         }
+        public CpiIncreementRepository GetCpiIncreementRepository()
+        {
+            return new CpiIncreementRepository(this._ctx);
+        }
     }
 }
