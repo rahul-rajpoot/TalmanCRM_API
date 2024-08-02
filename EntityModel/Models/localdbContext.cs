@@ -23,6 +23,8 @@ public partial class localdbContext : DbContext
 
     public virtual DbSet<CpiIncreement> CpiIncreements { get; set; }
 
+    public virtual DbSet<Documentfile> Documentfiles { get; set; }
+
     public virtual DbSet<Emailqueue> Emailqueues { get; set; }
 
     public virtual DbSet<EmailqueueAttachment> EmailqueueAttachments { get; set; }
@@ -262,6 +264,56 @@ public partial class localdbContext : DbContext
                 .HasColumnType("datetime")
                 .HasColumnName("last_update_date");
             entity.Property(e => e.Years).HasColumnName("years");
+        });
+
+        modelBuilder.Entity<Documentfile>(entity =>
+        {
+            entity.HasKey(e => e.Recno).HasName("pk_recno");
+
+            entity.ToTable("documentfile");
+
+            entity.Property(e => e.Recno).HasColumnName("recno");
+            entity.Property(e => e.CategoryName)
+                .HasMaxLength(255)
+                .IsUnicode(false)
+                .HasColumnName("category_name");
+            entity.Property(e => e.ClientRecno).HasColumnName("client_recno");
+            entity.Property(e => e.CreatedbyName)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("createdby_name");
+            entity.Property(e => e.CreatedbyRecno).HasColumnName("createdby_recno");
+            entity.Property(e => e.CreationDate)
+                .HasColumnType("datetime")
+                .HasColumnName("creation_date");
+            entity.Property(e => e.EntityType)
+                .HasDefaultValue(0)
+                .HasColumnName("entity_type");
+            entity.Property(e => e.FileExtension)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("file_extension");
+            entity.Property(e => e.FileName)
+                .HasMaxLength(255)
+                .IsUnicode(false)
+                .HasColumnName("file_name");
+            entity.Property(e => e.FileSize).HasColumnName("file_size");
+            entity.Property(e => e.FileUrl)
+                .HasMaxLength(255)
+                .IsUnicode(false)
+                .HasColumnName("file_url");
+            entity.Property(e => e.Islink).HasColumnName("islink");
+            entity.Property(e => e.Ispublic).HasColumnName("ispublic");
+            entity.Property(e => e.LastModifiedDate)
+                .HasColumnType("datetime")
+                .HasColumnName("last_modified_date");
+            entity.Property(e => e.Tags)
+                .HasColumnType("text")
+                .HasColumnName("tags");
+            entity.Property(e => e.Title)
+                .HasMaxLength(100)
+                .IsUnicode(false)
+                .HasColumnName("title");
         });
 
         modelBuilder.Entity<Emailqueue>(entity =>
