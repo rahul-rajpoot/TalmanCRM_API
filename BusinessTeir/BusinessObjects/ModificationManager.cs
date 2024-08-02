@@ -27,26 +27,24 @@ namespace BusinessTeir.BusinessObjects
                 {
                     spModification.MoChgdate = DateTime.Now;
                     spModification.MoCrdate = DateTime.Now;
+                    spModification.MoAppdt = Convert.ToDateTime("1753-1-1 12:00:00.000");
+                    spModification.MoAssdt = Convert.ToDateTime("1753-1-1 12:00:00.000");
+                    spModification.MoAvadate = Convert.ToDateTime("1753-1-1 12:00:00.000");
+                    spModification.MoCutstdt = Convert.ToDateTime("1753-1-1 12:00:00.000");
+                    spModification.MoDatecom = Convert.ToDateTime("1753-1-1 12:00:00.000");
+                    spModification.MoTstdt = Convert.ToDateTime("1753-1-1 12:00:00.000");
+                    spModification.MoTstokdt = Convert.ToDateTime("1753-1-1 12:00:00.000");
+                    spModification.MoSchdt = Convert.ToDateTime("1753-1-1 12:00:00.000");
+                    spModification.MoQadt = Convert.ToDateTime("1753-1-1 12:00:00.000");
+                    spModification.MoDatein = Convert.ToDateTime("1753-1-1 12:00:00.000");
 
-                    /* if (spModification.createSfBrthday != null)
-                     {
-                         spStaff.SfBrthday = (DateTime)spStaff.createSfBrthday;
-                     }
-                     if (spStaff.createSfStdate != null)
-                     {
-                         spStaff.SfStdate = (DateTime)spStaff.createSfStdate;
-                     }*/
                     if (spModification.MoDatereq != null)
                     {
                         spModification.MoDatereq = (DateTime)spModification.MoDatereq;
                     }
-                   
-                    if (spModification.MoAvadate != null)
-                    {
-                        spModification.MoAvadate = (DateTime)spModification.MoAvadate;
-                    }
-                    spModification.MoNo = "-";
-                   var modification= GetModificationRepository().Create(spModification);
+                    
+                    var modification= GetModificationRepository().Create(spModification);
+                    spModification.MoNo= modification.MoRecno.ToString();
                     GetModificationRepository().Update(modification);
                     transaction.Commit();
                 }
@@ -66,33 +64,46 @@ namespace BusinessTeir.BusinessObjects
                     spModification.MoChgdate = DateTime.Now;
                     spModification.MoCrdate = DateTime.Now;
                     spModification.MoUpdate = DateTime.Now;
-                    spModification.MoAppdt = Convert.ToDateTime("1753-1-1 12:00:00.000");
-                    spModification.MoAssdt = Convert.ToDateTime("1753-1-1 12:00:00.000");
-                    spModification.MoAvadate = Convert.ToDateTime("1753-1-1 12:00:00.000");
-                    spModification.MoCutstdt = Convert.ToDateTime("1753-1-1 12:00:00.000");
-                    spModification.MoDatecom = Convert.ToDateTime("1753-1-1 12:00:00.000");
-                    spModification.MoTstdt = Convert.ToDateTime("1753-1-1 12:00:00.000");
-                    spModification.MoTstokdt = Convert.ToDateTime("1753-1-1 12:00:00.000");
-                    spModification.MoSchdt = Convert.ToDateTime("1753-1-1 12:00:00.000");
-                    spModification.MoQadt = Convert.ToDateTime("1753-1-1 12:00:00.000");
-                    spModification.MoDatein = Convert.ToDateTime("1753-1-1 12:00:00.000");
-                    
-                    if (spModification.MoBugfix == null)
+                    if (spModification.createmoDatein != null)
                     {
-                        spModification.MoBugfix = "  ";
+                        spModification.MoDatein = (DateTime)spModification.createmoDatein;
                     }
-                    if (spModification.MoCrlogin == null)
+                    if (spModification.createmoDatecom != null)
                     {
-                        spModification.MoCrlogin = "  ";
-                //        spModification.MoCrlogin = this._signedInUserPrivilege.loginId;
+                        spModification.MoDatecom = (DateTime)spModification.createmoDatecom;
                     }
-                    spModification.MoUplogin = "  ";
-                    spModification.MoPrgnote = "  ";
-                    spModification.MoRelinfo = "  ";
-                    spModification.MoStatus = "  ";
-                    spModification.MoTstnot = "  ";
-                    spModification.MoVerscom = "  ";
-                    spModification.MoVerstst = "  ";
+                    if (spModification.createmoSchdt != null)
+                    {
+                        spModification.MoSchdt = (DateTime)spModification.createmoSchdt;
+                    }
+                    if (spModification.createmoAppdt != null)
+                    {
+                        spModification.MoAppdt = (DateTime)spModification.createmoAppdt;
+                    }
+                    if (spModification.createmoAssdt != null)
+                    {
+                        spModification.MoAssdt = (DateTime)spModification.createmoAssdt;
+                    }
+                    if (spModification.createmoTstdt != null)
+                    {
+                        spModification.MoTstdt = (DateTime)spModification.createmoTstdt;
+                    }
+                    if (spModification.createmoQadt != null)
+                    {
+                        spModification.MoQadt = (DateTime)spModification.createmoQadt;
+                    }
+                    if (spModification.createmoCutstdt != null)
+                    {
+                        spModification.MoCutstdt = (DateTime)spModification.createmoCutstdt;
+                    }
+                    if (spModification.createmoTstokdt != null)
+                    {
+                        spModification.MoTstokdt = (DateTime)spModification.createmoTstokdt;
+                    }
+                    if (spModification.createmoAvadate != null)
+                    {
+                        spModification.MoAvadate = (DateTime)spModification.createmoAvadate;
+                    }
                     GetModificationRepository().Update(spModification);
                     transaction.Commit();
                 }
