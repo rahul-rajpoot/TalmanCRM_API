@@ -21,6 +21,8 @@ public partial class localdbContext : DbContext
 
     public virtual DbSet<CodeVersion> CodeVersions { get; set; }
 
+    public virtual DbSet<CpiIncreement> CpiIncreements { get; set; }
+
     public virtual DbSet<Emailqueue> Emailqueues { get; set; }
 
     public virtual DbSet<EmailqueueAttachment> EmailqueueAttachments { get; set; }
@@ -143,7 +145,7 @@ public partial class localdbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Data Source=DESKTOP-UHSHGGV\\;Initial Catalog=TASP;Integrated Security=True;Encrypt=True;Trust Server Certificate=True");
+        => optionsBuilder.UseSqlServer("Data Source=DESKTOP-3HM7VPQ;Initial Catalog=TASP;Integrated Security=True;Trust Server Certificate=True");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -238,6 +240,28 @@ public partial class localdbContext : DbContext
                 .IsUnicode(false)
                 .IsFixedLength()
                 .HasColumnName("cv_version");
+        });
+
+        modelBuilder.Entity<CpiIncreement>(entity =>
+        {
+            entity.HasKey(e => e.RecNo).HasName("pk_rec_no");
+
+            entity.ToTable("cpiIncreements");
+
+            entity.Property(e => e.RecNo).HasColumnName("rec_no");
+            entity.Property(e => e.ClientRecNo).HasColumnName("client_recNo");
+            entity.Property(e => e.CpiIncreement1)
+                .HasColumnType("decimal(20, 2)")
+                .HasColumnName("cpi_increement");
+            entity.Property(e => e.CreateDate)
+                .HasColumnType("datetime")
+                .HasColumnName("create_date");
+            entity.Property(e => e.CreatedByRecno).HasColumnName("created_by_recno");
+            entity.Property(e => e.LastUpdateBy).HasColumnName("last_update_by");
+            entity.Property(e => e.LastUpdateDate)
+                .HasColumnType("datetime")
+                .HasColumnName("last_update_date");
+            entity.Property(e => e.Years).HasColumnName("years");
         });
 
         modelBuilder.Entity<Emailqueue>(entity =>
@@ -1168,6 +1192,11 @@ public partial class localdbContext : DbContext
                 .HasDefaultValue("")
                 .IsFixedLength()
                 .HasColumnName("cu_webaddr");
+            entity.Property(e => e.OverCpiIncr).HasColumnName("overCpiIncr");
+            entity.Property(e => e.ReleaseInstallBy)
+                .HasMaxLength(20)
+                .IsUnicode(false)
+                .HasColumnName("release_install_by");
         });
 
         modelBuilder.Entity<SpClientRelease>(entity =>
@@ -1243,6 +1272,10 @@ public partial class localdbContext : DbContext
                 .HasColumnName("cr_uplogin");
             entity.Property(e => e.CrUpsfrn).HasColumnName("cr_upsfrn");
             entity.Property(e => e.CrUsrsfrn).HasColumnName("cr_usrsfrn");
+            entity.Property(e => e.IsSend).HasColumnName("isSend");
+            entity.Property(e => e.SendDate)
+                .HasColumnType("datetime")
+                .HasColumnName("sendDate");
 
             entity.HasOne(d => d.CrMrrecnoNavigation).WithMany(p => p.SpClientReleases)
                 .HasForeignKey(d => d.CrMrrecno)
@@ -2410,6 +2443,7 @@ public partial class localdbContext : DbContext
                 .HasColumnName("mo_hlpstat");
             entity.Property(e => e.MoLogsfrn).HasColumnName("mo_logsfrn");
             entity.Property(e => e.MoMrrecno).HasColumnName("mo_mrrecno");
+            entity.Property(e => e.MoNetstat).HasColumnName("mo_netstat");
             entity.Property(e => e.MoNewreq)
                 .HasColumnType("text")
                 .HasColumnName("mo_newreq");
@@ -4875,7 +4909,6 @@ public partial class localdbContext : DbContext
             entity.ToTable("StagingSupportEmail");
 
             entity.Property(e => e.Id).HasColumnName("id");
-           
             entity.Property(e => e.Body)
                 .HasColumnType("text")
                 .HasColumnName("body");
@@ -4891,6 +4924,10 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.IsHtmlContent)
                 .HasDefaultValue(false)
                 .HasColumnName("is_html_content");
+            entity.Property(e => e.OutlookMessageId)
+                .HasDefaultValue("")
+                .HasColumnType("text")
+                .HasColumnName("outlook_message_id");
             entity.Property(e => e.StagingTime)
                 .HasColumnType("datetime")
                 .HasColumnName("staging_time");
@@ -4903,12 +4940,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.ToEmail)
                 .HasColumnType("text")
                 .HasColumnName("to_email");
-            entity.Property(e => e.OutlookMessageId)
-             .HasColumnName("outlook_message_id");
-
-           // entity.HasMany(e => e.Attachments).WithOne().HasForeignKey(a=>a.StagingSupportEmailId).OnDelete(DeleteBehavior.Cascade);
-   
-           
         });
 
         modelBuilder.Entity<StagingSupportEmailAttachment>(entity =>
@@ -4918,18 +4949,20 @@ public partial class localdbContext : DbContext
             entity.ToTable("StagingSupportEmail_Attachment");
 
             entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.AttachmentContent)
-                
-                .HasColumnName("attachment_content");
+            entity.Property(e => e.AttachmentContent).HasColumnName("attachment_content");
             entity.Property(e => e.AttachmentName)
                 .HasMaxLength(100)
                 .IsUnicode(false)
                 .HasColumnName("attachment_name");
-            entity.Property(e => e.StagingSupportEmailId).HasColumnName("staging_support_email_id");
             entity.Property(e => e.AttachmentPath)
-                 .HasColumnName("attachment_path");
+                .HasDefaultValue("")
+                .HasColumnType("text")
+                .HasColumnName("attachment_path");
             entity.Property(e => e.OutlookMessageId)
-             .HasColumnName("outlook_message_id");
+                .HasDefaultValue("")
+                .HasColumnType("text")
+                .HasColumnName("outlook_message_id");
+            entity.Property(e => e.StagingSupportEmailId).HasColumnName("staging_support_email_id");
         });
 
         OnModelCreatingPartial(modelBuilder);

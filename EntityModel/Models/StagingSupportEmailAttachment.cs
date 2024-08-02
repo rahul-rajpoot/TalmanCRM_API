@@ -9,14 +9,11 @@ public partial class StagingSupportEmailAttachment
 
     public int? StagingSupportEmailId { get; set; }
 
-    public string OutlookMessageId { get; set; }
     public string? AttachmentName { get; set; }
-
-    public string AttachmentPath { get; set; }
 
     public byte[]? AttachmentContent { get; set; }
 
+    public string OutlookMessageId { get; set; } = null!;
 
-    //navigation for related email
-    //public virtual StagingSupportEmail StagingSupportEmail { get; set; }
+    public string AttachmentPath { get; set; } = null!;
 }

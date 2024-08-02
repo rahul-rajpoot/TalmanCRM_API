@@ -141,6 +141,8 @@ public partial class SpModification
 
     public string? MoScopewrk { get; set; }
 
+    public bool? MoNetstat { get; set; }
+
     public virtual ICollection<Sptstlog> Sptstlogs { get; set; } = new List<Sptstlog>();
 
     public virtual ICollection<Spusrt> Spusrts { get; set; } = new List<Spusrt>();

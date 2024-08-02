@@ -175,6 +175,10 @@ public partial class SpClient
 
     public string CuUser2 { get; set; } = null!;
 
+    public string? ReleaseInstallBy { get; set; }
+
+    public bool? OverCpiIncr { get; set; }
+
     public virtual ICollection<SpClientSoftware> SpClientSoftwares { get; set; } = new List<SpClientSoftware>();
 
     public virtual ICollection<SpClientVisit> SpClientVisits { get; set; } = new List<SpClientVisit>();
