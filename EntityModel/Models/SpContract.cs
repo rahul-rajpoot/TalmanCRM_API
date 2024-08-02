@@ -70,4 +70,8 @@ public partial class SpContract
     public decimal CoDbyr { get; set; }
 
     public bool? CoActflg { get; set; }
+
+    public int? NewLicnDbCount { get; set; }
+
+    public decimal? NewAdditionalDbFee { get; set; }
 }

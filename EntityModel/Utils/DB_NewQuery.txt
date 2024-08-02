@@ -376,3 +376,8 @@ ALTER TABLE spClients  ADD overCpiIncr bit ;
 ALTER TABLE spModifications
 ADD mo_netstat bit;
 
+------------------------------------------------------------------------------------------------------
+ALTER TABLE spContracts  ADD new_Licn_db_count int;
+ALTER TABLE spContracts  ADD new_additional_db_fee decimal(10,2) ;
+
+

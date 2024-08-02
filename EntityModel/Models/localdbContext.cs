@@ -1917,6 +1917,10 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CoValue)
                 .HasColumnType("decimal(9, 2)")
                 .HasColumnName("co_value");
+            entity.Property(e => e.NewAdditionalDbFee)
+                .HasColumnType("decimal(10, 2)")
+                .HasColumnName("new_additional_db_fee");
+            entity.Property(e => e.NewLicnDbCount).HasColumnName("new_Licn_db_count");
         });
 
         modelBuilder.Entity<SpControl>(entity =>
