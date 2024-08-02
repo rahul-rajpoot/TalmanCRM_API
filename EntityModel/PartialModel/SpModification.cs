@@ -22,7 +22,32 @@ namespace EntityModel.Models
         [NotMapped]
         public string? relNo { get; set; }
         [NotMapped]
+<<<<<<< Updated upstream
         public string? isField { get; set; }
         
+=======
+        public DateTime? createmoDatein { get; set; }
+        [NotMapped]
+        public DateTime? createmoDatecom { get; set; }
+        [NotMapped]
+        public DateTime? createmoSchdt { get; set; }
+        [NotMapped]
+        public DateTime? createmoAppdt { get; set; }
+        [NotMapped]
+        public DateTime? createmoAssdt { get; set; }
+        [NotMapped]
+        public DateTime? createmoTstdt { get; set; }
+        [NotMapped]
+        public DateTime? createmoQadt { get; set; }
+        [NotMapped]
+        public DateTime? createmoCutstdt { get; set; }
+        [NotMapped]
+        public DateTime? createmoAvadate { get; set; }
+        [NotMapped]
+        public DateTime? createmoTstokdt { get; set; }
+
+
+
+>>>>>>> Stashed changes
     }
 }
