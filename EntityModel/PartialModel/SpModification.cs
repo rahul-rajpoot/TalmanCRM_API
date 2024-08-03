@@ -23,7 +23,7 @@ namespace EntityModel.Models
         public string? relNo { get; set; }
         [NotMapped]
         public string? isField { get; set; }
-        
+        [NotMapped]
         public DateTime? createmoDatein { get; set; }
         [NotMapped]
         public DateTime? createmoDatecom { get; set; }
