@@ -250,6 +250,9 @@ namespace BusinessTeir.BusinessObjects
                 return spModification;
             }
         }
-
+        public ModificationListEnvelope ModificationListByProgram(ModificationListHelper listHelper)
+        {
+            return GetModificationRepository().ModificationListByProgram(listHelper);
+        }
     }
 }

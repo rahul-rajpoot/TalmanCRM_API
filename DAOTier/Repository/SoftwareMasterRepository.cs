@@ -3,6 +3,7 @@ using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using static System.Net.Mime.MediaTypeNames;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAOTeir.Repository
 {
@@ -186,5 +187,14 @@ namespace DAOTeir.Repository
             List<int> getsmRecNo = modificationList.Select(p=>p.MoSmrecno).ToList();
             return getsmRecNo;
         }
+
+        public SoftwareMasterListEnvelope programList(SoftwareMasterListHelper listHelper)
+        {
+            var query = string.Format("SELECT * FROM spSoftwareMaster WHERE sm_recno IN (SELECT mo_smrecno FROM spModifications WHERE mo_mrrecno IN (SELECT mr_recno FROM spMajorReleases WHERE mr_recno={0}))", listHelper.ReleaseNo);
+
+            List<SpSoftwareMaster> list= this._ctx.SpSoftwareMasters.FromSqlRaw<SpSoftwareMaster>(query).ToList();
+            return new SoftwareMasterListEnvelope(list.Count, list);
+        }
+
     }
 }

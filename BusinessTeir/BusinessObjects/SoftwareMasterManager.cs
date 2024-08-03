@@ -123,5 +123,13 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetSoftwareMasterRepository().LinkedSoft1List();
         }
+        public SoftwareMasterListEnvelope programList(SoftwareMasterListHelper listHelper)
+        {
+            if (listHelper == null)
+            {
+                listHelper = new SoftwareMasterListHelper();
+            }
+            return GetSoftwareMasterRepository().programList(listHelper);
+        }
     }
 }

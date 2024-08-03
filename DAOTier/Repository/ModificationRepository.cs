@@ -157,7 +157,6 @@ namespace DAOTeir.Repository
         public ModificationListEnvelope ModificationListByReleaseNo(ModificationListHelper listHelper)
         {
             List<SpModification> list = this._ctx.SpModifications.Where(x => x.MoMrrecno == listHelper.MoMrrecno).ToList();
-
             foreach (SpModification record in list)
             {
                 if (record != null)
@@ -170,13 +169,14 @@ namespace DAOTeir.Repository
                         {
                             record.srNo = supportRequest.SrNo;
                             record.srStatus = supportRequest.SrStat;
+                            SpClient clients = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(supportRequest.SrCurecno));
+                            if (clients != null)
+                            {
+                                record.client = clients.CuNo;
+                            }
 
                         }
-                        SpClient clients = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(supportRequest.SrCurecno));
-                        if (clients != null)
-                        {
-                            record.client = clients.CuNo;
-                        }
+
                     }
                     SpSoftwareMaster softwareMaster = this._ctx.SpSoftwareMasters.FirstOrDefault(x => x.SmRecno.Equals(record.MoSmrecno));
                     if (softwareMaster != null)
@@ -208,7 +208,35 @@ namespace DAOTeir.Repository
 
             return new ModificationListEnvelope(0, list);
         }
-        public SpModification GetbyMoRecno(int? moRecno) 
+        public ModificationListEnvelope ModificationListByProgram(ModificationListHelper listHelper)
+        {
+            List<SpModification> list = this._ctx.SpModifications.Where(x => x.MoMrrecno == listHelper.MoMrrecno && x.MoSmrecno.Equals(listHelper.MoSmrecno)).ToList();
+
+            foreach (SpModification record in list)
+            {
+                if (record != null)
+                {
+                    SpModSrLink spModSrLink = this._ctx.SpModSrLinks.FirstOrDefault(x => x.MsMono.Equals(record.MoNo));
+                    if (spModSrLink != null)
+                    {
+                        SpSupportRequest supportRequest = this._ctx.SpSupportRequests.FirstOrDefault(x => x.SrNo.Equals(spModSrLink.MsSrno));
+                        if (supportRequest != null)
+                        {
+                            record.srNo = supportRequest.SrNo;
+
+                        }
+                    }
+                    SpSoftwareMaster softwareMaster = this._ctx.SpSoftwareMasters.FirstOrDefault(x => x.SmRecno.Equals(record.MoSmrecno));
+                    if (softwareMaster != null)
+                    {
+                        record.program = softwareMaster.SmInname;
+                    }
+                }
+            }
+
+            return new ModificationListEnvelope(0, list);
+        }
+        public SpModification GetbyMoRecno(int? moRecno)
         {
             SpModification spModification = this._ctx.SpModifications.FirstOrDefault(x => x.MoRecno == moRecno);
             return spModification;

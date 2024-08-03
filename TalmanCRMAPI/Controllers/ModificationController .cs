@@ -65,6 +65,13 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetModificationManager().saveDescription(spModification);
             return spModification;
         }
+        [HttpGet("ModificationListByProgram")]
+        public ModificationListEnvelope ModificationListByProgram([FromQuery] ModificationListHelper listHelper)
+        {
+            ModificationListEnvelope envelope = this._btx.GetModificationManager().ModificationListByProgram(listHelper);
+            return envelope;
+        }
+
 
     }
 }

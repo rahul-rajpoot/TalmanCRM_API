@@ -22,10 +22,8 @@ namespace EntityModel.Models
         [NotMapped]
         public string? relNo { get; set; }
         [NotMapped]
-<<<<<<< Updated upstream
         public string? isField { get; set; }
         
-=======
         public DateTime? createmoDatein { get; set; }
         [NotMapped]
         public DateTime? createmoDatecom { get; set; }
@@ -46,8 +44,5 @@ namespace EntityModel.Models
         [NotMapped]
         public DateTime? createmoTstokdt { get; set; }
 
-
-
->>>>>>> Stashed changes
     }
 }

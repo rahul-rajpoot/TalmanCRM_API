@@ -82,7 +82,14 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetSpClientReleaseManager().updateSchedule(spClientRelease);
             return spClientRelease;
-        }       
+        }
+        [HttpPost]
+        [Route("markSent/")]
+        public SpClientRelease markSent([FromBody] SpClientRelease spClientRelease)
+        {
+            this._btx.GetSpClientReleaseManager().markSent(spClientRelease);
+            return spClientRelease;
+        }
     }
 }
 
