@@ -76,5 +76,13 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetClientRepository().ClientListByReleaseNo(listHelper);
         }
+        public ClientListEnvelope GetListEnvelopeClient(ClientListHelper listHelper)
+        {
+            if (listHelper == null)
+            {
+                listHelper = new ClientListHelper();
+            }
+            return GetClientRepository().GetListEnvelopeClient(listHelper);
+        }
     }
 }

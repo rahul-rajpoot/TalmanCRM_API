@@ -66,6 +66,12 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetClientManager().Delete(cuRecno);
         }
+        [HttpGet("allList")]
+        public ClientListEnvelope ClientAllList([FromQuery] ClientListHelper listHelper)
+        {
+            ClientListEnvelope envelope = this._btx.GetClientManager().GetListEnvelopeClient(listHelper);
+            return envelope;
+        }
     }
 }
 

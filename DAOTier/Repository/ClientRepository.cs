@@ -137,5 +137,20 @@ namespace DAOTeir.Repository
             List<SpClientRelease> list = this._ctx.SpClientReleases.Where(x=>x.CrMrrecno == listHelper.CrMrrecno).ToList();
             return new ClientReleaseListEnvelope(list.Count, list);
         }
+        public ClientListEnvelope GetListEnvelopeClient(ClientListHelper listHelper)
+        {
+            var query = GetQueryCriterion(listHelper);
+            int totalRecordCount = query.Count();
+            List<SpClient> list = query.ToList();
+            /*foreach (var item in list)
+            {
+
+
+
+                item.obslute = item.CuObsolF == 0 ? false:true ;
+                
+            }*/
+            return new ClientListEnvelope(totalRecordCount, list);
+        }
     }
 }
