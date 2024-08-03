@@ -43,6 +43,11 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetDocumentfileManager().Delete(Recno);
         }
+        [HttpGet("DocumentfileListbyRecno/{Recno}")]
+        public List<Documentfile> GetDocumentListByRecno(int Recno)
+        {
+            return this._btx.GetDocumentfileManager().GetDocumentListByRecno(Recno);
+        }
         /*[HttpPost]
         [Route("delete/{id}")]
         public void deleteCargo(Guid id)

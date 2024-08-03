@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using BusinessTeir.Framework.Utils;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
@@ -63,23 +64,18 @@ namespace BusinessTeir.BusinessObjects
         {
             GetDocumentfileRepository().Delete(Recno);
         }
-        /*public DocumentfileListEnvelope GetDropdownList()
+        
+       
+        public List<Documentfile> GetDocumentListByRecno(int Recno)
         {
-            return GetUserRepository().GetDropdownList();
+            List < Documentfile> documentfile = GetDocumentfileRepository().GetDocumentListByRecno(Recno);
+            return documentfile;
         }
-        public UserListEnvelope GetBudgetTupeList()
-        {
-            return GetUserRepository().GetBudgetTupeList();
-        }*/
         public Documentfile Get(int Recno)
         {
             Documentfile documentfile = GetDocumentfileRepository().Get(Recno);
             return documentfile;
         }
 
-        /* public void Delete(int utRecno)
-         {
-             throw new NotImplementedException();
-         }*/
     }
 }

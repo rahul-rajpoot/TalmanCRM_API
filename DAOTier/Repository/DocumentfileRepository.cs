@@ -52,9 +52,7 @@ namespace DAOTeir.Repository
         }
         public Documentfile Get(int Id)
         {
-
             Documentfile documentfile = this._ctx.Documentfiles.FirstOrDefault(x => x.Recno == Id);
-
             return documentfile;
         }
         public Documentfile Create(Documentfile documentfile)
@@ -68,17 +66,7 @@ namespace DAOTeir.Repository
             this._ctx.Documentfiles.Update(documentfile);
             this._ctx.SaveChanges();
         }
-
-        /* public DocumentfileListEnvelope GetDropdownList()
-         {
-             List<Documentfile> list = this._ctx.Documentfiles.Where(x => x.FileName == "Table Name").ToList();
-             return new DocumentfileListEnvelope(list.Count, list);
-         }
-         public DocumentfileListEnvelope GetBudgetTupeList()
-         {
-             List<Documentfile> list = this._ctx.Documentfiles.Where(x => x.FileName == "SR BUDHRS").ToList();
-             return new DocumentfileListEnvelope(list.Count, list);
-         }*/
+        
         public void Delete(int Recno)
         {
             try
@@ -96,6 +84,11 @@ namespace DAOTeir.Repository
                 throw new Exception("Problem while deleting Documentfile from DB: " + e.Message, e);
             }
 
+        }
+        public List<Documentfile> GetDocumentListByRecno(int Id)
+        {
+           List< Documentfile> documentfile = this._ctx.Documentfiles.Where(x => x.ClientRecno == Id).ToList();
+            return documentfile;
         }
     }
 }
