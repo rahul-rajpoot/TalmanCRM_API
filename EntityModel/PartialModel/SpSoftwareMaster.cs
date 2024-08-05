@@ -42,6 +42,9 @@ namespace EntityModel.Models
             [NotMapped]
 
             public DateTime? createSmDatevup { get; set; }
-            
+
+            [NotMapped]
+            public List<SpModification> modificationList { get; set; }
+
     }
 }

@@ -156,7 +156,7 @@ namespace BusinessTeir.BusinessObjects
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while Update Client Release it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while Update Mark Sent in Client Release it's dependents in DB: " + e.StackTrace);
                 }
             }
         }
@@ -173,7 +173,7 @@ namespace BusinessTeir.BusinessObjects
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while Update Client Release it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while Update Mark Applied in Client Release it's dependents in DB: " + e.StackTrace);
                 }
             }
         }

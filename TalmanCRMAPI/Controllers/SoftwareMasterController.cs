@@ -83,7 +83,14 @@ namespace TalmanCRMAPI.Controllers
             SoftwareMasterListEnvelope envelope = this._btx.GetSoftwareMasterManager().programList(listHelper);
             return envelope;
         }
-        
+        [HttpPost]
+        [Route("saveExcludeModifications/")]
+        public SpSoftwareMaster saveExcludeModifications([FromBody] SpSoftwareMaster spSoftwareMaster)
+        {
+            this._btx.GetSoftwareMasterManager().saveExcludeModifications(spSoftwareMaster);
+            return spSoftwareMaster;
+        }
+
     }
 }
 
