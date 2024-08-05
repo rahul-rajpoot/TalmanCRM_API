@@ -252,9 +252,9 @@ public partial class localdbContext : DbContext
 
             entity.Property(e => e.RecNo).HasColumnName("rec_no");
             entity.Property(e => e.ClientRecNo).HasColumnName("client_recNo");
-            entity.Property(e => e.CpiIncreement)
+            entity.Property(e => e.CpiIncrement1)
                 .HasColumnType("decimal(20, 2)")
-                .HasColumnName("cpi_increement");
+                .HasColumnName("cpi_increment");
             entity.Property(e => e.CreateDate)
                 .HasColumnType("datetime")
                 .HasColumnName("create_date");

@@ -374,7 +374,7 @@ ADD mo_netstat bit;
 CREATE TABLE cpi_Increments(
 	rec_no INT IDENTITY(1,1) NOT FOR REPLICATION NOT NULL,
 	years INT,
-	cpi_increement DECIMAL(20,2),
+	cpi_increment DECIMAL(20,2),
 	client_recNo int,
 	create_date datetime,
 	created_by_recno int,

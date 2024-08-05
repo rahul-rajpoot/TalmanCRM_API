@@ -9,7 +9,7 @@ public partial class CpiIncrement
 
     public int? Years { get; set; }
 
-    public decimal? CpiIncreement { get; set; }
+    public decimal? CpiIncrement1 { get; set; }
 
     public int? ClientRecNo { get; set; }
 
