@@ -85,6 +85,7 @@ namespace BusinessTeir.BusinessObjects
                     {
 
                         contractuserCount = contractuserCount + 1;
+                        usrer.DateAdded=DateTime.Now;
                         GetAspUserRepository().Create(usrer);
                     }
                     var contract = GetContractRepository().Get(contracts.CoRecno);

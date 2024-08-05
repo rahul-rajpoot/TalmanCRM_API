@@ -41,19 +41,12 @@ namespace TalmanCRMAPI.Controllers
             return this._btx.GetContractManager().GetDetailByCoCuRecno(coCurecno);
         }
 
-        //[HttpPost]
-        //[Route("delete/{ctRecno}")]
-        //public void delete(int ctRecno)
-        //{
-        //    this._btx.GetSpContactsManager().Delete(ctRecno);
-        //}
-        //[HttpGet("Client/list")]
-        //public ClientListEnvelope ReasonList()
-        //{
-        //    ClientListEnvelope envelope = this._btx.GetClientManager().GetDropdownList();
-        //    return envelope;
-        //}
-
+        [Route("addNewDbCount/")]
+        public SpContract addNewDbCount([FromBody] SpContract spContract)
+        {
+            this._btx.GetContractManager().addNewDbCount(spContract);
+            return spContract;
+        }
     }
 }
 

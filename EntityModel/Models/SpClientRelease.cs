@@ -48,6 +48,4 @@ public partial class SpClientRelease
     public DateTime? SendDate { get; set; }
 
     public int? LiveBy { get; set; }
-
-    public virtual SpMajorRelease CrMrrecnoNavigation { get; set; } = null!;
 }

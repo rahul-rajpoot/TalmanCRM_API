@@ -177,7 +177,7 @@ public partial class SpClient
 
     public string? ReleaseInstallBy { get; set; }
 
-    public bool? OverCpiIncr { get; set; }
+    public bool? OverrideCpiIncr { get; set; }
 
     public virtual ICollection<SpClientSoftware> SpClientSoftwares { get; set; } = new List<SpClientSoftware>();
 

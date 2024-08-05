@@ -39,7 +39,5 @@ public partial class SpMajorRelease
 
     public int? Status { get; set; }
 
-    public virtual ICollection<SpClientRelease> SpClientReleases { get; set; } = new List<SpClientRelease>();
-
     public virtual ICollection<SpControl> SpControls { get; set; } = new List<SpControl>();
 }
