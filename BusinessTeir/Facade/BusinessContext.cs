@@ -132,9 +132,9 @@ namespace Business.Facade
         {
             return new InvoiceItemManager(this._signedInUserPrivilege);
         }
-        public CpiIncreementManager GetCpiIncreementManager()
+        public CpiIncrementManager GetCpiIncreementManager()
         {
-            return new CpiIncreementManager(this._signedInUserPrivilege);
+            return new CpiIncrementManager(this._signedInUserPrivilege);
         }
         public DocumentfileManager GetDocumentfileManager()
         {
