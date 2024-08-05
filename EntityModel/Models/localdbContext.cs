@@ -21,7 +21,7 @@ public partial class localdbContext : DbContext
 
     public virtual DbSet<CodeVersion> CodeVersions { get; set; }
 
-    public virtual DbSet<CpiIncreement> CpiIncreements { get; set; }
+    public virtual DbSet<CpiIncrement> CpiIncrements { get; set; }
 
     public virtual DbSet<Documentfile> Documentfiles { get; set; }
 
@@ -244,15 +244,15 @@ public partial class localdbContext : DbContext
                 .HasColumnName("cv_version");
         });
 
-        modelBuilder.Entity<CpiIncreement>(entity =>
+        modelBuilder.Entity<CpiIncrement>(entity =>
         {
             entity.HasKey(e => e.RecNo).HasName("pk_rec_no");
 
-            entity.ToTable("cpiIncreements");
+            entity.ToTable("cpi_Increments");
 
             entity.Property(e => e.RecNo).HasColumnName("rec_no");
             entity.Property(e => e.ClientRecNo).HasColumnName("client_recNo");
-            entity.Property(e => e.CpiIncreement1)
+            entity.Property(e => e.CpiIncreement)
                 .HasColumnType("decimal(20, 2)")
                 .HasColumnName("cpi_increement");
             entity.Property(e => e.CreateDate)

@@ -341,10 +341,37 @@ ADD
     sendDate DATETIME,
     LiveBy INT;
 
+---------------------------------------------------------------------------------------------------
+ALTER TABLE spModifications
+ADD mo_netstat bit;
 
--------------------------------------------------------------------------------------------------
+ALTER TABLE spModifications
+ADD mo_netstat bit;
 
-CREATE TABLE cpiIncreements(
+ALTER TABLE spClients  ADD release_install_by varchar (20);
+-----------------------------------------------------------------------------------------------------
+ALTER TABLE spModifications
+ADD mo_netstat bit;
+
+------------------------------------------------------------------------------------------------------
+ALTER TABLE spContracts  ADD new_Licn_db_count int;
+ALTER TABLE spContracts  ADD new_additional_db_fee decimal(10,2) ;
+
+-------------------------------------------------------------------------------------------------------
+
+ALTER TABLE spClientReleases
+DROP CONSTRAINT fk_cr_mrrecno_mr_recno;
+
+ALTER TABLE spClients
+DROP COLUMN overCpiIncr;
+ALTER TABLE spClients  ADD override_Cpi_Incr bit ;
+
+ALTER TABLE spModifications
+ADD mo_netstat bit;
+
+
+---------------------------------------------------------------------------------------------------------
+CREATE TABLE cpi_Increments(
 	rec_no INT IDENTITY(1,1) NOT FOR REPLICATION NOT NULL,
 	years INT,
 	cpi_increement DECIMAL(20,2),
@@ -359,25 +386,4 @@ CREATE TABLE cpiIncreements(
 	[rec_no] ASC
 ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY];
-
-
----------------------------------------------------------------------------------------------------
-ALTER TABLE spModifications
-ADD mo_netstat bit;
-
-ALTER TABLE spModifications
-ADD mo_netstat bit;
-
-ALTER TABLE spClients  ADD release_install_by varchar (20);
-ALTER TABLE spClients  ADD overCpiIncr bit ;
-
-
------------------------------------------------------------------------------------------------------
-ALTER TABLE spModifications
-ADD mo_netstat bit;
-
-------------------------------------------------------------------------------------------------------
-ALTER TABLE spContracts  ADD new_Licn_db_count int;
-ALTER TABLE spContracts  ADD new_additional_db_fee decimal(10,2) ;
-
 
