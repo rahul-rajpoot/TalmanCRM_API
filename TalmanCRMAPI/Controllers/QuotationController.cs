@@ -57,6 +57,30 @@ namespace TalmanCRMAPI.Controllers
                 return response;
             }
         }
+
+        // PrintQuote new
+        [HttpGet]
+        [Route("PrintQuote1/{recNo}")]
+        public ErrorMessageException PrintQuote1(int recNo, [FromQuery] QuotationListHelper listHelper)
+        {
+            try
+            {
+                listHelper.RecNo = recNo;
+                return this._btx.GetQuotationManager().PrintQuote1(listHelper);
+            }
+            catch (Exception ex)
+            {
+                ErrorMessageException response = new ErrorMessageException();
+                PrintingLog printingLog = new PrintingLog();
+                printingLog.Path = ex.InnerException.ToString();
+                printingLog.Message = ex.Message;
+                printingLog.StackTrace = ex.StackTrace;
+                printingLog.Time = DateTime.Now;
+                this._btx.GetQuotationManager().printlog(printingLog);
+                response.errorMsg = ex.InnerException.ToString();
+                return response;
+            }
+        }
         //[HttpPost]
         //[Route("changeStatusCancel/{recNo}/{status}")]
         //public void DeleteKindOfPackage(int recNo, int status)
