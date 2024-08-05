@@ -1,5 +1,8 @@
 ﻿using BusinessTeir.Framework.Utils;
+using DAOTier.ListEnvelopes;
+using DAOTier.ListHelpers;
 using EntityModel.Models;
+using NPOI.SS.Formula.Functions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,12 +11,21 @@ using System.Threading.Tasks;
 
 namespace BusinessTeir.BusinessObjects
 {
-    public class StagingEmailManager : RootManager
+    public class StagingSupportEmailManager : RootManager
     {
 
-        public StagingEmailManager(SignedInUserPrivilege signedInUserPrivilege)
+        public StagingSupportEmailManager(SignedInUserPrivilege signedInUserPrivilege)
         {
             this._signedInUserPrivilege = signedInUserPrivilege;
+        }
+
+        public StagingSupportEmailListEnvelope GetListEnvelope(StagingSupportEmailListHelper listHelper)
+        {
+            if (listHelper == null)
+            {
+                listHelper = new StagingSupportEmailListHelper();
+            }
+            return GetStagingSupportEmailRepository().GetListEnvelope(listHelper);
         }
 
         public void SaveData(StagingSupportEmail stagingSupportEmail)
@@ -31,5 +43,10 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
+        public void Delete(int id)
+        {
+            GetStagingSupportEmailRepository().Delete(id);
+        }
     }
+    
 }
