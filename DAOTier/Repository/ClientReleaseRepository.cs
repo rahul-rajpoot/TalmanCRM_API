@@ -19,14 +19,8 @@ namespace DAOTeir.Repository
         {
             var query = GetQueryCriterion(listHelper);            
             List<SpClientRelease> list = query.ToList();
-
             foreach (var item in list)
-            {
-                //SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.CrCurecno));
-                //if (spClient != null)
-                //{
-                //    item.clientReleaseCuNo = spClient.CuNo;
-                //}
+            {             
                 SpClient spClients = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.CrCurecno));
                 if (spClients != null)
                 {
@@ -37,19 +31,7 @@ namespace DAOTeir.Repository
                 if (spstaff != null)
                 {
                     item.sfNo = spstaff.SfNo;
-                }
-                /*item.CrMrrecnoNavigation = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno.Equals(item.CrMrrecno));
-                 if (item.CrMrrecnoNavigation != null)
-                 {
-                     item.mrGendesc = item.CrMrrecnoNavigation.MrGendesc;
-                     item.mrRelno = item.CrMrrecnoNavigation.MrRelno;
-                 }*/
-                //SpMajorRelease spMajorRelease = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno.Equals(item.CrMrrecno));
-                //if (spMajorRelease != null)
-                //{
-                //    item.mrGendesc =spMajorRelease.MrGendesc;
-                //    item.mrRelno = spMajorRelease.MrRelno;
-                //}
+                }               
             }
             return new ClientReleaseListEnvelope(0, list);
         }
@@ -57,19 +39,6 @@ namespace DAOTeir.Repository
         {
             IQueryable<SpClientRelease> query = this._ctx.SpClientReleases;
             var predicate = PredicateBuilder.True<SpClientRelease>();
-            /* if (!String.IsNullOrEmpty(listHelper.CtName))
-             {
-                 predicate = predicate.And(p => p.CtName.Equals(listHelper.CtName));
-             }
-             if (listHelper.CtRecno >0)
-             {
-                 predicate = predicate.And(p => p.CrRecno.Equals(listHelper.CrRecno));
-             }
-             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
-             {/*
-                 predicate = predicate.And(p => p.CtName.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.CtPostn.ToLower().Contains(listHelper.QuickSearch.ToLower())
-                 || p.CtEmail.ToLower().Contains(listHelper.QuickSearch.ToLower()));*/
-            //}
             if (listHelper.CrRecno > 0)
             {
                 predicate = predicate.And(p => p.CrRecno.Equals(listHelper.CrRecno));
@@ -82,7 +51,7 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.CrMrrecno.Equals(listHelper.CrMrrecno));
             }
-            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "CrRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
+            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "CrCrdate" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
 
         }

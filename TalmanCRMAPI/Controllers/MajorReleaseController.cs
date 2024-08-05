@@ -67,6 +67,11 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetMajorReleaseManager().changeStatusReleased(mrRecno);
         }
-
+        [HttpGet("fullList")]
+        public MajorReleaseListEnvelope FullList([FromQuery] MajorReleaseListHelper listHelper)
+        {
+            MajorReleaseListEnvelope envelope = this._btx.GetMajorReleaseManager().FullList(listHelper);
+            return envelope;
+        }
     }
 }

@@ -17,5 +17,10 @@ namespace EntityModel.Models
 
         [NotMapped]
         public bool? obslute { get; set; }
+
+        [NotMapped]
+        public bool? Selected { get; set; }
+        [NotMapped]
+        public bool? ChackboxReadonly { get; set; }
     }
 }

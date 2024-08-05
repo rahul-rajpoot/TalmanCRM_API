@@ -90,6 +90,20 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetSpClientReleaseManager().markSent(spClientRelease);
             return spClientRelease;
         }
+        [HttpPost]
+        [Route("markApplied/")]
+        public SpClientRelease markApplied([FromBody] SpClientRelease spClientRelease)
+        {
+            this._btx.GetSpClientReleaseManager().markApplied(spClientRelease);
+            return spClientRelease;
+        }
+        [HttpPost]
+        [Route("saveClientReleases/")]
+        public SpClientRelease saveClientReleases([FromBody] SpClientRelease spClientRelease)
+        {
+            this._btx.GetSpClientReleaseManager().saveClientReleases(spClientRelease);
+            return spClientRelease;
+        }
     }
 }
 

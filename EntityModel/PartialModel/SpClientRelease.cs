@@ -29,5 +29,8 @@ namespace EntityModel.Models
         [NotMapped]
         public DateTime createcrCrdate { get; set; }
 
+        [NotMapped]
+        public List<SpClient> clientList { get; set; }
+
     }
 }

@@ -41,6 +41,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.CuNo.Equals(listHelper.CuNo));
             }
+            if (!String.IsNullOrEmpty(listHelper.CuState) && listHelper.CuState != "undefined")
+            {
+                predicate = predicate.And(p => p.CuState.Equals(listHelper.CuState));
+            }
             if (listHelper.CuObsolF == true)
             {
                 predicate = predicate.And(p => p.CuObsolF.Equals(listHelper.CuObsolF));
@@ -151,6 +155,12 @@ namespace DAOTeir.Repository
                 
             }*/
             return new ClientListEnvelope(totalRecordCount, list);
+        }
+
+        public List<SpClient> getAllClient()
+        {
+            List<SpClient> list = this._ctx.SpClients.ToList();
+            return list;
         }
     }
 }

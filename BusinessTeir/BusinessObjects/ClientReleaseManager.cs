@@ -160,5 +160,55 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
+        public void markApplied(SpClientRelease spClientRelease)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+
+                    GetClientReleaseRepository().Update(spClientRelease);
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while Update Client Release it's dependents in DB: " + e.StackTrace);
+                }
+            }
+        }
+        public void saveClientReleases(SpClientRelease spClientRelease)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    foreach (var clent in spClientRelease.clientList)
+                    {
+                        if (clent.ChackboxReadonly!=true && clent.Selected==true)
+                        {
+                            SpClientRelease clientRelease=new SpClientRelease();
+                            clientRelease.CrRecno = 0;
+                            clientRelease.CrMrrecno = spClientRelease.CrMrrecno;
+                            clientRelease.CrCurecno = clent.CuRecno;
+                            clientRelease.CrCrdate = DateTime.Now;
+                            clientRelease.CrChgdate = DateTime.Now;
+                            clientRelease.CrUpdate = DateTime.Now;
+                            clientRelease.CrEtdate = (DateTime)spClientRelease.createcrEtdate;
+                            clientRelease.CrEldate = Convert.ToDateTime("1753-1-1 12:00:00.000");
+                            clientRelease.CrAtdate = Convert.ToDateTime("1753-1-1 12:00:00.000");
+                            clientRelease.CrAldate = Convert.ToDateTime("1753-1-1 12:00:00.000");
+                            GetClientReleaseRepository().Create(clientRelease);
+                        }
+                    }
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while creating Client Release it's dependents in DB: " + e.StackTrace);
+                }
+            }
+        }
     }
 }

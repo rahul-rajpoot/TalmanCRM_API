@@ -169,5 +169,13 @@ namespace DAOTeir.Repository
                 }
             }
         }
+        public MajorReleaseListEnvelope FullList(MajorReleaseListHelper listHelper)
+        {
+            var query = GetQueryCriterion(listHelper);
+            int totalRecordCount = query.Count();
+            List<SpMajorRelease> list = query.ToList();
+
+            return new MajorReleaseListEnvelope(totalRecordCount, list);
+        }
     }
 }

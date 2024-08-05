@@ -103,5 +103,13 @@ namespace BusinessTeir.BusinessObjects
         {
             GetMajorReleaseRepository().changeStatusReleased(mrRecno);
         }
+        public MajorReleaseListEnvelope FullList(MajorReleaseListHelper listHelper)
+        {
+            if (listHelper == null)
+            {
+                listHelper = new MajorReleaseListHelper();
+            }
+            return GetMajorReleaseRepository().FullList(listHelper);
+        }
     }    
 }

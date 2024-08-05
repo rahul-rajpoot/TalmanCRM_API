@@ -84,5 +84,9 @@ namespace BusinessTeir.BusinessObjects
             }
             return GetClientRepository().GetListEnvelopeClient(listHelper);
         }
+        public List<SpClient> getAllClient()
+        {
+            return GetClientRepository().getAllClient();
+        }
     }
 }
