@@ -8,7 +8,7 @@ using TalmanCRMAPI.Controllers;
 
 namespace TalmanCRMAPI.Controllers
 {
-    [Route("TalmanCrm24/Api/SupportEmail/")]
+    [Route("TalmanCrm24/Api/StagingSupportEmail/")]
     [ApiController]
     public class StagingSupportEmailController : RootApiController
     {                
