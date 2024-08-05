@@ -25,5 +25,8 @@ namespace DAOTier.ListHelpers
         public int? Status { get; set; }
 
         public bool? IsHtmlContent { get; set; }
+
+        public string QuickSearch { get; set; }
+
     }
 }

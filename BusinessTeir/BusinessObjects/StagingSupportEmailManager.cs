@@ -43,6 +43,25 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
+
+        public void Update(StagingSupportEmail stagingSupportEmail)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+
+                try
+                {
+
+                    GetStagingSupportEmailRepository().Create(stagingSupportEmail);
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while Update emails it's dependents in DB: " + e.StackTrace);
+                }
+            }
+        }
         public void Delete(int id)
         {
             GetStagingSupportEmailRepository().Delete(id);

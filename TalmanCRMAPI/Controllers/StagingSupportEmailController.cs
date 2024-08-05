@@ -30,13 +30,13 @@ namespace TalmanCRMAPI.Controllers
         //    this._btx.GetStagingEmailManager().Create(StagingSupportEmail);
         //    return StagingSupportEmail;
         //}
-        //[HttpPost]
-        //[Route("Update/")]
-        //public StagingSupportEmail Update([FromBody] StagingSupportEmail StagingSupportEmail)
-        //{
-        //    this._btx.GetStagingEmailManager().Update(StagingSupportEmail);
-        //    return StagingSupportEmail;
-        //}
+        [HttpPost]
+        [Route("Update/")]
+        public StagingSupportEmail Update([FromBody] StagingSupportEmail StagingSupportEmail)
+        {
+            this._btx.GetStagingSupportEmailManager().Update(StagingSupportEmail);
+            return StagingSupportEmail;
+        }
 
         [HttpPost]
         [Route("delete/{id}")]
