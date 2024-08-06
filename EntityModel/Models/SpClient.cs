@@ -179,6 +179,8 @@ public partial class SpClient
 
     public bool? OverrideCpiIncr { get; set; }
 
+    public decimal? CpiIncrement { get; set; }
+
     public virtual ICollection<SpClientSoftware> SpClientSoftwares { get; set; } = new List<SpClientSoftware>();
 
     public virtual ICollection<SpClientVisit> SpClientVisits { get; set; } = new List<SpClientVisit>();

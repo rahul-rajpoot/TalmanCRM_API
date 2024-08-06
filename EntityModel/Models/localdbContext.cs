@@ -848,6 +848,9 @@ public partial class localdbContext : DbContext
             entity.HasIndex(e => e.CuNo, "uix_CU_NO").IsUnique();
 
             entity.Property(e => e.CuRecno).HasColumnName("cu_recno");
+            entity.Property(e => e.CpiIncrement)
+                .HasColumnType("decimal(20, 2)")
+                .HasColumnName("cpiIncrement");
             entity.Property(e => e.CuAbvdial)
                 .HasMaxLength(5)
                 .IsUnicode(false)
@@ -1325,6 +1328,7 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CrUpsfrn).HasColumnName("cr_upsfrn");
             entity.Property(e => e.CrUsrsfrn).HasColumnName("cr_usrsfrn");
             entity.Property(e => e.IsSend).HasColumnName("isSend");
+            entity.Property(e => e.SendBy).HasColumnName("sendBy");
             entity.Property(e => e.SendDate)
                 .HasColumnType("datetime")
                 .HasColumnName("sendDate");
