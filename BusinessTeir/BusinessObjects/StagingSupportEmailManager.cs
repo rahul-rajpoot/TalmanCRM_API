@@ -66,6 +66,10 @@ namespace BusinessTeir.BusinessObjects
         {
             GetStagingSupportEmailRepository().Delete(id);
         }
+        public void changeStatusDiscardEmail(int id)
+        {
+            GetStagingSupportEmailRepository().changeStatusDiscardEmail(id);
+        }
     }
     
 }

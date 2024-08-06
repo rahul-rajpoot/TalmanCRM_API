@@ -45,6 +45,15 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetStagingSupportEmailManager().Delete(id);
         }
 
+        [HttpPost]
+        [Route("DiscardEmail/{id}")]
+        public void changeStatusDiscardEmail(int id)
+        {
+            this._btx.GetStagingSupportEmailManager().changeStatusDiscardEmail(id);
+        }
+       
+
+
         /*[HttpPost]
         [Route("delete/{id}")]
         public void deleteCargo(Guid id)

@@ -2,6 +2,7 @@
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -39,6 +40,25 @@ namespace DAOTier.Repository
             this._ctx.StagingSupportEmails.Add(stagingSupportEmail);
             this._ctx.SaveChanges();
             return stagingSupportEmail;
+        }
+
+        public void changeStatusDiscardEmail(int recNo)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[StagingSupportEmail] SET status ='{1}'  WHERE id = {0}", recNo, "DiscardEmail");
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
         }
         public void Delete(int id)
         {
