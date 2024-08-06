@@ -25,6 +25,7 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    spContract.CoActflg = true;
                     GetContractRepository().Create(spContract);
                     transaction.Commit();
                 }
