@@ -55,6 +55,25 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
+
+        public void UpdateClientForCpi(SpClient spClient)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    SpClient spUpdateClient =GetClientRepository().Get(spClient.CuNo);
+                    spUpdateClient.CpiIncrement = spClient.CpiIncrement;
+                    GetClientRepository().Update(spUpdateClient);
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while Update Client  it's dependents in DB: " + e.StackTrace);
+                }
+            }
+        }
         public void Delete(int cuRecno)
         {
             GetClientRepository().Delete(cuRecno);
