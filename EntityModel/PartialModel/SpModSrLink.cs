@@ -16,5 +16,8 @@ namespace EntityModel.Models
         public string? ModName { get; set; }
         [NotMapped]
         public string? ClientName { get; set; }
+
+        [NotMapped]
+        public string? SrDesc { get; set; }
     }
 }

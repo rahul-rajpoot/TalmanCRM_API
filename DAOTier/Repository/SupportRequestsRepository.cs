@@ -78,9 +78,7 @@ namespace DAOTeir.Repository
         }
         public SpSupportRequest Get(string? Id)
         {
-
             SpSupportRequest spSupportRequest = this._ctx.SpSupportRequests.FirstOrDefault(x => x.SrNo == Id);
-            
             return spSupportRequest;
         }
         public SpSupportRequest GetbySrRecno(int? srRecno)

@@ -106,14 +106,15 @@ namespace BusinessTeir.BusinessObjects
             {
                 if (spModSrLink != null)
                 {
-                    SpSupportRequest spSupportRequest = GetSupportRequestsRepository().Get(spModSrLink.MsSrno);
-                    if (spSupportRequest != null)
+                    SpSupportRequest supportRequest = GetSupportRequestsRepository().Get(spModSrLink.MsSrno);
+                    if (supportRequest != null)
                     {
-                        SpClient client = GetClientRepository().GetBySuRecno(spSupportRequest.SrCurecno);
-                        if (client != null)
-                        {
-                            spModSrLink.ClientName = client.CuName;
-                        }
+                        spModSrLink.SrDesc = supportRequest.SrGendesc;
+                    }
+                    SpStaff spStaff = GetStaffRepository().Get(supportRequest.SrAsgsfrn);
+                    if (spStaff != null)
+                    {
+                        spModSrLink.assign = spStaff.SfNo;
                     }
                 }
             }

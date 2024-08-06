@@ -159,5 +159,9 @@ namespace BusinessTeir.BusinessObjects
 
             }
         }
+        public List<Quotation> getQuotationListbyMoRecno(int moRecno)
+        {
+            return GetQuotationRepository().getQuotationListbyMoRecno(moRecno);
+        }
     }
 }

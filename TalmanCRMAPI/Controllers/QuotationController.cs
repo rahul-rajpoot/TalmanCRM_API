@@ -100,5 +100,10 @@ namespace TalmanCRMAPI.Controllers
             return this._btx.GetQuotationManager().UpdateStatus(quotation);
              ;
         }
+        [HttpGet("getQuotationsListByMoRecno/{moRecno}")]
+        public List<Quotation> getQuotationListbyMoRecno(int moRecno)
+        {
+            return this._btx.GetQuotationManager().getQuotationListbyMoRecno(moRecno);
+        }
     }
 }

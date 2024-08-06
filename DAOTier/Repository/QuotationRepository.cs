@@ -124,5 +124,9 @@ namespace DAOTeir.Repository
         {
             return this._ctx.Quotations.Where(x=>x.SrRecno.Equals(srRecno)).ToList();
         }
+        public List<Quotation> getQuotationListbyMoRecno(int moRecno)
+        {
+            return this._ctx.Quotations.Where(x => x.MoRecno.Equals(moRecno)).ToList();
+        }
     }
 }
