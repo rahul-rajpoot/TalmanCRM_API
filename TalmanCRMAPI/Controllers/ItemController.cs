@@ -23,10 +23,10 @@ namespace TalmanCRMAPI.Controllers
             ItemListEnvelope envelope = this._btx.GetItemManager().AllItemList(listHelper);
             return envelope;
         }
-        [HttpGet("{recNo}")]
-        public Item GetItemByRecno(int recNo)
+        [HttpGet("{RecNo}")]
+        public Item GetItemByRecno(int RecNo)
         {
-            return this._btx.GetItemManager().Get(recNo);
+            return this._btx.GetItemManager().Get(RecNo);
         }
 
         [HttpPost("Create")]
@@ -34,10 +34,16 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetItemManager().Create(item);
         }
-        [HttpPost("DeleteItem/{recno}")]
-        public void DeleteItem(int recno)
+        [HttpPost("Update/")]
+        public Item UpdateItem([FromBody] Item item)
         {
-            this._btx.GetItemManager().DeleteItem(recno);
+            this._btx.GetItemManager().Update(item);
+            return item;
+        }
+        [HttpPost("DeleteItem/{id}")]
+        public void DeleteItem(int id)
+        {
+            this._btx.GetItemManager().DeleteItem(id);
         }
 
     }

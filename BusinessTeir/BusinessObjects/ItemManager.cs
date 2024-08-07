@@ -20,9 +20,9 @@ namespace BusinessTeir.BusinessObjects
             }
             return GetItemRepository().GetListEnvelope(listHelper);
         }
-        public Item Get(int recno)
+        public Item Get(int RecNo)
         {
-            return GetItemRepository().Get(recno);
+            return GetItemRepository().Get(RecNo);
         }
         public void Create(Item item)
         {
@@ -33,14 +33,18 @@ namespace BusinessTeir.BusinessObjects
             }
             GetItemRepository().Create(item);
         }
+       /* public void Update(Item item)
+        {
+            GetItemRepository().Update(item);
+        }*/
+
+        public void DeleteItem(int RecNo)
+        {
+            GetItemRepository().DeleteItem(RecNo);
+        }
         public void Update(Item item)
         {
             GetItemRepository().Update(item);
-        }
-
-        public void DeleteItem(int recno)
-        {
-            GetItemRepository().DeleteItem(recno);
         }
 
         public ItemListEnvelope AllItemList(ItemListHelper listHelper)

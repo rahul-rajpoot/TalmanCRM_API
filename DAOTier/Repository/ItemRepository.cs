@@ -33,9 +33,9 @@ namespace DAOTeir.Repository
             IQueryable<Item> query = this._ctx.Items;
             var predicate = PredicateBuilder.True<Item>();
 
-            if (listHelper.Recno > 0)
+            if (listHelper.RecNo > 0)
             {
-                predicate = predicate.And(p => p.RecNo == listHelper.Recno);
+                predicate = predicate.And(p => p.RecNo == listHelper.RecNo);
             }
             if (!String.IsNullOrEmpty(listHelper.Code))
             {
@@ -106,9 +106,9 @@ namespace DAOTeir.Repository
                 }
             }
         }
-        public Item Get(int recNo)
+        public Item Get(int RecNo)
         {
-            return this._ctx.Items.FirstOrDefault(x => x.RecNo == recNo);
+            return this._ctx.Items.FirstOrDefault(x => x.RecNo == RecNo);
         }
         public Item GetByCode(string code)
         {
@@ -150,11 +150,30 @@ namespace DAOTeir.Repository
             }
         }
 
-        public void DeleteItem(int recno)
+        /* public void DeleteItem(int RecNo)
+         {
+             string query = string.Format("delete from item where RecNo={0}", RecNo);
+             this._ctx.Database.ExecuteSqlRaw(query);
+             this._ctx.SaveChanges();
+         }*/
+
+        public void DeleteItem(int RecNo)
         {
-            string query = string.Format("delete from item where recno={0}", recno);
-            this._ctx.Database.ExecuteSqlRaw(query);
-            this._ctx.SaveChanges();
+            try
+            {
+                var item = this._ctx.Items.FirstOrDefault(c => c.RecNo == RecNo);
+
+                if (item != null)
+                {
+                    this._ctx.Items.Remove(item);
+                    this._ctx.SaveChanges();
+                }
+            }
+            catch (Exception e)
+            {
+                throw new Exception("Problem while deleting contact from DB: " + e.Message, e);
+            }
+
         }
 
         public ItemListEnvelope AllItemList(ItemListHelper listHelper)
