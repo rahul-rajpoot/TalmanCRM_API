@@ -4,6 +4,7 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using System.Diagnostics.Contracts;
 
 namespace DAOTeir.Repository
 {
@@ -44,6 +45,11 @@ namespace DAOTeir.Repository
                 if (spstaff1 != null)
                 {
                     item.liveByOption = spstaff1.SfName;
+                }
+                SpContract contract = this._ctx.SpContracts.FirstOrDefault(x => x.CoCurecno.Equals(item.CrCurecno) && x.CoType=="ASP" && x.CoActflg == true);
+                if (contract != null)
+                {
+                    item.contractType = true;
                 }
                 //SpStaff spstaffSendBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(item.SendBy));
                 //if (spstaffSendBy != null)

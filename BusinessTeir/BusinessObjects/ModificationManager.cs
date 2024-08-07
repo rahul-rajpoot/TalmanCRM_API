@@ -254,5 +254,21 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetModificationRepository().ModificationListByProgram(listHelper);
         }
+        public void releaseMgmtEditMod(SpModification spModification)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                { 
+                    GetModificationRepository().Update(spModification);
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while Update Modification Via Release Management it's dependents in DB: " + e.StackTrace);
+                }
+            }
+        }
     }
 }

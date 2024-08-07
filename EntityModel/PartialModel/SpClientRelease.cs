@@ -41,5 +41,8 @@ namespace EntityModel.Models
         //[NotMapped]
         //public string sendBy { get; set; }
 
+        [NotMapped]
+        public bool contractType { get; set; }
+
     }
 }

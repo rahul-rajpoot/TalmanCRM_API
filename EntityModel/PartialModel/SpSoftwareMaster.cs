@@ -46,5 +46,8 @@ namespace EntityModel.Models
             [NotMapped]
             public List<SpModification> modificationList { get; set; }
 
+            [NotMapped]
+            public int? moMrrecno { get; set; }
+
     }
 }
