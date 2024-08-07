@@ -26,12 +26,30 @@ namespace DAOTeir.Repository
                 {
                     item.cuName = spClients.CuName;
                     item.cuNo = spClients.CuNo;
+                    item.releasedInstalledBy = spClients.ReleaseInstallBy;
+
+                }
+                SpClient spClients1 = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.LiveBy));
+                if (spClients1 != null)
+                {                   
+                    item.liveByOption = spClients1.CuName;
+
                 }
                 SpStaff spstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(item.CrSfrecno));
                 if (spstaff != null)
                 {
                     item.sfNo = spstaff.SfNo;
-                }               
+                }
+                SpStaff spstaff1 = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(item.LiveBy));
+                if (spstaff1 != null)
+                {
+                    item.liveByOption = spstaff1.SfName;
+                }
+                //SpStaff spstaffSendBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(item.SendBy));
+                //if (spstaffSendBy != null)
+                //{
+                //    item.sendBy = spstaffSendBy.SfName;
+                //}
             }
             return new ClientReleaseListEnvelope(0, list);
         }

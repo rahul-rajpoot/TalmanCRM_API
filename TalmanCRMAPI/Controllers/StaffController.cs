@@ -83,7 +83,12 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetSpStaffManager().ResetPassword(recno);
 
         }
+        [HttpGet("fullList")]
+        public StaffListEnvelope FullList([FromQuery] StaffListHelper listHelper)
+        {
+            StaffListEnvelope envelope = this._btx.GetSpStaffManager().FullList(listHelper);
+            return envelope;
+        }
     }
-
 }
 

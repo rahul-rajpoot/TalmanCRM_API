@@ -188,6 +188,14 @@ namespace BusinessTeir.BusinessObjects
                         if (clent.ChackboxReadonly!=true && clent.Selected==true)
                         {
                             SpClientRelease clientRelease=new SpClientRelease();
+                            if (spClientRelease.createcrEldate != null)
+                            {
+                                clientRelease.CrEldate = spClientRelease.createcrEldate;
+                            }
+                            else
+                            {
+                                clientRelease.CrEldate = Convert.ToDateTime("1753-1-1 12:00:00.000");
+                            }
                             clientRelease.CrRecno = 0;
                             clientRelease.CrMrrecno = spClientRelease.CrMrrecno;
                             clientRelease.CrCurecno = clent.CuRecno;
@@ -195,7 +203,6 @@ namespace BusinessTeir.BusinessObjects
                             clientRelease.CrChgdate = DateTime.Now;
                             clientRelease.CrUpdate = DateTime.Now;
                             clientRelease.CrEtdate = (DateTime)spClientRelease.createcrEtdate;
-                            clientRelease.CrEldate = Convert.ToDateTime("1753-1-1 12:00:00.000");
                             clientRelease.CrAtdate = Convert.ToDateTime("1753-1-1 12:00:00.000");
                             clientRelease.CrAldate = Convert.ToDateTime("1753-1-1 12:00:00.000");
                             GetClientReleaseRepository().Create(clientRelease);

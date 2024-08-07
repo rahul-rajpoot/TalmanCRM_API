@@ -132,33 +132,14 @@ namespace BusinessTeir.BusinessObjects
             return GetSoftwareMasterRepository().programList(listHelper);
         }
         public void saveExcludeModifications(SpSoftwareMaster spSoftwareMaster)
-        {
-            using (var transaction = this._ctx.Database.BeginTransaction())
+        {   
+            foreach(var mod in spSoftwareMaster.modificationList)
             {
-                try
-                {
-                    foreach (var swMaster in spSoftwareMaster.modificationList)
-                    {
-                        spSoftwareMaster.SmDatefil = (DateTime)spSoftwareMaster.createSmDatefil;
-                        spSoftwareMaster.SmDatelck = (DateTime)spSoftwareMaster.createSmDatelck;
-                        spSoftwareMaster.SmDateul = (DateTime)spSoftwareMaster.createSmDateul;
-                        spSoftwareMaster.SmCrdate = (DateTime)spSoftwareMaster.createSmCrdate;
-                        spSoftwareMaster.SmChgdate = (DateTime)spSoftwareMaster.createSmChgdate;
-                        spSoftwareMaster.SmChgdate = (DateTime)spSoftwareMaster.createSmFiledt;
-                        spSoftwareMaster.SmDateadd = (DateTime)spSoftwareMaster.createSmDateadd;
-                        spSoftwareMaster.SmUpddate = (DateTime)spSoftwareMaster.createSmUpddate;
-                        spSoftwareMaster.SmDatevup = (DateTime)spSoftwareMaster.createSmDatevup;
-
-                        GetSoftwareMasterRepository().Create(spSoftwareMaster);
-                        transaction.Commit();
-                    }
-                }
-                catch (Exception e)
-                {
-                    transaction.Rollback();
-                    throw new Exception("Problem while creating Aplication it's dependents in DB: " + e.StackTrace);
-                }
+                var modification = GetModificationRepository().Get(mod.MoRecno);
+                modification.MoMrrecno = mod.MoMrrecno;
+                GetModificationRepository().Update(modification);
             }
+           
         }
     }
 }

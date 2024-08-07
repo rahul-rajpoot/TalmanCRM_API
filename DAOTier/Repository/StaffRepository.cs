@@ -195,5 +195,13 @@ namespace DAOTeir.Repository
                 }
             }
         }
+        public StaffListEnvelope FullList(StaffListHelper listHelper)
+        {
+            var query = GetQueryCriterion(listHelper);
+            int totalRecordCount = query.Count();
+            List<SpStaff> list = query.ToList();
+
+            return new StaffListEnvelope(totalRecordCount, list);
+        }
     }
 }

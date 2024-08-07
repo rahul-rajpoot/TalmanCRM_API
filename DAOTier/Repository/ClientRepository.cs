@@ -162,5 +162,13 @@ namespace DAOTeir.Repository
             List<SpClient> list = this._ctx.SpClients.ToList();
             return list;
         }
+        public ClientListEnvelope FullList(ClientListHelper listHelper)
+        {
+            var query = GetQueryCriterion(listHelper);
+            int totalRecordCount = query.Count();
+            List<SpClient> list = query.ToList();
+
+            return new ClientListEnvelope(totalRecordCount, list);
+        }
     }
 }

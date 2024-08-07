@@ -32,5 +32,14 @@ namespace EntityModel.Models
         [NotMapped]
         public List<SpClient> clientList { get; set; }
 
+        [NotMapped]
+        public string liveByOption { get; set; }
+
+        [NotMapped]
+        public string releasedInstalledBy { get; set; }
+
+        //[NotMapped]
+        //public string sendBy { get; set; }
+
     }
 }
