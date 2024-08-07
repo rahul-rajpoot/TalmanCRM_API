@@ -11,9 +11,5 @@ namespace EntityModel.Models
         public string? MajorReleaseRelno { get; set; }
         [NotMapped]
         public DateTime? MajorReleaseReldate { get; set; }
-
-
- 
-
     }
 }

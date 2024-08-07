@@ -50,6 +50,12 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetSupportRequestsManager().saveDescription(spSupportRequest);
             return spSupportRequest;
         }
-    }
-}
 
+        [HttpGet("GetAllList")]
+        public List<SpSupportRequest> GetAllList()
+        {
+            return this._btx.GetSupportRequestsManager().GetAllList();
+        }
+    }
+   
+}

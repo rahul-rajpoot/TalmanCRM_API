@@ -16,9 +16,13 @@ namespace EntityModel.Models
         [NotMapped]
         public string? srNo { get; set; }
         [NotMapped]
+        public int? SrRecno { get; set; }
+        [NotMapped]
         public string? srStatus { get; set; }
         [NotMapped]
-        public string? client { get; set; }
+        public string? Client { get; set; }
+        [NotMapped]
+        public int? ClientRecno { get; set; }
         [NotMapped]
         public string? relNo { get; set; }
         [NotMapped]

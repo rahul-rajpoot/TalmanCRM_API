@@ -2,6 +2,8 @@ using DAOTeir.Framework.Utils;
 using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
+using DAOTeir.ListHelpers;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAOTeir.Repository
 {
@@ -59,6 +61,12 @@ namespace DAOTeir.Repository
         {
             IQueryable<Invoice> query = GetQueryCriterion(listHelper);
             return query.OrderByDescending(x => x.InvoiceNumber).ToList();
+        }
+        public List<Invoice> GetInvoiceListByMorecno(int Morecno)
+        {
+            var query = string.Format("select * from invoice where sr_rec_no in (select sr_recno from spSupportRequests where sr_no in(SELECT ms_srno FROM spModSrLink WHERE ms_mono in(SELECT mo_no FROM spModifications WHERE mo_no like '%{0}')));", Morecno);
+            List<Invoice> list = this._ctx.Invoices.FromSqlRaw<Invoice>(query).ToList();
+            return list;
         }
     }
 }

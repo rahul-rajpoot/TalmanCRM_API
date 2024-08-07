@@ -56,5 +56,10 @@ namespace BusinessTeir.BusinessObjects
             SpModStatusHistory spModStatusHistory = GetModStatusHistoryRepository().Get(ShRecno);
             return spModStatusHistory;
         }
+
+        public List<SpModStatusHistory> getHistoryListbyMoRecno(int moRecno)
+        {
+            return GetModStatusHistoryRepository().getHistoryListbyMoRecno(moRecno);
+        }
     }
 }

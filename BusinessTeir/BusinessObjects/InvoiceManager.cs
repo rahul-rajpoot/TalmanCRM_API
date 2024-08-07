@@ -112,6 +112,11 @@ namespace BusinessTeir.BusinessObjects
             Invoice invoice = GetInvoiceRepository().Get(InvoiceNumber);
             return invoice;
         }
+        public List<Invoice> GetInvoiceListByMoRecno(int moRecno)
+        {
+            List<Invoice> invoiceList = GetInvoiceRepository().GetInvoiceListByMorecno(moRecno);
+            return invoiceList;
+        }
         public ErrorMessageException PrintInvoice(InvoiceListHelper listHelper)
         {
             ErrorMessageException response = new ErrorMessageException();

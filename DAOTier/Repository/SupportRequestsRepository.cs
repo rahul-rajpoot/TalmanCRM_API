@@ -98,5 +98,10 @@ namespace DAOTeir.Repository
             this._ctx.SaveChanges();
             return spSupportRequest;
         }
+        public List<SpSupportRequest> GetAllList()
+        {
+            List<SpSupportRequest> GetAllList = this._ctx.SpSupportRequests.ToList();
+            return GetAllList;
+        }
     }
 }

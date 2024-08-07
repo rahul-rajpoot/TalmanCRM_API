@@ -57,5 +57,10 @@ namespace TalmanCRMAPI.Controllers
                 return response;
             }
         }
+        [HttpGet("getInvoiceBymoRecnoList/{moRecno}")]
+        public List<Invoice> getInvoiceBymoRecnoList(int moRecno)
+        {
+            return this._btx.GetInvoiceManager().GetInvoiceListByMoRecno(moRecno);
+        }
     }
 }

@@ -31,11 +31,13 @@ namespace DAOTeir.Repository
                         if (supportRequest != null)
                         {
                             record.srNo = supportRequest.SrNo;
+                            record.SrRecno = supportRequest.SrRecno;
                             record.srStatus=supportRequest.SrStat;
                             SpClient clients = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(supportRequest.SrCurecno));
                             if (clients != null)
                             {
-                                record.client = clients.CuNo;
+                                record.Client = clients.CuNo;
+                                record.ClientRecno = clients.CuRecno;
                             }
 
                         }
@@ -85,6 +87,11 @@ namespace DAOTeir.Repository
             if (listHelper.MoMrrecno > 0)
             {
                 predicate = predicate.And(p => p.MoMrrecno.Equals(listHelper.MoMrrecno));
+            }
+            if (!String.IsNullOrEmpty(listHelper.QuickSearch))
+            {
+                predicate = predicate.And(p => p.MoNo.Contains(listHelper.QuickSearch)
+                || p.MoGendesc.Contains(listHelper.QuickSearch));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "MoUpdate" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
@@ -172,7 +179,7 @@ namespace DAOTeir.Repository
                             SpClient clients = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(supportRequest.SrCurecno));
                             if (clients != null)
                             {
-                                record.client = clients.CuNo;
+                                record.Client = clients.CuNo;
                             }
 
                         }

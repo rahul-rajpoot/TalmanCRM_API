@@ -160,5 +160,10 @@ namespace BusinessTeir.BusinessObjects
                 return spSupportRequest;
             }
         }
+        public List<SpSupportRequest> GetAllList()
+        {
+            List<SpSupportRequest> allList = GetSupportRequestsRepository().GetAllList();           
+            return allList;
+        }
     }
 }

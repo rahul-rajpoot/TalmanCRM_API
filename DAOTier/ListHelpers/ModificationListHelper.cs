@@ -140,5 +140,6 @@ namespace DAOTier.ListHelpers
         public bool MoOtherinfo { get; set; }
 
         public bool MoScopewrk { get; set; }
+        public string QuickSearch { get; set; }
     }
 }

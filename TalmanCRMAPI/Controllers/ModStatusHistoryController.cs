@@ -42,5 +42,11 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetSupportRequestsManager().Delete(id);
         }*/
+
+        [HttpGet("getHistoryListByMoRecno/{moRecno}")]
+        public List<SpModStatusHistory> getHistoryListByMoRecno(int moRecno)
+        {
+            return this._btx.GetModStatusHistoryManager().getHistoryListbyMoRecno(moRecno);
+        }
     }
 }

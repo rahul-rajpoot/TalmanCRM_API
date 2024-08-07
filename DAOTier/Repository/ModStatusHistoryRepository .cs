@@ -4,6 +4,7 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using static System.Net.Mime.MediaTypeNames;
 using Microsoft.IdentityModel.Tokens;
+using System.Collections.Generic;
 
 namespace DAOTeir.Repository
 {
@@ -75,6 +76,20 @@ namespace DAOTeir.Repository
         {
             this._ctx.SpModStatusHistories.Update(spModStatusHistory);
             this._ctx.SaveChanges();
+        }
+        public List<SpModStatusHistory> getHistoryListbyMoRecno(int moRecno)
+        {
+            List <SpModStatusHistory> historyList = this._ctx.SpModStatusHistories.Where(x => x.ShMorecno.Equals(moRecno)).OrderByDescending(d=>d.ShCrdate).ToList();
+            foreach (SpModStatusHistory history in historyList)
+            {
+                SpStaff staff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(history.ShAsgsfrn));
+                if(staff != null)
+                {
+                    history.AddBy = staff.SfName;
+                }
+               
+            }
+            return historyList;
         }
     }
 }
