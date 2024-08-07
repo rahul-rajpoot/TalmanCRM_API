@@ -26,6 +26,7 @@ namespace BusinessTeir.BusinessObjects
                 try
                 {
                     spMajorRelease.MrCrdate = DateTime.Now;
+                    spMajorRelease.Status = 1;
                     spMajorRelease.MrCrlogin = this._signedInUserPrivilege.loginId;
                     GetMajorReleaseRepository().Create(spMajorRelease);
                     transaction.Commit();

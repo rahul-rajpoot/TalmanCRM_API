@@ -161,6 +161,14 @@ namespace BusinessTeir.BusinessObjects
             }
 
         }
+        public StaffListEnvelope FullList(StaffListHelper listHelper)
+        {
+            if (listHelper == null)
+            {
+                listHelper = new StaffListHelper();
+            }
+            return GetStaffRepository().FullList(listHelper);
+        }
 
     }
 }

@@ -82,6 +82,13 @@ namespace TalmanCRMAPI.Controllers
             List<SpClient> allList = this._btx.GetClientManager().getAllClient();
             return allList;
         }
+        [HttpGet("fullList")]
+        public ClientListEnvelope FullList([FromQuery] ClientListHelper listHelper)
+        {
+            ClientListEnvelope envelope = this._btx.GetClientManager().FullList(listHelper);
+            return envelope;
+        }
+
     }
 }
 
