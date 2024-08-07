@@ -62,6 +62,10 @@ namespace BusinessTeir.BusinessObjects
                     {
                         spClient.CuUpdate = (DateTime)spClient.createcuUpdate;
                     }
+                    if (spClient.createcuUpdate != null)
+                    {
+                        spClient.CuCrdate = (DateTime)spClient.createcuUpdate;
+                    }
                     if (spClient.createcuBckupdt != null)
                     {
                         spClient.CuBckupdt = (DateTime)spClient.createcuBckupdt;

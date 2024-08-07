@@ -47,6 +47,15 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetContractManager().addNewDbCount(spContract);
             return spContract;
         }
+
+        [Route("addNewContract/")]
+        public SpContract addNewContract([FromBody] SpContract spContract)
+        {
+            this._btx.GetContractManager().addNewContract(spContract);
+            return spContract;
+        }
+
+
     }
 }
 
