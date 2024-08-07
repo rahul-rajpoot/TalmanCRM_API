@@ -37,10 +37,6 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.PjName.Equals(listHelper.PjName));
             }
-            if (!String.IsNullOrEmpty(listHelper.PjDesc) && listHelper.PjDesc != "undefined")
-            {
-                predicate = predicate.And(p => p.PjDesc.Equals(listHelper.PjDesc));
-            }
             DateTime minSqlDate = new DateTime(1753, 1, 1);
             DateTime maxSqlDate = new DateTime(9999, 12, 31);
 
@@ -125,15 +121,14 @@ namespace DAOTeir.Repository
 
             foreach (Match match in Regex.Matches(listHelper.advancedFilters, @"\{[^}]+\}"))
             {
-                if (match.Value.StartsWith("{"))
-                {
-                    string param = match.Value.Trim().Replace("{", "").Replace("}", "");
-                    string[] tokens = param.Split(',');
-                    if (tokens.Length < 2) continue;
-                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
-                    if (tokens.Length < 3) continue;
-                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+                string param = match.Value.Trim('{', '}');
+                string[] tokens = param.Split(',');
 
+                if (tokens.Length >= 2)
+                {
+                    string property = tokens[0].Split(':')[1].Trim('"');
+                    string value = tokens[1].Split(':')[1].Trim('"');
+                    filters.Add(new GridFilter(property, "eq", value));
                 }
             }
 
@@ -154,14 +149,10 @@ namespace DAOTeir.Repository
                     case "toDate":
                         if (DateTime.TryParse(filter.value, out DateTime toDate))
                             listHelper.PjTodate = toDate;
-                        break; ;
-                    case "Desc":
-                        listHelper.PjDesc = filter.value;
-                        break;
-                    default:
                         break;
                 }
             }
+
         }
     }
 }
