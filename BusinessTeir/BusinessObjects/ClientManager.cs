@@ -25,7 +25,18 @@ namespace BusinessTeir.BusinessObjects
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
-                { 
+                {
+                    spClient.CuUpdate = DateTime.Now;
+                    spClient.CuCrdate = DateTime.Now;
+                    spClient.CuBckupdt = Convert.ToDateTime("1900-01-01 00:00:00.000");
+                    spClient.CuFmsdate = Convert.ToDateTime("1900-01-01 00:00:00.000");
+                    spClient.CuRptdate = Convert.ToDateTime("1900-01-01 00:00:00.000");
+                    spClient.CuLupdate = Convert.ToDateTime("1900-01-01 00:00:00.000");
+                    spClient.CuSftdate = Convert.ToDateTime("1900-01-01 00:00:00.000");
+                    spClient.CuCnfrmdt = Convert.ToDateTime("1900-01-01 00:00:00.000");
+                    spClient.CuChgdate = Convert.ToDateTime("1900-01-01 00:00:00.000");
+
+
                     spClient.CuNo = "-";
                    var client= GetClientRepository().Create(spClient);
                     spClient.CuNo= client.CuRecno.ToString();
@@ -45,9 +56,95 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                    GetClientRepository().Update(spClient);
+                   /* spClient.CuUpdate = DateTime.Now;*/
+                    /*spClient.CuCrdate = DateTime.Now;*/
+                    if (spClient.createcuUpdate != null)
+                    {
+                        spClient.CuUpdate = (DateTime)spClient.createcuUpdate;
+                    }
+                    if (spClient.createcuBckupdt != null)
+                    {
+                        spClient.CuBckupdt = (DateTime)spClient.createcuBckupdt;
+                    }
+                    if (spClient.createcuFmsdate != null)
+                    {
+                        spClient.CuFmsdate= (DateTime)spClient.createcuFmsdate;
+                    }
+                    if (spClient.createcuRptdate != null)
+                    {
+                        spClient.CuRptdate = (DateTime)spClient.createcuRptdate;
+                    }
+                    if (spClient.createcuLupdate != null)
+                    {
+                        spClient.CuLupdate = (DateTime)spClient.createcuLupdate;
+                    }
+                    if (spClient.createcuSftdate != null)
+                    {
+                        spClient.CuSftdate= (DateTime)spClient.createcuSftdate;
+                    }
+                    if (spClient.createcuCnfrmdt != null)
+                    {
+                        spClient.CuCnfrmdt = (DateTime)spClient.createcuCnfrmdt;
+                    }
+
+                    if (spClient.createcuChgdate != null)
+                    {
+                        spClient.CuChgdate = (DateTime)spClient.createcuChgdate;
+                    }
+                    if (spClient.CuBckupro == null) { spClient.CuBckupro = "        "; }
+
+                    if (spClient.CuCrlogin == null) { spClient.CuCrlogin = "        "; }
+
+                    if (spClient.CuCrm == null) { spClient.CuCrm = "        "; }
+
+                    if (spClient.CuCtrxip == null) { spClient.CuCtrxip = "        "; }
+
+                    if (spClient.CuCtrxpw == null) { spClient.CuCtrxpw = "        "; }
+                    if (spClient.CuCtrxusr == null) { spClient.CuCtrxusr = "        "; }
+                    if (spClient.CuDisk == null) { spClient.CuDisk = "        "; }
+                    if (spClient.CuIntcomm == null) { spClient.CuIntcomm = "        "; }
+                    if (spClient.CuIntpwd == null) { spClient.CuIntpwd = "        "; }
+                    if (spClient.CuIntsec == null) { spClient.CuIntsec = "        "; }
+                    if (spClient.CuLgofl == null) { spClient.CuLgofl = "        "; }
+                    if (spClient.CuLogin == null) { spClient.CuLogin = "        "; }
+                    if (spClient.CuModemno == null) { spClient.CuModemno = "        "; }
+                    if (spClient.CuModemty == null) { spClient.CuModemty = "        ";
+                    if (spClient.CuNetwork == null) { spClient.CuNetwork = "        "; }
+                    if (spClient.CuOpsys == null) { spClient.CuOpsys = "        "; }
+                    if (spClient.CuOsverno == null) { spClient.CuOsverno = "        "; }
+                    if (spClient.CuPayterm == null) { spClient.CuPayterm = "        "; }
+                    if (spClient.CuPgxm == null) { spClient.CuPgxm = "        "; }
+                    if (spClient.CuPsctry == null) { spClient.CuPsctry = "        "; }
+                    if (spClient.CuPspcode == null) { spClient.CuPspcode = "        "; }
+                    if (spClient.CuPsstate == null) { spClient.CuPsstate = "        "; }
+                    if (spClient.CuPstown == null) { spClient.CuPstown = "        "; }
+                    if (spClient.CuPxverno == null) { spClient.CuPxverno = "        "; }
+                    if (spClient.CuRdpip == null) { spClient.CuRdpip = "        "; }
+                  if (spClient.CuRdppwrd == null) { spClient.CuRdppwrd = "        "; }
+                    if (spClient.CuRdpuser == null) { spClient.CuRdpuser = "        "; }
+                     if (spClient.CuRelmthd == null) { spClient.CuRelmthd = "        "; }
+                   if (spClient.CuSupsw == null) { spClient.CuSupsw = "        "; }
+                    if (spClient.CuTape == null) { spClient.CuTape = "        "; }
+
+                        if (spClient.CuDistrib == null) { spClient.CuDistrib = "        "; }
+                        if (spClient.CuPsadd1 == null) { spClient.CuPsadd1 = "        "; }
+                        if (spClient.CuPsadd2 == null) { spClient.CuPsadd2 = "        "; }
+                        if (spClient.CuSwemail == null) { spClient.CuSwemail = "        "; }
+                        if (spClient.CuVpnip == null) { spClient.CuVpnip = "        "; }
+                        if (spClient.CuVpnuser == null) { spClient.CuVpnuser = "        "; }
+                        if (spClient.CuVpnpwrd == null) { spClient.CuVpnpwrd = "        "; }
+                        if (spClient.CuUplogin == null) { spClient.CuUplogin = "        "; }
+                        if (spClient.CuCrlogin == null) { spClient.CuCrlogin = "        "; }
+                        if (spClient.CuUser1 == null) { spClient.CuUser1 = "        "; }
+                        if (spClient.CuUser2 == null) { spClient.CuUser2 = "        "; }
+                        if (spClient.CuTowncde == null) { spClient.CuTowncde = "        "; }
+
+
+
+                        GetClientRepository().Update(spClient);
                     transaction.Commit();
-                }
+                  }
+                    }
                 catch (Exception e)
                 {
                     transaction.Rollback();

@@ -22,5 +22,24 @@ namespace EntityModel.Models
         public bool? Selected { get; set; }
         [NotMapped]
         public bool? ChackboxReadonly { get; set; }
+        [NotMapped]
+        public DateTime? createcuUpdate { get; set; }
+        [NotMapped]
+        public DateTime? createcuCrdate { get; set; }
+        [NotMapped]
+        public DateTime? createcuBckupdt { get; set; }
+        [NotMapped]
+        public DateTime? createcuFmsdate { get; set; }
+        [NotMapped]
+        public DateTime? createcuRptdate { get; set; }
+        [NotMapped]
+        public DateTime? createcuLupdate { get; set; }
+        [NotMapped]
+        public DateTime? createcuSftdate { get; set; }
+        [NotMapped]
+        public DateTime? createcuCnfrmdt { get; set; }
+        [NotMapped]
+        public DateTime? createcuChgdate { get; set; }
+
     }
 }
