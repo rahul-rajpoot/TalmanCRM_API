@@ -2,6 +2,10 @@
 using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
+using DAOTier.UtilDtos;
+using System.Text.RegularExpressions;
+using NPOI.SS.Formula.Functions;
+using Match = System.Text.RegularExpressions.Match;
 
 namespace DAOTeir.Repository
 {
@@ -47,16 +51,44 @@ namespace DAOTeir.Repository
         }
         private IQueryable<SpTimesheet> GetQueryCriterion(SpTimesheetListHelper listHelper)
         {
+            this.SetAdvancedGridFilters(listHelper);
             IQueryable<SpTimesheet> query = this._ctx.SpTimesheets;
             var predicate = PredicateBuilder.True<SpTimesheet>();
             if (!String.IsNullOrEmpty(listHelper.TsNotes))
             {
                 predicate = predicate.And(p => p.TsNotes.Equals(listHelper.TsNotes));
             }
+
+            if (listHelper.TsSrrecno > 0)
+            {
+                predicate = predicate.And(p => p.TsSrrecno.Equals(listHelper.TsSrrecno));
+            }
+
+            if (listHelper.TsMorecno > 0)
+            {
+                predicate = predicate.And(p => p.TsMorecno.Equals(listHelper.TsMorecno));
+            }
+            
+
+            
+            DateTime minSqlDate = new DateTime(1753, 1, 1);
+            DateTime maxSqlDate = new DateTime(9999, 12, 31);
+
+            if (listHelper.TsSttime != null && listHelper.TsSttime >= minSqlDate && listHelper.TsSttime <= maxSqlDate)
+            {
+                predicate = predicate.And(p => p.TsSttime >= listHelper.TsSttime);
+            }
+
+            if (listHelper.TsSttime != null && listHelper.TsSttime >= minSqlDate && listHelper.TsSttime <= maxSqlDate)
+            {
+                predicate = predicate.And(p => p.TsSttime <= listHelper.TsSttime);
+            }
+
             if (listHelper.TsRecno > 0)
             {
                 predicate = predicate.And(p => p.TsRecno.Equals(listHelper.TsRecno));
             }
+
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
                 predicate = predicate.And(p => p.TsNotes.ToLower().Contains(listHelper.QuickSearch.ToLower()));
@@ -131,6 +163,57 @@ namespace DAOTeir.Repository
             string timeStr = $"{hours:D2}:{minutes:D2}";
 
             return timeStr;
+        }
+
+        private void SetAdvancedGridFilters(SpTimesheetListHelper listHelper)
+        {
+            if (string.IsNullOrEmpty(listHelper.advancedFilters)) return;
+            List<GridFilter> filters = new List<GridFilter>();
+
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("[", "");
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
+
+            foreach (Match match in Regex.Matches(listHelper.advancedFilters, @"\{[^}]+\}"))
+            {
+                if (match.Value.StartsWith("{"))
+                {
+                    string param = match.Value.Trim().Replace("{", "").Replace("}", "");
+                    string[] tokens = param.Split(',');
+                    if (tokens.Length < 2) continue;
+                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+                    if (tokens.Length < 3) continue;
+                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+
+                }
+            }
+
+            foreach (GridFilter filter in filters)
+            {
+                switch (filter.property)
+                {
+                    case "srNo":
+                        listHelper.TsSrrecno = int.Parse(filter.value);
+                        break;
+                    case "modNo":
+                        listHelper.TsMorecno = int.Parse(filter.value);
+                        break;
+
+                    // case "fromDate":
+                    //     if (DateTime.TryParse(filter.value, out DateTime fromDate))
+                    //         listHelper.PjFrdate = fromDate;
+                    //     break;
+                    // case "toDate":
+                    //     if (DateTime.TryParse(filter.value, out DateTime toDate))
+                    //         listHelper.PjTodate = toDate;
+                    //     break; ;
+                    // case "Desc":
+                    //     listHelper.PjDesc = filter.value;
+                    //     break;
+                    default:
+                        break;
+                }
+            }
         }
     }
 }
