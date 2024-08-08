@@ -43,5 +43,8 @@ namespace EntityModel.Models
         [NotMapped]
         public bool? ChackboxAll { get; set; }
 
+        [NotMapped]
+        public List<SpClientSystem> systemList { get; set; }
+
     }
 }
