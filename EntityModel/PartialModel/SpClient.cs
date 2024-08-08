@@ -40,6 +40,8 @@ namespace EntityModel.Models
         public DateTime? createcuCnfrmdt { get; set; }
         [NotMapped]
         public DateTime? createcuChgdate { get; set; }
+        [NotMapped]
+        public bool? ChackboxAll { get; set; }
 
     }
 }
