@@ -216,5 +216,9 @@ namespace BusinessTeir.BusinessObjects
             }
             return GetClientRepository().FullList(listHelper);
         }
+        public List<SpClientSystem> GetClientSyaytemListByCuNo(int CuRecno)
+        {
+            return GetClientRepository().GetSystemList(CuRecno);
+        }
     }
 }

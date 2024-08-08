@@ -170,5 +170,13 @@ namespace DAOTeir.Repository
 
             return new ClientListEnvelope(totalRecordCount, list);
         }
+
+
+
+        public List<SpClientSystem> GetSystemList(int CuRecno)
+        {
+            List<SpClientSystem> list = this._ctx.SpClientSystems.Where(x => x.CsCurecno.Equals(CuRecno)).ToList();
+            return list;
+        }
     }
 }

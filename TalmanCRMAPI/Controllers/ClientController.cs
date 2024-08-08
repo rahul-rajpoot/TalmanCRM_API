@@ -88,6 +88,11 @@ namespace TalmanCRMAPI.Controllers
             ClientListEnvelope envelope = this._btx.GetClientManager().FullList(listHelper);
             return envelope;
         }
+        [HttpGet("GetClientSyaytemListByCuNo/{CuRecno}")]
+        public List<SpClientSystem> GetClientSyaytemListByCuNo(int CuRecno)
+        {
+            return this._btx.GetClientManager().GetClientSyaytemListByCuNo(CuRecno);
+        }
 
     }
 }
