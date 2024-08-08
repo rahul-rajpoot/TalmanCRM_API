@@ -51,8 +51,13 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetStagingSupportEmailManager().changeStatusDiscardEmail(id);
         }
-       
 
+        //[HttpGet("Major/list")]
+        //public MajorReleaseListEnvelope MajorReleaseList()
+        //{
+        //    MajorReleaseListEnvelope envelope = this._btx.GetMajorReleaseManager().GetDropdownList();
+        //    return envelope;
+        //}
 
         /*[HttpPost]
         [Route("delete/{id}")]

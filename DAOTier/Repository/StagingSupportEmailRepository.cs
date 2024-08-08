@@ -18,6 +18,7 @@ namespace DAOTier.Repository
         {
             this._ctx = ctx;
         }
+
         public StagingSupportEmailListEnvelope GetListEnvelope(StagingSupportEmailListHelper listHelper)
         {
             var query = GetQueryCriterion(listHelper);
@@ -31,7 +32,10 @@ namespace DAOTier.Repository
         {
             IQueryable<StagingSupportEmail> query = this._ctx.StagingSupportEmails;
             var predicate = PredicateBuilder.True<StagingSupportEmail>();
-            
+            if (listHelper.Status >= 0)
+            {
+                predicate = predicate.And(p => p.Status.Equals(listHelper.Status));
+            }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Id" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
         }
@@ -48,11 +52,16 @@ namespace DAOTier.Repository
             {
                 try
                 {
-                    string query = string.Format("UPDATE [dbo].[StagingSupportEmail] SET status ={1}  WHERE id = {0}", id, 2);
-                    this._ctx.Database.ExecuteSqlRaw(query);
+                    string query = string.Format("UPDATE [dbo].[StagingSupportEmail] SET status ={1}  WHERE id = {0}", id, 1);
+                    string query1 = string.Format("UPDATE [dbo].[StagingSupportEmail] SET status ={2}  WHERE id = {0}", id, 2);
+                    string query2 = string.Format("UPDATE [dbo].[StagingSupportEmail] SET status ={3}  WHERE id = {0}", id, 3);
+                    this._ctx.Database.ExecuteSqlRaw(query,query1,query2);
                     this._ctx.SaveChanges();
                     transaction.Commit();
+
                 }
+
+
                 catch (Exception e)
                 {
                     transaction.Rollback();
