@@ -42,13 +42,13 @@ namespace DAOTier.Repository
             return stagingSupportEmail;
         }
 
-        public void changeStatusDiscardEmail(int recNo)
+        public void changeStatusDiscardEmail(int id)
         {
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
                 {
-                    string query = string.Format("UPDATE [dbo].[StagingSupportEmail] SET status ='{1}'  WHERE id = {0}", recNo, "DiscardEmail");
+                    string query = string.Format("UPDATE [dbo].[StagingSupportEmail] SET status ={1}  WHERE id = {0}", id, 2);
                     this._ctx.Database.ExecuteSqlRaw(query);
                     this._ctx.SaveChanges();
                     transaction.Commit();
