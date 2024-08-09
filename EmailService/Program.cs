@@ -14,15 +14,18 @@ namespace EmailService
 
             var stagingEmailService = new StagingSupportEmailService();
 
-            
 
+            //var testString = "NORMAL priority mod #32643 (WP2CLASS) status was changed from SCHEDULED to ASSIGNED by SI (SR 109428)";
+
+            //Console.WriteLine($"result:{stagingEmailService.GetSRNumberFromSubjectLine(testString)}");
+            //;
 
             var intervaltime = 150; // time in minutes interval
             var lastruntime = DateTime.UtcNow.AddMinutes(-intervaltime);
 
 
             //for testing , comment out the hostfactory function and uncomment this to run 
-          //  stagingEmailService.FetchAndProcessEmailsAsync(lastruntime).GetAwaiter().GetResult();
+            // stagingEmailService.FetchAndProcessEmailsAsync(lastruntime).GetAwaiter().GetResult();
 
 
             var exitCode = HostFactory.Run(x =>

@@ -83,9 +83,61 @@ namespace EmailService
                 foreach (var message in messages)
                 {
 
+                    string msgID = message?.Id;
+
                     // Checking for duplicate messages
-                    if (!_dbContext.StagingSupportEmails.Any(e => e.OutlookMessageId == message.Id))
+                    if (!isEmailDuplicate(msgID))
                     {
+
+                        //checking SR in subject line of the messages
+
+                        if (ContainsSRWithNumber(message?.Subject))
+                        {
+
+                            //if SR is not present in database
+                            if (!SRPresentInDatabase(message?.Subject))
+                            {
+                                //If SR is in the subject line but not in database, SR may not have been created.
+                                Console.WriteLine($"SR Number {GetSRNumberFromSubjectLine(message?.Subject)}");
+
+                              
+
+                               
+                            }
+                            else
+                            {
+                                //logic to add the email to timesheet.When SR is already created in database new emails to be added in timesheet
+                               string   SRFromMessage=GetSRNumberFromSubjectLine(message?.Subject);
+                              var srNumber=  this._dbContext.SpSupportRequests.FirstOrDefault(e => e.SrNo == SRFromMessage);
+
+                                //create timesheet record with srNumber and save in database
+                           
+                             
+                               
+                                Console.WriteLine($"from database {srNumber}");
+                           
+                            }
+                           
+
+                        }
+                        else
+                        {
+                            
+                            //Logic when SR is not present in incomming message subject line; checking email from client
+
+                            //check from email present in client table. If no SR in subject line and is from client create SR
+                            var fromEmail = message.From?.EmailAddress?.Address;
+                            if (isEmailFromOurClient(fromEmail))
+                            {
+                                //create a new sr record and save in database.
+
+                        
+
+                                Console.WriteLine($"Client found {fromEmail}");
+                            }
+                        }
+
+
                         var email = new StagingSupportEmail
                         {
                           
@@ -153,12 +205,12 @@ namespace EmailService
                        
                     }
 
-                    Console.WriteLine("fetching emails completed");
+                  
 
             
                 }
 
-                await _dbContext.SaveChangesAsync();
+                //await _dbContext.SaveChangesAsync();
             }
             catch (Exception ex)
             {
@@ -183,6 +235,70 @@ namespace EmailService
             return match.Success ? match.Value : bodyContent;
         }
 
+
+        // function to check whether the body contains the keyword SR followed by number
+        public bool ContainsSRWithNumber(string subjectContent)
+        {
+
+            string pattern = @"SR\s*\d+";
+
+            return Regex.IsMatch(subjectContent, pattern);
+        }
+
+
+        //Function to extract SR number from the subject line
+        public String GetSRNumberFromSubjectLine(string SubjectContent)
+        {
+            string pattern = @"SR\s*(\d+)";
+
+            Regex regex = new Regex(pattern);
+
+            Match match = regex.Match(SubjectContent);
+
+            if (match.Success)
+            {
+                return match.Groups[1].Value;
+            }
+
+            return string.Empty;
+        }
+
+        private bool SRPresentInDatabase(string subjectContent)
+        {
+            string srNumber = GetSRNumberFromSubjectLine(subjectContent);
+            return this._dbContext.SpSupportRequests.Any(e => e.SrNo.Equals(srNumber));
+        }
+
+
+        private bool isEmailFromOurClient(string fromEmail)
+        {
+
+            SpClient client= this._dbContext.SpClients.FirstOrDefault(e=>e.CuSwemail.Contains(fromEmail));
+
+            if (client != null) {
+
+                return true;
+            }
+
+            return false;
+            
+           
+
+        }
+
+
+        private bool isEmailDuplicate(string messageId)
+        {
+            StagingSupportEmail stagingSupportEmail=this._dbContext.StagingSupportEmails.FirstOrDefault(e=>e.OutlookMessageId.Contains(messageId));
+
+            if (stagingSupportEmail != null) {
+
+                return true;
+            
+            }
+
+            return false;
+        }
     }
 
    
