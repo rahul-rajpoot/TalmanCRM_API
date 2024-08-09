@@ -26,7 +26,10 @@ namespace Business.Facade
             return new StagingSupportEmailManager(this._signedInUserPrivilege);
 
         }
-
+        public StagingSupportEmailAttachmentManager GetStagingSupportEmailAttachmentManager()
+        {
+            return new StagingSupportEmailAttachmentManager(this._signedInUserPrivilege);
+        }
         public SpContactsManager GetSpContactsManager()
         {
             return new SpContactsManager(this._signedInUserPrivilege);

@@ -46,10 +46,10 @@ namespace TalmanCRMAPI.Controllers
         }
 
         [HttpPost]
-        [Route("DiscardEmail/{id}")]
-        public void changeStatusDiscardEmail(int id)
+        [Route("DiscardEmail/{id}/{status}")]
+        public void changeStatusDiscardEmail(int id,int status)
         {
-            this._btx.GetStagingSupportEmailManager().changeStatusDiscardEmail(id);
+            this._btx.GetStagingSupportEmailManager().changeStatusDiscardEmail(id,status);
         }
 
         //[HttpGet("Major/list")]

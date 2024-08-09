@@ -25,7 +25,12 @@ namespace BusinessTeir.BusinessObjects
             {
                 listHelper = new StagingSupportEmailListHelper();
             }
-            return GetStagingSupportEmailRepository().GetListEnvelope(listHelper);
+            StagingSupportEmailListEnvelope stagingSupportEmailListEnvelope= GetStagingSupportEmailRepository().GetListEnvelope(listHelper);
+            foreach (var envelope in stagingSupportEmailListEnvelope.results) 
+            {
+                envelope.stagingSupportEmailAttachments = GetStagingSupportEmailAttachmentRepository().GetListByid(envelope.Id);
+            }
+            return stagingSupportEmailListEnvelope;
         }
 
         public void SaveData(StagingSupportEmail stagingSupportEmail)
@@ -66,9 +71,9 @@ namespace BusinessTeir.BusinessObjects
         {
             GetStagingSupportEmailRepository().Delete(id);
         }
-        public void changeStatusDiscardEmail(int id)
+        public void changeStatusDiscardEmail(int id,int status)
         {
-            GetStagingSupportEmailRepository().changeStatusDiscardEmail(id);
+            GetStagingSupportEmailRepository().changeStatusDiscardEmail(id,status);
         }
     }
     

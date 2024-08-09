@@ -46,16 +46,14 @@ namespace DAOTier.Repository
             return stagingSupportEmail;
         }
 
-        public void changeStatusDiscardEmail(int id)
+        public void changeStatusDiscardEmail(int id,int status)
         {
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
                 {
-                    string query = string.Format("UPDATE [dbo].[StagingSupportEmail] SET status ={1}  WHERE id = {0}", id, 1);
-                    string query1 = string.Format("UPDATE [dbo].[StagingSupportEmail] SET status ={2}  WHERE id = {0}", id, 2);
-                    string query2 = string.Format("UPDATE [dbo].[StagingSupportEmail] SET status ={3}  WHERE id = {0}", id, 3);
-                    this._ctx.Database.ExecuteSqlRaw(query,query1,query2);
+                    string query = string.Format("UPDATE [dbo].[StagingSupportEmail] SET status ={1}  WHERE id = {0}", id,status);
+                    this._ctx.Database.ExecuteSqlRaw(query);
                     this._ctx.SaveChanges();
                     transaction.Commit();
 
