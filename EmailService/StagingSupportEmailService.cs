@@ -22,7 +22,7 @@ namespace EmailService
 
         private readonly string _clientId = "434ddee1-332a-4a10-ae8f-89c0140b8a2a";
         private readonly string _tenantId = "3df55aae-ec29-4e2c-82d9-d8117ccec38d";
-        private readonly string _certificatePath = "c:\\script\\pnp.pfx";
+        private readonly string _certificatePath = "C:\\talman_crm_workspace\\talman_crm_api\\EmailService\\certificate\\pnp.pfx";
         private readonly string _user = "tcc@talman.com.au";
 
 
