@@ -110,6 +110,7 @@ namespace BusinessTeir.BusinessObjects
                     if (supportRequest != null)
                     {
                         spModSrLink.SrDesc = supportRequest.SrGendesc;
+                        spModSrLink.SrRecno= supportRequest.SrRecno;
                     }
                     SpStaff spStaff = GetStaffRepository().Get(supportRequest.SrAsgsfrn);
                     if (spStaff != null)
@@ -119,6 +120,28 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
             return spModSrLinkList;
+        }
+        public SpModSrLink linkSRToModification(string SrNo, string MoNo)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    SpModSrLink spModSrLink = new SpModSrLink();
+                    spModSrLink.MsMono = MoNo;
+                    spModSrLink.MsSrno = SrNo;
+                    spModSrLink.MsChgdate = DateTime.Now;
+                    spModSrLink.MsCrdate = DateTime.Now;
+                    GetModSrLinkRepository().Create(spModSrLink);
+                    transaction.Commit();
+                    return spModSrLink;
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while creating ModSrlink it's dependents in DB: " + e.StackTrace);
+                }
+            }
         }
     }
 }

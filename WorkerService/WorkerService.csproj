@@ -25,5 +25,6 @@
     </PackageReference>
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="6.0.1" />
     <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
+    <PackageReference Include="Topshelf" Version="4.3.0" />
   </ItemGroup>
 </Project>

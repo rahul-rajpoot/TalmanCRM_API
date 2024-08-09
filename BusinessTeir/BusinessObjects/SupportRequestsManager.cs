@@ -165,5 +165,13 @@ namespace BusinessTeir.BusinessObjects
             List<SpSupportRequest> allList = GetSupportRequestsRepository().GetAllList();           
             return allList;
         }
+        public SupportRequestsListEnvelope GetAllList(SupportRequestsListHelper listHelper)
+        {
+            if (listHelper == null)
+            {
+                listHelper = new SupportRequestsListHelper();
+            }
+            return GetSupportRequestsRepository().GetAllList(listHelper);
+        }
     }
 }

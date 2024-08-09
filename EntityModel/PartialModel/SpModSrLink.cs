@@ -19,5 +19,7 @@ namespace EntityModel.Models
 
         [NotMapped]
         public string? SrDesc { get; set; }
+        [NotMapped]
+        public int? SrRecno { get; set; }
     }
 }

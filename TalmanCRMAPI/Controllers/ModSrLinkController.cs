@@ -53,6 +53,13 @@ namespace TalmanCRMAPI.Controllers
         {
             return this._btx.GetModSrLinkManager().GetSRModLinkbyMono(Mono);
         }
+
+        [HttpPost]
+        [Route("linkSRToModification/{SrNo}/{MoNo}")]
+        public SpModSrLink linkSRToModification(string SrNo, string MoNo)
+        {
+            return this._btx.GetModSrLinkManager().linkSRToModification(SrNo, MoNo); 
+        }
     }
 }
 

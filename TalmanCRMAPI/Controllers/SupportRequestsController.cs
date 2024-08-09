@@ -56,6 +56,12 @@ namespace TalmanCRMAPI.Controllers
         {
             return this._btx.GetSupportRequestsManager().GetAllList();
         }
+        [HttpGet("AllListByEnvelope")]
+        public SupportRequestsListEnvelope AllList([FromQuery] SupportRequestsListHelper listHelper)
+        {
+            SupportRequestsListEnvelope envelope = this._btx.GetSupportRequestsManager().GetAllList(listHelper);
+            return envelope;
+        }
     }
    
 }

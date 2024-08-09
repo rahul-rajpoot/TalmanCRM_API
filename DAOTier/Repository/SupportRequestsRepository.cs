@@ -103,5 +103,49 @@ namespace DAOTeir.Repository
             List<SpSupportRequest> GetAllList = this._ctx.SpSupportRequests.ToList();
             return GetAllList;
         }
+
+
+        public SupportRequestsListEnvelope GetAllList(SupportRequestsListHelper listHelper)
+        {
+            var query = GetQueryCriterion(listHelper);
+            int totalRecordCount = query.Count();
+            List<SpSupportRequest> list = query.ToList();
+            foreach (var item in list)
+            {
+                SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.SrCurecno));
+                if (spClient != null)
+                {
+                    item.clientCuNo = spClient.CuName;
+                }
+                SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(item.SrAsgsfrn));
+                if (spStaff != null)
+                {
+                    item.loggedBy = spStaff.SfName;
+                }
+                SpStaff spStaffTo = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(item.SrLogsfrn));
+                if (spStaffTo != null)
+                {
+                    item.assingTo = spStaffTo.SfName;
+                }
+                SpProject spProject = this._ctx.SpProjects.FirstOrDefault(x => x.PjRecno.Equals(item.SrPjrecno));
+                if (spProject != null)
+                {
+                    item.project = spProject.PjNo;
+                }
+                if (!String.IsNullOrEmpty(item.SrQuotno))
+                {
+                    item.SrQuotno = null;
+                }
+                if (!String.IsNullOrEmpty(item.SrInvno))
+                {
+                    item.SrInvno = null;
+                }
+                if (!String.IsNullOrEmpty(item.SrCatg))
+                {
+                    item.SrCatg = null;
+                }
+            }
+            return new SupportRequestsListEnvelope(totalRecordCount, list);
+        }
     }
 }

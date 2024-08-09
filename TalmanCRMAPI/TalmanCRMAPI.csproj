@@ -25,6 +25,7 @@
     </PackageReference>
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.4.0" />
     <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
+    <PackageReference Include="Topshelf" Version="4.3.0" />
   </ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\BusinessTeir\BusinessTeir.csproj" />
