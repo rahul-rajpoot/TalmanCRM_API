@@ -4,6 +4,8 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using static System.Net.Mime.MediaTypeNames;
 using Microsoft.IdentityModel.Tokens;
+using DAOTier.UtilDtos;
+using System.Text.RegularExpressions;
 
 namespace DAOTeir.Repository
 {
@@ -31,13 +33,11 @@ namespace DAOTeir.Repository
                         if (supportRequest != null)
                         {
                             record.srNo = supportRequest.SrNo;
-                            record.SrRecno = supportRequest.SrRecno;
                             record.srStatus=supportRequest.SrStat;
                             SpClient clients = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(supportRequest.SrCurecno));
                             if (clients != null)
                             {
                                 record.Client = clients.CuNo;
-                                record.ClientRecno = clients.CuRecno;
                             }
 
                         }
@@ -73,12 +73,24 @@ namespace DAOTeir.Repository
             return new ModificationListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpModification> GetQueryCriterion(ModificationListHelper listHelper)
-        {
+        {   
+            this.SetAdvancedGridFilters(listHelper);
             IQueryable<SpModification> query = this._ctx.SpModifications;
             var predicate = PredicateBuilder.True<SpModification>();
-            if (!String.IsNullOrEmpty(listHelper.MoNo))
+            if (!String.IsNullOrEmpty(listHelper.MoNo) && listHelper.MoNo!="null")
             {
                 predicate = predicate.And(p => p.MoNo.Equals(listHelper.MoNo));
+            }
+            if (!String.IsNullOrEmpty(listHelper.MoNoFrom) && listHelper.MoNoFrom != "null")
+            {
+                predicate = predicate.And(x => string.Compare(x.MoNo.Trim(), listHelper.MoNoFrom) >= 0 &&
+                string.Compare(x.MoNo.Trim(), listHelper.MoNoTo) <= 0);
+            }
+  
+            if (!String.IsNullOrEmpty(listHelper.MoVerscomFrom) && listHelper.MoVerscomFrom != "null")
+            {
+                predicate = predicate.And(x => string.Compare(x.MoVerscom.Trim(), listHelper.MoVerscomFrom) >= 0 &&
+                string.Compare(x.MoVerscom.Trim(), listHelper.MoVerscomTo) <= 0);
             }
             if (listHelper.MoRecno > 0)
             {
@@ -88,11 +100,49 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.MoMrrecno.Equals(listHelper.MoMrrecno));
             }
-            if (!String.IsNullOrEmpty(listHelper.QuickSearch))
+            if (listHelper.MoSmrecno > 0)
             {
-                predicate = predicate.And(p => p.MoNo.Contains(listHelper.QuickSearch)
-                || p.MoGendesc.Contains(listHelper.QuickSearch));
+                predicate = predicate.And(p => p.MoSmrecno.Equals(listHelper.MoSmrecno));
             }
+            if (!String.IsNullOrEmpty(listHelper.MoCategry) && listHelper.MoCategry != "null")
+            {
+                predicate = predicate.And(p => p.MoCategry.Equals(listHelper.MoCategry));
+            }
+            if (!String.IsNullOrEmpty(listHelper.MoDegdiff) && listHelper.MoDegdiff != "null")
+            {
+                predicate = predicate.And(p => p.MoDegdiff.Equals(listHelper.MoDegdiff));
+            }
+            if (!String.IsNullOrEmpty(listHelper.MoPriorty) && listHelper.MoPriorty != "null")
+            {
+                predicate = predicate.And(p => p.MoPriorty.Equals(listHelper.MoPriorty));
+            }
+            if (!String.IsNullOrEmpty(listHelper.MoGendesc) && listHelper.MoGendesc != "null")
+            {
+                predicate = predicate.And(p => p.MoGendesc.Equals(listHelper.MoGendesc));
+            }
+            if (!String.IsNullOrEmpty(listHelper.MoDetdesc) && listHelper.MoDetdesc != "null")
+            {
+                predicate = predicate.And(p => p.MoDetdesc.Equals(listHelper.MoDetdesc));
+            }
+            if (!String.IsNullOrEmpty(listHelper.startMoDatein) && listHelper.startMoDatein != "null")
+            {
+                predicate = predicate.And(p => p.MoDatein >= DateTime.Parse(listHelper.startMoDatein));
+            }
+            if (!String.IsNullOrEmpty(listHelper.endMoDatein) && listHelper.endMoDatein != "null")
+            {
+                predicate = predicate.And(p => p.MoDatein <= DateTime.Parse(listHelper.endMoDatein));
+            }
+            if (listHelper.startMoDatecom != null)
+            {
+                predicate = predicate.And(p => p.MoDatecom >= (listHelper.startMoDatecom));
+                predicate = predicate.And(p => p.MoDatecom <= (listHelper.endMoDatecom));
+            }
+            if (listHelper.startMoDatereq != null)
+            {
+                predicate = predicate.And(p => p.MoDatereq >= (listHelper.startMoDatereq));
+                predicate = predicate.And(p => p.MoDatereq <= (listHelper.endMoDatereq));
+            }
+
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "MoUpdate" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
 
@@ -247,6 +297,98 @@ namespace DAOTeir.Repository
         {
             SpModification spModification = this._ctx.SpModifications.FirstOrDefault(x => x.MoRecno == moRecno);
             return spModification;
+        }
+        private void SetAdvancedGridFilters(ModificationListHelper listHelper)
+        {
+            if (string.IsNullOrEmpty(listHelper.advancedFilters)) return;
+
+            List<GridFilter> filters = new List<GridFilter>();
+
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("[", "");
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
+
+            foreach (Match match in Regex.Matches(listHelper.advancedFilters, @"\{[^}]+\}"))
+            {
+                if (match.Value.StartsWith("{"))
+                {
+                    string param = match.Value.Trim().Replace("{", "").Replace("}", "");
+                    string[] tokens = param.Split(',');
+                    if (tokens.Length < 2) continue;
+                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+                }
+            }
+
+            foreach (GridFilter filter in filters)
+            {
+                switch (filter.property)
+                {
+                    case "modNo":
+                        listHelper.MoNo = filter.value;
+                        break;
+                    case "modNoFrom":
+                        /*  this._ctx.SpModifications.Add();*/
+                        listHelper.MoNoFrom = filter.value;
+                        /*listHelper.MoNoFrom = int.Parse(filter.value);*/
+                        break;
+                    case "modNoTo":
+                        listHelper.MoNoTo = filter.value;
+                        break;
+                    case "modVersion":
+                        listHelper.MoVerscom = filter.value;
+                        break;
+                    case "modVersionFrom":
+                        listHelper.MoVerscomFrom = filter.value;
+                        break;
+                    case "modVersionTo":
+                        listHelper.MoVerscomTo = filter.value;
+                        break;
+                    case "modGendesc":
+                        listHelper.MoGendesc = filter.value;
+                        break;
+                    case "modDetdesc":
+                        listHelper.MoDetdesc = filter.value;
+                        break;
+                    case "modCategry":
+                        listHelper.MoCategry = filter.value;
+                        break;
+                    case "modDegdiff":
+                        listHelper.MoDegdiff = filter.value;
+                        break;
+                    case "modPriorty":
+                        listHelper.MoPriorty = filter.value;
+                        break;
+                    case "modRelno":
+                        listHelper.MoMrrecno = int .Parse(filter.value);
+                        break;
+                    case "modSource":
+                        listHelper.MoSmrecno = int.Parse(filter.value);
+                        break;
+                    case "inputStrtdate":
+                        listHelper.startMoDatein = filter.value.Replace("T00", "");
+                        break;
+                    case "inputEnddate":
+                        listHelper.endMoDatein= filter.value.Replace("T00", ""); ;
+                        break;
+                    case "Completedstartdate":
+                        string Cmpstrtdt = filter.value.Replace("T00", "");
+                        listHelper.startMoDatecom = DateTime.Parse(Cmpstrtdt);
+                        break;
+                    case "Completedenddate":
+                        string Cmpendtdt = filter.value.Replace("T00", "");
+                        listHelper.endMoDatecom = DateTime.Parse(Cmpendtdt);
+                        break;
+                    case "Requiredstartdate":
+                        string startMoDatereq = filter.value.Replace("T00", "");
+                        listHelper.startMoDatereq = DateTime.Parse(startMoDatereq);
+                        break;
+                    case "Requiredenddate":
+                        string endMoDatereq = filter.value.Replace("T00", "");
+                        listHelper.endMoDatereq = DateTime.Parse(filter.value);
+                        break;
+                    default:
+                        break;
+                }
+            }
         }
     }
 }

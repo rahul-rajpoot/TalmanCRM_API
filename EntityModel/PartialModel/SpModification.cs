@@ -47,6 +47,13 @@ namespace EntityModel.Models
         public DateTime? createmoAvadate { get; set; }
         [NotMapped]
         public DateTime? createmoTstokdt { get; set; }
+        [NotMapped]
+        public DateTime? createmoCrdate { get; set; }
+        [NotMapped]
+        public DateTime? Inputstartdt { get; set; }
+        [NotMapped]
+        public DateTime? Inputenddt { get; set; }
+
 
     }
 }

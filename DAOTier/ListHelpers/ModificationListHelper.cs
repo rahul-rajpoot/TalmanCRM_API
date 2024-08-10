@@ -9,7 +9,7 @@ namespace DAOTier.ListHelpers
 
         public int MoSeq { get; set; }
 
-        public DateTime MoDatein { get; set; }
+        public DateTime? MoDatein { get; set; }
 
         public DateTime MoDatereq { get; set; }
 
@@ -140,6 +140,26 @@ namespace DAOTier.ListHelpers
         public bool MoOtherinfo { get; set; }
 
         public bool MoScopewrk { get; set; }
-        public string QuickSearch { get; set; }
+        public string? startMoDatein { get; set; }
+
+        public string? endMoDatein { get; set; }
+
+        public DateTime? startMoDatecom { get; set; }
+
+        public DateTime? endMoDatecom { get; set; }
+
+        public DateTime? startMoDatereq { get; set; }
+
+        public DateTime? endMoDatereq { get; set; }
+
+        public string? MoNoFrom { get; set; } = null!;
+
+        public string? MoNoTo { get; set; } = null!;
+
+        public string? MoVerscomFrom { get; set; } = null!;
+
+        public string? MoVerscomTo { get; set; } = null!;
+
+
     }
 }

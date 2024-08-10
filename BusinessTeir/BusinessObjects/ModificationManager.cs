@@ -37,7 +37,7 @@ namespace BusinessTeir.BusinessObjects
                     spModification.MoSchdt = Convert.ToDateTime("1753-1-1 12:00:00.000");
                     spModification.MoQadt = Convert.ToDateTime("1753-1-1 12:00:00.000");
                     spModification.MoDatein = Convert.ToDateTime("1753-1-1 12:00:00.000");
-
+                    spModification.MoStatus = "LOGGED";
                     if (spModification.MoDatereq != null)
                     {
                         spModification.MoDatereq = (DateTime)spModification.MoDatereq;
@@ -62,8 +62,12 @@ namespace BusinessTeir.BusinessObjects
                 try
                 {
                     spModification.MoChgdate = DateTime.Now;
-                    spModification.MoCrdate = DateTime.Now;
                     spModification.MoUpdate = DateTime.Now;
+                   
+                    if (spModification.createmoCrdate != null)
+                    {
+                        spModification.MoCrdate = (DateTime)spModification.createmoCrdate;
+                    }
                     if (spModification.createmoDatein != null)
                     {
                         spModification.MoDatein = (DateTime)spModification.createmoDatein;
