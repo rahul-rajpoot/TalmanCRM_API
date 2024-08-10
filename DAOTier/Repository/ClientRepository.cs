@@ -52,6 +52,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.CuObsolF.Equals(listHelper.CuObsolF));
             }
+            if (listHelper.CuObsolF == false)
+            {
+                predicate = predicate.And(p => p.CuObsolF.Equals(listHelper.CuObsolF));
+            }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
                 predicate = predicate.And(p => p.CuName.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.CuAdd1.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.CuAdd2.StartsWith(listHelper.QuickSearch) || p.CuTown.StartsWith(listHelper.QuickSearch) || p.CuNo.StartsWith(listHelper.QuickSearch));

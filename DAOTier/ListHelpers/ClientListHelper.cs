@@ -6,7 +6,7 @@ namespace DAOTier.ListHelpers
     {
         public string CuNo { get; set; } = null!;
 
-        public bool CuObsolF { get; set; }
+        public bool? CuObsolF { get; set; }
 
         public string CuName { get; set; } = null!;
 
