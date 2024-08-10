@@ -392,5 +392,13 @@ CREATE TABLE cpi_Increments(
 Alter Table spClientReleases ADD send_by int
 ALTER TABLE spClients  ADD cpiIncrement DECIMAL(20,2) ;
 
+---------------------------------------------------------------------------------------------
+
+ALTER TABLE StagingSupportEmail
+ADD action_by integer;
+
+ALTER TABLE StagingSupportEmail
+ADD action_at datetime;
+
 
 

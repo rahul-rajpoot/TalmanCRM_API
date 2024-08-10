@@ -4971,6 +4971,10 @@ public partial class localdbContext : DbContext
             entity.ToTable("StagingSupportEmail");
 
             entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.ActionAt)
+                .HasColumnType("datetime")
+                .HasColumnName("action_at");
+            entity.Property(e => e.ActionBy).HasColumnName("action_by");
             entity.Property(e => e.Body)
                 .HasColumnType("text")
                 .HasColumnName("body");

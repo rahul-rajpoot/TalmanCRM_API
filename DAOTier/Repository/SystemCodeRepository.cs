@@ -20,15 +20,15 @@ namespace DAOTeir.Repository
             int totalRecordCount = query.Count();
             List<SpClientSystem> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
 
-            /* foreach (SpClientSystem systemCodes in list)
+            foreach (SpClientSystem systemCodes in list)
             {
                 SpClient? spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(systemCodes.CsCurecno));
                 if (spClient != null)
                 {
                     systemCodes.ClientName = spClient.CuName;
                 }
-            }*/
-    
+            }
+
             foreach (SpClientSystem systemCodes in list)
             {
                   SpApplication? spApplication = this._ctx.SpApplications.FirstOrDefault(x => x.AmRecno.Equals(systemCodes.CsAmrecno));
