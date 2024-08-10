@@ -31,7 +31,11 @@ namespace BusinessTeir.BusinessObjects
             foreach (Invoice invoice in invoiceListEnvelope.results)
             {
                 SpClient spClient = GetClientRepository().GetBySuRecno(invoice.CuRecNo);
-                invoice.ClientName =spClient.CuName;
+                if (spClient!=null)
+                {
+                    invoice.ClientName = spClient.CuName;
+                }
+                
                 List<InvoiceItem> invoiceItems = GetInvoiceItemRepository().GetListByInvoiceNumber(invoice.InvoiceNumber);
                 invoice.invoiceItemList = invoiceItems;
             }

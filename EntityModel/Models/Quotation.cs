@@ -17,6 +17,10 @@ public partial class Quotation
 
     public int? CreatedBy { get; set; }
 
+    public int? ReviewBy { get; set; }
+
+    public DateTime? ReviewDate { get; set; }
+
     public string? Title { get; set; }
 
     public string? Description { get; set; }

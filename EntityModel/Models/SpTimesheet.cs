@@ -45,13 +45,13 @@ public partial class SpTimesheet
 
     public string TsGendesc { get; set; } = null!;
 
-    public bool TsInternalOnly { get; set; }
-
     public string? TsSource { get; set; }
 
     public string? CommDirection { get; set; }
 
     public int? TsCuCtrecno { get; set; }
+
+    public bool TsInternalOnly { get; set; }
 
     public virtual ICollection<Sphol> Sphols { get; set; } = new List<Sphol>();
 }

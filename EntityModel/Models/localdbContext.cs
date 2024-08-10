@@ -147,13 +147,13 @@ public partial class localdbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Data Source=DESKTOP-3HM7VPQ;Initial Catalog=TASP;Integrated Security=True;Trust Server Certificate=True");
+        => optionsBuilder.UseSqlServer("Data Source=OZDOCS;Initial Catalog=TASP;Integrated Security=True;Trust Server Certificate=True");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<AspUser>(entity =>
         {
-            entity.HasKey(e => e.RecNo).HasName("PK__AspUser__1B431FB12D98B446");
+            entity.HasKey(e => e.RecNo).HasName("PK__AspUser__1B431FB1941B7DCF");
 
             entity.ToTable("AspUser");
 
@@ -318,7 +318,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<Emailqueue>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Emailque__3213E83F88868CD8");
+            entity.HasKey(e => e.Id).HasName("PK__Emailque__3213E83F50192EFF");
 
             entity.ToTable("Emailqueue");
 
@@ -385,7 +385,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<EmailqueueAttachment>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Emailque__3213E83FC3DBC9B1");
+            entity.HasKey(e => e.Id).HasName("PK__Emailque__3213E83F04804C09");
 
             entity.ToTable("Emailqueue_Attachment");
 
@@ -402,7 +402,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<Invoice>(entity =>
         {
-            entity.HasKey(e => e.InvoiceNumber).HasName("PK__invoice__8081A63BE52611E5");
+            entity.HasKey(e => e.InvoiceNumber).HasName("PK__invoice__8081A63BE922188F");
 
             entity.ToTable("invoice");
 
@@ -481,7 +481,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<InvoiceItem>(entity =>
         {
-            entity.HasKey(e => e.RecNo).HasName("PK__invoice___97D3B39FA83EE250");
+            entity.HasKey(e => e.RecNo).HasName("PK__invoice___97D3B39F57F79AE7");
 
             entity.ToTable("invoice_item");
 
@@ -515,7 +515,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<Item>(entity =>
         {
-            entity.HasKey(e => e.RecNo).HasName("PK__item__97D3B39F01EDB9B9");
+            entity.HasKey(e => e.RecNo).HasName("PK__item__97D3B39F101FB646");
 
             entity.ToTable("item");
 
@@ -587,7 +587,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<Quotation>(entity =>
         {
-            entity.HasKey(e => e.RecNo).HasName("PK__Quotatio__97D3B39FBBDAA683");
+            entity.HasKey(e => e.RecNo).HasName("PK__Quotatio__97D3B39F6D5363E5");
 
             entity.Property(e => e.RecNo).HasColumnName("rec_no");
             entity.Property(e => e.AcceptedBy).HasColumnName("accepted_by");
@@ -619,6 +619,10 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.ResponceRecordedOn)
                 .HasColumnType("datetime")
                 .HasColumnName("responce_recorded_on");
+            entity.Property(e => e.ReviewBy).HasColumnName("review_by");
+            entity.Property(e => e.ReviewDate)
+                .HasColumnType("datetime")
+                .HasColumnName("review_date");
             entity.Property(e => e.SendDate)
                 .HasColumnType("datetime")
                 .HasColumnName("send_date");
@@ -632,7 +636,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<QuoteAuditLog>(entity =>
         {
-            entity.HasKey(e => e.RecNo).HasName("PK__quote_au__97D3B39F307AEE9E");
+            entity.HasKey(e => e.RecNo).HasName("PK__quote_au__97D3B39F1164C1FD");
 
             entity.ToTable("quote_audit_log");
 
@@ -650,7 +654,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<Setting>(entity =>
         {
-            entity.HasKey(e => e.RecNo).HasName("PK__setting__97D3B39F14F48B36");
+            entity.HasKey(e => e.RecNo).HasName("PK__setting__97D3B39F02D1387F");
 
             entity.ToTable("setting");
 
@@ -1327,11 +1331,12 @@ public partial class localdbContext : DbContext
                 .HasColumnName("cr_uplogin");
             entity.Property(e => e.CrUpsfrn).HasColumnName("cr_upsfrn");
             entity.Property(e => e.CrUsrsfrn).HasColumnName("cr_usrsfrn");
-            entity.Property(e => e.IsSend).HasColumnName("isSend");
-            entity.Property(e => e.SendBy).HasColumnName("sendBy");
+            entity.Property(e => e.IsSend).HasColumnName("is_send");
+            entity.Property(e => e.LiveBy).HasColumnName("live_by");
+            entity.Property(e => e.SendBy).HasColumnName("send_by");
             entity.Property(e => e.SendDate)
                 .HasColumnType("datetime")
-                .HasColumnName("sendDate");
+                .HasColumnName("send_date");
         });
 
         modelBuilder.Entity<SpClientSoftware>(entity =>
@@ -1919,7 +1924,7 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.NewAdditionalDbFee)
                 .HasColumnType("decimal(10, 2)")
                 .HasColumnName("new_additional_db_fee");
-            entity.Property(e => e.NewLicnDbCount).HasColumnName("new_Licn_db_count");
+            entity.Property(e => e.NewLicnDbCount).HasColumnName("new_licn_db_count");
         });
 
         modelBuilder.Entity<SpControl>(entity =>
@@ -2724,6 +2729,8 @@ public partial class localdbContext : DbContext
 
             entity.ToTable("spReleaseSoftware");
 
+            entity.HasIndex(e => e.RsChgdate, "RS_CHGDATE");
+
             entity.Property(e => e.RsRecno).HasColumnName("rs_recno");
             entity.Property(e => e.RsChgdate)
                 .HasDefaultValueSql("(getdate())")
@@ -3308,7 +3315,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<SpStaffrole>(entity =>
         {
-            entity.HasKey(e => e.FrRecno).HasName("PK__spStaffr__57359D787E2555B4");
+            entity.HasKey(e => e.FrRecno).HasName("PK__spStaffr__57359D78048F3001");
 
             entity.ToTable("spStaffroles");
 
@@ -4959,7 +4966,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<StagingSupportEmail>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__StagingS__3213E83FFF1D02C3");
+            entity.HasKey(e => e.Id).HasName("PK__StagingS__3213E83F1F8719ED");
 
             entity.ToTable("StagingSupportEmail");
 
@@ -4999,7 +5006,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<StagingSupportEmailAttachment>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__StagingS__3213E83F40ED4471");
+            entity.HasKey(e => e.Id).HasName("PK__StagingS__3213E83FDC8DFE3A");
 
             entity.ToTable("StagingSupportEmail_Attachment");
 

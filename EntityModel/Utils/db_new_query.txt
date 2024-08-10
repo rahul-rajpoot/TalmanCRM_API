@@ -337,9 +337,9 @@ CREATE TABLE [dbo].[documentfile](
 --------------------------------------------------------------------------------------------------
 ALTER TABLE spClientReleases
 ADD 
-    isSend BIT,
-    sendDate DATETIME,
-    LiveBy INT;
+    is_send BIT,
+    send_date DATETIME,
+    live_by INT;
 
 ---------------------------------------------------------------------------------------------------
 ALTER TABLE spModifications
@@ -354,7 +354,7 @@ ALTER TABLE spModifications
 ADD mo_netstat bit;
 
 ------------------------------------------------------------------------------------------------------
-ALTER TABLE spContracts  ADD new_Licn_db_count int;
+ALTER TABLE spContracts  ADD new_licn_db_count int;
 ALTER TABLE spContracts  ADD new_additional_db_fee decimal(10,2) ;
 
 -------------------------------------------------------------------------------------------------------
@@ -389,6 +389,8 @@ CREATE TABLE cpi_Increments(
 
 
 ----------------------------------------------------------------------------------------------
-Alter Table spClientReleases ADD sendBy int
+Alter Table spClientReleases ADD send_by int
 ALTER TABLE spClients  ADD cpiIncrement DECIMAL(20,2) ;
+
+
 
