@@ -96,6 +96,23 @@ namespace DAOTeir.Repository
         //        throw new Exception("Problem while deleting contact from DB: " + e.Message, e);
         //    }
         //}
-
+        public void changeStatusInActive(int coRecno)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[spContracts] SET co_actflg = '{1}' WHERE co_recno = {0}", coRecno, false);
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
+        }
     }
 }

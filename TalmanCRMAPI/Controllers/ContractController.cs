@@ -56,6 +56,12 @@ namespace TalmanCRMAPI.Controllers
         }
 
 
+        [HttpPost]
+        [Route("changeStatusInActive/{coRecno}")]
+        public void changeStatusInActive(int coRecno)
+        {
+            this._btx.GetContractManager().changeStatusInActive(coRecno);
+        }
     }
 }
 

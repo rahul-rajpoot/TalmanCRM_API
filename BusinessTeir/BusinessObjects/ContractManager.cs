@@ -134,7 +134,10 @@ namespace BusinessTeir.BusinessObjects
             }
         }
 
-
+        public void changeStatusInActive(int coRecno)
+        {
+            GetContractRepository().changeStatusInActive(coRecno);
+        }
 
 
     }
