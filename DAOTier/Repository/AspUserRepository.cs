@@ -45,8 +45,8 @@ namespace DAOTeir.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.PersonName.ToLower().Contains(listHelper.QuickSearch.ToLower()) 
-                || p.Email.ToLower().Contains(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.PersonName.Contains(listHelper.QuickSearch.ToLower()) 
+                || p.Email.Contains(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "RecNo" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;

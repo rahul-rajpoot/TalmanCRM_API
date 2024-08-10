@@ -25,6 +25,10 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    spClientVisit.VsChgdate = Convert.ToDateTime("1900-01-01 00:00:00.000");
+                    spClientVisit.VsCrdate = Convert.ToDateTime("1900-01-01 00:00:00.000");
+                    spClientVisit.VsUpdate = Convert.ToDateTime("1900-01-01 00:00:00.000");
+
                     GetClientVisitRepository().Create(spClientVisit);
                     transaction.Commit();
                 }
@@ -41,6 +45,18 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    if (spClientVisit.createvsChgdate != null)
+                    {
+                        spClientVisit.VsChgdate = (DateTime)spClientVisit.createvsChgdate;
+                    }
+                    if (spClientVisit.createvsCrdate != null)
+                    {
+                        spClientVisit.VsCrdate = (DateTime)spClientVisit.createvsCrdate;
+                    }
+                    if (spClientVisit.createVsUpdate != null)
+                    {
+                        spClientVisit.VsUpdate = (DateTime)spClientVisit.createVsUpdate;
+                    }
                     GetClientVisitRepository().Update(spClientVisit);
                     transaction.Commit();
                 }

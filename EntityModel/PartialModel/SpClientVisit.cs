@@ -9,6 +9,13 @@ namespace EntityModel.Models
     {
         [NotMapped]
         public string? staff { get; set; }
+        [NotMapped]
+        public DateTime? createvsChgdate { get; set; }
+        [NotMapped]
+        public DateTime? createvsCrdate { get; set; }
+        [NotMapped]
+        public DateTime? createVsUpdate { get; set; }
+      
 
     }
 

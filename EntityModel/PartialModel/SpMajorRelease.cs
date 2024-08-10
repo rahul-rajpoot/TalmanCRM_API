@@ -11,5 +11,7 @@ namespace EntityModel.Models
         public DateTime? createMrCrdate { get; set; }
         [NotMapped]
         public string? RsVersno { get; set; }
+        [NotMapped]
+        public string MajorReleaseRelno { get; set; }
     }
 }

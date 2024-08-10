@@ -3,6 +3,8 @@ using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using Microsoft.EntityFrameworkCore;
+using DAOTier.UtilDtos;
+using System.Text.RegularExpressions;
 
 namespace DAOTeir.Repository
 {
@@ -31,6 +33,7 @@ namespace DAOTeir.Repository
         }
         private IQueryable<SpClient> GetQueryCriterion(ClientListHelper listHelper)
         {
+            this.SetAdvancedGridFilters(listHelper);
             IQueryable<SpClient> query = this._ctx.SpClients;
             var predicate = PredicateBuilder.True<SpClient>();
             if (!String.IsNullOrEmpty(listHelper.CuName))
@@ -171,6 +174,43 @@ namespace DAOTeir.Repository
             return new ClientListEnvelope(totalRecordCount, list);
         }
 
+        private void SetAdvancedGridFilters(ClientListHelper listHelper)
+        {
+            if (string.IsNullOrEmpty(listHelper.advancedFilters)) return;
+
+            List<GridFilter> filters = new List<GridFilter>();
+
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("[", "");
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
+
+
+            foreach (Match match in Regex.Matches(listHelper.advancedFilters, @"\{[^}]+\}"))
+            {
+                if (match.Value.StartsWith("{"))
+                {
+                    string param = match.Value.Trim().Replace("{", "").Replace("}", "");
+                    string[] tokens = param.Split(',');
+                    if (tokens.Length < 2) continue;
+                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+                }
+            }
+
+            foreach (GridFilter filter in filters)
+            {
+                switch (filter.property)
+                {
+                    case "cuNo":
+                        listHelper.CuNo = filter.value;
+                        break;
+                    case "clientName":
+                        listHelper.CuName = filter.value;
+                        break;
+
+                    default:
+                        break;
+                }
+            }
+        }
 
 
         public List<SpClientSystem> GetSystemList(int CuRecno)
@@ -178,5 +218,8 @@ namespace DAOTeir.Repository
             List<SpClientSystem> list = this._ctx.SpClientSystems.Where(x => x.CsCurecno.Equals(CuRecno)).ToList();
             return list;
         }
+
+       
+
     }
 }

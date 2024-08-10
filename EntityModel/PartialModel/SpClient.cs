@@ -45,6 +45,9 @@ namespace EntityModel.Models
 
         [NotMapped]
         public List<SpClientSystem> systemList { get; set; }
+        [NotMapped]
+        public string? MajorReleaseRelno { get; set; }
+       
 
     }
 }
