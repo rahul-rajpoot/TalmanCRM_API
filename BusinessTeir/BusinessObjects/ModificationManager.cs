@@ -1,4 +1,7 @@
+using Business.Facade;
+using BusinessTeir.ExportImport.Export.ReleaseManagemnet;
 using BusinessTeir.Framework.Utils;
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -7,9 +10,11 @@ namespace BusinessTeir.BusinessObjects
 {
     public class ModificationManager : RootManager
     {
+        protected BusinessContext _btx;
         public ModificationManager(SignedInUserPrivilege signedInUserPrivilege)
         {
             this._signedInUserPrivilege = signedInUserPrivilege;
+            _btx = new BusinessContext(this._signedInUserPrivilege);
         }
         public ModificationListEnvelope GetListEnvelope(ModificationListHelper listHelper)
         {
@@ -273,6 +278,17 @@ namespace BusinessTeir.BusinessObjects
                     throw new Exception("Problem while Update Modification Via Release Management it's dependents in DB: " + e.StackTrace);
                 }
             }
+        }
+        public ErrorMessageException PrintReleaseNotes(ModificationListHelper listHelper)
+        {
+            ErrorMessageException response = new ErrorMessageException();
+
+            List<SpModification> spModifications = GetModificationRepository().GetModificationList(listHelper);
+
+            response.body = new ReleaseNotesPrint(this._btx, this._ctx, this._signedInUserPrivilege).PrintReleaseNotes(spModifications);
+
+            response.success = true;
+            return response;
         }
     }
 }
