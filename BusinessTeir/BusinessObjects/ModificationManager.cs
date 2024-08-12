@@ -42,7 +42,7 @@ namespace BusinessTeir.BusinessObjects
                     {
                         spModification.MoDatereq = (DateTime)spModification.MoDatereq;
                     }
-                    
+                    spModification.MoNo = "-";
                     var modification= GetModificationRepository().Create(spModification);
                     spModification.MoNo= modification.MoRecno.ToString();
                     GetModificationRepository().Update(modification);
