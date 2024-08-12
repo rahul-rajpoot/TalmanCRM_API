@@ -390,5 +390,10 @@ namespace DAOTeir.Repository
                 }
             }
         }
+        public List<SpModification> GetModificationList(ModificationListHelper listHelper)
+        {
+            IQueryable<SpModification> query = GetQueryCriterion(listHelper);
+            return query.OrderByDescending(x => x.MoNo).ToList();
+        }
     }
 }
