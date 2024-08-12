@@ -52,7 +52,7 @@ namespace DAOTier.Repository
             {
                 try
                 {
-                    string query = string.Format("UPDATE [dbo].[StagingSupportEmail] SET status ={1}  WHERE id = {0}", id,status);
+                    string query = string.Format("UPDATE [dbo].[StagingSupportEmail] SET status ={1} , action_at =  SYSDATETIME()  WHERE id = {0}", id,status);
                     this._ctx.Database.ExecuteSqlRaw(query);
                     this._ctx.SaveChanges();
                     transaction.Commit();
