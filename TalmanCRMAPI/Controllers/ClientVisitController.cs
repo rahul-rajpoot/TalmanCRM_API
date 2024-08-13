@@ -42,5 +42,12 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetSupportRequestsManager().Delete(id);
         }*/
+
+        [HttpGet("Staff/list")]
+        public StaffListEnvelope StaffList()
+        {
+            StaffListEnvelope envelope = this._btx.GetSpStaffManager().GetDropdownList();
+            return envelope;
+        }
     }
 }

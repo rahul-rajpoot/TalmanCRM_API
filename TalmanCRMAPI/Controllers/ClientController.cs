@@ -48,7 +48,11 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetClientManager().UpdateClientForCpi(spClient);
         }
 
-
+        [HttpPost("UpdateClientForTech")]
+        public void UpdateClientForTech([FromBody] SpClient spClient)
+        {
+            this._btx.GetClientManager().UpdateClientForTech(spClient);
+        }
 
 
         /* [Route("CreateClient/")]

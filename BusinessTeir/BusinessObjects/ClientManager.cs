@@ -175,6 +175,39 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
+
+        public void UpdateClientForTech(SpClient spClient)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    SpClient spUpdateClient = GetClientRepository().Get(spClient.CuNo);
+                    spUpdateClient.CuVpnip = spClient.CuVpnip;
+                    spUpdateClient.CuVpnuser = spClient.CuVpnuser;
+                    spUpdateClient.CuVpnpwrd = spClient.CuVpnpwrd;
+                    spUpdateClient.CuCtrxip = spClient.CuCtrxip;
+                    spUpdateClient.CuCtrxpw = spClient.CuCtrxpw;
+                    spUpdateClient.CuCtrxusr = spClient.CuCtrxusr;
+                    spUpdateClient.CuRdpip = spClient.CuRdpip;
+                    spUpdateClient.CuRdppwrd = spClient.CuRdppwrd;
+                    spUpdateClient.CuRdpuser = spClient.CuRdpuser;
+                    spUpdateClient.CuPayterm = spClient.CuPayterm;
+                    spUpdateClient.CuRelnote = spClient.CuRelnote;
+
+                    GetClientRepository().Update(spUpdateClient);
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while Update Client  it's dependents in DB: " + e.StackTrace);
+                }
+            }
+        }
+
+
+
         public void Delete(int cuRecno)
         {
             GetClientRepository().Delete(cuRecno);
