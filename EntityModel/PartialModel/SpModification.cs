@@ -54,6 +54,7 @@ namespace EntityModel.Models
         [NotMapped]
         public DateTime? Inputenddt { get; set; }
 
-
+        [NotMapped]
+        public string? ApprovedBy { get; set; }
     }
 }

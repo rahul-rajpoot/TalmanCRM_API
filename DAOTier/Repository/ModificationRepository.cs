@@ -53,16 +53,21 @@ namespace DAOTeir.Repository
                     {
                         record.assign = assignstaff.SfName;
                     }
-                    SpStaff Loggedstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoAsgsfrn));
+                    SpStaff Loggedstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoLogsfrn));
                     if (Loggedstaff != null)
                     {
                         record.logged = Loggedstaff.SfName;
                     }
-                    SpClient clent = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(record.MoAsgsfrn));
-                    if (Loggedstaff != null)
+                    SpStaff Approvedstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoAppsfrn));
+                    if (Approvedstaff != null)
                     {
-                        record.logged = Loggedstaff.SfName;
+                        record.ApprovedBy = Approvedstaff.SfName;
                     }
+                    SpStaff Astaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoAppsfrn));
+                    if (Approvedstaff != null)
+                    {
+                        record.ApprovedBy = Approvedstaff.SfName;
+                    } 
                     SpMajorRelease majorRelease = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno.Equals(record.MoMrrecno));
                     if (majorRelease != null)
                     {
