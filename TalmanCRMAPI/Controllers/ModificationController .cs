@@ -80,12 +80,11 @@ namespace TalmanCRMAPI.Controllers
             return spModification;
         }
         [HttpGet]
-        [Route("PrintReleaseNotes/{mrRecno}")]
-        public ErrorMessageException PrintReleaseNotes(int mrRecno, [FromQuery] ModificationListHelper listHelper)
+        [Route("PrintReleaseNotes/")]
+        public ErrorMessageException PrintReleaseNotes([FromQuery] ModificationListHelper listHelper)
         {
             try
             {
-                listHelper.MoMrrecno = mrRecno;
                 return this._btx.GetModificationManager().PrintReleaseNotes(listHelper);
             }
             catch (Exception ex)

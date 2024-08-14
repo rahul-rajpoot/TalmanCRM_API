@@ -244,6 +244,8 @@ namespace DAOTeir.Repository
                     if (softwareMaster != null)
                     {
                         record.program = softwareMaster.SmInname;
+                        record.TargetType = softwareMaster.SmOutmext;
+                        record.RelNoteName = softwareMaster.SmGendesc;
                     }
                     SpStaff assignstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoAsgsfrn));
                     if (assignstaff != null)

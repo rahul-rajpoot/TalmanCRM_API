@@ -56,5 +56,9 @@ namespace EntityModel.Models
 
         [NotMapped]
         public string? ApprovedBy { get; set; }
+        [NotMapped]
+        public string? TargetType { get; set; }
+        [NotMapped]
+        public string? RelNoteName { get; set; }
     }
 }

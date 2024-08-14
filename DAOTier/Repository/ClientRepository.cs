@@ -226,8 +226,15 @@ namespace DAOTeir.Repository
             List<SpClientSystem> list = this._ctx.SpClientSystems.Where(x => x.CsCurecno.Equals(CuRecno)).ToList();
             return list;
         }
+        public SpClientRelease GetClientRelease(int? cuNo)
+        {
+            SpClientRelease spClientRelease = this._ctx.SpClientReleases.FirstOrDefault(x => x.CrCurecno == cuNo);
+            if (spClientRelease != null)
+            {
 
-       
+            }
 
+            return spClientRelease;
+        }
     }
 }

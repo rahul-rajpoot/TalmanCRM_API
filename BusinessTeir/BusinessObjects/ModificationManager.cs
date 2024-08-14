@@ -281,11 +281,13 @@ namespace BusinessTeir.BusinessObjects
         }
         public ErrorMessageException PrintReleaseNotes(ModificationListHelper listHelper)
         {
+            int id = listHelper.MoMrrecno;
             ErrorMessageException response = new ErrorMessageException();
 
-            List<SpModification> spModifications = GetModificationRepository().GetModificationList(listHelper);
+            ModificationListEnvelope spModifications = GetModificationRepository().ModificationListByReleaseNo(listHelper);
+            SpMajorRelease majorReleases = GetMajorReleaseRepository().Get(id);
 
-            response.body = new ReleaseNotesPrint(this._btx, this._ctx, this._signedInUserPrivilege).PrintReleaseNotes(spModifications);
+            response.body = new ReleaseNotesPrint(this._btx, this._ctx, this._signedInUserPrivilege).PrintReleaseNotes(spModifications, majorReleases);
 
             response.success = true;
             return response;

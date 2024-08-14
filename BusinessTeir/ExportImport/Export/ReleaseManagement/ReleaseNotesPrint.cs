@@ -1,8 +1,10 @@
 ﻿using Business.Facade;
 using BusinessTeir.Framework.Utils;
+using DAOTier.ListEnvelopes;
 using EntityModel.Models;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
+using System.Collections.Generic;
 
 namespace BusinessTeir.ExportImport.Export.ReleaseManagemnet
 {
@@ -19,149 +21,324 @@ namespace BusinessTeir.ExportImport.Export.ReleaseManagemnet
         }
         #region Declaration
         public Document _document;
-        public PdfPTable _pdfTableHeading = new PdfPTable(1);
-        public PdfPTable _PdfTableBody = new PdfPTable(1);
-        public PdfPTable _headerTable = new PdfPTable(1);
+        
+      
         public PdfPCell _pdfPCell;
 
         public MemoryStream _memoryStream = new MemoryStream();
         #endregion
-        public byte[] PrintReleaseNotes(List<SpModification> spModifications)
+        public byte[] PrintReleaseNotes(ModificationListEnvelope spModifications, SpMajorRelease majorReleases)
         {
+            List<SpModification> releseNotes = spModifications.results.ToList();
+
             #region
-            _document = new Document(PageSize.A4, 40f, 40f, 30f, 30f);
+            _document = new Document(PageSize.A4, 30f, 30f, 30f, 30f);
             _document.SetPageSize(PageSize.A4.Rotate());
             PdfWriter writer = PdfWriter.GetInstance(_document, _memoryStream);
             _document.Open();
-            //int quoteStatus = quote.FirstOrDefault()?.Status ?? 0;
-
-            //writer.PageEvent = new QuotationFooter(quoteStatus);
-
-            _pdfTableHeading.WidthPercentage = 100;
-            _PdfTableBody.WidthPercentage = 100;
-            _headerTable.WidthPercentage = 100;
-
-            _pdfTableHeading.SetWidths(new float[] { 100f });
-            _PdfTableBody.SetWidths(new float[] { 100f });
-            _headerTable.SetWidths(new float[] { 100 });
 
             #endregion
-            foreach (SpModification spModification in spModifications)
-            {
+            header(majorReleases);
+            releseData(releseNotes);
+            //foreach (SpModification releseNote in releseNotes)
+            //{
+            //    if (releseNote.TargetType == "VCX")
+            //    {
+            //        releseData(releseNote);
+            //    }
 
-                this.headerDetails(spModification);
-            }
+
+            //}
             _document.Close();
             return _memoryStream.ToArray();
-        }
-        public static string GetOrdinalSuffix(int day)
+        }       
+        private void header(SpMajorRelease majorReleases)
         {
-            if (day % 10 == 1 && day != 11) return "st";
-            if (day % 10 == 2 && day != 12) return "nd";
-            if (day % 10 == 3 && day != 13) return "rd";
-            return "th";
-        }
+            //SpMajorRelease spMajorRelease = _btx.GetMajorReleaseManager().GetMajorReleaseRepository().Get(spModification.MoMrrecno);
 
-        public static string FormatDateWithOrdinal(DateTime? date)
-        {
-            if (!date.HasValue)
-                return "";
-
-            int day = date.Value.Day;
-            string month = date.Value.ToString("MMMM");
-            string year = date.Value.ToString("yyyy");
-            string ordinalSuffix = GetOrdinalSuffix(day);
-            return $"{day}{ordinalSuffix} {month}, {year}";
-        }
-        private void headerDetails(SpModification quote)
-        {
+            PdfPTable _pdfTableHeader = new PdfPTable(1);
+            _pdfTableHeader.WidthPercentage = 100;
+            _pdfTableHeader.SetWidths(new float[] { 100f });
             Font font1 = FontFactory.GetFont("verdena", 21.6f, Font.BOLD, new BaseColor(255, 255, 255));
-            Font font2 = FontFactory.GetFont("verdena", 24, Font.NORMAL, new BaseColor(31, 73, 125));
-            Font font3 = FontFactory.GetFont("verdena", 22, Font.NORMAL, new BaseColor(31, 73, 125));
-            Font font4 = FontFactory.GetFont("verdena", 9, Font.NORMAL, new BaseColor(31, 73, 125));
-            Font font5 = FontFactory.GetFont("verdena", 10, Font.NORMAL, new BaseColor(31, 73, 125));
-            Font font6 = FontFactory.GetFont("verdena", 10, Font.BOLD, new BaseColor(31, 73, 125));
-            Font urlFont = FontFactory.GetFont("verdena", 10, Font.UNDERLINE, new BaseColor(31, 73, 125));
 
-            
-                       
+            PdfPCell cell = new PdfPCell(new Phrase("Talman Modification Release Notes - "+ majorReleases.MrRelno, font1));
+            cell.BackgroundColor = new BaseColor(67, 67, 67);
+            cell.MinimumHeight = 38f;
+            cell.PaddingLeft = 45;
+            cell.PaddingTop = 5;
+            _pdfTableHeader.AddCell(cell);
 
-            
-
-            PdfPCell cellHeading = new PdfPCell(new Phrase("Talman Modification Release Notes - 2024_2", font1));
-            cellHeading.BackgroundColor = new BaseColor(67, 67, 67);
-            cellHeading.MinimumHeight = 38f;
-            cellHeading.PaddingTop = 3;
-            cellHeading.VerticalAlignment = PdfPCell.ALIGN_CENTER;
-            _pdfTableHeading.AddCell(cellHeading);
-            
-           
-            _document.Add(_pdfTableHeading);
+            _document.Add(_pdfTableHeader);
 
                    
         }       
-    }
-    //public partial class QuotationFooter : PdfPageEventHelper
-    //{
-    //    private int _quoteStatus;
+        private void releseData(List<SpModification> releseNotes)
+        {
+            PdfPTable _pdfTableClassChanges = new PdfPTable(1);
+            _pdfTableClassChanges.WidthPercentage = 100;
+            _pdfTableClassChanges.SetWidths(new float[] { 100f });
+            Font font1 = FontFactory.GetFont("verdena", 21.6f, Font.NORMAL, new BaseColor(72, 110, 145));
+            Font font2 = FontFactory.GetFont("verdena", 18f, Font.BOLD, new BaseColor(72, 110, 145));
 
-    //    public QuotationFooter(int quoteStatus)
-    //    {
-    //        _quoteStatus = quoteStatus;
-    //    }
+            List<SpModification> classChangeList = new List<SpModification>();
+            List<SpModification> dBChangeList = new List<SpModification>();
+            List<SpModification> progChangeList = new List<SpModification>();
+            foreach (var item in releseNotes)
+            {
+                if (item.TargetType == "VCX")
+                {
+                    classChangeList.Add(item);
+                }
+                if (item.TargetType == "DBC" || item.TargetType == "DBF")
+                {
+                    dBChangeList.Add(item);
+                }
+                if (item.TargetType == "APP" || item.TargetType == "FXP" || item.TargetType == "MPX" || item.TargetType == "MPR" || item.TargetType == "EXE")
+                {
+                    progChangeList.Add(item);
+                }
+            }
 
-    //    public override void OnEndPage(PdfWriter writer, Document document)
-    //    {
-    //        Font item = FontFactory.GetFont("Calibri", 8, Font.NORMAL, new BaseColor(31, 73, 125));
-    //        Font urlFont = FontFactory.GetFont("Calibri", 8, Font.UNDERLINE, new BaseColor(0, 0, 255));
+            if (classChangeList!=null && classChangeList.Count > 0)
+            {
+                PdfPCell cellClassChanges = new PdfPCell(new Phrase("Class Changes", font2));
+                cellClassChanges.MinimumHeight = 38f;
+                cellClassChanges.PaddingTop = 10;
+                cellClassChanges.Border = 0;
+                cellClassChanges.PaddingLeft = 40f;
+                _pdfTableClassChanges.AddCell(cellClassChanges);
+                _document.Add(_pdfTableClassChanges);
 
-    //        var dateAndTime = DateTime.Now;
-    //        PdfPTable footerTbl = new PdfPTable(1);
-    //        footerTbl.SetWidths(new float[] { 100 });
-    //        footerTbl.TotalWidth = 525;
+                releseNoteClassListData(classChangeList);
 
-    //        PdfPTable footerTbl1 = new PdfPTable(1);
-    //        footerTbl1.SetWidths(new float[] { 100 });
-    //        footerTbl1.TotalWidth = 525;
+            }
+            //if (dBChangeList != null && dBChangeList.Count > 0)
+            //{
+            //    PdfPCell cellClassChanges = new PdfPCell(new Phrase("Database Changes", font1));
+            //    cellClassChanges.MinimumHeight = 38f;
+            //    cellClassChanges.PaddingTop = 5;
+            //    _pdfTableClassChanges.AddCell(cellClassChanges);
+            //    _document.Add(_pdfTableClassChanges);
 
-    //        PdfPCell cell1 = new PdfPCell(new Phrase("Unit 3, 7 Packard Avenue Castle Hill 2154 NSW Australia", item));
-    //        cell1.Border = 0;
-    //        cell1.HorizontalAlignment = Element.ALIGN_CENTER;
-    //        cell1.PaddingTop = 10;
-    //        footerTbl.AddCell(cell1);
+            //    releseNoteDbListData(dBChangeList);
 
-    //        Phrase contactInfoPhrase = new Phrase();
-    //        contactInfoPhrase.Add(new Chunk("ph: +61 (02) 8831 6391 fax: +61 (02) 8212 5586 ", item));
-    //        contactInfoPhrase.Add(new Chunk("www.talman.com.au", urlFont));
-    //        contactInfoPhrase.Add(new Chunk(" ABN 72 001 967 184", item));
 
-    //        PdfPCell cell2 = new PdfPCell(new Phrase(contactInfoPhrase));
-    //        cell2.Border = 0;
-    //        cell2.HorizontalAlignment = Element.ALIGN_CENTER;
-    //        cell2.PaddingTop = 20;
-    //        footerTbl1.AddCell(cell2);
+            //}
+            //if (progChangeList != null && progChangeList.Count > 0)
+            //{
+            //    PdfPCell cellClassChanges = new PdfPCell(new Phrase("Program Changes", font1));
+            //    cellClassChanges.MinimumHeight = 38f;
+            //    cellClassChanges.PaddingTop = 5;
+            //    _pdfTableClassChanges.AddCell(cellClassChanges);
+            //    _document.Add(_pdfTableClassChanges);
 
-    //        string path = null;
-    //        string filePath = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/footer.png";
-    //        path = filePath;
-    //        string imgCombine = System.IO.Path.Combine(filePath);
-    //        Image img1 = Image.GetInstance(imgCombine);
-    //        img1.SetAbsolutePosition(0, -2);
-    //        document.Add(img1);
+            //}
 
-    //        footerTbl.WriteSelectedRows(0, -1, 40, 40, writer.DirectContent);
-    //        footerTbl1.WriteSelectedRows(0, -1, 40, 40, writer.DirectContent);
 
-    //        //Add watermark conditionally
-    //        if (_quoteStatus == 1 || _quoteStatus == 2)
-    //        {
-    //            PdfContentByte under = writer.DirectContentUnder;
-    //            Font watermarkFont = FontFactory.GetFont("Calibri", 30, Font.BOLD, new BaseColor(200, 200, 200));
-    //            Phrase watermarkPhrase = new Phrase("DRAFT", watermarkFont);
-    //            ColumnText.ShowTextAligned(under, Element.ALIGN_CENTER, watermarkPhrase,
-    //                                       297.5f, 421, 0); // Position and rotate the text
-    //        }
-    //    }
-    //}
 
+        }
+        private void releseNoteClassListData(List<SpModification> Lists)
+        {
+            PdfPTable _pdfTableClass = new PdfPTable(6);
+            _pdfTableClass.WidthPercentage = 95;
+            _pdfTableClass.SetWidths(new float[] { 6f, 10f, 25f, 8f, 10f, 41f });
+            Font font1 = FontFactory.GetFont("verdena", 12f, Font.BOLD, new BaseColor(255, 255, 255));
+
+            PdfPCell cellModNo = new PdfPCell(new Phrase("Mod No", font1));
+            cellModNo.MinimumHeight = 38f;
+            cellModNo.PaddingTop = 5;
+            cellModNo.PaddingLeft = 7f;
+            cellModNo.BackgroundColor = new BaseColor(83, 83, 83);
+            _pdfTableClass.AddCell(cellModNo);
+
+            PdfPCell cellProgram = new PdfPCell(new Phrase("Program", font1));
+            cellProgram.MinimumHeight = 38f;
+            cellProgram.PaddingTop = 5;
+            cellProgram.PaddingLeft = 7f;
+            cellProgram.BackgroundColor = new BaseColor(83, 83, 83);
+            _pdfTableClass.AddCell(cellProgram);
+
+            PdfPCell cellName = new PdfPCell(new Phrase("Name", font1));
+            cellName.MinimumHeight = 38f;
+            cellName.PaddingTop = 5;
+            cellName.PaddingLeft = 7f;
+            cellName.BackgroundColor = new BaseColor(83, 83, 83);
+            _pdfTableClass.AddCell(cellName);
+
+            PdfPCell cellVersion = new PdfPCell(new Phrase("Version", font1));
+            cellVersion.MinimumHeight = 38f;
+            cellVersion.PaddingTop = 5;
+            cellVersion.PaddingLeft = 7f;
+            cellVersion.BackgroundColor = new BaseColor(83, 83, 83);
+            _pdfTableClass.AddCell(cellVersion);
+
+            PdfPCell cellCompleted = new PdfPCell(new Phrase("Completed", font1));
+            cellCompleted.MinimumHeight = 38f;
+            cellCompleted.PaddingTop = 5;
+            cellCompleted.PaddingLeft = 7f;
+            cellCompleted.BackgroundColor = new BaseColor(83, 83, 83);
+            _pdfTableClass.AddCell(cellCompleted);
+
+            PdfPCell cellNotes = new PdfPCell(new Phrase("Notes", font1));
+            cellNotes.MinimumHeight = 38f;
+            cellNotes.PaddingTop = 5;
+            cellNotes.PaddingLeft = 7f;
+            cellNotes.BackgroundColor = new BaseColor(83, 83, 83);
+            _pdfTableClass.AddCell(cellNotes);
+
+            _document.Add(_pdfTableClass);
+
+
+            foreach (SpModification list in Lists)
+            {
+
+                PdfPTable _pdfTableClassData = new PdfPTable(6);
+                _pdfTableClassData.WidthPercentage = 95;
+                _pdfTableClassData.SetWidths(new float[] { 6f, 10f, 25f, 8f, 10f, 41f });
+                Font fontTitle = FontFactory.GetFont("verdena", 12f, Font.NORMAL, new BaseColor(85, 85, 85));
+
+                PdfPCell cellModNoData = new PdfPCell(new Phrase(list.MoNo ?? " ", fontTitle));
+                //cellModNoData.MinimumHeight = 38f;
+                //cellModNoData.PaddingTop = 5;
+                //cellModNoData.PaddingLeft = 30f;
+                //cellModNoData.BackgroundColor = new BaseColor(85, 85, 85);
+                _pdfTableClassData.AddCell(cellModNoData);
+
+                PdfPCell cellProgramData = new PdfPCell(new Phrase(list.program ?? " ", fontTitle));
+                //cellProgramData.MinimumHeight = 38f;
+                cellProgramData.PaddingLeft = 7;
+                //cellProgramData.BackgroundColor = new BaseColor(85, 85, 85);
+                _pdfTableClassData.AddCell(cellProgramData);
+
+                PdfPCell cellNameData = new PdfPCell(new Phrase(list.RelNoteName ?? " ", fontTitle));
+                //cellNameData.MinimumHeight = 38f;
+                cellNameData.PaddingLeft = 7;
+                //cellNameData.BackgroundColor = new BaseColor(248, 248, 248);
+                _pdfTableClassData.AddCell(cellNameData);
+
+                PdfPCell cellVersionData = new PdfPCell(new Phrase(list.MoVerscom ?? " ", fontTitle));
+                //cellVersionData.MinimumHeight = 38f;
+                cellVersionData.PaddingLeft = 7;
+                //cellVersionData.BackgroundColor = new BaseColor(248, 248, 248);
+                _pdfTableClassData.AddCell(cellVersionData);
+
+                PdfPCell cellCompletedData = new PdfPCell(new Phrase(list.MoDatecom.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), fontTitle));
+                //cellCompletedData.MinimumHeight = 38f;
+                cellCompletedData.PaddingLeft = 7;
+                //cellCompletedData.BackgroundColor = new BaseColor(248, 248, 248);
+                _pdfTableClassData.AddCell(cellCompletedData);
+
+                PdfPCell cellNotesData = new PdfPCell(new Phrase(list.MoRelinfo ?? " ", fontTitle));
+                //cellNotesData.MinimumHeight = 38f;
+                cellNotesData.PaddingLeft = 7;
+                //cellNotesData.BackgroundColor = new BaseColor(248, 248, 248);
+                _pdfTableClassData.AddCell(cellNotesData);
+
+                _document.Add(_pdfTableClassData);
+            }
+
+        }
+
+        //private void releseNoteDbListData(List<SpModification> Lists)
+        //{
+        //    PdfPTable _pdfTableClass = new PdfPTable(6);
+        //    _pdfTableClass.WidthPercentage = 95;
+        //    _pdfTableClass.SetWidths(new float[] { 6f, 10f, 25f, 8f, 10f, 41f });
+        //    Font font1 = FontFactory.GetFont("verdena", 12f, Font.BOLD, new BaseColor(255, 255, 255));
+
+        //    PdfPCell cellModNo = new PdfPCell(new Phrase("Mod No", font1));
+        //    cellModNo.MinimumHeight = 38f;
+        //    cellModNo.PaddingTop = 5;
+        //    cellModNo.PaddingLeft = 7f;
+        //    cellModNo.BackgroundColor = new BaseColor(83, 83, 83);
+        //    _pdfTableClass.AddCell(cellModNo);
+
+        //    PdfPCell cellProgram = new PdfPCell(new Phrase("Program", font1));
+        //    cellProgram.MinimumHeight = 38f;
+        //    cellProgram.PaddingTop = 5;
+        //    cellProgram.PaddingLeft = 7f;
+        //    cellProgram.BackgroundColor = new BaseColor(83, 83, 83);
+        //    _pdfTableClass.AddCell(cellProgram);
+
+        //    PdfPCell cellName = new PdfPCell(new Phrase("Name", font1));
+        //    cellName.MinimumHeight = 38f;
+        //    cellName.PaddingTop = 5;
+        //    cellName.PaddingLeft = 7f;
+        //    cellName.BackgroundColor = new BaseColor(83, 83, 83);
+        //    _pdfTableClass.AddCell(cellName);
+
+        //    PdfPCell cellVersion = new PdfPCell(new Phrase("Version", font1));
+        //    cellVersion.MinimumHeight = 38f;
+        //    cellVersion.PaddingTop = 5;
+        //    cellVersion.PaddingLeft = 7f;
+        //    cellVersion.BackgroundColor = new BaseColor(83, 83, 83);
+        //    _pdfTableClass.AddCell(cellVersion);
+
+        //    PdfPCell cellCompleted = new PdfPCell(new Phrase("Completed", font1));
+        //    cellCompleted.MinimumHeight = 38f;
+        //    cellCompleted.PaddingTop = 5;
+        //    cellCompleted.PaddingLeft = 7f;
+        //    cellCompleted.BackgroundColor = new BaseColor(83, 83, 83);
+        //    _pdfTableClass.AddCell(cellCompleted);
+
+        //    PdfPCell cellNotes = new PdfPCell(new Phrase("Notes", font1));
+        //    cellNotes.MinimumHeight = 38f;
+        //    cellNotes.PaddingTop = 5;
+        //    cellNotes.PaddingLeft = 7f;
+        //    cellNotes.BackgroundColor = new BaseColor(83, 83, 83);
+        //    _pdfTableClass.AddCell(cellNotes);
+
+        //    _document.Add(_pdfTableClass);
+
+
+        //    foreach (SpModification list in Lists)
+        //    {
+
+        //        PdfPTable _pdfTableClassData = new PdfPTable(6);
+        //        _pdfTableClassData.WidthPercentage = 95;
+        //        _pdfTableClassData.SetWidths(new float[] { 6f, 10f, 25f, 8f, 10f, 41f });
+        //        Font fontTitle = FontFactory.GetFont("verdena", 12f, Font.NORMAL, new BaseColor(85, 85, 85));
+
+        //        PdfPCell cellModNoData = new PdfPCell(new Phrase(list.MoNo ?? " ", fontTitle));
+        //        //cellModNoData.MinimumHeight = 38f;
+        //        //cellModNoData.PaddingTop = 5;
+        //        //cellModNoData.PaddingLeft = 30f;
+        //        //cellModNoData.BackgroundColor = new BaseColor(85, 85, 85);
+        //        _pdfTableClassData.AddCell(cellModNoData);
+
+        //        PdfPCell cellProgramData = new PdfPCell(new Phrase(list.program ?? " ", fontTitle));
+        //        //cellProgramData.MinimumHeight = 38f;
+        //        cellProgramData.PaddingLeft = 7;
+        //        //cellProgramData.BackgroundColor = new BaseColor(85, 85, 85);
+        //        _pdfTableClassData.AddCell(cellProgramData);
+
+        //        PdfPCell cellNameData = new PdfPCell(new Phrase(list.RelNoteName ?? " ", fontTitle));
+        //        //cellNameData.MinimumHeight = 38f;
+        //        cellNameData.PaddingLeft = 7;
+        //        //cellNameData.BackgroundColor = new BaseColor(248, 248, 248);
+        //        _pdfTableClassData.AddCell(cellNameData);
+
+        //        PdfPCell cellVersionData = new PdfPCell(new Phrase(list.MoVerscom ?? " ", fontTitle));
+        //        //cellVersionData.MinimumHeight = 38f;
+        //        cellVersionData.PaddingLeft = 7;
+        //        //cellVersionData.BackgroundColor = new BaseColor(248, 248, 248);
+        //        _pdfTableClassData.AddCell(cellVersionData);
+
+        //        PdfPCell cellCompletedData = new PdfPCell(new Phrase(list.MoDatecom.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), fontTitle));
+        //        //cellCompletedData.MinimumHeight = 38f;
+        //        cellCompletedData.PaddingLeft = 7;
+        //        //cellCompletedData.BackgroundColor = new BaseColor(248, 248, 248);
+        //        _pdfTableClassData.AddCell(cellCompletedData);
+
+        //        PdfPCell cellNotesData = new PdfPCell(new Phrase(list.MoRelinfo ?? " ", fontTitle));
+        //        //cellNotesData.MinimumHeight = 38f;
+        //        cellNotesData.PaddingLeft = 7;
+        //        //cellNotesData.BackgroundColor = new BaseColor(248, 248, 248);
+        //        _pdfTableClassData.AddCell(cellNotesData);
+
+        //        _document.Add(_pdfTableClassData);
+        //    }
+
+        //}
+    }   
 }

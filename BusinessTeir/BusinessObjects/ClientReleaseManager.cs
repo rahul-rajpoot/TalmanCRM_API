@@ -166,9 +166,11 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-
-                    GetClientReleaseRepository().Update(spClientRelease);
-                    transaction.Commit();
+                    SpClientRelease updateMarkApplied = GetClientRepository().GetClientRelease(spClientRelease.CrCurecno);
+                    updateMarkApplied.CrAldate = spClientRelease.CrAldate;
+                    updateMarkApplied.LiveBy = spClientRelease.LiveBy;
+                    GetClientReleaseRepository().Update(updateMarkApplied);
+                    transaction.Commit();                    
                 }
                 catch (Exception e)
                 {
