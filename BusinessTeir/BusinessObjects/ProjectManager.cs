@@ -79,5 +79,13 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetProjectRepository().GetDropdownList();
         }
+        public void onInactiveProject(int PjRecno)
+        {
+            GetProjectRepository().onInactiveProject(PjRecno);
+        }
+        public void onDefaultProject(int PjRecno)
+        {
+            GetProjectRepository().onDefaultProject(PjRecno);
+        }
     }
 }

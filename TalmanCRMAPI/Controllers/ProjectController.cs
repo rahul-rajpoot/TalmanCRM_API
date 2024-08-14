@@ -42,6 +42,19 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetProjectManager().Delete(PjRecno);
         }
+        [Route("Inactive/{PjRecno}")]
+        public void onInactiveProject(int PjRecno)
+        {
+            this._btx.GetProjectManager().onInactiveProject(PjRecno);
+        }
+        [Route("Default/{PjRecno}")]
+        public void onDefaultProject(int PjRecno)
+        {
+            this._btx.GetProjectManager().onDefaultProject(PjRecno);
+        }
+        
+
+
     }
 }
 

@@ -30,7 +30,11 @@ namespace DAOTier.ListHelpers
 
         public DateTime PjUpdate { get; set; }
 
+        public string PjStatus { get; set; } = null!;
+
+        public bool PjDefault { get; set; }
+
         public string PjCrlogin { get; set; } = null!;
-        public string QuickSearch { get; set; }
-    }
+        public string QuickSearch { get; set; } = null!;
+        }
 }

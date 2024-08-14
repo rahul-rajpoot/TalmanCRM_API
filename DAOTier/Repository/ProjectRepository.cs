@@ -5,6 +5,7 @@ using DAOTier.ListHelpers;
 using Microsoft.CodeAnalysis;
 using DAOTier.UtilDtos;
 using System.Text.RegularExpressions;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAOTeir.Repository
 {
@@ -61,6 +62,54 @@ namespace DAOTeir.Repository
             return query;
 
         }
+
+        public void onInactiveProject(int PjRecno)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[SpProjects] SET pj_status ='{1}' WHERE pj_recno = {0}", PjRecno,"Inactive");
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+
+                }
+
+
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
+        }
+        public void onDefaultProject(int PjRecno)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[SpProjects] SET pj_default ='{0}'",false);
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    string querys = string.Format("UPDATE [dbo].[SpProjects] SET pj_default ='{1}' WHERE pj_recno = {0}", PjRecno, true);
+                    this._ctx.Database.ExecuteSqlRaw(querys);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+
+                }
+
+
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
+        }
+
+
         public SpProject Get(string? Id)
         {
 
