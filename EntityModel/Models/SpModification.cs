@@ -143,6 +143,20 @@ public partial class SpModification
 
     public bool? MoNetstat { get; set; }
 
+    public int? ValidationReadyBy { get; set; }
+
+    public DateTime? ValidationReadyDate { get; set; }
+
+    public int? AssignForQaBy { get; set; }
+
+    public DateTime? AssignForQaDate { get; set; }
+
+    public int? InQaBy { get; set; }
+
+    public DateTime? InQaDate { get; set; }
+
+    public bool? IsQaRequired { get; set; }
+
     public virtual ICollection<Sptstlog> Sptstlogs { get; set; } = new List<Sptstlog>();
 
     public virtual ICollection<Spusrt> Spusrts { get; set; } = new List<Spusrt>();

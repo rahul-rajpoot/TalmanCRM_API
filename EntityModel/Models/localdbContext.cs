@@ -147,7 +147,7 @@ public partial class localdbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Data Source=OZDOCS;Initial Catalog=TASP;Integrated Security=True;Trust Server Certificate=True");
+        => optionsBuilder.UseSqlServer("Data Source=OZDOCS;Initial Catalog=TASP;Integrated Security=True;Trust Server Certificate=True;Trust Server Certificate=True");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -1331,6 +1331,7 @@ public partial class localdbContext : DbContext
                 .HasColumnName("cr_uplogin");
             entity.Property(e => e.CrUpsfrn).HasColumnName("cr_upsfrn");
             entity.Property(e => e.CrUsrsfrn).HasColumnName("cr_usrsfrn");
+            entity.Property(e => e.IsApplied).HasColumnName("is_applied");
             entity.Property(e => e.IsSend).HasColumnName("is_send");
             entity.Property(e => e.LiveBy).HasColumnName("live_by");
             entity.Property(e => e.SendBy).HasColumnName("send_by");
@@ -2393,6 +2394,17 @@ public partial class localdbContext : DbContext
             entity.HasIndex(e => e.MoPriorty, "MO_PRIORTY");
 
             entity.Property(e => e.MoRecno).HasColumnName("mo_recno");
+            entity.Property(e => e.AssignForQaBy).HasColumnName("assign_for_qa_by");
+            entity.Property(e => e.AssignForQaDate)
+                .HasColumnType("datetime")
+                .HasColumnName("assign_for_qa_date");
+            entity.Property(e => e.InQaBy).HasColumnName("in_qa_by");
+            entity.Property(e => e.InQaDate)
+                .HasColumnType("datetime")
+                .HasColumnName("in_qa_date");
+            entity.Property(e => e.IsQaRequired)
+                .HasDefaultValue(false)
+                .HasColumnName("is_qa_required");
             entity.Property(e => e.MoAppdt)
                 .HasDefaultValueSql("('')")
                 .HasColumnType("datetime")
@@ -2616,6 +2628,10 @@ public partial class localdbContext : DbContext
                 .HasDefaultValue("")
                 .IsFixedLength()
                 .HasColumnName("mo_verstst");
+            entity.Property(e => e.ValidationReadyBy).HasColumnName("validation_ready_by");
+            entity.Property(e => e.ValidationReadyDate)
+                .HasColumnType("datetime")
+                .HasColumnName("validation_ready_date");
         });
 
         modelBuilder.Entity<SpProject>(entity =>
@@ -2644,6 +2660,7 @@ public partial class localdbContext : DbContext
                 .IsFixedLength()
                 .HasColumnName("pj_crlogin");
             entity.Property(e => e.PjCrsfrn).HasColumnName("pj_crsfrn");
+            entity.Property(e => e.PjDefault).HasColumnName("pj_default");
             entity.Property(e => e.PjDesc)
                 .HasDefaultValue("")
                 .HasColumnType("text")
@@ -2665,6 +2682,10 @@ public partial class localdbContext : DbContext
                 .IsFixedLength()
                 .HasColumnName("pj_no");
             entity.Property(e => e.PjRdF).HasColumnName("pj_rd_f");
+            entity.Property(e => e.PjStatus)
+                .HasMaxLength(10)
+                .IsUnicode(false)
+                .HasColumnName("pj_status");
             entity.Property(e => e.PjTodate)
                 .HasDefaultValueSql("('')")
                 .HasColumnType("datetime")

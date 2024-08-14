@@ -402,3 +402,19 @@ ADD action_at datetime;
 
 
 
+----------------------------------------------------------------------------------------------
+
+alter table  spProjects add pj_status varchar(10)  NULL;
+alter table  spProjects add pj_default bit  NULL;
+
+ALTER TABLE spClientReleases ADD is_applied BIT null;
+
+alter table spModifications add validation_ready_by int NULL;
+alter table spModifications add validation_ready_date datetime NULL;
+alter table spModifications add assign_for_qa_by int NULL;
+alter table spModifications add assign_for_qa_date datetime NULL;
+alter table spModifications add in_qa_by int NULL;
+alter table spModifications add in_qa_date datetime NULL;
+ALTER TABLE spModifications ADD is_qa_required BIT DEFAULT 0;
+
+

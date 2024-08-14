@@ -12,6 +12,6 @@ namespace EntityModel.Models
         [NotMapped]
         public string? RsVersno { get; set; }
         [NotMapped]
-        public string MajorReleaseRelno { get; set; }
+        public string? MajorReleaseRelno { get; set; }
     }
 }

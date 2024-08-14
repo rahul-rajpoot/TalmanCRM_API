@@ -5,8 +5,6 @@ namespace EntityModel.Models;
 
 public partial class SpClientRelease
 {
-    public string MajorReleaseRelno;
-
     public int CrRecno { get; set; }
 
     public int CrCurecno { get; set; }
@@ -52,4 +50,6 @@ public partial class SpClientRelease
     public int? LiveBy { get; set; }
 
     public int? SendBy { get; set; }
+
+    public bool? IsApplied { get; set; }
 }

@@ -32,4 +32,8 @@ public partial class SpProject
     public DateTime PjUpdate { get; set; }
 
     public string PjCrlogin { get; set; } = null!;
+
+    public string? PjStatus { get; set; }
+
+    public bool? PjDefault { get; set; }
 }
