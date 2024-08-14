@@ -3863,6 +3863,10 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.UtSeq)
                 .HasColumnType("decimal(5, 0)")
                 .HasColumnName("ut_seq");
+            entity.Property(e => e.UtStatus)
+                .HasMaxLength(10)
+                .IsUnicode(false)
+                .HasColumnName("ut_status");
             entity.Property(e => e.UtText1)
                 .HasMaxLength(20)
                 .IsUnicode(false)

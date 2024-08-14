@@ -58,4 +58,6 @@ public partial class SpUserTable
     public string UtCrlogin { get; set; } = null!;
 
     public int? UtType { get; set; }
+
+    public string? UtStatus { get; set; }
 }
