@@ -5,6 +5,7 @@ using DAOTier.ListHelpers;
 using Microsoft.EntityFrameworkCore;
 using DAOTier.UtilDtos;
 using System.Text.RegularExpressions;
+using static iTextSharp.text.pdf.AcroFields;
 
 namespace DAOTeir.Repository
 {
@@ -21,15 +22,18 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<SpClient> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
-            /*foreach (var item in list)
+            foreach (var item in list)
             {
-
-
-
-                item.obslute = item.CuObsolF == 0 ? false:true ;
-                
-            }*/
-            return new ClientListEnvelope(totalRecordCount, list);
+                if (!String.IsNullOrEmpty(item.CuType))
+                {
+                    item.CuType = item.CuType.Trim();
+                }
+                if (String.IsNullOrEmpty(item.CuType))
+                {
+                    item.CuType = null;
+                }
+            }
+                return new ClientListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpClient> GetQueryCriterion(ClientListHelper listHelper)
         {
