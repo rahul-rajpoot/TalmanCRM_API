@@ -169,6 +169,7 @@ namespace BusinessTeir.BusinessObjects
                     SpClientRelease updateMarkApplied = GetClientRepository().GetClientRelease(spClientRelease.CrCurecno);
                     updateMarkApplied.CrAldate = spClientRelease.CrAldate;
                     updateMarkApplied.LiveBy = spClientRelease.LiveBy;
+                    updateMarkApplied.IsApplied = true;
                     GetClientReleaseRepository().Update(updateMarkApplied);
                     transaction.Commit();                    
                 }
