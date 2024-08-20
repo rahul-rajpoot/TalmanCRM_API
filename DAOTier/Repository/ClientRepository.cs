@@ -219,7 +219,13 @@ namespace DAOTeir.Repository
                 }
             }
         }
+        public SpClient GetByRecNo(int? CuRecno)
+        {
+            SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == CuRecno);
 
+
+            return spClient;
+        }
 
         public List<SpClientSystem> GetSystemList(int CuRecno)
         {
