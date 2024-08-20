@@ -118,7 +118,7 @@ namespace BusinessTeir.BusinessObjects
         public SpSupportRequest Get(string SrNo)
         {
             SpSupportRequest spSupportRequest = GetSupportRequestsRepository().Get(SrNo);
-            if (spSupportRequest.SrCurecno>0)
+            if (spSupportRequest !=null && spSupportRequest.SrCurecno>0)
             {
                 SpClient client = GetClientRepository().GetBySuRecno(spSupportRequest.SrCurecno);
                 if(client != null)
