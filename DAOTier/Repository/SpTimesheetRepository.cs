@@ -89,6 +89,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.TsRecno.Equals(listHelper.TsRecno));
             }
+            if (listHelper.TsSfrecno>0)
+            {
+                predicate = predicate.And(p => p.TsSfrecno.Equals(listHelper.TsSfrecno));
+            }
             /*if (listHelper.CuRecno > 0)
             {
                 List<int> TsSrRecNo = this.GetListClientFromSupport(listHelper.CuRecno);
@@ -112,7 +116,15 @@ namespace DAOTeir.Repository
             List<int> getListSupportRecno = list.Select(p => p.SrRecno).ToList();*/
             return getListSupportRecno;
         }
-
+       /* private List<int> GetListStaff(int? sfRecno)
+        {
+            List<int> getListStaffRecno= this._ctx.SpStaffs
+        .Where(x => x.SfRecno == sfRecno)
+        .Select(p => p.SfRecno)
+        .ToList();
+           
+            return getListStaffRecno;
+        }*/
         public SpTimesheet Get(int TsRecno)
         {
             SpTimesheet spTimesheet = this._ctx.SpTimesheets.FirstOrDefault(x => x.TsRecno == TsRecno);    
@@ -233,6 +245,20 @@ namespace DAOTeir.Repository
                                 listHelper.TsSrrecno= spSupportRequest.SrRecno;
                             }
                                 //listHelper.CuRecno = int.Parse(filter.value);
+                        }
+
+                        break;
+
+                    case "sfRecno":
+                        filter.value = filter.value == "null" ? null : filter.value;
+                        if (filter.value != null)
+                        {
+                            SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == int.Parse(filter.value));
+                            if (spStaff != null)
+                            {
+                                listHelper.TsSfrecno = spStaff.SfRecno;
+                            }
+                            //listHelper.CuRecno = int.Parse(filter.value);
                         }
 
                         break;

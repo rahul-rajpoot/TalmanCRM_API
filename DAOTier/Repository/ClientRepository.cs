@@ -32,6 +32,8 @@ namespace DAOTeir.Repository
                 {
                     item.CuType = null;
                 }
+
+
             }
                 return new ClientListEnvelope(totalRecordCount, list);
         }
