@@ -2,6 +2,7 @@ using DAOTeir.Framework.Utils;
 using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAOTeir.Repository
 {
@@ -54,6 +55,50 @@ namespace DAOTeir.Repository
             return query;
             
         }
+
+        public void onInactiveUserTable(int UtRecno)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[SpUserTable] SET ut_status ='{1}' WHERE ut_recno = {0}", UtRecno, "Inactive");
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+
+                }
+
+
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
+        }
+        public void onActiveUserTable(int UtRecno)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[SpUserTable] SET ut_status ='{1}' WHERE ut_recno = {0}", UtRecno, "Active");
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+
+                }
+
+
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
+        }
+
         public SpUserTable Get(int Id)
         {
 

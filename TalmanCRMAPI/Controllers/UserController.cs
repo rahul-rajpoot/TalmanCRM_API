@@ -60,6 +60,18 @@ namespace TalmanCRMAPI.Controllers
             UserListEnvelope envelope = this._btx.GetSpUserTablesManager().GetBudgetTupeList();
             return envelope;
         }
+
+        [Route("Inactive/{UtRecno}")]
+        public void onInactiveUserTable(int UtRecno)
+        {
+            this._btx.GetSpUserTablesManager().onInactiveUserTable(UtRecno);
+        }
+
+        [Route("Active/{UtRecno}")]
+        public void onActiveUserTable(int UtRecno)
+        {
+            this._btx.GetSpUserTablesManager().onActiveUserTable(UtRecno);
+        }
     }
 }
 
