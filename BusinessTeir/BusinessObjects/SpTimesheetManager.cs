@@ -4,6 +4,7 @@ using BusinessTeir.Framework.Utils;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using Microsoft.EntityFrameworkCore;
 using NPOI.OpenXmlFormats.Spreadsheet;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
@@ -45,6 +46,15 @@ namespace BusinessTeir.BusinessObjects
                     spTimesheet.TsMinutes  = startTimeInDecimal - (endTimeInDecimal);
                     spTimesheet.TsCrdate = DateTime.Now;
                     spTimesheet.TsCrlogin = "";
+
+                    if (spTimesheet.TsLinkedSR == true)
+                    {
+
+                        string query = string.Format("UPDATE [dbo].[StagingSupportEmail] SET status ={1} , action_at =  SYSDATETIME()  WHERE id = {0}", spTimesheet.StagingId, spTimesheet.StagingStatus);
+                        this._ctx.Database.ExecuteSqlRaw(query);
+
+                    }
+
                     GetSpTimesheetRepository().Create(spTimesheet);
                     transaction.Commit();
                 }
