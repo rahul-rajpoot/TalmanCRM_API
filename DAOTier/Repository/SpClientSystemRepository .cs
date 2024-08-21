@@ -99,5 +99,21 @@ namespace DAOTeir.Repository
                 }
             }
         }
+        public void Delete(int Recno)
+        {
+            try
+            {
+                var ClientSystem = this._ctx.SpClientSystems.FirstOrDefault(c => c.CsRecno == Recno);
+                if (ClientSystem != null)
+                {
+                    this._ctx.SpClientSystems.Remove(ClientSystem);
+                    this._ctx.SaveChanges();
+                }
+            }
+            catch (Exception e)
+            {
+                throw new Exception("Problem while deleting Client System from DB: " + e.Message, e);
+            }
+        }
     }
 }

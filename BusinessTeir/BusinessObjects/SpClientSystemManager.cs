@@ -68,5 +68,30 @@ namespace BusinessTeir.BusinessObjects
             }
             return spClientSystemList;
         }
+        public void CreateClientSystem(int CuRecno, string utCode)
+        {
+           
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    SpClientSystem spClientSystem = new SpClientSystem();
+                    spClientSystem.CsRecno = 0;
+                    spClientSystem.CsSystype = utCode;
+                    spClientSystem.CsCurecno = CuRecno;
+                    GetSpClientSystemRepository().Create(spClientSystem);
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while creating ClientSystem it's dependents in DB: " + e.StackTrace);
+                }
+            }
+        }
+        public void Delete(int Recno)
+        {
+            GetSpClientSystemRepository().Delete(Recno);
+        }
     }
 }
