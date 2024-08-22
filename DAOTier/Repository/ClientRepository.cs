@@ -32,8 +32,6 @@ namespace DAOTeir.Repository
                 {
                     item.CuType = null;
                 }
-
-
             }
                 return new ClientListEnvelope(totalRecordCount, list);
         }
@@ -46,6 +44,28 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.CuName.Equals(listHelper.CuName));
             }
+
+            if (!String.IsNullOrEmpty(listHelper.CuCtry))
+            {
+                predicate = predicate.And(p => p.CuCtry.Equals(listHelper.CuCtry));
+            }
+            if (!String.IsNullOrEmpty(listHelper.CuRegncde))
+            {
+                predicate = predicate.And(p => p.CuRegncde.Equals(listHelper.CuRegncde));
+            }
+            if (!String.IsNullOrEmpty(listHelper.CuIndstry))
+            {
+                predicate = predicate.And(p => p.CuIndstry.Equals(listHelper.CuIndstry));
+            }
+            if (!String.IsNullOrEmpty(listHelper.CuType))
+            {
+                predicate = predicate.And(p => p.CuType.Equals(listHelper.CuType));
+            }
+            if (!String.IsNullOrEmpty(listHelper.CuTown))
+            {
+                predicate = predicate.And(p => p.CuTown.Equals(listHelper.CuTown));
+            }
+
             if (!String.IsNullOrEmpty(listHelper.CuNo) && listHelper.CuNo != "undefined")
             {
                 predicate = predicate.And(p => p.CuNo.Equals(listHelper.CuNo));
@@ -53,6 +73,10 @@ namespace DAOTeir.Repository
             if (!String.IsNullOrEmpty(listHelper.CuState) && listHelper.CuState != "undefined")
             {
                 predicate = predicate.And(p => p.CuState.Equals(listHelper.CuState));
+            }
+            if (listHelper.CuRecno > 0)
+            {
+                predicate = predicate.And(p => p.CuRecno.Equals(listHelper.CuRecno));
             }
             if (listHelper.CuObsolF == true)
             {
@@ -212,8 +236,49 @@ namespace DAOTeir.Repository
                     case "cuNo":
                         listHelper.CuNo = filter.value;
                         break;
-                    case "clientName":
+                    case "cuName":
                         listHelper.CuName = filter.value;
+                        break;
+                    case "cuTown":
+                        listHelper.CuTown = filter.value;
+                        break;
+                    case "cuRegncde":
+                        listHelper.CuRegncde = filter.value;
+                        break;
+                    case "cuCtry":
+                        listHelper.CuCtry = filter.value;
+                        break;
+                    case "cuType":
+                        listHelper.CuType = filter.value;
+                        break;
+                    case "cuIndstry":
+                        listHelper.CuIndstry = filter.value;
+                        break;
+                   
+                    case "cuObsolF":
+                        if (filter.value != "true")
+                        {
+                            listHelper.CuObsolF = false;
+                        }
+                        else
+                        {
+                            listHelper.CuObsolF = true;
+                        }
+                        break;
+
+
+                    case "ctRecno":
+                        filter.value = filter.value == "null" ? null : filter.value;
+                        if (filter.value != null)
+                        {
+                            SpContact spContact = this._ctx.SpContacts.FirstOrDefault(x => x.CtCurecno == int.Parse(filter.value));
+                            if (spContact != null)
+                            {
+                                listHelper.CuRecno = spContact.CtRecno;
+                            }
+
+                        }
+
                         break;
 
                     default:
