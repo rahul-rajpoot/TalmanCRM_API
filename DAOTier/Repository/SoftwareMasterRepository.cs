@@ -53,7 +53,6 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.SmGendesc.Equals(listHelper.SmGendesc));
             }
-
             if (listHelper.SmRecno > 0)
             {
                 predicate = predicate.And(p => p.SmRecno == listHelper.SmRecno);
@@ -77,6 +76,13 @@ namespace DAOTeir.Repository
 
             query = OrderByExt.OrderBy(query.Where(predicate), string.IsNullOrEmpty(listHelper.orderByParam) ? "SmRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
+        }
+
+        public List<SpSoftwareMaster> GetSpSoftwareMastersList()
+        {
+          var list=  this._ctx.SpSoftwareMasters.ToList();
+
+            return list;
         }
         public SpSoftwareMaster Get(int Id)
         {

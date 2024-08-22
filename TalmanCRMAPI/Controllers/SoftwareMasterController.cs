@@ -16,6 +16,12 @@ namespace TalmanCRMAPI.Controllers
             SoftwareMasterListEnvelope envelope = this._btx.GetSoftwareMasterManager().GetListEnvelope(listHelper);
             return envelope;
         }
+        [HttpGet("masterList")]
+        public List<SpSoftwareMaster> GetSoftwareMasterList()
+        {
+            var data = this._btx.GetSoftwareMasterManager().GetSoftwareMasterList();
+            return data;
+        }
         [HttpGet("{RsRecno}")]
         public SpSoftwareMaster GetSoftwareMaster(int RsRecno)
         {

@@ -1,4 +1,5 @@
 ﻿using BusinessTeir.Framework.Utils;
+using DAOTeir.ListHelpers;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -19,6 +20,11 @@ namespace BusinessTeir.BusinessObjects
                 listHelper = new SoftwareMasterListHelper();
             }
             return GetSoftwareMasterRepository().GetListEnvelope(listHelper);
+        }
+
+        public List<SpSoftwareMaster> GetSoftwareMasterList()
+        {
+            return GetSoftwareMasterRepository().GetSpSoftwareMastersList();
         }
         public void Create(SpSoftwareMaster spSoftwareMaster)
         {
