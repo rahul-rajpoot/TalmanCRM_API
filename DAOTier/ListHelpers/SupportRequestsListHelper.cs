@@ -98,6 +98,8 @@ namespace DAOTier.ListHelpers
 
         public int SrSeq { get; set; }
 
+        public string? SrDescription { get; set; }
+
         public int SrSgrecno { get; set; }
         public string QuickSearch { get; set; }
     }

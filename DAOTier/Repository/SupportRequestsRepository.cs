@@ -2,6 +2,8 @@ using DAOTeir.Framework.Utils;
 using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
+using DAOTier.UtilDtos;
+using System.Text.RegularExpressions;
 
 namespace DAOTeir.Repository
 {
@@ -57,6 +59,7 @@ namespace DAOTeir.Repository
         }
         private IQueryable<SpSupportRequest> GetQueryCriterion(SupportRequestsListHelper listHelper)
         {
+            this.SetAdvancedGridFilters(listHelper);
             IQueryable<SpSupportRequest> query = this._ctx.SpSupportRequests;
             var predicate = PredicateBuilder.True<SpSupportRequest>();
             if (!String.IsNullOrEmpty(listHelper.SrContact))
@@ -67,6 +70,33 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.SrNo.Equals(listHelper.SrNo));
             }
+
+            if (listHelper.SrCurecno>0)
+            {
+                predicate = predicate.And(p => p.SrCurecno.Equals(listHelper.SrCurecno));
+            }
+
+            if (!String.IsNullOrEmpty(listHelper.SrPrty) && listHelper.SrPrty != "null")
+            {
+                predicate = predicate.And(p => p.SrPrty.Equals(listHelper.SrPrty));
+            }
+
+
+            if (listHelper.SrPjrecno > 0)
+            {
+                predicate = predicate.And(p => p.SrPjrecno.Equals(listHelper.SrPjrecno));
+            }
+
+            if (!String.IsNullOrEmpty(listHelper.SrCatg) && listHelper.SrCatg != "null")
+            {
+                predicate = predicate.And(p => p.SrCatg.Equals(listHelper.SrCatg));
+            }
+
+            if (!String.IsNullOrEmpty(listHelper.SrDescription) && listHelper.SrDescription != "null")
+            {
+                predicate = predicate.And(p => p.SrDescription.Contains(listHelper.SrDescription));
+            }
+
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
                 predicate = predicate.And(p => p.SrRecno.ToString().Contains(listHelper.QuickSearch) || p.SrContact.Contains(listHelper.QuickSearch)
@@ -102,6 +132,79 @@ namespace DAOTeir.Repository
         {
             List<SpSupportRequest> GetAllList = this._ctx.SpSupportRequests.ToList();
             return GetAllList;
+        }
+
+
+        private void SetAdvancedGridFilters(SupportRequestsListHelper listHelper)
+        {
+            if (string.IsNullOrEmpty(listHelper.advancedFilters)) return;
+
+            List<GridFilter> filters = new List<GridFilter>();
+
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("[", "");
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
+
+
+            foreach (Match match in Regex.Matches(listHelper.advancedFilters, @"\{[^}]+\}"))
+            {
+                if (match.Value.StartsWith("{"))
+                {
+                    string param = match.Value.Trim().Replace("{", "").Replace("}", "");
+                    string[] tokens = param.Split(',');
+                    if (tokens.Length < 2) continue;
+                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+                }
+            }
+
+            foreach (GridFilter filter in filters)
+            {
+                filter.value = filter.value == "null" ? null : filter.value;
+                switch (filter.property)
+                {
+                    case "client":
+                        //listHelper.SrCurecno = int.Parse(filter.value);
+                        
+                        if (filter.value != null)
+                        {
+                            listHelper.SrCurecno = int.Parse(filter.value);
+                        }
+                        break;
+                    case "priority":
+
+                        if (filter.value != null)
+                        {
+                            listHelper.SrPrty = filter.value;
+                        }
+                        break;
+
+                    case "project":
+                        if (filter.value != null)
+                        {
+                            listHelper.SrPjrecno = int.Parse(filter.value);
+                        }
+                        break;
+
+                    case "category":
+                        if (filter.value != null)
+                        {
+                            listHelper.SrCatg = filter.value;
+                        }
+                        break;
+
+                    case "description":
+                        if (filter.value != null)
+                        {
+                            listHelper.SrDescription = filter.value;
+                        }
+                        break;
+
+
+                    default:
+                        break;
+
+                }
+            }
+            
         }
 
 
