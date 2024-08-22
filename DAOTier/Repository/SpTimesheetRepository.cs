@@ -68,9 +68,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.TsMorecno.Equals(listHelper.TsMorecno));
             }
-            
 
             
+
+
             DateTime minSqlDate = new DateTime(1753, 1, 1);
             DateTime maxSqlDate = new DateTime(9999, 12, 31);
 
@@ -88,14 +89,42 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.TsRecno.Equals(listHelper.TsRecno));
             }
-
+            if (listHelper.TsSfrecno>0)
+            {
+                predicate = predicate.And(p => p.TsSfrecno.Equals(listHelper.TsSfrecno));
+            }
+            /*if (listHelper.CuRecno > 0)
+            {
+                List<int> TsSrRecNo = this.GetListClientFromSupport(listHelper.CuRecno);
+                predicate = predicate.And(p => TsSrRecNo.Contains(p.TsSrrecno));
+            }*/
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.TsNotes.ToLower().Contains(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.TsNotes.Contains(listHelper.QuickSearch)  || p.TsGendesc.Contains(listHelper.QuickSearch) || p.TsSrrecno.Equals(listHelper.QuickSearch) || p.TsMorecno.Equals(listHelper.QuickSearch));
             }
-            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "TsRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
+            query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "tsRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;          
         }
+
+        private List<int> GetListClientFromSupport(int? cuRecno)
+        {
+            List<int> getListSupportRecno = this._ctx.SpSupportRequests
+        .Where(x => x.SrCurecno == cuRecno)
+        .Select(p => p.SrRecno)
+        .ToList();
+            /*List<SpSupportRequest> list = this._ctx.SpSupportRequests.Where(x => x.SrCurecno == cuRecno).ToList();
+            List<int> getListSupportRecno = list.Select(p => p.SrRecno).ToList();*/
+            return getListSupportRecno;
+        }
+       /* private List<int> GetListStaff(int? sfRecno)
+        {
+            List<int> getListStaffRecno= this._ctx.SpStaffs
+        .Where(x => x.SfRecno == sfRecno)
+        .Select(p => p.SfRecno)
+        .ToList();
+           
+            return getListStaffRecno;
+        }*/
         public SpTimesheet Get(int TsRecno)
         {
             SpTimesheet spTimesheet = this._ctx.SpTimesheets.FirstOrDefault(x => x.TsRecno == TsRecno);    
@@ -193,10 +222,45 @@ namespace DAOTeir.Repository
                 switch (filter.property)
                 {
                     case "srNo":
-                        listHelper.TsSrrecno = int.Parse(filter.value);
+                        filter.value = filter.value == "null" ? null : filter.value;
+                        if (filter.value != null)
+                        {
+                            listHelper.TsSrrecno = int.Parse(filter.value);
+                        }
                         break;
                     case "modNo":
-                        listHelper.TsMorecno = int.Parse(filter.value);
+                        filter.value = filter.value == "null" ? null : filter.value;
+                        if (filter.value != null)
+                        {
+                            listHelper.TsMorecno = int.Parse(filter.value);
+                        }
+                        break;
+                    case "cuRecno":
+                        filter.value = filter.value == "null" ? null : filter.value;
+                        if (filter.value != null)
+                        {
+                            SpSupportRequest spSupportRequest = this._ctx.SpSupportRequests.FirstOrDefault(x => x.SrCurecno == int.Parse(filter.value)); 
+                            if (spSupportRequest != null)
+                            {
+                                listHelper.TsSrrecno= spSupportRequest.SrRecno;
+                            }
+                                //listHelper.CuRecno = int.Parse(filter.value);
+                        }
+
+                        break;
+
+                    case "sfRecno":
+                        filter.value = filter.value == "null" ? null : filter.value;
+                        if (filter.value != null)
+                        {
+                            SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == int.Parse(filter.value));
+                            if (spStaff != null)
+                            {
+                                listHelper.TsSfrecno = spStaff.SfRecno;
+                            }
+                            //listHelper.CuRecno = int.Parse(filter.value);
+                        }
+
                         break;
 
                     // case "fromDate":
@@ -214,6 +278,17 @@ namespace DAOTeir.Repository
                         break;
                 }
             }
+        }
+
+        public List<SpTimesheet> GetTimeSheetList(SpTimesheetListHelper listHelper)
+        {
+            IQueryable<SpTimesheet> query = GetQueryCriterion(listHelper);
+            return query.ToList();
+        }
+        public void printlog(PrintingLog printingLog)
+        {
+            this._ctx.PrintingLogs.Add(printingLog);
+            this._ctx.SaveChanges();
         }
     }
 }

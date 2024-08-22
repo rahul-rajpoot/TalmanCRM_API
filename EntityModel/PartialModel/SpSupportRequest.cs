@@ -37,5 +37,13 @@ namespace EntityModel.Models
         public DateTime? createSrEdelvd { get; set; }
         [NotMapped]
         public DateTime? createSrNactd { get; set; }
+        [NotMapped]
+        public bool SrCreateSR { get; set; }
+        [NotMapped]
+        public int StagingId { get; set; }
+        [NotMapped]
+        public int? StagingStatus { get; set; }
+
+
     }
 }

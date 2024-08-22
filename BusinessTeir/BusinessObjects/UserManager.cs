@@ -77,9 +77,19 @@ namespace BusinessTeir.BusinessObjects
             return spUser;
         }
 
-       /* public void Delete(int utRecno)
+        /* public void Delete(int utRecno)
+         {
+             throw new NotImplementedException();
+         }*/
+        public void onInactiveUserTable(int UtRecno)
         {
-            throw new NotImplementedException();
-        }*/
+            GetUserRepository().onInactiveUserTable(UtRecno);
+        }
+        public void onActiveUserTable(int UtRecno)
+        {
+            GetUserRepository().onActiveUserTable(UtRecno);
+        }
+
+
     }
 }

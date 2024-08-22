@@ -1,7 +1,10 @@
+using Business.Facade;
+using BusinessTeir.ExportImport.Export.Warehousing;
 using BusinessTeir.Framework.Utils;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using Microsoft.EntityFrameworkCore;
 using NPOI.OpenXmlFormats.Spreadsheet;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
@@ -10,9 +13,11 @@ namespace BusinessTeir.BusinessObjects
 {
     public class SpTimesheetManager : RootManager
     {
+        protected BusinessContext _btx;
         public SpTimesheetManager(SignedInUserPrivilege signedInUserPrivilege)
         {
             this._signedInUserPrivilege = signedInUserPrivilege;
+            _btx = new BusinessContext(this._signedInUserPrivilege);
         }
         public SpTimesheetListEnvelope GetListEnvelope(SpTimesheetListHelper listHelper)
         {
@@ -41,6 +46,15 @@ namespace BusinessTeir.BusinessObjects
                     spTimesheet.TsMinutes  = startTimeInDecimal - (endTimeInDecimal);
                     spTimesheet.TsCrdate = DateTime.Now;
                     spTimesheet.TsCrlogin = "";
+
+                    if (spTimesheet.TsLinkedSR == true)
+                    {
+
+                        string query = string.Format("UPDATE [dbo].[StagingSupportEmail] SET status ={1} , action_at =  SYSDATETIME()  WHERE id = {0}", spTimesheet.StagingId, spTimesheet.StagingStatus);
+                        this._ctx.Database.ExecuteSqlRaw(query);
+
+                    }
+
                     GetSpTimesheetRepository().Create(spTimesheet);
                     transaction.Commit();
                 }
@@ -154,6 +168,15 @@ namespace BusinessTeir.BusinessObjects
             return spTimesheetList;
         }
 
-
+        public byte[] DownloadTimeSheetCSV(SpTimesheetListHelper listHelper)
+        {
+            List<SpTimesheet> list = GetSpTimesheetRepository().GetTimeSheetList(listHelper);
+            return new TimeSheetCSV(this._ctx, this._btx, this._signedInUserPrivilege).PrintTimeSheetCSV(list);
+            //return new StockTransferRequestCSV(this._ctx).PrintCSVData(listHelper);
+        }
+        public void printlog(PrintingLog printing)
+        {
+            GetSpTimesheetRepository().printlog(printing);
+        }
     }
 }

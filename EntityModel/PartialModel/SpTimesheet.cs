@@ -22,5 +22,11 @@ namespace EntityModel.Models
         public string? ClientName { get; set; }
         [NotMapped]
         public string? ClientNo { get; set; }
+        [NotMapped]
+        public bool TsLinkedSR { get; set; }
+        [NotMapped]
+        public int StagingId { get; set; }
+        [NotMapped]
+        public int? StagingStatus { get; set; }
     }
 }

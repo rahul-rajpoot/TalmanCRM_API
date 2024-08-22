@@ -3,6 +3,7 @@ using DAOTeir.ListHelpers;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using static iTextSharp.text.pdf.AcroFields;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -214,7 +215,23 @@ namespace BusinessTeir.BusinessObjects
         }
         public SpClient Get(string cuNo)
         {
-            SpClient spClient = GetClientRepository().Get(cuNo);          
+            SpClient spClient = GetClientRepository().Get(cuNo);
+            if (!String.IsNullOrEmpty(spClient.CuType))
+            {
+                spClient.CuType = spClient.CuType.Trim();
+            }
+            if (String.IsNullOrEmpty(spClient.CuType))
+            {
+                spClient.CuType = null;
+            }
+            if (!String.IsNullOrEmpty(spClient.CuIndstry))
+            {
+                spClient.CuIndstry = spClient.CuIndstry.Trim();
+            }
+            if (String.IsNullOrEmpty(spClient.CuIndstry))
+            {
+                spClient.CuIndstry = null;
+            }
             return spClient;
         }
         public ClientListEnvelope GetDropdownList()

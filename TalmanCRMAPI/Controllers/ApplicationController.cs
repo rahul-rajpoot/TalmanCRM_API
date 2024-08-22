@@ -38,7 +38,7 @@ namespace TalmanCRMAPI.Controllers
         }
         [HttpPost]
         [Route("delete/{id}")]
-        public void deleteCargo(int id)
+        public void delete(int id)
         {
             this._btx.GetApplicationManager().Delete(id);
         }

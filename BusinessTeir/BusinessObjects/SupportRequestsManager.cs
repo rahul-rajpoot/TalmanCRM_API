@@ -2,6 +2,7 @@
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using Microsoft.EntityFrameworkCore;
 using static iTextSharp.text.pdf.AcroFields;
 
 namespace BusinessTeir.BusinessObjects
@@ -41,8 +42,17 @@ namespace BusinessTeir.BusinessObjects
                     }
                     spSupportRequest.SrInvno = "        ";
                     spSupportRequest.SrNo = " ";
+
+                    if (spSupportRequest.SrCreateSR == true)
+                    {
+
+                        string query = string.Format("UPDATE [dbo].[StagingSupportEmail] SET status ={1} , action_at =  SYSDATETIME()  WHERE id = {0}", spSupportRequest.StagingId, spSupportRequest.StagingStatus);
+                        this._ctx.Database.ExecuteSqlRaw(query);
+
+                    }
                     var supportRequests = GetSupportRequestsRepository().Create(spSupportRequest);
                     supportRequests.SrNo = supportRequests.SrRecno.ToString();
+
                     GetSupportRequestsRepository().Update(supportRequests);
                     transaction.Commit();
                 }
@@ -118,7 +128,7 @@ namespace BusinessTeir.BusinessObjects
         public SpSupportRequest Get(string SrNo)
         {
             SpSupportRequest spSupportRequest = GetSupportRequestsRepository().Get(SrNo);
-            if (spSupportRequest.SrCurecno>0)
+            if (spSupportRequest !=null && spSupportRequest.SrCurecno>0)
             {
                 SpClient client = GetClientRepository().GetBySuRecno(spSupportRequest.SrCurecno);
                 if(client != null)

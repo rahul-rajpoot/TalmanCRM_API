@@ -3,6 +3,7 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.AspNetCore.Mvc;
+using NodaTime;
 using NPOI.SS.Formula.Functions;
 using TalmanCRMAPI.Controllers;
 
@@ -52,6 +53,28 @@ namespace TalmanCRMAPI.Controllers
         public List<SpTimesheet> GetTimesheetListbyMono(int MoRecno)
         {
             return this._btx.GetSpTimesheetManager().GetListByMono(MoRecno);
+        }
+
+
+        [HttpGet]
+        [Route("DownloadCSVFile")]
+        public byte[] DownloadTimeSheetCSV([FromQuery] SpTimesheetListHelper listHelper)
+        {
+            try
+            {
+                return this._btx.GetSpTimesheetManager().DownloadTimeSheetCSV(listHelper);
+            }
+            catch (Exception ex)
+            {
+                PrintingLog printingLog = new PrintingLog();
+                printingLog.Path = ex.InnerException.ToString();
+                printingLog.Message = ex.Message;
+                printingLog.StackTrace = ex.StackTrace;
+                /*printingLog.Time = LocalDateTime.FromDateTime(DateTime.Now);*/
+                this._btx.GetSpTimesheetManager().printlog(printingLog);
+                return null;
+            }
+
         }
     }
 }

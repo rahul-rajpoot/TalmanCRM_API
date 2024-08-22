@@ -46,5 +46,7 @@ namespace DAOTier.ListHelpers
         public string? TsGendesc { get; set; }
 
         public string QuickSearch { get; set; }
+
+        public int? CuRecno { get; set; }
     }
 }

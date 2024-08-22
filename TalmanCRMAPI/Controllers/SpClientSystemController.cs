@@ -37,16 +37,22 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetSpClientSystemManager().Update(spClientSystem);
             return spClientSystem;
         }
-        /*[HttpPost]
+        [HttpPost]
         [Route("delete/{id}")]
-        public void deleteCargo(Guid id)
+        public void delete(int id)
         {
-            this._btx.GetSupportRequestsManager().Delete(id);
-        }*/
+            this._btx.GetSpClientSystemManager().Delete(id);
+        }
         [HttpGet("GetClientSystemListbySrNo/{srNo}")]
         public List<SpClientSystem> GetClientSystemListbySrNo(int srNo)
         {
             return this._btx.GetSpClientSystemManager().GetListBySrNo(srNo);
+        }
+        [HttpPost]
+        [Route("CreateClientSystem/{CuRecno}/{utCode}")]
+        public void CreateClientSystem(int CuRecno, string utCode)
+        {
+            this._btx.GetSpClientSystemManager().CreateClientSystem(CuRecno, utCode);
         }
     }
 }
