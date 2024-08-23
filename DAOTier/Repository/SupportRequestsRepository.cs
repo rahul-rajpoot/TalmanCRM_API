@@ -27,12 +27,12 @@ namespace DAOTeir.Repository
                 {
                     item.clientCuNo = spClient.CuName;
                 }
-                SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x=>x.SfRecno.Equals(item.SrAsgsfrn));
+                SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x=>x.SfRecno.Equals(item.SrLogsfrn));
                 if (spStaff != null)
                 {
                     item.loggedBy = spStaff.SfName;
                 }
-                SpStaff spStaffTo = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(item.SrLogsfrn));
+                SpStaff spStaffTo = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(item.SrAsgsfrn));
                 if (spStaffTo != null)
                 {
                     item.assingTo = spStaffTo.SfName;
