@@ -101,6 +101,8 @@ namespace DAOTier.ListHelpers
         public string? SrDescription { get; set; }
 
         public int SrSgrecno { get; set; }
+        public string? InputFromDate { get; set; }
+        public string? InputEndDate { get; set; }
         public string QuickSearch { get; set; }
     }
 }

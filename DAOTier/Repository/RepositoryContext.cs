@@ -157,6 +157,9 @@ namespace DAOTeir.Repository
         {
             return new DocumentfileRepository(this._ctx);
         }
-
+        public ClientContractAuditLogRepository GetClientContractAuditLogRepository()
+        {
+            return new ClientContractAuditLogRepository(this._ctx);
+        }
     }
 }

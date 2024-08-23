@@ -3,6 +3,7 @@ using DAOTeir.ListHelpers;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using System.Diagnostics.Contracts;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -83,14 +84,26 @@ namespace BusinessTeir.BusinessObjects
                     var contractuserCount = 0;
                     foreach (AspUser usrer in contracts.licencUserList)
                     {
-
                         contractuserCount = contractuserCount + 1;
                         usrer.DateAdded=DateTime.Now;
                         GetAspUserRepository().Create(usrer);
                     }
                     var contract = GetContractRepository().Get(contracts.CoRecno);
+                    var prevCount = contract.CoUsers;
                     contract.CoUsers = contract.CoUsers + contractuserCount;
                     GetContractRepository().Update(contract);
+                    ClientContractAuditLog clientContractAuditLog = new ClientContractAuditLog();
+                    clientContractAuditLog.RecNo = 0;
+                    clientContractAuditLog.RecordNo = contracts.CoRecno;
+                    clientContractAuditLog.ActionDate = DateTime.Now;
+                    clientContractAuditLog.Actions = "Add User Count";
+                    clientContractAuditLog.Entity = "Contract";
+                    if (prevCount != contract.CoUsers)
+                    {
+                        clientContractAuditLog.PrevLicencedUsers = prevCount;
+                        clientContractAuditLog.NewLicencedUsers = contract.CoUsers;
+                    }
+                    GetClientContractAuditLogRepository().Create(clientContractAuditLog);
                     transaction.Commit();
                 }
                 catch (Exception e)

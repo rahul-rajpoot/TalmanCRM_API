@@ -36,10 +36,8 @@ namespace BusinessTeir.BusinessObjects
                     spClient.CuSftdate = Convert.ToDateTime("1900-01-01 00:00:00.000");
                     spClient.CuCnfrmdt = Convert.ToDateTime("1900-01-01 00:00:00.000");
                     spClient.CuChgdate = Convert.ToDateTime("1900-01-01 00:00:00.000");
-
-
                     spClient.CuNo = "-";
-                   var client= GetClientRepository().Create(spClient);
+                    var client= GetClientRepository().Create(spClient);
                     spClient.CuNo= client.CuRecno.ToString();
                     GetClientRepository().Update(client);
                     transaction.Commit();

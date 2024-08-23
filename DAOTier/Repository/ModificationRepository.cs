@@ -51,23 +51,58 @@ namespace DAOTeir.Repository
                     SpStaff assignstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoAsgsfrn));
                     if (assignstaff != null)
                     {
-                        record.assign = assignstaff.SfName;
+                        record.assign = assignstaff.SfNo;
                     }
                     SpStaff Loggedstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoLogsfrn));
                     if (Loggedstaff != null)
                     {
-                        record.logged = Loggedstaff.SfName;
+                        record.logged = Loggedstaff.SfNo;
                     }
                     SpStaff Approvedstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoAppsfrn));
                     if (Approvedstaff != null)
                     {
-                        record.ApprovedBy = Approvedstaff.SfName;
+                        record.ApprovedBy = Approvedstaff.SfNo;
                     }
-                    SpStaff Astaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoAppsfrn));
-                    if (Approvedstaff != null)
+                    SpStaff StaffInDevelopmentBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoAsgsfrn));
+                    if (StaffInDevelopmentBy != null)
                     {
-                        record.ApprovedBy = Approvedstaff.SfName;
-                    } 
+                        record.InDevelopmentBy = StaffInDevelopmentBy.SfNo;
+                    }
+                    SpStaff StaffScheduleBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoSchsfrn));
+                    if (StaffScheduleBy != null)
+                    {
+                        record.ScheduleBy = StaffScheduleBy.SfNo;
+                    }
+                    SpStaff StaffvelidationReadyBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.ValidationReadyBy));
+                    if (StaffvelidationReadyBy != null)
+                    {
+                        record.ValidReadyBy = StaffvelidationReadyBy.SfNo;
+                    }
+                    SpStaff StaffTestedOkBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoTstsfrn));
+                    if (StaffTestedOkBy != null)
+                    {
+                        record.TestOkBy = StaffTestedOkBy.SfNo;
+                    }
+                    SpStaff StaffAssignForQaBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.AssignForQaBy));
+                    if (StaffAssignForQaBy != null)
+                    {
+                        record.AssiForQaBy = StaffAssignForQaBy.SfNo;
+                    }
+                    SpStaff StaffInQaBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.InQaBy));
+                    if (StaffInQaBy != null)
+                    {
+                        record.InQaStaffBy = StaffInQaBy.SfNo;
+                    }
+                    SpStaff StaffQaDoneBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoQasfrn));
+                    if (StaffQaDoneBy != null)
+                    {
+                        record.QaDoneBy = StaffQaDoneBy.SfNo;
+                    }
+                    SpStaff StaffCustTestBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoQasfrn));
+                    if (StaffQaDoneBy != null)
+                    {
+                        record.QaDoneBy = StaffQaDoneBy.SfNo;
+                    }
                     SpMajorRelease majorRelease = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno.Equals(record.MoMrrecno));
                     if (majorRelease != null)
                     {

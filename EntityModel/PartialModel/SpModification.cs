@@ -60,5 +60,20 @@ namespace EntityModel.Models
         public string? TargetType { get; set; }
         [NotMapped]
         public string? RelNoteName { get; set; }
+        [NotMapped]
+        public string? InDevelopmentBy { get; set; }
+        [NotMapped]
+        public string? ScheduleBy { get; set; }
+        [NotMapped]
+        public string? ValidReadyBy { get; set; }
+        [NotMapped]
+        public string? TestOkBy { get; set; }
+        [NotMapped]
+        public string? AssiForQaBy { get; set; }
+        [NotMapped]
+        public string? InQaStaffBy { get; set; }
+        [NotMapped]
+        public string? QaDoneBy { get; set; }
     }
+
 }

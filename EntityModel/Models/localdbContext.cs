@@ -17,6 +17,8 @@ public partial class localdbContext : DbContext
 
     public virtual DbSet<AspUser> AspUsers { get; set; }
 
+    public virtual DbSet<ClientContractAuditLog> ClientContractAuditLogs { get; set; }
+
     public virtual DbSet<ClientsSlareport> ClientsSlareports { get; set; }
 
     public virtual DbSet<CodeVersion> CodeVersions { get; set; }
@@ -193,6 +195,61 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.Status)
                 .HasColumnType("text")
                 .HasColumnName("status");
+        });
+
+        modelBuilder.Entity<ClientContractAuditLog>(entity =>
+        {
+            entity.HasKey(e => e.RecNo).HasName("rec_no");
+
+            entity.ToTable("client_contract_audit_log");
+
+            entity.Property(e => e.RecNo).HasColumnName("rec_no");
+            entity.Property(e => e.ActionBy).HasColumnName("action_by");
+            entity.Property(e => e.ActionDate)
+                .HasColumnType("datetime")
+                .HasColumnName("action_date");
+            entity.Property(e => e.ActionIpAddres)
+                .HasMaxLength(20)
+                .IsUnicode(false)
+                .HasColumnName("action_ip_addres");
+            entity.Property(e => e.Actions)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.Entity)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("entity");
+            entity.Property(e => e.NewAnniversaryMonth)
+                .HasMaxLength(10)
+                .IsUnicode(false)
+                .HasColumnName("new_anniversary_month");
+            entity.Property(e => e.NewFee)
+                .HasColumnType("decimal(10, 2)")
+                .HasColumnName("new_fee");
+            entity.Property(e => e.NewInvoicePrequency)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("new_invoice_prequency");
+            entity.Property(e => e.NewLicencedDbs).HasColumnName("new_licenced_DBs");
+            entity.Property(e => e.NewLicencedDbsFee).HasColumnName("new_licenced_dbs_fee");
+            entity.Property(e => e.NewLicencedUsers).HasColumnName("new_licenced_users");
+            entity.Property(e => e.NewSupportIncluded).HasColumnName("new_support_included");
+            entity.Property(e => e.PrevAnniversaryMonth)
+                .HasMaxLength(10)
+                .IsUnicode(false)
+                .HasColumnName("prev_anniversary_month");
+            entity.Property(e => e.PrevFee)
+                .HasColumnType("decimal(10, 2)")
+                .HasColumnName("prev_fee");
+            entity.Property(e => e.PrevInvoicePrequency)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("prev_invoice_prequency");
+            entity.Property(e => e.PrevLicencedDbs).HasColumnName("prev_licenced_DBs");
+            entity.Property(e => e.PrevLicencedDbsFee).HasColumnName("prev_Licenced_dbs_fee");
+            entity.Property(e => e.PrevLicencedUsers).HasColumnName("prev_licenced_users");
+            entity.Property(e => e.PrevSupportIncluded).HasColumnName("prev_support_included");
+            entity.Property(e => e.RecordNo).HasColumnName("record_no");
         });
 
         modelBuilder.Entity<ClientsSlareport>(entity =>

@@ -115,10 +115,13 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.SrTmF.Equals(listHelper.SrTmF));
             }
+            if (listHelper.InputFromDate != null && listHelper.InputEndDate != null)
+            {
+                DateTime fromDate = DateTime.Parse(listHelper.InputFromDate);
+                DateTime endDate = DateTime.Parse(listHelper.InputEndDate);
 
-
-
-
+                predicate = predicate.And(p => p.SrIndate >= fromDate && p.SrIndate <= endDate);
+            }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
                 predicate = predicate.And(p => p.SrRecno.ToString().Contains(listHelper.QuickSearch) || p.SrContact.Contains(listHelper.QuickSearch)
@@ -210,6 +213,21 @@ namespace DAOTeir.Repository
                         if (filter.value != null)
                         {
                             listHelper.SrCatg = filter.value;
+                        }
+                        break;
+                    case "inputDate":
+
+                        if (filter.value != null)
+                        {
+                            string[] dates = filter.value.Split('-');
+                            if (dates.Length == 2)
+                            {
+                                string startDate = dates[0];
+                                string endDate = dates[1];
+
+                                listHelper.InputFromDate = startDate;
+                                listHelper.InputEndDate = endDate;
+                            }
                         }
                         break;
 

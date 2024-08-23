@@ -143,5 +143,9 @@ namespace Business.Facade
         {
             return new DocumentfileManager(this._signedInUserPrivilege);
         }
+        public ClientContractAuditLogManager GetClientContractAuditLogManager()
+        {
+            return new ClientContractAuditLogManager(this._signedInUserPrivilege);
+        }
     }
 }

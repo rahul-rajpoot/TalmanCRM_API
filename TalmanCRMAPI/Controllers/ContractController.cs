@@ -12,18 +12,13 @@ namespace TalmanCRMAPI.Controllers
     public class ContractController : RootApiController
     {
         [HttpGet("list")]
-        public ContractListEnvelope LocationsList([FromQuery] ContractListHelper listHelper)
+        public ContractListEnvelope ContractList([FromQuery] ContractListHelper listHelper)
         {
             ContractListEnvelope envelope = this._btx.GetContractManager().GetListEnvelope(listHelper);
             return envelope;
         }
-        //[HttpGet("{CtRecno}")]
-        //public SpContact GetPortVisit(int CtRecno)
-        //{
-        //    return this._btx.GetSpContactsManager().Get(CtRecno);
-        //}
         [Route("Create/")]
-        public SpContract SaveClientVisit([FromBody] SpContract spContract)
+        public SpContract SaveContract([FromBody] SpContract spContract)
         {
             this._btx.GetContractManager().Create(spContract);
             return spContract;

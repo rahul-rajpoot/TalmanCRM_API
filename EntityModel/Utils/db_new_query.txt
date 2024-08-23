@@ -418,3 +418,35 @@ alter table spModifications add in_qa_date datetime NULL;
 ALTER TABLE spModifications ADD is_qa_required BIT DEFAULT 0;
 
 
+------------------------------------------------------------------------
+CREATE TABLE client_contract_audit_log(
+	rec_no INT IDENTITY(1,1) NOT FOR REPLICATION NOT NULL,
+	entity varchar (50),
+	Actions varchar (50),
+	record_no int,
+	action_by int,
+	action_date datetime,
+	action_ip_addres varchar(20),
+	prev_fee decimal(10,2),
+	new_fee decimal(10,2),
+	prev_support_included int,
+	new_support_included int,
+	prev_licenced_users int,
+	new_licenced_users int,
+	prev_licenced_DBs int,
+	new_licenced_DBs int,
+	prev_Licenced_dbs_fee int,
+	new_licenced_dbs_fee int,
+	prev_invoice_prequency varchar(50),
+	new_invoice_prequency varchar(50),
+	prev_anniversary_month varchar(10),
+	new_anniversary_month varchar(10),
+ CONSTRAINT [rec_no] PRIMARY KEY CLUSTERED 
+(
+	[rec_no] ASC
+) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY];
+
+
+
+

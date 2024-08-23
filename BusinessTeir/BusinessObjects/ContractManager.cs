@@ -2,6 +2,7 @@
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using System.Diagnostics.Contracts;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -32,12 +33,19 @@ namespace BusinessTeir.BusinessObjects
                     spContract.CoUpdate = Convert.ToDateTime("1900-01-01 00:00:00.000");
                     spContract.CoActflg = true;
                     GetContractRepository().Create(spContract);
+                    ClientContractAuditLog clientContractAuditLog = new ClientContractAuditLog();
+                    clientContractAuditLog.RecNo = 0;
+                    clientContractAuditLog.RecordNo = spContract.CoRecno;
+                    clientContractAuditLog.ActionDate = DateTime.Now;
+                    clientContractAuditLog.Actions = "Create";
+                    clientContractAuditLog.Entity = "Contract";
+                    GetClientContractAuditLogRepository().Create(clientContractAuditLog);
                     transaction.Commit();
                 }
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while creating Visit it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while creating Contract it's dependents in DB: " + e.StackTrace);
                 }
             }
         }
@@ -47,6 +55,7 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    SpContract? contract = this._ctx.SpContracts.FirstOrDefault(x=>x.CoRecno.Equals(spContract.CoRecno));
                     if (spContract.createcoCrdate != null)
                     {
                         spContract.CoCrdate = (DateTime)spContract.createcoCrdate;
@@ -77,14 +86,45 @@ namespace BusinessTeir.BusinessObjects
 
                     if (spContract.CoCurr == null) { spContract.CoCurr = "        "; }
 
-
                     GetContractRepository().Update(spContract);
+                    ClientContractAuditLog clientContractAuditLog = new ClientContractAuditLog();
+                    clientContractAuditLog.RecNo = 0;
+                    clientContractAuditLog.RecordNo = spContract.CoRecno;
+                    clientContractAuditLog.ActionDate = DateTime.Now;
+                    clientContractAuditLog.Actions = "Update";
+                    clientContractAuditLog.Entity = "Contract";
+                    if (spContract.CoUserfee != contract.CoUserfee)
+                    {
+                        clientContractAuditLog.PrevFee = contract.CoUserfee;
+                        clientContractAuditLog.NewFee = spContract.CoUserfee;
+                    }
+                    if (spContract.CoInvfreq != contract.CoInvfreq)
+                    {
+                        clientContractAuditLog.PrevInvoicePrequency = contract.CoInvfreq;
+                        clientContractAuditLog.NewInvoicePrequency = spContract.CoInvfreq;
+                    }
+                    if (spContract.CoInvmnth != contract.CoInvmnth)
+                    {
+                        clientContractAuditLog.PrevAnniversaryMonth = contract.CoInvmnth;
+                        clientContractAuditLog.NewAnniversaryMonth = spContract.CoInvmnth;
+                    }
+                    if (spContract.CoSupphrs != contract.CoSupphrs)
+                    {
+                        clientContractAuditLog.PrevSupportIncluded = contract.CoSupphrs;
+                        clientContractAuditLog.NewSupportIncluded = spContract.CoSupphrs;
+                    }
+                    if (spContract.CoDbs != contract.CoDbs)
+                    {
+                        clientContractAuditLog.PrevLicencedDbs = contract.CoDbs;
+                        clientContractAuditLog.NewLicencedDbs = spContract.CoDbs;
+                    }
+                    GetClientContractAuditLogRepository().Create(clientContractAuditLog);
                     transaction.Commit();
                 }
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while Update Aplication it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while Update Contract it's dependents in DB: " + e.StackTrace);
                 }
             }
         }
@@ -102,12 +142,30 @@ namespace BusinessTeir.BusinessObjects
                     contract.NewAdditionalDbFee=spContract.NewAdditionalDbFee;
                     contract.NewLicnDbCount=spContract.NewLicnDbCount;
                     GetContractRepository().Update(contract);
+
+                    ClientContractAuditLog clientContractAuditLog = new ClientContractAuditLog();
+                    clientContractAuditLog.RecNo = 0;
+                    clientContractAuditLog.RecordNo = spContract.CoRecno;
+                    clientContractAuditLog.ActionDate = DateTime.Now;
+                    clientContractAuditLog.Actions = "Update";
+                    clientContractAuditLog.Entity = "Contract";
+                    if (spContract.CoDbs != contract.CoDbs)
+                    {
+                        clientContractAuditLog.PrevLicencedDbs = contract.CoDbs;
+                        clientContractAuditLog.NewLicencedDbs = spContract.CoDbs;
+                    }
+                    if (spContract.CoUserfee != contract.CoUserfee)
+                    {
+                        clientContractAuditLog.PrevFee = contract.CoUserfee;
+                        clientContractAuditLog.NewFee = spContract.CoUserfee;
+                    }
+                    GetClientContractAuditLogRepository().Create(clientContractAuditLog);
                     transaction.Commit();
                 }
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while creating Visit it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while creating Contract it's dependents in DB: " + e.StackTrace);
                 }
             }
         }
@@ -124,12 +182,45 @@ namespace BusinessTeir.BusinessObjects
                     contract.CoUserfee = spContract.CoUserfee;
                     contract.CoSupphrs = spContract.CoSupphrs;
                     GetContractRepository().Update(contract);
+
+                    ClientContractAuditLog clientContractAuditLog = new ClientContractAuditLog();
+                    clientContractAuditLog.RecNo = 0;
+                    clientContractAuditLog.RecordNo = spContract.CoRecno;
+                    clientContractAuditLog.ActionDate = DateTime.Now;
+                    clientContractAuditLog.Actions = "Update";
+                    clientContractAuditLog.Entity = "Contract";
+                    if (spContract.CoUserfee != contract.CoUserfee)
+                    {
+                        clientContractAuditLog.PrevFee = contract.CoUserfee;
+                        clientContractAuditLog.NewFee = spContract.CoUserfee;
+                    }
+                    if (spContract.CoInvfreq != contract.CoInvfreq)
+                    {
+                        clientContractAuditLog.PrevInvoicePrequency = contract.CoInvfreq;
+                        clientContractAuditLog.NewInvoicePrequency = spContract.CoInvfreq;
+                    }
+                    if (spContract.CoInvmnth != contract.CoInvmnth)
+                    {
+                        clientContractAuditLog.PrevAnniversaryMonth = contract.CoInvmnth;
+                        clientContractAuditLog.NewAnniversaryMonth = spContract.CoInvmnth;
+                    }
+                    if (spContract.CoSupphrs != contract.CoSupphrs)
+                    {
+                        clientContractAuditLog.PrevSupportIncluded = contract.CoSupphrs;
+                        clientContractAuditLog.NewSupportIncluded = spContract.CoSupphrs;
+                    }
+                    if (spContract.CoDbs != contract.CoDbs)
+                    {
+                        clientContractAuditLog.PrevLicencedDbs = contract.CoDbs;
+                        clientContractAuditLog.NewLicencedDbs = spContract.CoDbs;
+                    }
+                    GetClientContractAuditLogRepository().Create(clientContractAuditLog);
                     transaction.Commit();
                 }
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while creating Visit it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while creating Contract it's dependents in DB: " + e.StackTrace);
                 }
             }
         }
