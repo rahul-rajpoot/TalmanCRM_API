@@ -96,6 +96,28 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.SrDescription.Contains(listHelper.SrDescription));
             }
+            if (!String.IsNullOrEmpty(listHelper.SrGendesc) && listHelper.SrGendesc != "null")
+            {
+                predicate = predicate.And(p => p.SrGendesc.Contains(listHelper.SrGendesc));
+            }
+
+            if (listHelper.SrLogsfrn > 0)
+            {
+                predicate = predicate.And(p => p.SrLogsfrn.Equals(listHelper.SrLogsfrn));
+            }
+
+            if (listHelper.SrAsgsfrn > 0)
+            {
+                predicate = predicate.And(p => p.SrAsgsfrn.Equals(listHelper.SrAsgsfrn));
+            }
+
+            if (listHelper.SrTmF != null)
+            {
+                predicate = predicate.And(p => p.SrTmF.Equals(listHelper.SrTmF));
+            }
+
+
+
 
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
@@ -195,6 +217,34 @@ namespace DAOTeir.Repository
                         if (filter.value != null)
                         {
                             listHelper.SrDescription = filter.value;
+                        }
+                        break;
+
+                    case "general":
+                        if (filter.value != null)
+                        {
+                            listHelper.SrGendesc = filter.value;
+                        }
+                        break;
+
+                    case "loggedby":
+                        if (filter.value != null)
+                        {
+                            listHelper.SrLogsfrn = int.Parse(filter.value);
+                        }
+                        break;
+
+                    case "assignto":
+                        if (filter.value != null)
+                        {
+                            listHelper.SrAsgsfrn = int.Parse(filter.value);
+                        }
+                        break;
+
+                    case "chargeable":
+                        if (filter.value != null)
+                        {
+                            listHelper.SrTmF = filter.value == "1" ? true : false;
                         }
                         break;
 

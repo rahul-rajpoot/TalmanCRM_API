@@ -30,7 +30,7 @@ namespace DAOTier.ListHelpers
 
         public string SrCatg { get; set; } = null!;
 
-        public bool SrTmF { get; set; }
+        public bool? SrTmF { get; set; }
 
         public string SrQuostat { get; set; } = null!;
 
