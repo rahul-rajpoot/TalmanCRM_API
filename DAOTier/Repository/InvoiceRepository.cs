@@ -4,6 +4,8 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using DAOTeir.ListHelpers;
 using Microsoft.EntityFrameworkCore;
+using DAOTier.UtilDtos;
+using System.Text.RegularExpressions;
 
 namespace DAOTeir.Repository
 {
@@ -25,18 +27,82 @@ namespace DAOTeir.Repository
         }
         private IQueryable<Invoice> GetQueryCriterion(InvoiceListHelper listHelper)
         {
+            this.SetAdvancedGridFilters(listHelper);
             IQueryable<Invoice> query = this._ctx.Invoices;
             var predicate = PredicateBuilder.True<Invoice>();
             if (!String.IsNullOrEmpty(listHelper.InvoiceNumber))
             {
                 predicate = predicate.And(p => p.InvoiceNumber.Equals(listHelper.InvoiceNumber));
             }
+
+            if (listHelper.Status != null)
+            {
+                predicate = predicate.And(p => p.Status.Equals(listHelper.Status));
+            }
+
+
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
                 predicate = predicate.And(p => p.InvoiceNumber.ToLower().Contains(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "InvoiceNumber" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
+
+        }
+
+        private void SetAdvancedGridFilters(InvoiceListHelper listHelper)
+        {
+            if (string.IsNullOrEmpty(listHelper.advancedFilters)) return;
+
+            List<GridFilter> filters = new List<GridFilter>();
+
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("[", "");
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
+
+
+            foreach (Match match in Regex.Matches(listHelper.advancedFilters, @"\{[^}]+\}"))
+            {
+                if (match.Value.StartsWith("{"))
+                {
+                    string param = match.Value.Trim().Replace("{", "").Replace("}", "");
+                    string[] tokens = param.Split(',');
+                    if (tokens.Length < 2) continue;
+                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+                }
+            }
+
+            foreach (GridFilter filter in filters)
+            {
+                filter.value = filter.value == "null" ? null : filter.value;
+                switch (filter.property)
+                {
+                    case "number":
+                        if (filter.value != null)
+                        {
+                            listHelper.InvoiceNumber = filter.value;
+                        }
+                        break;
+                    //case "invoiceDate":
+                    //    listHelper.InvoiceDate = filter.value;
+                    //    break;
+                    //case "dueDate":
+                    //    listHelper.DueDate = filter.value;
+                    //    break;
+
+                    case "status":
+                        if (filter.value != null)
+                        {
+                            listHelper.Status = filter.value == "0" ? 1 : 0;
+                        }
+                        break;
+
+
+
+
+                    default:
+                        break;
+                }
+            }
 
         }
         public Invoice Get(string InvoiceNumber)

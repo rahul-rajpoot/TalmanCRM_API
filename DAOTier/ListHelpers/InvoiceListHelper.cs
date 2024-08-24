@@ -23,7 +23,7 @@ namespace DAOTier.ListHelpers
 
         public int? QuoteRecNo { get; set; }
 
-        public int Status { get; set; }
+        public int? Status { get; set; }
 
         public string Currency { get; set; } = null!;
 
