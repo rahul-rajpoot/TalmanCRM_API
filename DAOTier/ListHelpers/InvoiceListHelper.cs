@@ -55,6 +55,14 @@ namespace DAOTier.ListHelpers
 
         public string? BillFax { get; set; }
 
+        public string? invoiceDateFromDate { get; set; }
+
+        public string? invoiceDateEndDate { get; set; }
+
+        public string? dueDateFromDate { get; set; }
+
+        public string? dueDateEndDate { get; set; }
+
         public string? QuickSearch { get; set; }
     }
 }

@@ -70,28 +70,22 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.SrNo.Equals(listHelper.SrNo));
             }
-
             if (listHelper.SrCurecno>0)
             {
                 predicate = predicate.And(p => p.SrCurecno.Equals(listHelper.SrCurecno));
             }
-
             if (!String.IsNullOrEmpty(listHelper.SrPrty) && listHelper.SrPrty != "null")
             {
                 predicate = predicate.And(p => p.SrPrty.Equals(listHelper.SrPrty));
             }
-
-
             if (listHelper.SrPjrecno > 0)
             {
                 predicate = predicate.And(p => p.SrPjrecno.Equals(listHelper.SrPjrecno));
             }
-
             if (!String.IsNullOrEmpty(listHelper.SrCatg) && listHelper.SrCatg != "null")
             {
                 predicate = predicate.And(p => p.SrCatg.Equals(listHelper.SrCatg));
             }
-
             if (!String.IsNullOrEmpty(listHelper.SrDescription) && listHelper.SrDescription != "null")
             {
                 predicate = predicate.And(p => p.SrDescription.Contains(listHelper.SrDescription));
@@ -100,17 +94,14 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.SrGendesc.Contains(listHelper.SrGendesc));
             }
-
             if (listHelper.SrLogsfrn > 0)
             {
                 predicate = predicate.And(p => p.SrLogsfrn.Equals(listHelper.SrLogsfrn));
             }
-
             if (listHelper.SrAsgsfrn > 0)
             {
                 predicate = predicate.And(p => p.SrAsgsfrn.Equals(listHelper.SrAsgsfrn));
             }
-
             if (listHelper.SrTmF != null)
             {
                 predicate = predicate.And(p => p.SrTmF.Equals(listHelper.SrTmF));
@@ -122,6 +113,31 @@ namespace DAOTeir.Repository
 
                 predicate = predicate.And(p => p.SrIndate >= fromDate && p.SrIndate <= endDate);
             }
+            if (listHelper.CompleteFromDate != null && listHelper.CompleteEndDate != null)
+            {
+                DateTime fromDate = DateTime.Parse(listHelper.CompleteFromDate);
+                DateTime endDate = DateTime.Parse(listHelper.CompleteEndDate);
+
+                predicate = predicate.And(p => p.SrOutdate >= fromDate && p.SrOutdate <= endDate);
+            }
+            if (listHelper.LastActionFromDate != null && listHelper.LastActionEndDate != null)
+            {
+                DateTime fromDate = DateTime.Parse(listHelper.LastActionFromDate);
+                DateTime endDate = DateTime.Parse(listHelper.LastActionEndDate);
+
+                predicate = predicate.And(p => p.SrUpdate >= fromDate && p.SrUpdate <= endDate);
+            }
+            if (listHelper.NextActionFromDate != null && listHelper.NextActionEndDate != null)
+            {
+                DateTime fromDate = DateTime.Parse(listHelper.NextActionFromDate);
+                DateTime endDate = DateTime.Parse(listHelper.NextActionEndDate);
+
+                predicate = predicate.And(p => p.SrReqdate >= fromDate && p.SrReqdate <= endDate);
+            }
+            if (!String.IsNullOrEmpty(listHelper.SrBugfix) && listHelper.SrBugfix != "null")
+            {
+                predicate = predicate.And(p => p.SrBugfix.Equals(listHelper.SrBugfix));
+            }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
                 predicate = predicate.And(p => p.SrRecno.ToString().Contains(listHelper.QuickSearch) || p.SrContact.Contains(listHelper.QuickSearch)
@@ -129,7 +145,6 @@ namespace DAOTeir.Repository
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "srIndate" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
-            
         }
         public SpSupportRequest Get(string? Id)
         {
@@ -158,8 +173,6 @@ namespace DAOTeir.Repository
             List<SpSupportRequest> GetAllList = this._ctx.SpSupportRequests.ToList();
             return GetAllList;
         }
-
-
         private void SetAdvancedGridFilters(SupportRequestsListHelper listHelper)
         {
             if (string.IsNullOrEmpty(listHelper.advancedFilters)) return;
@@ -180,7 +193,6 @@ namespace DAOTeir.Repository
                     filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
                 }
             }
-
             foreach (GridFilter filter in filters)
             {
                 filter.value = filter.value == "null" ? null : filter.value;
@@ -201,7 +213,6 @@ namespace DAOTeir.Repository
                             listHelper.SrPrty = filter.value;
                         }
                         break;
-
                     case "project":
                         if (filter.value != null)
                         {
@@ -266,16 +277,61 @@ namespace DAOTeir.Repository
                         }
                         break;
 
+                    case "completeDate":
 
-                    default:
+                        if (filter.value != null)
+                        {
+                            string[] dates = filter.value.Split('-');
+                            if (dates.Length == 2)
+                            {
+                                string startDate = dates[0];
+                                string endDate = dates[1];
+                                listHelper.CompleteFromDate = startDate;
+                                listHelper.CompleteEndDate = endDate;
+                            }
+                        }
                         break;
 
+                    case "nextActionDate":
+
+                        if (filter.value != null)
+                        {
+                            string[] dates = filter.value.Split('-');
+                            if (dates.Length == 2)
+                            {
+                                string startDate = dates[0];
+                                string endDate = dates[1];
+                                listHelper.NextActionFromDate = startDate;
+                                listHelper.NextActionEndDate = endDate;
+                            }
+                        }
+                        break;
+                    case "lastActionDate":
+
+                        if (filter.value != null)
+                        {
+                            string[] dates = filter.value.Split('-');
+                            if (dates.Length == 2)
+                            {
+                                string startDate = dates[0];
+                                string endDate = dates[1];
+                                listHelper.LastActionFromDate = startDate;
+                                listHelper.LastActionEndDate = endDate;
+                            }
+                        }
+                        break;
+                    case "bugfix":
+                        if (filter.value != null)
+                        {
+                            listHelper.SrBugfix = filter.value;
+                        }
+                        break;
+                    default:
+                        break;
                 }
             }
             
         }
-
-
         public SupportRequestsListEnvelope GetAllList(SupportRequestsListHelper listHelper)
         {
             var query = GetQueryCriterion(listHelper);

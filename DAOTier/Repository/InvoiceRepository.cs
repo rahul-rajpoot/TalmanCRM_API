@@ -40,6 +40,22 @@ namespace DAOTeir.Repository
                 predicate = predicate.And(p => p.Status.Equals(listHelper.Status));
             }
 
+            if (listHelper.invoiceDateFromDate != null && listHelper.invoiceDateEndDate != null)
+            {
+                DateTime fromDate = DateTime.Parse(listHelper.invoiceDateFromDate);
+                DateTime endDate = DateTime.Parse(listHelper.invoiceDateEndDate);
+
+                predicate = predicate.And(p => p.InvoiceDate >= fromDate && p.InvoiceDate <= endDate);
+            }
+
+            if (listHelper.dueDateFromDate != null && listHelper.dueDateEndDate != null)
+            {
+                DateTime fromDate = DateTime.Parse(listHelper.dueDateFromDate);
+                DateTime endDate = DateTime.Parse(listHelper.dueDateEndDate);
+
+                predicate = predicate.And(p => p.DueDate >= fromDate && p.DueDate <= endDate);
+            }
+
 
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
@@ -82,17 +98,40 @@ namespace DAOTeir.Repository
                             listHelper.InvoiceNumber = filter.value;
                         }
                         break;
-                    //case "invoiceDate":
-                    //    listHelper.InvoiceDate = filter.value;
-                    //    break;
-                    //case "dueDate":
-                    //    listHelper.DueDate = filter.value;
-                    //    break;
 
+                    case "invoiceDate":
+
+                        if (filter.value != null)
+                        {
+                            string[] dates = filter.value.Split('-');
+                            if (dates.Length == 2)
+                            {
+                                string startDate = dates[0];
+                                string endDate = dates[1];
+                                listHelper.invoiceDateFromDate = startDate;
+                                listHelper.invoiceDateEndDate = endDate;
+                            }
+                        }
+                        break;
+
+                    case "dueDate":
+
+                        if (filter.value != null)
+                        {
+                            string[] dates = filter.value.Split('-');
+                            if (dates.Length == 2)
+                            {
+                                string startDate = dates[0];
+                                string endDate = dates[1];
+                                listHelper.dueDateFromDate = startDate;
+                                listHelper.dueDateEndDate = endDate;
+                            }
+                        }
+                        break;
                     case "status":
                         if (filter.value != null)
                         {
-                            listHelper.Status = filter.value == "0" ? 1 : 0;
+                            listHelper.Status = filter.value == "1" ? 1 : 0;
                         }
                         break;
 
