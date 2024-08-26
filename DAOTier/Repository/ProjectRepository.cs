@@ -203,5 +203,26 @@ namespace DAOTeir.Repository
             }
 
         }
+        public void onActiveProject(int PjRecno)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[SpProjects] SET pj_status ='{1}' WHERE pj_recno = {0}", PjRecno, "Active");
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+
+                }
+
+
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
+        }
     }
 }

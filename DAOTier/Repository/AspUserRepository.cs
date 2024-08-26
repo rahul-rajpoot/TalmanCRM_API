@@ -97,8 +97,13 @@ namespace DAOTeir.Repository
             {
                 try
                 {
-                    string query = string.Format("UPDATE [dbo].[AspUser] SET status ='{1}'  WHERE recNo = {0}", recNo, "Active");
-                    this._ctx.Database.ExecuteSqlRaw(query);
+                    var user = this.Get(recNo);
+                    if (user != null)
+                    {
+                        user.Status = "Active";
+                        user.DateDeleted = null;
+                        this.Update(user);
+                    }
                     this._ctx.SaveChanges();
                     transaction.Commit();
                 }

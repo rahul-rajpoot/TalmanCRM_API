@@ -17,7 +17,6 @@ namespace DAOTeir.Repository
         }
 
         public ClientContractAuditLogListEnvelope GetListEnvelope(ClientContractAuditLogListHelper listHelper)
-
         {
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
@@ -47,20 +46,8 @@ namespace DAOTeir.Repository
         }
         public void Create(ClientContractAuditLog clientContractAuditLog)
         {
-            using (var transaction = this._ctx.Database.BeginTransaction())
-            {
-                try
-                {
-                    this._ctx.ClientContractAuditLogs.Add(clientContractAuditLog);
-                    this._ctx.SaveChanges();
-                    transaction.Commit();
-                }
-                catch (Exception ex)
-                {
-                    transaction.Rollback();
-                    throw new ErrorMessageException(String.Format("Problem while creating Client Contract Audit Log. Error: {0}", ex.Message));
-                }
-            }
+             this._ctx.ClientContractAuditLogs.Add(clientContractAuditLog);
+             this._ctx.SaveChanges();
         }
 
         public void Update(ClientContractAuditLog clientContractAuditLog)

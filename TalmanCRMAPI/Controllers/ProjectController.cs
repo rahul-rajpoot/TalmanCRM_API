@@ -52,9 +52,11 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetProjectManager().onDefaultProject(PjRecno);
         }
-        
-
-
+        [Route("MarkActive/{PjRecno}")]
+        public void onActiveProject(int PjRecno)
+        {
+            this._btx.GetProjectManager().onActiveProject(PjRecno);
+        }
     }
 }
 

@@ -83,6 +83,10 @@ namespace BusinessTeir.BusinessObjects
         {
             GetProjectRepository().onInactiveProject(PjRecno);
         }
+        public void onActiveProject(int PjRecno)
+        {
+            GetProjectRepository().onActiveProject(PjRecno);
+        }
         public void onDefaultProject(int PjRecno)
         {
             GetProjectRepository().onDefaultProject(PjRecno);
