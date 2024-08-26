@@ -5,7 +5,7 @@ namespace DAOTier.ListHelpers
 {
     public class StagingSupportEmailListHelper : ListHelper
     {
-        public int Id { get; set; }
+        public int? Id { get; set; }
 
         public string? OutlookMessageId { get; set; }
 
@@ -27,7 +27,7 @@ namespace DAOTier.ListHelpers
 
         public bool? IsHtmlContent { get; set; }
 
-        public string QuickSearch { get; set; }
+        public string? QuickSearch { get; set; }
 
     }
 }

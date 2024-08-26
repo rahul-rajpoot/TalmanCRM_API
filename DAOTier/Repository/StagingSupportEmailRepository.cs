@@ -1,12 +1,14 @@
 ﻿using DAOTeir.Framework.Utils;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
+using DAOTier.UtilDtos;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace DAOTier.Repository
@@ -30,14 +32,85 @@ namespace DAOTier.Repository
 
         private IQueryable<StagingSupportEmail> GetQueryCriterion(StagingSupportEmailListHelper listHelper)
         {
+            this.SetAdvancedGridFilters(listHelper);
             IQueryable<StagingSupportEmail> query = this._ctx.StagingSupportEmails;
             var predicate = PredicateBuilder.True<StagingSupportEmail>();
+
+            if (!String.IsNullOrEmpty(listHelper.FromEmail))
+            {
+                predicate = predicate.And(p => p.FromEmail.Contains(listHelper.FromEmail));
+            }
+            if (!String.IsNullOrEmpty(listHelper.ToEmail))
+            {
+                predicate = predicate.And(p => p.ToEmail.Contains(listHelper.ToEmail));
+            }
+            if (!String.IsNullOrEmpty(listHelper.CcEmail))
+            {
+                predicate = predicate.And(p => p.CcEmail.Contains(listHelper.CcEmail));
+
+            }
+
             if (listHelper.Status >= 0)
             {
                 predicate = predicate.And(p => p.Status.Equals(listHelper.Status));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Id" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
+        }
+        private void SetAdvancedGridFilters(StagingSupportEmailListHelper listHelper)
+        {
+            if (string.IsNullOrEmpty(listHelper.advancedFilters)) return;
+
+            List<GridFilter> filters = new List<GridFilter>();
+
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("[", "");
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
+
+
+            foreach (Match match in Regex.Matches(listHelper.advancedFilters, @"\{[^}]+\}"))
+            {
+                if (match.Value.StartsWith("{"))
+                {
+                    string param = match.Value.Trim().Replace("{", "").Replace("}", "");
+                    string[] tokens = param.Split(',');
+                    if (tokens.Length < 2) continue;
+                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+                }
+            }
+            foreach (GridFilter filter in filters)
+            {
+                filter.value = filter.value == "null" ? null : filter.value;
+                switch (filter.property)
+                {
+                    case "fromEmail":
+                        if (filter.value != null)
+                        {
+                            listHelper.FromEmail = filter.value;
+                        }
+                        break;
+
+                    case "toEmail":
+                        if (filter.value != null)
+                        {
+                            listHelper.ToEmail = filter.value;
+                        }
+                        break;
+                    case "ccEmail":
+                        if (filter.value != null)
+                        {
+                            listHelper.CcEmail = filter.value;
+                        }
+                        break;
+                    case "status":
+                        if (filter.value != null)
+                        {
+                            listHelper.Status = int.Parse(filter.value);
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            }
         }
         public StagingSupportEmail Create(StagingSupportEmail stagingSupportEmail)
         {
