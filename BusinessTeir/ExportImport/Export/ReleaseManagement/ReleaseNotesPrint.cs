@@ -39,6 +39,14 @@ namespace BusinessTeir.ExportImport.Export.ReleaseManagemnet
 
             writer.PageEvent = new FooterPage();
 
+            //string path = null;
+            //string filePath = "C:/inetpub/wwwroot/Talman_Crm_Template/WorldPicture.png";
+            //path = filePath;
+            //string imgCombine = System.IO.Path.Combine(filePath);
+            //Image img = Image.GetInstance(imgCombine);
+            //img.SetAbsolutePosition(5, 510);            
+            //_document.Add(img);
+
             #endregion
             header(majorReleases);
             releseData(releseNotes);
@@ -48,37 +56,50 @@ namespace BusinessTeir.ExportImport.Export.ReleaseManagemnet
         }       
         private void header(SpMajorRelease majorReleases)
         {
-            PdfPTable _pdfTableHeader = new PdfPTable(1);
+            PdfPTable _pdfTableHeader = new PdfPTable(2);
             _pdfTableHeader.WidthPercentage = 100;
-            _pdfTableHeader.SetWidths(new float[] { 100f });
+            _pdfTableHeader.SetWidths(new float[] { 5f, 95f });
             Font font1 = FontFactory.GetFont("verdena", 21.6f, Font.BOLD, new BaseColor(255, 255, 255));
+
+            PdfPCell cellImg = new PdfPCell();
+            string filePath = "C:/inetpub/wwwroot/Talman_Crm_Template/World.png";
+            string imgCombine = System.IO.Path.Combine(filePath);
+            Image img = Image.GetInstance(imgCombine);
+            //cellImg.MinimumHeight = 38;
+            cellImg.BackgroundColor = new BaseColor(67, 67, 67);
+            cellImg.PaddingLeft = 11;
+            cellImg.PaddingTop = 8;
+            cellImg.AddElement(img);
+            cellImg.Border = 0;
+            _pdfTableHeader.AddCell(cellImg);
 
             PdfPCell cell = new PdfPCell(new Phrase("Talman Modification Release Notes - "+ majorReleases.MrRelno, font1));
             cell.BackgroundColor = new BaseColor(67, 67, 67);
             cell.MinimumHeight = 38f;
-            cell.PaddingLeft = 45;
+            cell.PaddingLeft = 10;
+            cell.Border = 0;
             cell.PaddingTop = 5;
             _pdfTableHeader.AddCell(cell);
 
-            _document.Add(_pdfTableHeader);                   
-        }       
+            _document.Add(_pdfTableHeader);           
+        }
         private void releseData(List<SpModification> releseNotes)
         {
-            PdfPTable _pdfTableClassChanges = new PdfPTable(1);
+            PdfPTable _pdfTableClassChanges = new PdfPTable(2);
             _pdfTableClassChanges.WidthPercentage = 95;
-            _pdfTableClassChanges.SetWidths(new float[] { 100f });
+            _pdfTableClassChanges.SetWidths(new float[] { 3.7f, 96.3f });
 
-            PdfPTable _pdfTableDbChanges = new PdfPTable(1);
+            PdfPTable _pdfTableDbChanges = new PdfPTable(2);
             _pdfTableDbChanges.WidthPercentage = 95;
-            _pdfTableDbChanges.SetWidths(new float[] { 100f });
+            _pdfTableDbChanges.SetWidths(new float[] { 3.7f, 96.3f });
 
-            PdfPTable _pdfTableProgChanges = new PdfPTable(1);
+            PdfPTable _pdfTableProgChanges = new PdfPTable(2);
             _pdfTableProgChanges.WidthPercentage = 95;
-            _pdfTableProgChanges.SetWidths(new float[] { 100f });
+            _pdfTableProgChanges.SetWidths(new float[] { 3.7f, 96.3f });
 
 
             Font font1 = FontFactory.GetFont("verdena", 21.6f, Font.NORMAL, new BaseColor(72, 110, 145));
-            Font font2 = FontFactory.GetFont("verdena", 20f, Font.BOLD, new BaseColor(72, 110, 145));
+            Font font2 = FontFactory.GetFont("verdena", 20.3f, Font.BOLD, new BaseColor(72, 110, 145));
 
             List<SpModification> classChangeList = new List<SpModification>();
             List<SpModification> dBChangeList = new List<SpModification>();
@@ -101,12 +122,27 @@ namespace BusinessTeir.ExportImport.Export.ReleaseManagemnet
 
             if (classChangeList!=null && classChangeList.Count > 0)
             {
+                PdfPCell cellImg = new PdfPCell();
+                string filePath = "C:/inetpub/wwwroot/Talman_Crm_Template/Summary.png";
+                string imgCombine = System.IO.Path.Combine(filePath);
+                Image img = Image.GetInstance(imgCombine);
+                cellImg.MinimumHeight = 10;
+                cellImg.PaddingTop = 11;
+                cellImg.AddElement(img);
+                cellImg.Border = 0;               
+                _pdfTableClassChanges.AddCell(cellImg);
+
                 PdfPCell cellClassChanges = new PdfPCell(new Phrase("Class Changes", font2));
                 cellClassChanges.MinimumHeight = 38f;
                 cellClassChanges.PaddingTop = 10;
                 cellClassChanges.Border = 0;
-                cellClassChanges.PaddingLeft = 20f;
                 _pdfTableClassChanges.AddCell(cellClassChanges);
+
+                PdfPCell cellDummy = new PdfPCell(new Phrase());
+                cellDummy.Border = 0;
+                cellDummy.BorderWidthTop = 0.5f;
+                cellDummy.BorderColor = new BaseColor(192, 192, 192);
+                _pdfTableClassChanges.AddCell(cellDummy);
 
                 PdfPCell cell = new PdfPCell(new Phrase());
                 cell.Border = 0;
@@ -114,7 +150,7 @@ namespace BusinessTeir.ExportImport.Export.ReleaseManagemnet
                 cell.BorderWidthTop = 0.5f;
                 cell.BorderColor = new BaseColor(192, 192, 192);
                 cell.PaddingLeft = 40f;
-                _pdfTableClassChanges.AddCell(cell);
+                _pdfTableClassChanges.AddCell(cell);              
 
                 _document.Add(_pdfTableClassChanges);
 
@@ -127,12 +163,28 @@ namespace BusinessTeir.ExportImport.Export.ReleaseManagemnet
                 {
                     _document.NewPage();
                 }
+                PdfPCell cellImg = new PdfPCell();
+                string filePath = "C:/inetpub/wwwroot/Talman_Crm_Template/Summary.png";
+                string imgCombine = System.IO.Path.Combine(filePath);
+                Image img = Image.GetInstance(imgCombine);
+                cellImg.MinimumHeight = 10;
+                cellImg.PaddingTop = 11;
+                cellImg.AddElement(img);
+                cellImg.Border = 0;                
+                _pdfTableDbChanges.AddCell(cellImg);
+
                 PdfPCell cellClassChanges = new PdfPCell(new Phrase("Database Changes", font2));
                 cellClassChanges.MinimumHeight = 38f;
                 cellClassChanges.PaddingTop = 10;
                 cellClassChanges.Border = 0;
-                cellClassChanges.PaddingLeft = 20f;
                 _pdfTableDbChanges.AddCell(cellClassChanges);
+
+                PdfPCell cellDummy = new PdfPCell(new Phrase());
+                cellDummy.Border = 0;
+                cellDummy.BorderWidthTop = 0.5f;
+                cellDummy.BorderColor = new BaseColor(192, 192, 192);
+                _pdfTableDbChanges.AddCell(cellDummy);
+
 
                 PdfPCell cell = new PdfPCell(new Phrase());
                 cell.Border = 0;
@@ -157,12 +209,27 @@ namespace BusinessTeir.ExportImport.Export.ReleaseManagemnet
                 {
                     _document.NewPage();
                 }
+                PdfPCell cellImg = new PdfPCell();
+                string filePath = "C:/inetpub/wwwroot/Talman_Crm_Template/Summary.png";
+                string imgCombine = System.IO.Path.Combine(filePath);
+                Image img = Image.GetInstance(imgCombine);
+                cellImg.MinimumHeight = 10;
+                cellImg.PaddingTop = 11;
+                cellImg.AddElement(img);
+                cellImg.Border = 0;              
+                _pdfTableProgChanges.AddCell(cellImg);
+
                 PdfPCell cellClassChanges = new PdfPCell(new Phrase("Program Changes", font2));
                 cellClassChanges.MinimumHeight = 38f;
                 cellClassChanges.PaddingTop = 10;
                 cellClassChanges.Border = 0;
-                cellClassChanges.PaddingLeft = 20f;
                 _pdfTableProgChanges.AddCell(cellClassChanges);
+
+                PdfPCell cellDummy = new PdfPCell(new Phrase());
+                cellDummy.Border = 0;
+                cellDummy.BorderWidthTop = 0.5f;
+                cellDummy.BorderColor = new BaseColor(192, 192, 192);
+                _pdfTableProgChanges.AddCell(cellDummy);
 
                 PdfPCell cell = new PdfPCell(new Phrase());
                 cell.Border = 0;
@@ -181,7 +248,7 @@ namespace BusinessTeir.ExportImport.Export.ReleaseManagemnet
             PdfPTable _pdfTableClass = new PdfPTable(6);
             _pdfTableClass.WidthPercentage = 95;
             _pdfTableClass.SetWidths(new float[] { 6f, 12f, 23f, 8f, 10f, 41f });
-            Font font1 = FontFactory.GetFont("verdena", 12f, Font.BOLD, new BaseColor(255, 255, 255));                      
+            Font font1 = FontFactory.GetFont("verdena", 11.8f, Font.BOLD, new BaseColor(255, 255, 255));                      
 
             PdfPCell cellModNo = new PdfPCell(new Phrase("Mod No", font1));
             cellModNo.MinimumHeight = 38f;
@@ -238,7 +305,7 @@ namespace BusinessTeir.ExportImport.Export.ReleaseManagemnet
                 PdfPTable _pdfTableClassData = new PdfPTable(6);
                 _pdfTableClassData.WidthPercentage = 95;
                 _pdfTableClassData.SetWidths(new float[] { 6f, 12f, 23f, 8f, 10f, 41f });
-                Font font = FontFactory.GetFont("verdena", 12f, Font.NORMAL, new BaseColor(85, 85, 85));
+                Font font = FontFactory.GetFont("verdena", 11.8f, Font.NORMAL, new BaseColor(85, 85, 85));
 
                 // Determine if the current row is odd
                 bool isOddRow = Lists.IndexOf(list) % 2 == 0;
@@ -289,7 +356,7 @@ namespace BusinessTeir.ExportImport.Export.ReleaseManagemnet
 
                 _document.Add(_pdfTableClassData);
             }
-        }        
+        }
     }    
     public partial class FooterPage : PdfPageEventHelper
     {
@@ -309,7 +376,7 @@ namespace BusinessTeir.ExportImport.Export.ReleaseManagemnet
             pageNo.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
             pageNo.Border = 0;
             _pdfTablePageNoDate.AddCell(pageNo);
-            _pdfTablePageNoDate.WriteSelectedRows(0, -1, 100, 20, writer.DirectContent);
+            _pdfTablePageNoDate.WriteSelectedRows(0, -1, 350, 20, writer.DirectContent);
 
             // Table for Date and Time at the top left
             PdfPTable _pdfTableDateTime = new PdfPTable(1);

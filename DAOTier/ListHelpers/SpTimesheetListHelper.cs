@@ -48,5 +48,8 @@ namespace DAOTier.ListHelpers
         public string QuickSearch { get; set; }
 
         public int? CuRecno { get; set; }
+        public string StartDate { get; set; }
+        public string EndDate { get; set; }
+        public int? StaffData { get; set; } // This could be a string, or a list depending on how you process it
     }
 }

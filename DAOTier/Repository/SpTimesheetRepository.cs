@@ -69,8 +69,12 @@ namespace DAOTeir.Repository
                 predicate = predicate.And(p => p.TsMorecno.Equals(listHelper.TsMorecno));
             }
 
-            
-
+            if (listHelper.StartDate != null && listHelper.EndDate != null)
+            {
+                DateTime StartDate = listHelper.StartDate == null ? DateTime.Now : DateTime.Parse(listHelper.StartDate);
+                DateTime EndDate = listHelper.EndDate == null ? DateTime.Now : DateTime.Parse(listHelper.EndDate);
+                predicate = predicate.And(p => p.TsSttime >= StartDate && p.TsSttime <= EndDate);
+            }
 
             DateTime minSqlDate = new DateTime(1753, 1, 1);
             DateTime maxSqlDate = new DateTime(9999, 12, 31);
@@ -289,6 +293,11 @@ namespace DAOTeir.Repository
         {
             this._ctx.PrintingLogs.Add(printingLog);
             this._ctx.SaveChanges();
+        }
+        public List<SpTimesheet> GetTimeSheetListPdf(SpTimesheetListHelper listHelper)
+        {
+            IQueryable<SpTimesheet> query = GetQueryCriterion(listHelper);
+            return query.OrderByDescending(x => x.TsRecno).ToList();
         }
     }
 }

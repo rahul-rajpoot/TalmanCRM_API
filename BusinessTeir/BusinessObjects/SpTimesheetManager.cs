@@ -1,6 +1,8 @@
 using Business.Facade;
+using BusinessTeir.ExportImport.Export.TimeSheet;
 using BusinessTeir.ExportImport.Export.Warehousing;
 using BusinessTeir.Framework.Utils;
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -177,6 +179,28 @@ namespace BusinessTeir.BusinessObjects
         public void printlog(PrintingLog printing)
         {
             GetSpTimesheetRepository().printlog(printing);
+        }
+        public ErrorMessageException TimeSheetDetails(SpTimesheetListHelper listHelper)
+        {
+            ErrorMessageException response = new ErrorMessageException();
+
+            List<SpTimesheet> timeSheet = GetSpTimesheetRepository().GetTimeSheetListPdf(listHelper);
+
+            response.body = new StaffTimeSheetDetail(this._btx, this._ctx, this._signedInUserPrivilege).PrintStaffTimeSheetDetail(timeSheet, listHelper.StartDate, listHelper.EndDate,listHelper.StaffData);
+
+            response.success = true;
+            return response;
+        }
+        public ErrorMessageException TimeSheetSummary(SpTimesheetListHelper listHelper)
+        {
+            ErrorMessageException response = new ErrorMessageException();
+
+            List<SpTimesheet> timeSheet = GetSpTimesheetRepository().GetTimeSheetListPdf(listHelper);
+
+            response.body = new StaffTimeSheetSummary(this._btx, this._ctx, this._signedInUserPrivilege).PrintStaffTimeSheetSummary(timeSheet, listHelper.StartDate, listHelper.EndDate,listHelper.StaffData);
+
+            response.success = true;
+            return response;
         }
     }
 }
