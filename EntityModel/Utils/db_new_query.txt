@@ -1,24 +1,4 @@
 
-CREATE TABLE [dbo].[Login](
- [recNo] [bigint] IDENTITY(1,1) NOT NULL,
- [loginId] [varchar](50) NOT NULL,
- [password] [varchar](20) NOT NULL,
- [status] [int] NOT NULL,
- [name] [varchar](100) NOT NULL,
- [auth_token] [varchar](100) NOT NULL,
-CONSTRAINT [PK_Login] PRIMARY KEY CLUSTERED 
-(
- [recNo] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
- 
-INSERT INTO  [dbo].[Login]
-VALUES ('admin', 'admin01', 0, 'Administrator','fbb4848d-9a12-4a13-b143-bcf91805012c');
-
--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
 CREATE TABLE [dbo].[Emailqueue]
 (
     id INT IDENTITY(1,1) PRIMARY KEY,
@@ -447,6 +427,77 @@ CREATE TABLE client_contract_audit_log(
 ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY];
 
+------------------------------------------------------------------------------------------------------------------------------------------
+Alter Table spClients ADD credit_amount decimal;
+Alter Table spClients ADD total_due_amount decimal;
 
+
+
+CREATE TABLE [dbo].[payment](
+    [rec_no] [int] IDENTITY(1,1) NOT FOR REPLICATION NOT NULL,
+    [amount] [decimal](18,2) ,
+    [payment_date] [datetime] ,
+	payment_method varchar(20),
+    [paid_status_recorded_by] [int] ,
+    [paid_status_recorded_on] [datetime] ,
+    [comments] [text] ,
+    [client_rec_no] [int] NOT NULL,
+    [total] [decimal](18,2) ,
+    [total_amount_pay] [decimal](18,2) ,
+    [status] [int] ,
+    [total_amt_allocated] [decimal](18,2) ,
+    [last_allocated_date] [datetime] ,
+    
+    CONSTRAINT [PK_payment] PRIMARY KEY CLUSTERED 
+    (
+        [rec_no] ASC
+    )
+    WITH 
+    (
+        PAD_INDEX = OFF, 
+        STATISTICS_NORECOMPUTE = OFF, 
+        IGNORE_DUP_KEY = OFF, 
+        ALLOW_ROW_LOCKS = ON, 
+        ALLOW_PAGE_LOCKS = ON, 
+        OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF
+    ) 
+    ON [PRIMARY]
+) ;
+
+
+------------------------------------------------------------------------
+Alter Table cpi_Increments ADD status varchar(10);
+Alter Table client_contract_audit_log ADD pre_cpi_increment decimal(20,2);
+Alter Table client_contract_audit_log ADD new_cpi_increment decimal(20,2);
+Alter Table client_contract_audit_log ADD cpi_increment_rec_no int;
+
+--------------------------------------------------------------------------------
+CREATE TABLE [dbo].[invoice_payment]
+(
+    [rec_no] INT IDENTITY(1,1) NOT FOR REPLICATION NOT NULL,
+    [payment_recno] INT NOT NULL,
+    [invoice_number] VARCHAR(31) NOT NULL,
+    [date_applied] DATETIME,
+    [invoice_total] DECIMAL(18,2),
+    [outstanding_amount] DECIMAL(18,2),
+    [invoice_date] DATETIME,
+    [payment_amount] DECIMAL(18,2),
+    [appliedby] INT,    
+    [paymentdate] DATETIME,
+    CONSTRAINT [invoice_payment_pkey] PRIMARY KEY ([rec_no])
+);
+
+-----------------------------------------------------------------------------------
+CREATE TABLE [dbo].[document_print_template]
+(
+    [rec_no] INT IDENTITY(1,1) NOT FOR REPLICATION NOT NULL,
+    [name] text,
+    [type] text,
+    [description] text,
+    [is_default] INT DEFAULT 0,
+    [selected] INT DEFAULT 0,
+    [template_file_body] VARBINARY(MAX),
+    CONSTRAINT [document_print_template_pkey] PRIMARY KEY ([rec_no])
+);
 
 

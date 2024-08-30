@@ -25,6 +25,8 @@ public partial class localdbContext : DbContext
 
     public virtual DbSet<CpiIncrement> CpiIncrements { get; set; }
 
+    public virtual DbSet<DocumentPrintTemplate> DocumentPrintTemplates { get; set; }
+
     public virtual DbSet<Documentfile> Documentfiles { get; set; }
 
     public virtual DbSet<Emailqueue> Emailqueues { get; set; }
@@ -34,6 +36,8 @@ public partial class localdbContext : DbContext
     public virtual DbSet<Invoice> Invoices { get; set; }
 
     public virtual DbSet<InvoiceItem> InvoiceItems { get; set; }
+
+    public virtual DbSet<InvoicePayment> InvoicePayments { get; set; }
 
     public virtual DbSet<Item> Items { get; set; }
 
@@ -336,6 +340,31 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.Years).HasColumnName("years");
         });
 
+        modelBuilder.Entity<DocumentPrintTemplate>(entity =>
+        {
+            entity.HasKey(e => e.RecNo).HasName("document_print_template_pkey");
+
+            entity.ToTable("document_print_template");
+
+            entity.Property(e => e.RecNo).HasColumnName("rec_no");
+            entity.Property(e => e.Description)
+                .HasColumnType("text")
+                .HasColumnName("description");
+            entity.Property(e => e.IsDefault)
+                .HasDefaultValue(0)
+                .HasColumnName("is_default");
+            entity.Property(e => e.Name)
+                .HasColumnType("text")
+                .HasColumnName("name");
+            entity.Property(e => e.Selected)
+                .HasDefaultValue(0)
+                .HasColumnName("selected");
+            entity.Property(e => e.TemplateFileBody).HasColumnName("template_file_body");
+            entity.Property(e => e.Type)
+                .HasColumnType("text")
+                .HasColumnName("type");
+        });
+
         modelBuilder.Entity<Documentfile>(entity =>
         {
             entity.HasKey(e => e.Recno).HasName("pk_recno");
@@ -581,6 +610,39 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.UnitPriceIncTax)
                 .HasColumnType("numeric(18, 0)")
                 .HasColumnName("unit_price_inc_tax");
+        });
+
+        modelBuilder.Entity<InvoicePayment>(entity =>
+        {
+            entity.HasKey(e => e.RecNo).HasName("invoice_payment_pkey");
+
+            entity.ToTable("invoice_payment");
+
+            entity.Property(e => e.RecNo).HasColumnName("rec_no");
+            entity.Property(e => e.Appliedby).HasColumnName("appliedby");
+            entity.Property(e => e.DateApplied)
+                .HasColumnType("datetime")
+                .HasColumnName("date_applied");
+            entity.Property(e => e.InvoiceDate)
+                .HasColumnType("datetime")
+                .HasColumnName("invoice_date");
+            entity.Property(e => e.InvoiceNumber)
+                .HasMaxLength(31)
+                .IsUnicode(false)
+                .HasColumnName("invoice_number");
+            entity.Property(e => e.InvoiceTotal)
+                .HasColumnType("decimal(18, 2)")
+                .HasColumnName("invoice_total");
+            entity.Property(e => e.OutstandingAmount)
+                .HasColumnType("decimal(18, 2)")
+                .HasColumnName("outstanding_amount");
+            entity.Property(e => e.PaymentAmount)
+                .HasColumnType("decimal(18, 2)")
+                .HasColumnName("payment_amount");
+            entity.Property(e => e.PaymentRecno).HasColumnName("payment_recno");
+            entity.Property(e => e.Paymentdate)
+                .HasColumnType("datetime")
+                .HasColumnName("paymentdate");
         });
 
         modelBuilder.Entity<Item>(entity =>
