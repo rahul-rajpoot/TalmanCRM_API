@@ -79,7 +79,8 @@ namespace BusinessTeir.ExportImport.Export.Warehousing
                     
                     lineValues.Add(spTimesheet.TsSttime.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture) ?? "");
                     lineValues.Add(spTimesheet.StartTime ?? "");
-                    lineValues.Add(spTimesheet.EndTime ?? "");                   
+                    lineValues.Add(spTimesheet.EndTime ?? "");
+                    string description = spTimesheet.TsGendesc?.Replace(",", "") ?? "";
                     lineValues.Add(spTimesheet.TsGendesc ?? "");
                     lineValues.Add(spTimesheet.TsSrrecno.ToString() ?? "0");
                     lineValues.Add(spTimesheet.TsMorecno.ToString() ?? "0");

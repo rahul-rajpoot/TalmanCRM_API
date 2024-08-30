@@ -75,6 +75,14 @@ namespace DAOTeir.Repository
                 DateTime EndDate = listHelper.EndDate == null ? DateTime.Now : DateTime.Parse(listHelper.EndDate);
                 predicate = predicate.And(p => p.TsSttime >= StartDate && p.TsSttime <= EndDate);
             }
+            if (listHelper.TsChgeF == true)
+            {
+                predicate = predicate.And(p => p.TsChgeF.Equals(listHelper.TsChgeF));
+            }
+            if (listHelper.TsChgeF == false)
+            {
+                predicate = predicate.And(p => p.TsChgeF.Equals(listHelper.TsChgeF));
+            }
 
             DateTime minSqlDate = new DateTime(1753, 1, 1);
             DateTime maxSqlDate = new DateTime(9999, 12, 31);
@@ -264,7 +272,17 @@ namespace DAOTeir.Repository
                             }
                             //listHelper.CuRecno = int.Parse(filter.value);
                         }
+                        break;
 
+                    case "tsChgeF":
+                        if (filter.value != "true")
+                        {
+                            listHelper.TsChgeF = false;
+                        }
+                        else
+                        {
+                            listHelper.TsChgeF = true;
+                        }
                         break;
 
                     // case "fromDate":

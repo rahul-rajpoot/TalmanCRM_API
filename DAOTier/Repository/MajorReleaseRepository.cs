@@ -5,6 +5,8 @@ using DAOTier.ListHelpers;
 using static System.Net.Mime.MediaTypeNames;
 using DAOTeir.ListHelpers;
 using Microsoft.EntityFrameworkCore;
+using DAOTier.UtilDtos;
+using System.Text.RegularExpressions;
 
 namespace DAOTeir.Repository
 {
@@ -18,6 +20,7 @@ namespace DAOTeir.Repository
         }
         public MajorReleaseListEnvelope GetListEnvelope(MajorReleaseListHelper listHelper)
         {
+            this.SetAdvancedGridFilters(listHelper);
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<SpMajorRelease> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
@@ -35,6 +38,30 @@ namespace DAOTeir.Repository
             if (listHelper.MrRecno > 0)
             {
                 predicate = predicate.And(p => p.MrRecno.Equals(listHelper.MrRecno));
+            }
+            if (!String.IsNullOrEmpty(listHelper.MrRelno))
+            {
+                predicate = predicate.And(p => p.MrRelno.Equals(listHelper.MrRelno));
+            }
+            if (!String.IsNullOrEmpty(listHelper.MrType))
+            {
+                predicate = predicate.And(p => p.MrType.Equals(listHelper.MrType));
+            }
+
+            if (listHelper.ReleaseDateRangeStart != null && listHelper.ReleaseDateRangeEnd != null)
+            {
+                DateTime fromDate = DateTime.Parse(listHelper.ReleaseDateRangeStart);
+                DateTime endDate = DateTime.Parse(listHelper.ReleaseDateRangeEnd);
+
+                predicate = predicate.And(p => p.MrReldate >= fromDate && p.MrReldate <= endDate);
+            }
+
+            if (listHelper.ActiveDateRangeStart != null && listHelper.ActiveDateRangeEnd != null)
+            {
+                DateTime fromDate = DateTime.Parse(listHelper.ActiveDateRangeStart);
+                DateTime endDate = DateTime.Parse(listHelper.ActiveDateRangeEnd);
+
+                predicate = predicate.And(p => p.MrActdate >= fromDate && p.MrActdate <= endDate);
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
@@ -111,9 +138,9 @@ namespace DAOTeir.Repository
             List<SpMajorRelease> results = queryResults
                                               .Select(result => result.MajorRelease)
                                               .ToList();
-            results = results.OrderByDescending(x=> x.MrReldate).ToList();
+            results = results.OrderByDescending(x => x.MrReldate).ToList();
             return results;
-        
+
         }
         public void changeStatusSheduled(int mrRecno)
         {
@@ -176,6 +203,79 @@ namespace DAOTeir.Repository
             List<SpMajorRelease> list = query.ToList();
 
             return new MajorReleaseListEnvelope(totalRecordCount, list);
+        }
+
+        private void SetAdvancedGridFilters(MajorReleaseListHelper listHelper)
+        {
+            if (string.IsNullOrEmpty(listHelper.advancedFilters)) return;
+            List<GridFilter> filters = new List<GridFilter>();
+
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("[", "");
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
+
+            foreach (Match match in Regex.Matches(listHelper.advancedFilters, @"\{[^}]+\}"))
+            {
+                if (match.Value.StartsWith("{"))
+                {
+                    string param = match.Value.Trim().Replace("{", "").Replace("}", "");
+                    string[] tokens = param.Split(',');
+                    if (tokens.Length < 2) continue;
+                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+                    if (tokens.Length < 3) continue;
+                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+
+                }
+            }
+
+            foreach (GridFilter filter in filters)
+            {
+                switch (filter.property)
+                {
+
+                    case "mrRelno":
+                        listHelper.MrRelno = filter.value == "null" ? null : filter.value;
+                        break;
+                    case "mrType":
+                        listHelper.MrType = filter.value == "null" ? null : filter.value;
+                        break;
+
+                    case "ReleaseDate":
+
+                        if (filter.value != null)
+                        {
+                            string[] dates = filter.value.Split('-');
+                            if (dates.Length == 2)
+                            {
+                                string releaseFromDateRange = dates[0];
+                                string releaseToDateRange = dates[1];
+
+                                listHelper.ReleaseDateRangeStart = releaseFromDateRange;
+                                listHelper.ReleaseDateRangeEnd = releaseToDateRange;
+                            }
+                        }
+                        break;
+                    case "ReleaseActiveDate":
+
+                        if (filter.value != null)
+                        {
+                            string[] dates = filter.value.Split('-');
+                            if (dates.Length == 2)
+                            {
+                                string activeFromDateRange = dates[0];
+                                string activeToDateRange = dates[1];
+
+                                listHelper.ActiveDateRangeStart = activeFromDateRange;
+                                listHelper.ActiveDateRangeEnd = activeToDateRange;
+                            }
+                        }
+                        break;
+
+                    default:
+                        break;
+                }
+            }
+
         }
     }
 }

@@ -234,25 +234,25 @@ namespace DAOTeir.Repository
                 switch (filter.property)
                 {
                     case "cuNo":
-                        listHelper.CuNo = filter.value;
+                        listHelper.CuNo = filter.value == "null" ? null : filter.value;
                         break;
                     case "cuName":
-                        listHelper.CuName = filter.value;
+                        listHelper.CuName = filter.value == "null" ? null : filter.value;
                         break;
                     case "cuTown":
-                        listHelper.CuTown = filter.value;
+                        listHelper.CuTown = filter.value == "null" ? null : filter.value;
                         break;
-                    case "cuRegncde":
-                        listHelper.CuRegncde = filter.value;
+                    case "cuRegncde":                      
+                        listHelper.CuRegncde = filter.value == "null" ? null : filter.value;
                         break;
                     case "cuCtry":
-                        listHelper.CuCtry = filter.value;
+                        listHelper.CuCtry = filter.value == "null" ? null : filter.value;
                         break;
                     case "cuType":
-                        listHelper.CuType = filter.value;
+                        listHelper.CuType = filter.value == "null" ? null : filter.value;
                         break;
                     case "cuIndstry":
-                        listHelper.CuIndstry = filter.value;
+                        listHelper.CuIndstry = filter.value == "null" ? null : filter.value;
                         break;
                    
                     case "cuObsolF":

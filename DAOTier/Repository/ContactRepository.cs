@@ -3,6 +3,8 @@ using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using Microsoft.EntityFrameworkCore;
+using DAOTier.UtilDtos;
+using System.Text.RegularExpressions;
 
 namespace DAOTeir.Repository
 {
@@ -33,24 +35,46 @@ namespace DAOTeir.Repository
                     contacts.clientName = client.CuName;
                     contacts.ClientNo = client.CuNo;
                 }
+                /*SpClient? spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRegncde.Equals(contacts.regncode));
+                if (spClient != null)
+                {
+                    contacts.regncode = spClient.CuRegncde;
+                }*/
             }
             return new ContactListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpContact> GetQueryCriterion(ContactListHelper listHelper)
         {
+            this.SetAdvancedGridFilters(listHelper);
             IQueryable<SpContact> query = this._ctx.SpContacts;
             var predicate = PredicateBuilder.True<SpContact>();
             if (!String.IsNullOrEmpty(listHelper.CtName))
             {
                 predicate = predicate.And(p => p.CtName.Equals(listHelper.CtName));
             }
-            /*if (listHelper.CtRecno >0)
+            if (listHelper.CtRecno > 0)
             {
                 predicate = predicate.And(p => p.CtRecno.Equals(listHelper.CtRecno));
-            }*/
+            }
             if (listHelper.CtCurecno > 0)
             {
                 predicate = predicate.And(p => p.CtCurecno.Equals(listHelper.CtCurecno));
+            }
+            if (!String.IsNullOrEmpty(listHelper.CtName))
+            {
+                predicate = predicate.And(p => p.CtName.Equals(listHelper.CtName));
+            }
+            if (!String.IsNullOrEmpty(listHelper.CtEmail))
+            {
+                predicate = predicate.And(p => p.CtEmail.Equals(listHelper.CtEmail));
+            }
+            if (!String.IsNullOrEmpty(listHelper.CtTown))
+            {
+                predicate = predicate.And(p => p.CtTown.Equals(listHelper.CtTown));
+            }
+            if (!String.IsNullOrEmpty(listHelper.CtState))
+            {
+                predicate = predicate.And(p => p.CtState.Equals(listHelper.CtState));
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
@@ -105,6 +129,67 @@ namespace DAOTeir.Repository
             catch (Exception e)
             {
                 throw new Exception("Problem while deleting contact from DB: " + e.Message, e);
+            }
+        }
+
+
+        private void SetAdvancedGridFilters(ContactListHelper listHelper)
+        {
+            if (string.IsNullOrEmpty(listHelper.advancedFilters)) return;
+            List<GridFilter> filters = new List<GridFilter>();
+
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("[", "");
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
+
+            foreach (Match match in Regex.Matches(listHelper.advancedFilters, @"\{[^}]+\}"))
+            {
+                if (match.Value.StartsWith("{"))
+                {
+                    string param = match.Value.Trim().Replace("{", "").Replace("}", "");
+                    string[] tokens = param.Split(',');
+                    if (tokens.Length < 2) continue;
+                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+                    if (tokens.Length < 3) continue;
+                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+
+                }
+            }
+
+            foreach (GridFilter filter in filters)
+            {
+                switch (filter.property)
+                {
+                  
+                    case "ctName":
+                        listHelper.CtName = filter.value == "null" ? null : filter.value;
+                        break;
+                    case "ctTown":
+                        listHelper.CtTown = filter.value == "null" ? null : filter.value;
+                        break;
+                    case "ctEmail":
+                        listHelper.CtEmail = filter.value == "null" ? null : filter.value;
+                        break;
+                    case "ctCurecno":
+                        filter.value = filter.value == "null" ? null : filter.value;
+                        if (filter.value != null)
+                        {
+                            SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuName == filter.value);
+                            if (spClient != null)
+                            {
+                                listHelper.CtCurecno = spClient.CuRecno;
+                            }
+                            //listHelper.CuRecno = int.Parse(filter.value);
+                        }
+
+                        break;
+                    case "ctState":
+                        listHelper.CtState = filter.value == "null" ? null : filter.value;
+                        break;
+
+                    default:
+                        break;
+                }
             }
         }
 

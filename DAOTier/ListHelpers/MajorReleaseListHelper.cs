@@ -36,6 +36,15 @@ namespace DAOTier.ListHelpers
         public DateTime MrCrdate { get; set; }
 
         public string MrCrlogin { get; set; } = null!;
-        public string QuickSearch { get; set; }
+
+        public string? ReleaseDateRangeEnd { get; set; }
+
+        public string? ReleaseDateRangeStart { get; set; }
+
+        public string? ActiveDateRangeEnd { get; set; }
+
+        public string? ActiveDateRangeStart { get; set; }
+
+        public string? QuickSearch { get; set; }
     }
 }
