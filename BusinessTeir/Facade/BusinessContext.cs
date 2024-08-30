@@ -147,5 +147,9 @@ namespace Business.Facade
         {
             return new ClientContractAuditLogManager(this._signedInUserPrivilege);
         }
+        public PaymentManager GetPaymentManager()
+        {
+            return new PaymentManager(this._signedInUserPrivilege);
+        }
     }
 }

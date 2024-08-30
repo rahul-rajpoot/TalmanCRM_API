@@ -161,5 +161,9 @@ namespace DAOTeir.Repository
         {
             return new ClientContractAuditLogRepository(this._ctx);
         }
+        public PaymentRepository GetPaymentRepository()
+        {
+            return new PaymentRepository(this._ctx);
+        }
     }
 }

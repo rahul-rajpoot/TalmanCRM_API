@@ -23,6 +23,19 @@ namespace DAOTeir.Repository
             int totalRecordCount = query.Count();
             List<Invoice> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
 
+            foreach (Invoice invoice in list)
+            {
+                List<InvoiceItem> invoiceitem = this._ctx.InvoiceItems.Where(x => x.InvoiceNumber == invoice.InvoiceNumber).ToList();
+                invoice.invoiceItemList = invoiceitem;
+
+                SpClient client = this._ctx.SpClients.Where(x => x.CuRecno == invoice.CuRecNo).FirstOrDefault();
+                if (client != null)
+                {
+                    //invoice.namewithsite = client.companyWithSiteId;
+                    invoice.creditTo = client.CreditAmount;
+                    invoice.leftTo = client.TotalDueAmount;
+                }
+            }
             return new InvoiceListEnvelope(totalRecordCount, list);
         }
         private IQueryable<Invoice> GetQueryCriterion(InvoiceListHelper listHelper)

@@ -88,13 +88,13 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
 
             SpStaff staff = _btx.GetSpStaffManager().GetStaffRepository().Get((int)quote.CreatedBy);
 
-            string path1 = null;
-            string filePath1 = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/Talman-Quote.png";
-            path1 = filePath1;
-            string imgCombine1 = System.IO.Path.Combine(filePath1);
-            iTextSharp.text.Image img1 = iTextSharp.text.Image.GetInstance(imgCombine1);
-            img1.SetAbsolutePosition(320, 720);
-            _document.Add(img1);
+            //string path1 = null;
+            //string filePath1 = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/Talman-Quote.png";
+            //path1 = filePath1;
+            //string imgCombine1 = System.IO.Path.Combine(filePath1);
+            //iTextSharp.text.Image img1 = iTextSharp.text.Image.GetInstance(imgCombine1);
+            //img1.SetAbsolutePosition(320, 720);
+            //_document.Add(img1);
 
             PdfPCell cellHeader1 = new PdfPCell(new Phrase("QUOTE " + (quote.QuoteNo ?? ""), font1));
             cellHeader1.Border = 0;
@@ -343,13 +343,13 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cell2.PaddingTop = 20;
             footerTbl1.AddCell(cell2);
 
-            string path = null;
-            string filePath = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/footer.png";
-            path = filePath;
-            string imgCombine = System.IO.Path.Combine(filePath);
-            Image img1 = Image.GetInstance(imgCombine);
-            img1.SetAbsolutePosition(0, -2);
-            document.Add(img1);
+            //string path = null;
+            //string filePath = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/footer.png";
+            //path = filePath;
+            //string imgCombine = System.IO.Path.Combine(filePath);
+            //Image img1 = Image.GetInstance(imgCombine);
+            //img1.SetAbsolutePosition(0, -2);
+            //document.Add(img1);
 
             footerTbl.WriteSelectedRows(0, -1, 40, 40, writer.DirectContent);
             footerTbl1.WriteSelectedRows(0, -1, 40, 40, writer.DirectContent);
