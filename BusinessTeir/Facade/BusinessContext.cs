@@ -151,5 +151,9 @@ namespace Business.Facade
         {
             return new PaymentManager(this._signedInUserPrivilege);
         }
+        public SpSrstatusHistoryManager GetSpSrstatusHistoryManager()
+        {
+            return new SpSrstatusHistoryManager(this._signedInUserPrivilege);
+        }
     }
 }
