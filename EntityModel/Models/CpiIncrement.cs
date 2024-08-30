@@ -20,4 +20,6 @@ public partial class CpiIncrement
     public DateTime? LastUpdateDate { get; set; }
 
     public int? LastUpdateBy { get; set; }
+
+    public string? Status { get; set; }
 }

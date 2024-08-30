@@ -39,6 +39,8 @@ public partial class localdbContext : DbContext
 
     public virtual DbSet<Login> Logins { get; set; }
 
+    public virtual DbSet<Payment> Payments { get; set; }
+
     public virtual DbSet<PrintingLog> PrintingLogs { get; set; }
 
     public virtual DbSet<Quotation> Quotations { get; set; }
@@ -215,6 +217,7 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.Actions)
                 .HasMaxLength(50)
                 .IsUnicode(false);
+            entity.Property(e => e.CpiIncrementRecNo).HasColumnName("cpi_increment_rec_no");
             entity.Property(e => e.Entity)
                 .HasMaxLength(50)
                 .IsUnicode(false)
@@ -223,6 +226,9 @@ public partial class localdbContext : DbContext
                 .HasMaxLength(10)
                 .IsUnicode(false)
                 .HasColumnName("new_anniversary_month");
+            entity.Property(e => e.NewCpiIncrement)
+                .HasColumnType("decimal(20, 2)")
+                .HasColumnName("new_cpi_increment");
             entity.Property(e => e.NewFee)
                 .HasColumnType("decimal(10, 2)")
                 .HasColumnName("new_fee");
@@ -234,6 +240,9 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.NewLicencedDbsFee).HasColumnName("new_licenced_dbs_fee");
             entity.Property(e => e.NewLicencedUsers).HasColumnName("new_licenced_users");
             entity.Property(e => e.NewSupportIncluded).HasColumnName("new_support_included");
+            entity.Property(e => e.PreCpiIncrement)
+                .HasColumnType("decimal(20, 2)")
+                .HasColumnName("pre_cpi_increment");
             entity.Property(e => e.PrevAnniversaryMonth)
                 .HasMaxLength(10)
                 .IsUnicode(false)
@@ -320,6 +329,10 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.LastUpdateDate)
                 .HasColumnType("datetime")
                 .HasColumnName("last_update_date");
+            entity.Property(e => e.Status)
+                .HasMaxLength(10)
+                .IsUnicode(false)
+                .HasColumnName("status");
             entity.Property(e => e.Years).HasColumnName("years");
         });
 
@@ -621,6 +634,46 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.Status).HasColumnName("status");
         });
 
+        modelBuilder.Entity<Payment>(entity =>
+        {
+            entity.HasKey(e => e.RecNo);
+
+            entity.ToTable("payment");
+
+            entity.Property(e => e.RecNo).HasColumnName("rec_no");
+            entity.Property(e => e.Amount)
+                .HasColumnType("decimal(18, 2)")
+                .HasColumnName("amount");
+            entity.Property(e => e.ClientRecNo).HasColumnName("client_rec_no");
+            entity.Property(e => e.Comments)
+                .HasColumnType("text")
+                .HasColumnName("comments");
+            entity.Property(e => e.LastAllocatedDate)
+                .HasColumnType("datetime")
+                .HasColumnName("last_allocated_date");
+            entity.Property(e => e.PaidStatusRecordedBy).HasColumnName("paid_status_recorded_by");
+            entity.Property(e => e.PaidStatusRecordedOn)
+                .HasColumnType("datetime")
+                .HasColumnName("paid_status_recorded_on");
+            entity.Property(e => e.PaymentDate)
+                .HasColumnType("datetime")
+                .HasColumnName("payment_date");
+            entity.Property(e => e.PaymentMethod)
+                .HasMaxLength(20)
+                .IsUnicode(false)
+                .HasColumnName("payment_method");
+            entity.Property(e => e.Status).HasColumnName("status");
+            entity.Property(e => e.Total)
+                .HasColumnType("decimal(18, 2)")
+                .HasColumnName("total");
+            entity.Property(e => e.TotalAmountPay)
+                .HasColumnType("decimal(18, 2)")
+                .HasColumnName("total_amount_pay");
+            entity.Property(e => e.TotalAmtAllocated)
+                .HasColumnType("decimal(18, 2)")
+                .HasColumnName("total_amt_allocated");
+        });
+
         modelBuilder.Entity<PrintingLog>(entity =>
         {
             entity.HasKey(e => e.LineNo).HasName("printing_log_pkey");
@@ -912,6 +965,9 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CpiIncrement)
                 .HasColumnType("decimal(20, 2)")
                 .HasColumnName("cpiIncrement");
+            entity.Property(e => e.CreditAmount)
+                .HasColumnType("decimal(18, 0)")
+                .HasColumnName("credit_amount");
             entity.Property(e => e.CuAbvdial)
                 .HasMaxLength(5)
                 .IsUnicode(false)
@@ -1313,6 +1369,9 @@ public partial class localdbContext : DbContext
                 .HasMaxLength(20)
                 .IsUnicode(false)
                 .HasColumnName("release_install_by");
+            entity.Property(e => e.TotalDueAmount)
+                .HasColumnType("decimal(18, 0)")
+                .HasColumnName("total_due_amount");
         });
 
         modelBuilder.Entity<SpClientRelease>(entity =>

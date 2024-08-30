@@ -181,6 +181,10 @@ public partial class SpClient
 
     public decimal? CpiIncrement { get; set; }
 
+    public decimal? CreditAmount { get; set; }
+
+    public decimal? TotalDueAmount { get; set; }
+
     public virtual ICollection<SpClientSoftware> SpClientSoftwares { get; set; } = new List<SpClientSoftware>();
 
     public virtual ICollection<SpClientVisit> SpClientVisits { get; set; } = new List<SpClientVisit>();

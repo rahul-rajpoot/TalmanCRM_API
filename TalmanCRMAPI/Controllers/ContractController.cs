@@ -43,10 +43,10 @@ namespace TalmanCRMAPI.Controllers
             return spContract;
         }
 
-        [Route("addNewContract/")]
-        public SpContract addNewContract([FromBody] SpContract spContract)
+        [Route("updateContractForm/")]
+        public SpContract updateContractForm([FromBody] SpContract spContract)
         {
-            this._btx.GetContractManager().addNewContract(spContract);
+            this._btx.GetContractManager().updateContractForm(spContract);
             return spContract;
         }
 

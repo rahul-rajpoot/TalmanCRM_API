@@ -1,7 +1,9 @@
 using BusinessTeir.Framework.Utils;
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using System.Diagnostics.Contracts;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -27,29 +29,81 @@ namespace BusinessTeir.BusinessObjects
             }
             return GetCpiIncreementRepository().GetAllList(listHelper);
         }
-        public void Create(CpiIncrement cpiIncreement)
+        public ErrorMessageException Create(CpiIncrement cpiIncreement)
         {
+            ErrorMessageException response = new ErrorMessageException();
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
                 {
-                    GetCpiIncreementRepository().Create(cpiIncreement);
-                    transaction.Commit();
+                    if (cpiIncreement.ClientRecNo==0 || cpiIncreement.ClientRecNo == null)
+                    {
+                        var cpiincrement = GetCpiIncreementRepository().GetByYear(cpiIncreement.Years);
+                        if (cpiincrement == null)
+                        {
+                            ClientContractAuditLog clientContractAuditLog = new ClientContractAuditLog();
+                            clientContractAuditLog.RecNo = 0;
+                            clientContractAuditLog.CpiIncrementRecNo = cpiIncreement.RecNo;
+                            clientContractAuditLog.ActionDate = DateTime.Now;
+                            clientContractAuditLog.Actions = "Create";
+                            clientContractAuditLog.Entity = "CPI Increment";
+                            clientContractAuditLog.NewCpiIncrement = cpiIncreement.CpiIncrement1;
+                            GetClientContractAuditLogRepository().Create(clientContractAuditLog);
+                            GetCpiIncreementRepository().Create(cpiIncreement);
+                            transaction.Commit();
+                        }
+                        else
+                        {
+                            response.errorMsg = "Record all ready exist for this year - " + cpiIncreement.Years;
+                        }
+                    }
+                    if (cpiIncreement.ClientRecNo != 0 && cpiIncreement.ClientRecNo != null)
+                    {
+                        var cpiincrements = GetCpiIncreementRepository().GetByYearAndClientRecno(cpiIncreement.Years, cpiIncreement.ClientRecNo);
+                        if (cpiincrements == null)
+                        {
+                            ClientContractAuditLog clientContractAuditLog = new ClientContractAuditLog();
+                            clientContractAuditLog.RecNo = 0;
+                            clientContractAuditLog.CpiIncrementRecNo = cpiIncreement.RecNo;
+                            clientContractAuditLog.ActionDate = DateTime.Now;
+                            clientContractAuditLog.Actions = "Create";
+                            clientContractAuditLog.Entity = "CPI Increment";
+                            clientContractAuditLog.NewCpiIncrement = cpiIncreement.CpiIncrement1;
+                            GetCpiIncreementRepository().Create(cpiIncreement);
+                            transaction.Commit();
+                        }
+                        else
+                        {
+                            response.errorMsg = "Record all ready exist for this year -" + cpiIncreement.Years + " and customer -" + cpiIncreement.ClientRecNo;
+                        }
+                    }
+
                 }
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while creating CpiIncrement it's dependents in DB: " + e.StackTrace);
+                    //throw new Exception("Problem while creating CpiIncrement it's dependents in DB: " + e.StackTrace);
+                    response.errorMsg=e.Message;
                 }
             }
+            return response;
         }
-        public void Update(CpiIncrement cpiIncreement)
+        public void Update(CpiIncrement cpiIncrement)
         {
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
                 {
-                    GetCpiIncreementRepository().Update(cpiIncreement);
+                    CpiIncrement cpiIncrements = this.GetCpiIncreementRepository().Get(cpiIncrement.RecNo);
+                    ClientContractAuditLog clientContractAuditLog = new ClientContractAuditLog();
+                    clientContractAuditLog.RecNo = 0;
+                    clientContractAuditLog.CpiIncrementRecNo = cpiIncrement.RecNo;
+                    clientContractAuditLog.ActionDate = DateTime.Now;
+                    clientContractAuditLog.Actions = "Update";
+                    clientContractAuditLog.Entity = "CPI Increment";
+                    clientContractAuditLog.PreCpiIncrement = cpiIncrement.CpiIncrement1;
+                    clientContractAuditLog.NewCpiIncrement = cpiIncrements.CpiIncrement1;
+                    GetCpiIncreementRepository().Update(cpiIncrement);
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -63,14 +117,6 @@ namespace BusinessTeir.BusinessObjects
         {
             GetCpiIncreementRepository().Delete(RecNo);
         }
-      /*  public UserListEnvelope GetDropdownList()
-        {
-            return GetUserRepository().GetDropdownList();
-        }
-        public UserListEnvelope GetBudgetTupeList()
-        {
-            return GetUserRepository().GetBudgetTupeList();
-        }*/
         public CpiIncrement Get(int Recno)
         {
             CpiIncrement cpiIncreement = GetCpiIncreementRepository().Get(Recno);

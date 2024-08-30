@@ -1,4 +1,5 @@
 
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -30,10 +31,9 @@ namespace TalmanCRMAPI.Controllers
         }
         [HttpPost]
         [Route("Create/")]
-        public CpiIncrement SaveCpiIncreement([FromBody] CpiIncrement cpiIncreement)
+        public ErrorMessageException SaveCpiIncreement([FromBody] CpiIncrement cpiIncreement)
         {
-            this._btx.GetCpiIncreementManager().Create(cpiIncreement);
-            return cpiIncreement;
+            return this._btx.GetCpiIncreementManager().Create(cpiIncreement);
         }
         [HttpPost]
         [Route("Update/")]

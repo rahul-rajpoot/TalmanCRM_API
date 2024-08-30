@@ -26,11 +26,11 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                    spContract.CoCrdate = Convert.ToDateTime("1900-01-01 00:00:00.000");
-                    spContract.CoEndate = Convert.ToDateTime("1900-01-01 00:00:00.000");
-                    spContract.CoSentd = Convert.ToDateTime("1900-01-01 00:00:00.000");
-                    spContract.CoSentd = Convert.ToDateTime("1900-01-01 00:00:00.000");
-                    spContract.CoUpdate = Convert.ToDateTime("1900-01-01 00:00:00.000");
+                    spContract.CoCrdate = Convert.ToDateTime("1899-12-30 00:00:00.000");
+                    spContract.CoEndate = Convert.ToDateTime("1899-12-30 00:00:00.000");
+                    spContract.CoSentd = Convert.ToDateTime("1899-12-30 00:00:00.000");
+                    spContract.CoSentd = Convert.ToDateTime("1899-12-30 00:00:00.000");
+                    spContract.CoUpdate = Convert.ToDateTime("1899-12-30 00:00:00.000");
                     spContract.CoActflg = true;
                     GetContractRepository().Create(spContract);
                     ClientContractAuditLog clientContractAuditLog = new ClientContractAuditLog();
@@ -170,7 +170,7 @@ namespace BusinessTeir.BusinessObjects
             }
         }
 
-        public void addNewContract(SpContract spContract)
+        public void updateContractForm(SpContract spContract)
         {
             using (var transaction = this._ctx.Database.BeginTransaction())
             {

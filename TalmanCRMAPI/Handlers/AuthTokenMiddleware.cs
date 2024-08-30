@@ -12,10 +12,10 @@ public class AuthTokenMiddleware
 
     private List<string> _guestAccessPaths = new()
         {
-            "/V22/Api/Login",
-            "/V22/Api/ping",
-            "/V22/Api/auth/token",
-            "/V22/Api/auth/refresh",
+            "/TalmanCrm24/Api/Login",
+            "/TalmanCrm24/Api/ping",
+            "/TalmanCrm24/Api/auth/token",
+            "/TalmanCrm24/Api/auth/refresh",
         };
 
     public AuthTokenMiddleware(RequestDelegate next)
@@ -68,9 +68,10 @@ public class AuthTokenMiddleware
 
                 SignedInUserPrivilege authPrivilages = new SignedInUserPrivilege()
                 {
-                //    name = login.LoginId,
-                //    loginId = login.Name,
-                //    authToken = login.AuthToken,
+                    name = login.SfName,
+                    loginId = login.SfEmail,
+                    authToken = login.AuthToken,
+                    recno = login.SfRecno,
                 };
                 context.Items.Add("BusinessContext", new BusinessContext(authPrivilages));
             }
