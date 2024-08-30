@@ -3,6 +3,8 @@ using System.Text;
 using Business.Facade;
 using BusinessTeir.Framework.Utils;
 using EntityModel.Models;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace BusinessTeir.ExportImport.Export.Warehousing
 {
@@ -14,86 +16,85 @@ namespace BusinessTeir.ExportImport.Export.Warehousing
 
         public TimeSheetCSV(localdbContext ctx, BusinessContext btx, SignedInUserPrivilege signedInUserPrivilege)
         {
-            this._btx = btx;
-            this._ctx = ctx;
-            this._signedInUserPrivilege = signedInUserPrivilege;
+            _btx = btx;
+            _ctx = ctx;
+            _signedInUserPrivilege = signedInUserPrivilege;
         }
+
         public byte[] PrintTimeSheetCSV(List<SpTimesheet> list)
         {
-            //list = list.OrderByDescending(x => x.TsRecno).ToList();
+            List<string> headingValue = new List<string>
+            {
+                "Client",
+                "Staff",
+                "Date",
+                "Start Time",
+                "End Time",
+                "Description",
+                "SR no",
+                "Mod No"
+            };
 
-
-
-            List<string> lineValues = new List<string>();
-            List<string> headingValue = new List<string>();
             StringBuilder lines = new StringBuilder();
-           
-            headingValue.Add("Client");
-            headingValue.Add("Staff");           
-            headingValue.Add("Date");
-            headingValue.Add("Start Time");
-            headingValue.Add("End Time");
-            headingValue.Add("Description");
-            headingValue.Add("SR no");
-            headingValue.Add("Mod No");
-            /* headingValue.Add("Time");
-             headingValue.Add("Charge");
-             headingValue.Add("Is Invoiced");
-             headingValue.Add("Description");*/
+            lines.AppendLine(string.Join(",", headingValue.Select(EscapeCsvField)));
 
-
-            lines.AppendLine(string.Join(",", headingValue));
             if (list.Count > 0)
             {
                 foreach (SpTimesheet spTimesheet in list)
                 {
-
-                    lineValues = new List<string>();
-                    string ClientName= null;
+                    List<string> lineValues = new List<string>();
+                    string ClientName = null;
                     string StaffName = null;
+
                     if (spTimesheet.TsSfrecno != null)
                     {
-                        SpSupportRequest spSupportRequest = this._btx.GetSupportRequestsManager().GetSupportRequestsRepository().GetbySrRecno(spTimesheet.TsSfrecno);
+                        SpSupportRequest spSupportRequest = _btx.GetSupportRequestsManager().GetSupportRequestsRepository().GetbySrRecno(spTimesheet.TsSfrecno);
                         if (spSupportRequest != null)
                         {
-                            SpClient spClient = this._btx.GetClientManager().GetClientRepository().GetByRecNo(spSupportRequest.SrCurecno);
+                            SpClient spClient = _btx.GetClientManager().GetClientRepository().GetByRecNo(spSupportRequest.SrCurecno);
                             if (spClient != null)
                             {
                                 ClientName = spClient.CuName;
                             }
 
-                            SpStaff spStaff = this._btx.GetSpStaffManager().GetStaffRepository().Get(spTimesheet.TsSfrecno);
+                            SpStaff spStaff = _btx.GetSpStaffManager().GetStaffRepository().Get(spTimesheet.TsSfrecno);
                             if (spStaff != null)
                             {
                                 StaffName = spStaff.SfName;
                             }
-
                         }
                     }
+
                     spTimesheet.StartTime = spTimesheet.TsSttime.TimeOfDay.Hours.ToString("00") + ":" + spTimesheet.TsSttime.TimeOfDay.Minutes.ToString("00");
-                    decimal totalMinutes = this._btx.GetSpTimesheetManager().GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime) + spTimesheet.TsMinutes;
-                    spTimesheet.EndTime = this._btx.GetSpTimesheetManager().GetSpTimesheetRepository().DecimalMinutesToTime(totalMinutes);
+                    decimal totalMinutes = _btx.GetSpTimesheetManager().GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime) + spTimesheet.TsMinutes;
+                    spTimesheet.EndTime = _btx.GetSpTimesheetManager().GetSpTimesheetRepository().DecimalMinutesToTime(totalMinutes);
 
-                    lineValues.Add(ClientName ?? "");
-                    lineValues.Add(StaffName ?? "");
-                    
-                    lineValues.Add(spTimesheet.TsSttime.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture) ?? "");
-                    lineValues.Add(spTimesheet.StartTime ?? "");
-                    lineValues.Add(spTimesheet.EndTime ?? "");
-                    string description = spTimesheet.TsGendesc?.Replace(",", "") ?? "";
-                    lineValues.Add(spTimesheet.TsGendesc ?? "");
-                    lineValues.Add(spTimesheet.TsSrrecno.ToString() ?? "0");
-                    lineValues.Add(spTimesheet.TsMorecno.ToString() ?? "0");
-                    
-
-
+                    lineValues.Add(EscapeCsvField(ClientName));
+                    lineValues.Add(EscapeCsvField(StaffName));
+                    lineValues.Add(EscapeCsvField(spTimesheet.TsSttime.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)));
+                    lineValues.Add(EscapeCsvField(spTimesheet.StartTime));
+                    lineValues.Add(EscapeCsvField(spTimesheet.EndTime));
+                    lineValues.Add(EscapeCsvField(spTimesheet.TsGendesc));
+                    lineValues.Add(EscapeCsvField(spTimesheet.TsSrrecno.ToString()));
+                    lineValues.Add(EscapeCsvField(spTimesheet.TsMorecno.ToString()));
 
                     lines.AppendLine(string.Join(",", lineValues));
                 }
-
             }
-            byte[] fileBytes = Encoding.ASCII.GetBytes(lines.ToString());
-            return fileBytes;
+
+            return Encoding.UTF8.GetBytes(lines.ToString()); // Changed to UTF-8 for broader character support
+        }
+
+        private string EscapeCsvField(string field)
+        {
+            if (string.IsNullOrEmpty(field))
+            {
+                return "\"\"";
+            }
+
+            // Escape double quotes by doubling them and wrap in double quotes
+            string escapedField = field.Replace("\"", "\"\"");
+            return $"\"{escapedField}\"";
         }
     }
 }
