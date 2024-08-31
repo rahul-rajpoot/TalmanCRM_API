@@ -79,40 +79,19 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             Font font5 = FontFactory.GetFont("verdena", 10, Font.NORMAL, new BaseColor(31, 73, 125));
             Font font6 = FontFactory.GetFont("verdena", 10, Font.BOLD, new BaseColor(31, 73, 125));
             Font urlFont = FontFactory.GetFont("verdena", 10, Font.UNDERLINE, new BaseColor(31, 73, 125));
-
-            //string path1 = null;
-            //string filePath1 = "C:/inetpub/wwwroot/Talman_Crm_Template/talman-logo.png";
-            //path1 = filePath1;
-            //string imgCombine1 = System.IO.Path.Combine(filePath1);
-            //iTextSharp.text.Image img1 = iTextSharp.text.Image.GetInstance(imgCombine1);
-            //img1.SetAbsolutePosition(420, 670);
-            //_document.Add(img1);
-
+                        
             DocumentPrintTemplate documentPrintTemplate = this._btx.GetDocumentPrintTemplatesManager().GetDocumentPrintTemplatesRepository().getDetails(1);
             Image companyLogo = Image.GetInstance(documentPrintTemplate.TemplateFileBody);
-
-            //string path1 = null;
-            //path1 = companyLogo;
-            //string imgCombine1 = System.IO.Path.Combine(path1);
-            //iTextSharp.text.Image img1 = iTextSharp.text.Image.GetInstance(imgCombine1);
-            //img1.SetAbsolutePosition(420, 670);
-            //_document.Add(img1);
+                       
             PdfContentByte cb = writer.DirectContent;
 
             if (companyLogo != null)
             {
-                Image logo = Image.GetInstance(companyLogo);
-                float logoImageHeight = logo.PlainHeight;
-                float logoImageWidth = logo.PlainWidth;
+                // Set the absolute position of the image
+                companyLogo.SetAbsolutePosition(420, 670);
 
-                int maxWidthAllowable = 200;
-                int maxHeightAllowable = 45;
-                float widthRatio = logoImageWidth / maxWidthAllowable;
-                float heightRatio = logoImageHeight / maxHeightAllowable;
-                float scaleFactor = widthRatio > heightRatio ? widthRatio : heightRatio;
-
-                cb.AddImage(logo, logoImageWidth / scaleFactor, 0, 0, logoImageHeight / scaleFactor, 33, 365);
-                cb.AddImage(logo, logoImageWidth / scaleFactor, 0, 0, logoImageHeight / scaleFactor, 33, 365 + OFFSET);
+                // Add the image to the PdfContentByte with its actual size
+                cb.AddImage(companyLogo);
             }
 
             PdfPCell cellHeader1 = new PdfPCell(new Phrase("QUOTE QU7077-a", font1));
@@ -337,11 +316,14 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellTerm5.PaddingLeft = 32;
             costDeliveryTable.AddCell(cellTerm5);
 
-            PdfPCell cellTerm6 = new PdfPCell(new Phrase("•     Later changes to the specification may result in the need to re-quote this project.", font5));
-            cellTerm6.Border = 0;
-            cellTerm6.PaddingTop = 12;
-            cellTerm6.PaddingLeft = 16;
-            costDeliveryTable.AddCell(cellTerm6);
+            //PdfPCell cellTerm6 = new PdfPCell(new Phrase("•     Later changes to the specification may result in the need to re-quote this project.", font5));
+            //cellTerm6.Border = 0;
+            //cellTerm6.PaddingTop = 12;
+            //cellTerm6.PaddingLeft = 16;
+            //costDeliveryTable.AddCell(cellTerm6);
+
+            PrintColumnText("•     Later changes to the specification may result in the need to re-quote this project.", costDeliveryTable, font5, 0, 16, 12);
+
 
             PdfPCell cellTerm7 = new PdfPCell(new Phrase("•     Unless specifically advised otherwise, amounts over $ 1,000 require a 50%", font6));
             cellTerm7.Border = 0;
@@ -368,19 +350,43 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellTerm11.PaddingLeft = 34;
             costDeliveryTable.AddCell(cellTerm11);
 
-            PdfPCell cellTerm12 = new PdfPCell(new Phrase("point of view the project will be deemed completed and an invoice will be issued for", font5));
-            cellTerm12.Border = 0;
-            cellTerm12.PaddingLeft = 34;
-            costDeliveryTable.AddCell(cellTerm12);
+            //PdfPCell cellTerm12 = new PdfPCell(new Phrase("point of view the project will be deemed completed and an invoice will be issued for", font5));
+            //cellTerm12.Border = 0;
+            //cellTerm12.PaddingLeft = 34;
+            //costDeliveryTable.AddCell(cellTerm12);
+            PrintColumnText("point of view the project will be deemed completed and an invoice will be issued for", costDeliveryTable, font5, 0, 34, null);
 
-            PdfPCell cellTerm13 = new PdfPCell(new Phrase("any outstanding amounts.", font5));
+
+            /*PdfPCell cellTerm13 = new PdfPCell(new Phrase("any outstanding amounts.", font5));
             cellTerm13.Border = 0;
             cellTerm13.PaddingLeft = 34;
-            costDeliveryTable.AddCell(cellTerm13);
+            costDeliveryTable.AddCell(cellTerm13);*/
+            PrintColumnText("any outstanding amounts.", costDeliveryTable, font5, 0, 34, null);
+
 
             _document.Add(costDeliveryTable);
         }
+
+        private void PrintColumnText(string text, PdfPTable pdfPTable, Font font, int border, float? paddingLeft, float? paddingTop)
+        {
+            PdfPCell pdfPCell = new PdfPCell(new Phrase(text, font));
+            if(border!= null)
+            {
+                pdfPCell.Border = border;
+            }
+            if (paddingTop != null)
+            {
+                pdfPCell.PaddingTop = (float)paddingTop;
+            }
+            if (paddingLeft != null)
+            {
+                pdfPCell.PaddingLeft = (float)paddingLeft;
+            }         
+                        
+            pdfPTable.AddCell(pdfPCell);
+        }      
     }
+
     public partial class InvoiceFooter : PdfPageEventHelper
     {
         public override void OnEndPage(PdfWriter writer, Document document)
