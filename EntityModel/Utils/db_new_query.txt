@@ -499,5 +499,6 @@ CREATE TABLE [dbo].[document_print_template]
     [template_file_body] VARBINARY(MAX),
     CONSTRAINT [document_print_template_pkey] PRIMARY KEY ([rec_no])
 );
-
+-----------------------------------------------------------------------
+Alter Table spAttachments ADD ts_recno int;
 

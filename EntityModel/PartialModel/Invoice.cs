@@ -15,10 +15,6 @@ namespace EntityModel.Models
         public DateTime FormattedDuedate { get; set; }
         [NotMapped]
         public string? ClientName { get; set; }
-        //[NotMapped]
-        //public List<Payment>? paymentList { get; set; }
-        //[NotMapped]
-        //public decimal Outstandamount { get; set; }
         [NotMapped]
         public decimal viewOutstandamount { get; set; }
         [NotMapped]
