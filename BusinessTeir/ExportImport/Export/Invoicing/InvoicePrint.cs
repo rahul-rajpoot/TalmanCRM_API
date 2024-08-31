@@ -3,6 +3,7 @@ using BusinessTeir.Framework.Utils;
 using EntityModel.Models;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
+using static NPOI.HSSF.Util.HSSFColor;
 
 namespace BusinessTeir.ExportImport.Export.Invoicing
 {
@@ -57,7 +58,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             foreach (Invoice invoice1 in invoice)
             {
 
-                this.headerDetails(invoice1);
+                this.headerDetails(invoice1, writer);
             }
             _document.Close();
             return _memoryStream.ToArray();
@@ -78,7 +79,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             string ordinalSuffix = GetOrdinalSuffix(day);
             return $"{day}{ordinalSuffix} {month}, {year}";
         }
-        private void headerDetails(Invoice invoice)
+        private void headerDetails(Invoice invoice,PdfWriter writer)
         {
             Font font1 = FontFactory.GetFont("verdena", 20, Font.BOLD, new BaseColor(31, 73, 125));
             Font font2 = FontFactory.GetFont("verdena", 12, Font.NORMAL, new BaseColor(0, 0, 0));
@@ -103,6 +104,20 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
                         iTextSharp.text.Image img1 = iTextSharp.text.Image.GetInstance(imgCombine1);
                         img1.SetAbsolutePosition(420, 670);
                         _document.Add(img1);*/
+
+            DocumentPrintTemplate documentPrintTemplate = this._btx.GetDocumentPrintTemplatesManager().GetDocumentPrintTemplatesRepository().getDetails("InvoiceTalmanLogo");
+            Image companyLogo = Image.GetInstance(documentPrintTemplate.TemplateFileBody);
+
+            PdfContentByte cb = writer.DirectContent;
+
+            if (companyLogo != null)
+            {
+                // Set the absolute position of the image
+                companyLogo.SetAbsolutePosition(420, 670);
+
+                // Add the image to the PdfContentByte with its actual size
+                cb.AddImage(companyLogo);
+            }
 
             PdfPCell cellHeader1 = new PdfPCell(new Phrase("CREDIT NOTE", font1));
             cellHeader1.Border = 0;

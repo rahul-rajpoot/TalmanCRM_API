@@ -37,15 +37,7 @@ namespace BusinessTeir.ExportImport.Export.ReleaseManagemnet
             PdfWriter writer = PdfWriter.GetInstance(_document, _memoryStream);
             _document.Open();
 
-            writer.PageEvent = new FooterPage();
-
-            //string path = null;
-            //string filePath = "C:/inetpub/wwwroot/Talman_Crm_Template/WorldPicture.png";
-            //path = filePath;
-            //string imgCombine = System.IO.Path.Combine(filePath);
-            //Image img = Image.GetInstance(imgCombine);
-            //img.SetAbsolutePosition(5, 510);            
-            //_document.Add(img);
+            writer.PageEvent = new FooterPage();          
 
             #endregion
             header(majorReleases);
@@ -61,16 +53,28 @@ namespace BusinessTeir.ExportImport.Export.ReleaseManagemnet
             _pdfTableHeader.SetWidths(new float[] { 5f, 95f });
             Font font1 = FontFactory.GetFont("verdena", 21.6f, Font.BOLD, new BaseColor(255, 255, 255));
 
+            //PdfPCell cellImg = new PdfPCell();
+            //string filePath = "C:/inetpub/wwwroot/Talman_Crm_Template/World.png";
+            //string imgCombine = System.IO.Path.Combine(filePath);
+            //Image img = Image.GetInstance(imgCombine);
+            ////cellImg.MinimumHeight = 38;
+            //cellImg.BackgroundColor = new BaseColor(67, 67, 67);
+            //cellImg.PaddingLeft = 11;
+            //cellImg.PaddingTop = 8;
+            //cellImg.AddElement(img);
+            //cellImg.Border = 0;
+            //_pdfTableHeader.AddCell(cellImg);
+
             PdfPCell cellImg = new PdfPCell();
-            string filePath = "C:/inetpub/wwwroot/Talman_Crm_Template/World.png";
-            string imgCombine = System.IO.Path.Combine(filePath);
-            Image img = Image.GetInstance(imgCombine);
-            //cellImg.MinimumHeight = 38;
+            // Retrieve the document print template from the repository
+            DocumentPrintTemplate documentPrintTemplate = this._btx.GetDocumentPrintTemplatesManager().GetDocumentPrintTemplatesRepository().getDetails("ReleaseNotesWorldLogo");
+            Image companyLogo = Image.GetInstance(documentPrintTemplate.TemplateFileBody);
+
             cellImg.BackgroundColor = new BaseColor(67, 67, 67);
             cellImg.PaddingLeft = 11;
             cellImg.PaddingTop = 8;
-            cellImg.AddElement(img);
             cellImg.Border = 0;
+            cellImg.AddElement(companyLogo);
             _pdfTableHeader.AddCell(cellImg);
 
             PdfPCell cell = new PdfPCell(new Phrase("Talman Modification Release Notes - "+ majorReleases.MrRelno, font1));
@@ -122,14 +126,15 @@ namespace BusinessTeir.ExportImport.Export.ReleaseManagemnet
 
             if (classChangeList!=null && classChangeList.Count > 0)
             {
-                PdfPCell cellImg = new PdfPCell();
-                string filePath = "C:/inetpub/wwwroot/Talman_Crm_Template/Summary.png";
-                string imgCombine = System.IO.Path.Combine(filePath);
-                Image img = Image.GetInstance(imgCombine);
+
+                DocumentPrintTemplate documentPrintTemplate = this._btx.GetDocumentPrintTemplatesManager().GetDocumentPrintTemplatesRepository().getDetails("ReleaseNotesSummaryLogo");
+                Image companyLogo = Image.GetInstance(documentPrintTemplate.TemplateFileBody);
+
+                PdfPCell cellImg = new PdfPCell();               
                 cellImg.MinimumHeight = 10;
                 cellImg.PaddingTop = 11;
-                cellImg.AddElement(img);
-                cellImg.Border = 0;               
+                cellImg.Border = 0;
+                cellImg.AddElement(companyLogo);
                 _pdfTableClassChanges.AddCell(cellImg);
 
                 PdfPCell cellClassChanges = new PdfPCell(new Phrase("Class Changes", font2));
@@ -163,14 +168,14 @@ namespace BusinessTeir.ExportImport.Export.ReleaseManagemnet
                 {
                     _document.NewPage();
                 }
-                PdfPCell cellImg = new PdfPCell();
-                string filePath = "C:/inetpub/wwwroot/Talman_Crm_Template/Summary.png";
-                string imgCombine = System.IO.Path.Combine(filePath);
-                Image img = Image.GetInstance(imgCombine);
+                DocumentPrintTemplate documentPrintTemplate = this._btx.GetDocumentPrintTemplatesManager().GetDocumentPrintTemplatesRepository().getDetails("ReleaseNotesSummaryLogo");
+                Image companyLogo = Image.GetInstance(documentPrintTemplate.TemplateFileBody);
+
+                PdfPCell cellImg = new PdfPCell();                
                 cellImg.MinimumHeight = 10;
                 cellImg.PaddingTop = 11;
-                cellImg.AddElement(img);
-                cellImg.Border = 0;                
+                cellImg.Border = 0;
+                cellImg.AddElement(companyLogo);
                 _pdfTableDbChanges.AddCell(cellImg);
 
                 PdfPCell cellClassChanges = new PdfPCell(new Phrase("Database Changes", font2));
@@ -209,14 +214,14 @@ namespace BusinessTeir.ExportImport.Export.ReleaseManagemnet
                 {
                     _document.NewPage();
                 }
-                PdfPCell cellImg = new PdfPCell();
-                string filePath = "C:/inetpub/wwwroot/Talman_Crm_Template/Summary.png";
-                string imgCombine = System.IO.Path.Combine(filePath);
-                Image img = Image.GetInstance(imgCombine);
+                DocumentPrintTemplate documentPrintTemplate = this._btx.GetDocumentPrintTemplatesManager().GetDocumentPrintTemplatesRepository().getDetails("ReleaseNotesSummaryLogo");
+                Image companyLogo = Image.GetInstance(documentPrintTemplate.TemplateFileBody);
+
+                PdfPCell cellImg = new PdfPCell();                
                 cellImg.MinimumHeight = 10;
                 cellImg.PaddingTop = 11;
-                cellImg.AddElement(img);
-                cellImg.Border = 0;              
+                cellImg.Border = 0;
+                cellImg.AddElement(companyLogo);
                 _pdfTableProgChanges.AddCell(cellImg);
 
                 PdfPCell cellClassChanges = new PdfPCell(new Phrase("Program Changes", font2));

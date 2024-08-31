@@ -192,13 +192,31 @@ namespace BusinessTeir.BusinessObjects
             response.success = true;
             return response;
         }
+        //public ErrorMessageException TimeSheetSummary(SpTimesheetListHelper listHelper)
+        //{
+        //    ErrorMessageException response = new ErrorMessageException();
+
+        //    List<SpTimesheet> timeSheet = GetSpTimesheetRepository().GetTimeSheetListPdf(listHelper);
+
+        //    response.body = new StaffTimeSheetSummary(this._btx, this._ctx, this._signedInUserPrivilege).PrintStaffTimeSheetSummary(timeSheet, listHelper.StartDate, listHelper.EndDate,listHelper.StaffData);
+
+        //    response.success = true;
+        //    return response;
+        //}
+
         public ErrorMessageException TimeSheetSummary(SpTimesheetListHelper listHelper)
         {
             ErrorMessageException response = new ErrorMessageException();
 
-            List<SpTimesheet> timeSheet = GetSpTimesheetRepository().GetTimeSheetListPdf(listHelper);
+            var startDate = DateTime.Parse(listHelper.StartDate);
+            var endDate = DateTime.Parse(listHelper.EndDate);
 
-            response.body = new StaffTimeSheetSummary(this._btx, this._ctx, this._signedInUserPrivilege).PrintStaffTimeSheetSummary(timeSheet, listHelper.StartDate, listHelper.EndDate,listHelper.StaffData);
+            List<SpTimesheet> timeSheet = GetSpTimesheetRepository()
+                .GetTimeSheetListPdf(listHelper)
+                .Where(x => x.TsSttime >= startDate && x.TsSttime <= endDate && listHelper.StaffData.Equals((int?)x.TsSfrecno)).ToList();
+
+            response.body = new StaffTimeSheetSummary(this._btx, this._ctx, this._signedInUserPrivilege)
+                .PrintStaffTimeSheetSummary(timeSheet, startDate.ToString("yyyy-MM-dd"), endDate.ToString("yyyy-MM-dd"), listHelper.StaffData);
 
             response.success = true;
             return response;

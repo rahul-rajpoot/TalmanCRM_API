@@ -101,12 +101,13 @@ namespace DAOTeir.Repository
             this._ctx.SaveChanges();
         }
 
-       // private static DocumentPrintTemplate cachedCompany;
-        public DocumentPrintTemplate getDetails(int recNo)
+        // private static DocumentPrintTemplate cachedCompany;
+        public DocumentPrintTemplate getDetails(string name)
         {
-            DocumentPrintTemplate list = this._ctx.DocumentPrintTemplates.FirstOrDefault(x=>x.RecNo==recNo);
+            var list = this._ctx.DocumentPrintTemplates
+                        .AsEnumerable() // Bring data into memory
+                        .FirstOrDefault(x => x.Name == name);
             return list;
-
         }
     }
 }
