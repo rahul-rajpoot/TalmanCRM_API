@@ -14,6 +14,9 @@ namespace EntityModel.Models
         public string msmono { get; set; }
         [NotMapped]
         public byte[] AttachmentContent { get; set; }
+        [NotMapped]
+        public string FileName { get; set; }
+       
     }
     public class FilterAttachment
     {

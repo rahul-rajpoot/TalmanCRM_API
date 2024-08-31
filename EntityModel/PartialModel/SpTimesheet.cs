@@ -28,5 +28,8 @@ namespace EntityModel.Models
         public int StagingId { get; set; }
         [NotMapped]
         public int? StagingStatus { get; set; }
+
+        [NotMapped]
+        public List<SpAttachment>? timeShetAttachmentList { get; set; }
     }
 }

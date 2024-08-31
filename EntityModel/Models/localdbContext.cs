@@ -1005,6 +1005,7 @@ public partial class localdbContext : DbContext
                 .IsFixedLength()
                 .HasColumnName("at_uplogin");
             entity.Property(e => e.AtUpsfrn).HasColumnName("at_upsfrn");
+            entity.Property(e => e.TsRecno).HasColumnName("ts_recno");
         });
 
         modelBuilder.Entity<SpClient>(entity =>

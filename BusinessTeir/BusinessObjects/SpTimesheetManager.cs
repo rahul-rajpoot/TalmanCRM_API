@@ -127,6 +127,7 @@ namespace BusinessTeir.BusinessObjects
                 spTimesheet.StartTime= spTimesheet.TsSttime.TimeOfDay.Hours.ToString("00") + ":"+spTimesheet.TsSttime.TimeOfDay.Minutes.ToString("00");
                 decimal totalMinutes = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime) + spTimesheet.TsMinutes;
                 spTimesheet.EndTime = GetSpTimesheetRepository().DecimalMinutesToTime(totalMinutes);
+                spTimesheet.timeShetAttachmentList = GetAttachmentRepository().GetListByTsRecno(spTimesheet.TsRecno);
             }
             return spTimesheetList;
         }

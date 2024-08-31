@@ -2,8 +2,6 @@
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
-using System.Net.Mail;
-using System.Text;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -62,7 +60,11 @@ namespace BusinessTeir.BusinessObjects
                 try
                 { 
                     string filePath = @"C:\SrAttachment\"; // Replace with your desired file path
-
+                    if (!Directory.Exists(filePath))
+                    {
+                        // If it does not exist, create the directory
+                        Directory.CreateDirectory(filePath);
+                    }
                     GetAttachmentRepository().Create(spAttachment);
                     filePath = filePath + spAttachment.AtRecno+"_"+spAttachment.AtFname ;
                     using (FileStream fileStream = new FileStream(filePath, FileMode.Create))
@@ -70,6 +72,8 @@ namespace BusinessTeir.BusinessObjects
                     {
                         writer.Write(spAttachment.AttachmentContent);
                     }
+                    spAttachment.AtFname = filePath;
+                    GetAttachmentRepository().Update(spAttachment);
                     transaction.Commit();
 
                 }
