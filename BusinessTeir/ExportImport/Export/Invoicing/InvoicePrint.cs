@@ -3,6 +3,7 @@ using BusinessTeir.Framework.Utils;
 using EntityModel.Models;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
+using static NPOI.HSSF.Util.HSSFColor;
 
 namespace BusinessTeir.ExportImport.Export.Invoicing
 {
@@ -23,6 +24,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
         public PdfPTable _PdfTableBody = new PdfPTable(1);
         public PdfPTable _headerTable = new PdfPTable(1);
         public PdfPCell _pdfPCell;
+        private static int OFFSET = 405;
 
         public MemoryStream _memoryStream = new MemoryStream();
         #endregion
@@ -47,7 +49,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             #endregion
             foreach (Invoice invoice1 in invoice) {
 
-                this.headerDetails(invoice1);
+                this.headerDetails(invoice1, writer);
             }            
             _document.Close();
             return _memoryStream.ToArray();
@@ -68,7 +70,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             string ordinalSuffix = GetOrdinalSuffix(day);
             return $"{day}{ordinalSuffix} {month}, {year}";
         }
-        private void headerDetails(Invoice invoice)
+        private void headerDetails(Invoice invoice, PdfWriter writer)
         {
             Font font1 = FontFactory.GetFont("verdena", 23, Font.BOLD, new BaseColor(31, 73, 125));
             Font font2 = FontFactory.GetFont("verdena", 24, Font.NORMAL, new BaseColor(31, 73, 125));
@@ -78,13 +80,40 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             Font font6 = FontFactory.GetFont("verdena", 10, Font.BOLD, new BaseColor(31, 73, 125));
             Font urlFont = FontFactory.GetFont("verdena", 10, Font.UNDERLINE, new BaseColor(31, 73, 125));
 
-            string path1 = null;
-            string filePath1 = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/talman-logo.png";
-            path1 = filePath1;
-            string imgCombine1 = System.IO.Path.Combine(filePath1);
-            iTextSharp.text.Image img1 = iTextSharp.text.Image.GetInstance(imgCombine1);
-            img1.SetAbsolutePosition(420, 670);
-            _document.Add(img1);
+            //string path1 = null;
+            //string filePath1 = "C:/inetpub/wwwroot/Talman_Crm_Template/talman-logo.png";
+            //path1 = filePath1;
+            //string imgCombine1 = System.IO.Path.Combine(filePath1);
+            //iTextSharp.text.Image img1 = iTextSharp.text.Image.GetInstance(imgCombine1);
+            //img1.SetAbsolutePosition(420, 670);
+            //_document.Add(img1);
+
+            DocumentPrintTemplate documentPrintTemplate = this._btx.GetDocumentPrintTemplatesManager().GetDocumentPrintTemplatesRepository().getDetails(1);
+            Image companyLogo = Image.GetInstance(documentPrintTemplate.TemplateFileBody);
+
+            //string path1 = null;
+            //path1 = companyLogo;
+            //string imgCombine1 = System.IO.Path.Combine(path1);
+            //iTextSharp.text.Image img1 = iTextSharp.text.Image.GetInstance(imgCombine1);
+            //img1.SetAbsolutePosition(420, 670);
+            //_document.Add(img1);
+            PdfContentByte cb = writer.DirectContent;
+
+            if (companyLogo != null)
+            {
+                Image logo = Image.GetInstance(companyLogo);
+                float logoImageHeight = logo.PlainHeight;
+                float logoImageWidth = logo.PlainWidth;
+
+                int maxWidthAllowable = 200;
+                int maxHeightAllowable = 45;
+                float widthRatio = logoImageWidth / maxWidthAllowable;
+                float heightRatio = logoImageHeight / maxHeightAllowable;
+                float scaleFactor = widthRatio > heightRatio ? widthRatio : heightRatio;
+
+                cb.AddImage(logo, logoImageWidth / scaleFactor, 0, 0, logoImageHeight / scaleFactor, 33, 365);
+                cb.AddImage(logo, logoImageWidth / scaleFactor, 0, 0, logoImageHeight / scaleFactor, 33, 365 + OFFSET);
+            }
 
             PdfPCell cellHeader1 = new PdfPCell(new Phrase("QUOTE QU7077-a", font1));
             cellHeader1.Border = 0;
@@ -385,13 +414,13 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cell2.PaddingTop = 20;
             footerTbl1.AddCell(cell2);
 
-            string path = null;
-            string filePath = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/footer.png";
-            path = filePath;
-            string imgCombine = System.IO.Path.Combine(filePath);
-            Image img1 = Image.GetInstance(imgCombine);
-            img1.SetAbsolutePosition(0, -2);
-            document.Add(img1);
+            //string path = null;
+            //string filePath = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/footer.png";
+            //path = filePath;
+            //string imgCombine = System.IO.Path.Combine(filePath);
+            //Image img1 = Image.GetInstance(imgCombine);
+            //img1.SetAbsolutePosition(0, -2);
+            //document.Add(img1);
 
             footerTbl.WriteSelectedRows(0, -1, 40, 40, writer.DirectContent);
             footerTbl1.WriteSelectedRows(0, -1, 40, 40, writer.DirectContent);

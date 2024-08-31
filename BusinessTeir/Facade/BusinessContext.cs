@@ -155,5 +155,9 @@ namespace Business.Facade
         {
             return new SpSrstatusHistoryManager(this._signedInUserPrivilege);
         }
+        public DocumentPrintTemplatesManager GetDocumentPrintTemplatesManager()
+        {
+            return new DocumentPrintTemplatesManager(this._signedInUserPrivilege);
+        }
     }
 }

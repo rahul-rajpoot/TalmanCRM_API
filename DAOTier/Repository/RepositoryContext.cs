@@ -169,5 +169,9 @@ namespace DAOTeir.Repository
         {
             return new SpSrstatusHistoryRepository(this._ctx);
         }
+        public DocumentPrintTemplatesRepository GetDocumentPrintTemplatesRepository()
+        {
+            return new DocumentPrintTemplatesRepository(this._ctx);
+        }
     }
 }

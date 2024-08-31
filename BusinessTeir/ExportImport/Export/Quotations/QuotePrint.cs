@@ -358,7 +358,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             if (_quoteStatus == 1 || _quoteStatus == 2)
             {
                 PdfContentByte under = writer.DirectContentUnder;
-                Font watermarkFont = FontFactory.GetFont("Calibri", 30, Font.BOLD, new BaseColor(200, 200, 200));
+                Font watermarkFont = FontFactory.GetFont("Calibri", 100, Font.BOLD, new BaseColor(200, 200, 200));
                 Phrase watermarkPhrase = new Phrase("DRAFT", watermarkFont);
                 ColumnText.ShowTextAligned(under, Element.ALIGN_CENTER, watermarkPhrase,
                                            297.5f, 421, 0); // Position and rotate the text
