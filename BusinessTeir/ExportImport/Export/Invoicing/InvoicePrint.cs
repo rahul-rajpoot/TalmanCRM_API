@@ -79,7 +79,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             string ordinalSuffix = GetOrdinalSuffix(day);
             return $"{day}{ordinalSuffix} {month}, {year}";
         }
-        private void headerDetails(Invoice invoice,PdfWriter writer)
+        private void headerDetails(Invoice invoice, PdfWriter writer)
         {
             Font font1 = FontFactory.GetFont("verdena", 20, Font.BOLD, new BaseColor(31, 73, 125));
             Font font2 = FontFactory.GetFont("verdena", 12, Font.NORMAL, new BaseColor(0, 0, 0));
@@ -90,20 +90,20 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             Font font6 = FontFactory.GetFont("verdena", 11, Font.NORMAL, new BaseColor(0, 0, 0));
             font6.SetStyle(Font.UNDERLINE);
             Font font7 = FontFactory.GetFont("verdena", 9, Font.NORMAL, new BaseColor(31, 73, 125));
-            Font font8 = FontFactory.GetFont("verdena", 20, Font.BOLD, new BaseColor(31, 73, 125));
+            Font font8 = FontFactory.GetFont("verdena", 11, Font.BOLD, new BaseColor(0, 0, 0));
             Font font9 = FontFactory.GetFont("verdena", 14, Font.BOLD, new BaseColor(152, 203, 0));
             Font font10 = FontFactory.GetFont("verdena", 12, Font.BOLD, new BaseColor(0, 0, 0));
             font10.SetStyle(Font.UNDERLINE);
             Font urlFont = FontFactory.GetFont("verdena", 10, Font.UNDERLINE, new BaseColor(31, 73, 125));
             Font font11 = FontFactory.GetFont("verdena", 10, Font.NORMAL, new BaseColor(31, 73, 125));
-            /*
-                        string path1 = null;
-                        string filePath1 = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/talman-logo.png";
-                        path1 = filePath1;
-                        string imgCombine1 = System.IO.Path.Combine(filePath1);
-                        iTextSharp.text.Image img1 = iTextSharp.text.Image.GetInstance(imgCombine1);
-                        img1.SetAbsolutePosition(420, 670);
-                        _document.Add(img1);*/
+
+            //string path1 = null;
+            //string filePath1 = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/talman-logo.png";
+            //path1 = filePath1;
+            //string imgCombine1 = System.IO.Path.Combine(filePath1);
+            //iTextSharp.text.Image img1 = iTextSharp.text.Image.GetInstance(imgCombine1);
+            //img1.SetAbsolutePosition(320, 765);
+            //_document.Add(img1);
 
             DocumentPrintTemplate documentPrintTemplate = this._btx.GetDocumentPrintTemplatesManager().GetDocumentPrintTemplatesRepository().getDetails("InvoiceTalmanLogo");
             Image companyLogo = Image.GetInstance(documentPrintTemplate.TemplateFileBody);
@@ -113,18 +113,33 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             if (companyLogo != null)
             {
                 // Set the absolute position of the image
-                companyLogo.SetAbsolutePosition(420, 670);
+                companyLogo.SetAbsolutePosition(320, 765);
 
                 // Add the image to the PdfContentByte with its actual size
                 cb.AddImage(companyLogo);
             }
 
-            PdfPCell cellHeader1 = new PdfPCell(new Phrase("CREDIT NOTE", font1));
-            cellHeader1.Border = 0;
-            cellHeader1.PaddingTop = 90;
-            cellHeader1.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
-            _headerTable.AddCell(cellHeader1);
-            _document.Add(_headerTable);
+
+
+            if (invoice.InvoiceTotalInclGst > 0)
+            {
+                PdfPCell cellHeader1 = new PdfPCell(new Phrase("CREDIT NOTE", font1));
+                cellHeader1.Border = 0;
+                cellHeader1.PaddingTop = 90;
+                cellHeader1.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+                _headerTable.AddCell(cellHeader1);
+                _document.Add(_headerTable);
+            }
+            else
+            {
+                PdfPCell cellHeader1 = new PdfPCell(new Phrase("TAX INVOICE", font1));
+                cellHeader1.Border = 0;
+                cellHeader1.PaddingTop = 90;
+                cellHeader1.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+                _headerTable.AddCell(cellHeader1);
+                _document.Add(_headerTable);
+            }
+
 
             PdfPCell cellHeader2 = new PdfPCell(new Phrase("Sunil Kumar Singh", font2));
             cellHeader2.Border = 0;
@@ -235,19 +250,29 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
 
 
 
+            if (invoice.InvoiceTotalInclGst > 0)
+            {
 
-
-            PdfPCell cellHeader18 = new PdfPCell(new Phrase("Credit Note ", font9));
-            cellHeader18.Border = 0;
-            cellHeader18.PaddingTop = 50;
-            cellHeader18.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
-            _headerTable2.AddCell(cellHeader18);
-            _document.Add(_headerTable2);
-
+                PdfPCell cellHeader18 = new PdfPCell(new Phrase("Credit Note ", font9));
+                cellHeader18.Border = 0;
+                cellHeader18.PaddingTop = 50;
+                cellHeader18.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+                _headerTable2.AddCell(cellHeader18);
+                _document.Add(_headerTable2);
+            }
+            else
+            {
+                PdfPCell cellHeader18 = new PdfPCell(new Phrase("APPLICATION SERVICE PROVIDER FEES", font9));
+                cellHeader18.Border = 0;
+                cellHeader18.PaddingTop = 50;
+                cellHeader18.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+                _headerTable2.AddCell(cellHeader18);
+                _document.Add(_headerTable2);
+            }
 
             PdfPCell cellHeader19 = new PdfPCell(new Phrase("Removal of 2 x users: FOXMGS,, FOXMPRUE ", font3));
             cellHeader19.Border = 0;
-            cellHeader19.PaddingTop = 10;
+            cellHeader19.PaddingTop = 30;
             //cellHeader19.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
             _headerTable3.AddCell(cellHeader19);
 
@@ -299,6 +324,24 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
 
 
 
+            PdfPCell cellHeader27 = new PdfPCell(new Phrase("This invoice is payable   " + (invoice.InvoiceDate).ToString("dd/MM/yyyy"), font8));
+            cellHeader27.Border = 0;
+            cellHeader27.PaddingTop = 35;
+            //cellHeader27.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+            _headerTable3.AddCell(cellHeader27);
+
+            PdfPCell cellHeader28 = new PdfPCell(new Phrase("", font5));
+            cellHeader28.Border = 0;
+            //cellHeader28.PaddingTop = 20;
+            cellHeader28.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
+            _headerTable3.AddCell(cellHeader28);
+
+
+
+
+
+
+
             //PdfPCell cellHeader27 = new PdfPCell(new Phrase("For payment by EFT:", font4));
             //// cellHeader27.Border = 0;
             //cellHeader27.PaddingTop = 50;
@@ -307,19 +350,23 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             PrintColumnText("For payment by EFT:", _headerTable3, font6, 0, null, 50, null);
             PrintColumnText("", _headerTable3, font6, 0, null, null, PdfPCell.ALIGN_RIGHT);
 
-            PrintColumnText("Bank: ANZ Lane Cove", _headerTable3, font4, 0, null, 5, null);
+            PrintColumnText("Bank: ANZ Lane Cove", _headerTable3, font3, 0, null, 5, null);
             PrintColumnText("", _headerTable3, font7, 0, null, null, PdfPCell.ALIGN_RIGHT);
 
-            PrintColumnText("BSB Number: 012 315", _headerTable3, font4, 0, null, null, null);
+            PrintColumnText("BSB Number: 012 315", _headerTable3, font3, 0, null, null, null);
             PrintColumnText("", _headerTable3, font7, 0, null, null, PdfPCell.ALIGN_RIGHT);
 
-            PrintColumnText("A/C Number: 2310 19964", _headerTable3, font4, 0, null, null, null);
+            PrintColumnText("A/C Number: 2310 19964", _headerTable3, font3, 0, null, null, null);
             PrintColumnText("", _headerTable3, font7, 0, null, null, PdfPCell.ALIGN_RIGHT);
 
-            PrintColumnText("REF Number:", _headerTable3, font4, 0, null, null, null);
+            PrintColumnText("A/C Name: Talman Pty Ltd", _headerTable3, font3, 0, null, null, null);
+            PrintColumnText("", _headerTable3, font7, 0, null, null, PdfPCell.ALIGN_RIGHT);
+
+            PrintColumnText("REF Number:", _headerTable3, font3, 0, null, null, null);
             PrintColumnText("", _headerTable3, font7, 0, null, null, PdfPCell.ALIGN_RIGHT);
 
             PrintColumnText("NB: If paying by EFT please remit the Invoice Number", _headerTable3, font4, 0, null, 5, null);
+            PrintColumnText("", _headerTable3, font7, 0, null, null, PdfPCell.ALIGN_RIGHT);
 
             _document.Add(_headerTable3);
 
