@@ -129,59 +129,46 @@ namespace DAOTeir.Repository
             AuditLog record = new AuditLog();
             if (clientContractAuditLog.NewFee != null)
             {
-                record.Action = clientContractAuditLog.Actions;
-                record.Id = clientContractAuditLog.RecNo;
-                record.Entity = clientContractAuditLog.Entity;
-                record.NewFee = clientContractAuditLog.NewFee;
-                record.PrevFee = clientContractAuditLog.PrevFee;
+                record.Action = "Fee";
+               
+                record.NewValue = "$"+ clientContractAuditLog.NewFee;
+                record.PrevValue = "$" + clientContractAuditLog.PrevFee;
             }
             if (clientContractAuditLog.NewAnniversaryMonth != null)
             {
-                record.Action = clientContractAuditLog.Actions;
-                record.Id = clientContractAuditLog.RecNo;
-                record.Entity = clientContractAuditLog.Entity;
-                record.NewAnniversaryMonth=clientContractAuditLog.NewAnniversaryMonth;
-                record.PrevAnniversaryMonth = clientContractAuditLog.PrevAnniversaryMonth;
+                record.Action = "AnniversaryMonth";
+                record.NewValue = clientContractAuditLog.NewAnniversaryMonth;
+                record.PrevValue = clientContractAuditLog.PrevAnniversaryMonth;
             }
             if (clientContractAuditLog.NewInvoicePrequency != null)
             {
-                record.Action = clientContractAuditLog.Actions;
-                record.Id = clientContractAuditLog.RecNo;
-                record.Entity = clientContractAuditLog.Entity;
-                record.NewInvoicePrequency=clientContractAuditLog.NewInvoicePrequency;
-                record.PrevInvoicePrequency = clientContractAuditLog.PrevInvoicePrequency;
+                record.Action = "InvoicePrequency";
+                record.NewValue = clientContractAuditLog.NewInvoicePrequency;
+                record.PrevValue = clientContractAuditLog.PrevInvoicePrequency;
             }
             if (clientContractAuditLog.NewLicencedDbs != null)
             {
-                record.Action = clientContractAuditLog.Actions;
-                record.Id = clientContractAuditLog.RecNo;
-                record.Entity = clientContractAuditLog.Entity;
-                record.NewLicencedDbs=clientContractAuditLog.NewLicencedDbs;
-                record.PrevLicencedDbs= clientContractAuditLog.PrevLicencedDbs;
+                record.Action = "LicencedDbs";
+                record.NewValue = clientContractAuditLog.NewLicencedDbs.ToString();
+                record.PrevValue = clientContractAuditLog.PrevLicencedDbs.ToString();
             }
             if (clientContractAuditLog.NewLicencedDbsFee != null)
             {
-                record.Action = clientContractAuditLog.Actions;
-                record.Id = clientContractAuditLog.RecNo;
-                record.Entity = clientContractAuditLog.Entity;
-                record.NewLicencedDbsFee = clientContractAuditLog.NewLicencedDbsFee;
-                record.PrevLicencedDbsFee = clientContractAuditLog.PrevLicencedDbsFee;
+                record.Action = "LicencedDbsFee";
+                record.NewValue ="&"+ clientContractAuditLog.NewLicencedDbsFee;
+                record.PrevValue = "$" + clientContractAuditLog.PrevLicencedDbsFee;
             }
             if (clientContractAuditLog.NewLicencedUsers != null)
             {
-                record.Action = clientContractAuditLog.Actions;
-                record.Id = clientContractAuditLog.RecNo;
-                record.Entity = clientContractAuditLog.Entity;
-                record.NewLicencedUsers = clientContractAuditLog.NewLicencedUsers;
-                record.PrevLicencedUsers = clientContractAuditLog.PrevLicencedUsers;
+                record.Action = "LicencedUsers";
+                record.NewValue = clientContractAuditLog.NewLicencedUsers.ToString();
+                record.PrevValue = clientContractAuditLog.PrevLicencedUsers.ToString();
             }
             if (clientContractAuditLog.NewSupportIncluded != null)
             {
-                record.Action = clientContractAuditLog.Actions;
-                record.Id = clientContractAuditLog.RecNo;
-                record.Entity = clientContractAuditLog.Entity;
-                record.NewSupportIncluded = clientContractAuditLog.NewSupportIncluded;
-                record.PrevSupportIncluded = clientContractAuditLog.PrevSupportIncluded;
+                record.Action = "SupportIncluded";
+                record.NewValue = clientContractAuditLog.NewSupportIncluded.ToString();
+                record.PrevValue = clientContractAuditLog.PrevSupportIncluded.ToString();
             }
             return record;
         }
