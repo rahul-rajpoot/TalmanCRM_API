@@ -28,6 +28,14 @@ namespace BusinessTeir.BusinessObjects
             }
             return GetClientContractAuditLogRepository().GetListByActionEnvelope(listHelper);
         }
+        public ClientContractAuditLogListEnvelope GetListByDateEnvelope(ClientContractAuditLogListHelper listHelper)
+        {
+            if (listHelper == null)
+            {
+                listHelper = new ClientContractAuditLogListHelper();
+            }
+            return GetClientContractAuditLogRepository().GetListByDateEnvelope(listHelper);
+        }
         public ClientContractAuditLog Get(int RecNo)
         {
             return GetClientContractAuditLogRepository().Get(RecNo);

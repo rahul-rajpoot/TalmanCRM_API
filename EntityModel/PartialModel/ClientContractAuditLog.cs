@@ -14,8 +14,13 @@ namespace EntityModel.Models
     public partial class AuditLog
     {
         [NotMapped]
+        public string? Entity { get; set; }
+        [NotMapped]
         public string? Action { get; set; }
-       
+        [NotMapped]
+        public string? ContractAction { get; set; }
+        [NotMapped]
+        public string? ActionBy { get; set; }
         [NotMapped]
         public string? PrevValue { get; set; }
         [NotMapped]
