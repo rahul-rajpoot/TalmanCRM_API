@@ -223,6 +223,7 @@ namespace DAOTeir.Repository
             list = list.Where(x => x.ActionDate.HasValue).DistinctBy(x => x.ActionDate.Value.Date).ToList();
             foreach (ClientContractAuditLog item in list)
             {
+                item.IsShow = 0;
                 List<ClientContractAuditLog> listByDate = this._ctx.ClientContractAuditLogs.Where(x => x.ActionDate.Value.Date == item.ActionDate.Value.Date).ToList();
                 item.ActionList = new List<AuditLog>();
                 foreach (ClientContractAuditLog data in listByDate)

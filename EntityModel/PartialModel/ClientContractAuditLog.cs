@@ -9,7 +9,9 @@ namespace EntityModel.Models
     {
         [NotMapped]
         public List<AuditLog>? ActionList { get; set; }
-        
+        [NotMapped]
+        public int IsShow { get; set; }
+
     }
     public partial class AuditLog
     {
