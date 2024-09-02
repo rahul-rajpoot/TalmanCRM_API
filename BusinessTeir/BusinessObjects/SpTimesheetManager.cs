@@ -112,6 +112,7 @@ namespace BusinessTeir.BusinessObjects
             List<SpTimesheet> spTimesheetList = GetSpTimesheetRepository().GetListBySrNo(srNo);
             foreach (SpTimesheet spTimesheet in spTimesheetList)
             {
+                spTimesheet.IsShow = 0;
                 if (spTimesheet.TsSfrecno != null)
                 {
                     SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == spTimesheet.TsSfrecno);

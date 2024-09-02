@@ -85,5 +85,105 @@ namespace DAOTeir.Repository
             }
 
         }
+        public ClientContractAuditLogListEnvelope GetListByActionEnvelope(ClientContractAuditLogListHelper listHelper)
+        {
+            var query = GetQueryCriterion(listHelper);
+            int totalRecordCount = query.Count();
+            List<ClientContractAuditLog> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+            foreach (ClientContractAuditLog item in list)
+            {
+                item.ActionList = new List<AuditLog>();
+                if (item.NewFee != null)
+                {
+                    item.ActionList.Add(this.makeRecord(item));
+                }
+                if (item.NewAnniversaryMonth != null)
+                {
+                    item.ActionList.Add(this.makeRecord(item)); ;
+                }
+                if (item.NewInvoicePrequency != null)
+                {
+                    item.ActionList.Add(this.makeRecord(item));
+                }
+                if (item.NewLicencedDbs != null)
+                {
+                    item.ActionList.Add(this.makeRecord(item));
+                }
+                if (item.NewLicencedDbsFee != null)
+                {
+                    item.ActionList.Add(this.makeRecord(item));
+                }
+                if (item.NewLicencedUsers != null)
+                {
+                    item.ActionList.Add(this.makeRecord(item));
+                }
+                if (item.NewSupportIncluded != null)
+                {
+                    item.ActionList.Add(this.makeRecord(item));
+                }
+            }
+            return new ClientContractAuditLogListEnvelope(totalRecordCount, list);
+        }
+        private AuditLog makeRecord(ClientContractAuditLog clientContractAuditLog)
+        {
+            AuditLog record = new AuditLog();
+            if (clientContractAuditLog.NewFee != null)
+            {
+                record.Action = clientContractAuditLog.Actions;
+                record.Id = clientContractAuditLog.RecNo;
+                record.Entity = clientContractAuditLog.Entity;
+                record.NewFee = clientContractAuditLog.NewFee;
+                record.PrevFee = clientContractAuditLog.PrevFee;
+            }
+            if (clientContractAuditLog.NewAnniversaryMonth != null)
+            {
+                record.Action = clientContractAuditLog.Actions;
+                record.Id = clientContractAuditLog.RecNo;
+                record.Entity = clientContractAuditLog.Entity;
+                record.NewAnniversaryMonth=clientContractAuditLog.NewAnniversaryMonth;
+                record.PrevAnniversaryMonth = clientContractAuditLog.PrevAnniversaryMonth;
+            }
+            if (clientContractAuditLog.NewInvoicePrequency != null)
+            {
+                record.Action = clientContractAuditLog.Actions;
+                record.Id = clientContractAuditLog.RecNo;
+                record.Entity = clientContractAuditLog.Entity;
+                record.NewInvoicePrequency=clientContractAuditLog.NewInvoicePrequency;
+                record.PrevInvoicePrequency = clientContractAuditLog.PrevInvoicePrequency;
+            }
+            if (clientContractAuditLog.NewLicencedDbs != null)
+            {
+                record.Action = clientContractAuditLog.Actions;
+                record.Id = clientContractAuditLog.RecNo;
+                record.Entity = clientContractAuditLog.Entity;
+                record.NewLicencedDbs=clientContractAuditLog.NewLicencedDbs;
+                record.PrevLicencedDbs= clientContractAuditLog.PrevLicencedDbs;
+            }
+            if (clientContractAuditLog.NewLicencedDbsFee != null)
+            {
+                record.Action = clientContractAuditLog.Actions;
+                record.Id = clientContractAuditLog.RecNo;
+                record.Entity = clientContractAuditLog.Entity;
+                record.NewLicencedDbsFee = clientContractAuditLog.NewLicencedDbsFee;
+                record.PrevLicencedDbsFee = clientContractAuditLog.PrevLicencedDbsFee;
+            }
+            if (clientContractAuditLog.NewLicencedUsers != null)
+            {
+                record.Action = clientContractAuditLog.Actions;
+                record.Id = clientContractAuditLog.RecNo;
+                record.Entity = clientContractAuditLog.Entity;
+                record.NewLicencedUsers = clientContractAuditLog.NewLicencedUsers;
+                record.PrevLicencedUsers = clientContractAuditLog.PrevLicencedUsers;
+            }
+            if (clientContractAuditLog.NewSupportIncluded != null)
+            {
+                record.Action = clientContractAuditLog.Actions;
+                record.Id = clientContractAuditLog.RecNo;
+                record.Entity = clientContractAuditLog.Entity;
+                record.NewSupportIncluded = clientContractAuditLog.NewSupportIncluded;
+                record.PrevSupportIncluded = clientContractAuditLog.PrevSupportIncluded;
+            }
+            return record;
+        }
     }
 }

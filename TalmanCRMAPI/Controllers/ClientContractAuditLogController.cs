@@ -17,7 +17,12 @@ namespace TalmanCRMAPI.Controllers
             ClientContractAuditLogListEnvelope envelope = this._btx.GetClientContractAuditLogManager().GetListEnvelope(listHelper);
             return envelope;
         }
-        
+        [HttpGet("listbyAction")]
+        public ClientContractAuditLogListEnvelope ClientContractAuditLogListByAction([FromQuery] ClientContractAuditLogListHelper listHelper)
+        {
+            ClientContractAuditLogListEnvelope envelope = this._btx.GetClientContractAuditLogManager().GetListEnvelopeByAction(listHelper);
+            return envelope;
+        }
         [HttpGet("{RecNo}")]
         public ClientContractAuditLog GetClientContractAuditLogByRecno(int RecNo)
         {

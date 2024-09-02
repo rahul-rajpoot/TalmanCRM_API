@@ -183,5 +183,15 @@ namespace BusinessTeir.BusinessObjects
             }
             return GetSupportRequestsRepository().GetAllList(listHelper);
         }
+        public SupportRequestsListEnvelope GetSRListForDashbord(SupportRequestsListHelper listHelper)
+        {
+            if (listHelper == null)
+            {
+                listHelper = new SupportRequestsListHelper();
+            }
+            listHelper.Dashbord = true;
+            listHelper.SrLogsfrn = this._signedInUserPrivilege.recno;
+            return GetSupportRequestsRepository().GetSRListForDashbord(listHelper);
+        }
     }
 }

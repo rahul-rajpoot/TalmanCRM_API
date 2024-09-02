@@ -138,6 +138,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.SrBugfix.Equals(listHelper.SrBugfix));
             }
+            if (listHelper.Dashbord!=null)
+            {
+                predicate = predicate.And(p => p.SrStat!= "COMPLETED ");
+            }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
                 predicate = predicate.And(p => p.SrRecno.ToString().Contains(listHelper.QuickSearch) || p.SrContact.Contains(listHelper.QuickSearch)
@@ -371,6 +375,18 @@ namespace DAOTeir.Repository
                 {
                     item.SrCatg = null;
                 }
+            }
+            return new SupportRequestsListEnvelope(totalRecordCount, list);
+        }
+
+        public SupportRequestsListEnvelope GetSRListForDashbord(SupportRequestsListHelper listHelper)
+        {
+            var query = GetQueryCriterion(listHelper);
+            int totalRecordCount = query.Count();
+            List<SpSupportRequest> list = query.ToList();
+            foreach (var item in list)
+            {
+                
             }
             return new SupportRequestsListEnvelope(totalRecordCount, list);
         }
