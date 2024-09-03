@@ -3,6 +3,7 @@ using BusinessTeir.Framework.Utils;
 using EntityModel.Models;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
+using static NPOI.HSSF.Util.HSSFColor;
 
 namespace BusinessTeir.ExportImport.Export.Invoicing
 {
@@ -35,7 +36,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             _document.Open();
             int quoteStatus = quote.FirstOrDefault()?.Status ?? 0;
 
-            writer.PageEvent = new QuotationFooter(quoteStatus);
+            writer.PageEvent = new QuotationFooter(quoteStatus, _btx);
 
             _pdfTableDetails.WidthPercentage = 100;
             _PdfTableBody.WidthPercentage = 100;
@@ -48,7 +49,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             #endregion
             foreach (Quotation quotation in quote) {
 
-                this.headerDetails(quotation);
+                this.headerDetails(quotation, writer);
             }            
             _document.Close();
             return _memoryStream.ToArray();
@@ -72,7 +73,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             string ordinalSuffix = GetOrdinalSuffix(day);
             return $"{day}{ordinalSuffix} {month}, {year}";
         }
-        private void headerDetails(Quotation quote)
+        private void headerDetails(Quotation quote, PdfWriter writer)
         {
             Font font1 = FontFactory.GetFont("verdena", 23, Font.BOLD, new BaseColor(31, 73, 125));
             Font font2 = FontFactory.GetFont("verdena", 24, Font.NORMAL, new BaseColor(31, 73, 125));
@@ -88,13 +89,19 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
 
             SpStaff staff = _btx.GetSpStaffManager().GetStaffRepository().Get((int)quote.CreatedBy);
 
-            //string path1 = null;
-            //string filePath1 = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/Talman-Quote.png";
-            //path1 = filePath1;
-            //string imgCombine1 = System.IO.Path.Combine(filePath1);
-            //iTextSharp.text.Image img1 = iTextSharp.text.Image.GetInstance(imgCombine1);
-            //img1.SetAbsolutePosition(320, 720);
-            //_document.Add(img1);
+            DocumentPrintTemplate documentPrintTemplate = this._btx.GetDocumentPrintTemplatesManager().GetDocumentPrintTemplatesRepository().getDetails("QuoteLogo");
+            Image companyLogo = Image.GetInstance(documentPrintTemplate.TemplateFileBody);
+
+            PdfContentByte cb = writer.DirectContent;
+
+            if (companyLogo != null)
+            {
+                // Set the absolute position of the image
+                companyLogo.SetAbsolutePosition(320, 720);
+
+                // Add the image to the PdfContentByte with its actual size
+                cb.AddImage(companyLogo);
+            }
 
             PdfPCell cellHeader1 = new PdfPCell(new Phrase("QUOTE " + (quote.QuoteNo ?? ""), font1));
             cellHeader1.Border = 0;
@@ -306,10 +313,11 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
     public partial class QuotationFooter : PdfPageEventHelper
     {
         private int _quoteStatus;
-
-        public QuotationFooter(int quoteStatus)
+        private BusinessContext _btx;
+        public QuotationFooter(int quoteStatus, BusinessContext btx)
         {
             _quoteStatus = quoteStatus;
+            _btx = btx;
         }
 
         public override void OnEndPage(PdfWriter writer, Document document)
@@ -343,13 +351,19 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cell2.PaddingTop = 20;
             footerTbl1.AddCell(cell2);
 
-            //string path = null;
-            //string filePath = "C:/inetpub/wwwroot/Angular_Projects_Templates/Talman_Crm_Template/footer.png";
-            //path = filePath;
-            //string imgCombine = System.IO.Path.Combine(filePath);
-            //Image img1 = Image.GetInstance(imgCombine);
-            //img1.SetAbsolutePosition(0, -2);
-            //document.Add(img1);
+            DocumentPrintTemplate documentPrintTemplate = this._btx.GetDocumentPrintTemplatesManager().GetDocumentPrintTemplatesRepository().getDetails("QuoteFooter");
+            Image companyLogo = Image.GetInstance(documentPrintTemplate.TemplateFileBody);
+
+            PdfContentByte cb = writer.DirectContent;
+
+            if (companyLogo != null)
+            {
+                // Set the absolute position of the image
+                companyLogo.SetAbsolutePosition(0, -2);
+
+                // Add the image to the PdfContentByte with its actual size
+                cb.AddImage(companyLogo);
+            }
 
             footerTbl.WriteSelectedRows(0, -1, 40, 40, writer.DirectContent);
             footerTbl1.WriteSelectedRows(0, -1, 40, 40, writer.DirectContent);
@@ -358,7 +372,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             if (_quoteStatus == 1 || _quoteStatus == 2)
             {
                 PdfContentByte under = writer.DirectContentUnder;
-                Font watermarkFont = FontFactory.GetFont("Calibri", 30, Font.BOLD, new BaseColor(200, 200, 200));
+                Font watermarkFont = FontFactory.GetFont("Calibri", 100, Font.BOLD, new BaseColor(200, 200, 200));
                 Phrase watermarkPhrase = new Phrase("DRAFT", watermarkFont);
                 ColumnText.ShowTextAligned(under, Element.ALIGN_CENTER, watermarkPhrase,
                                            297.5f, 421, 0); // Position and rotate the text

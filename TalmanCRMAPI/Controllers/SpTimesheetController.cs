@@ -39,12 +39,7 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetSpTimesheetManager().Update(spTimesheet);
             return spTimesheet;
         }
-        /*[HttpPost]
-        [Route("delete/{id}")]
-        public void deleteCargo(Guid id)
-        {
-            this._btx.GetSupportRequestsManager().Delete(id);
-        }*/
+        
         [HttpGet("GetTimesheetListbySrNo/{srNo}")]
         public List<SpTimesheet> GetTimesheetListbySrNo(int srNo)
         {

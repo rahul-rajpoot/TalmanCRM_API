@@ -165,5 +165,13 @@ namespace DAOTeir.Repository
         {
             return new PaymentRepository(this._ctx);
         }
+        public SpSrstatusHistoryRepository GetSpSrstatusHistoryRepository()
+        {
+            return new SpSrstatusHistoryRepository(this._ctx);
+        }
+        public DocumentPrintTemplatesRepository GetDocumentPrintTemplatesRepository()
+        {
+            return new DocumentPrintTemplatesRepository(this._ctx);
+        }
     }
 }

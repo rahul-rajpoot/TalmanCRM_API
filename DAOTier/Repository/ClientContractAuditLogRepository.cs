@@ -85,5 +85,181 @@ namespace DAOTeir.Repository
             }
 
         }
+        public ClientContractAuditLogListEnvelope GetListByActionEnvelope(ClientContractAuditLogListHelper listHelper)
+        {
+            var query = GetQueryCriterion(listHelper);
+            int totalRecordCount = query.Count();
+            List<ClientContractAuditLog> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+            foreach (ClientContractAuditLog item in list)
+            {
+                item.ActionList = new List<AuditLog>();
+                if (item.NewFee != null)
+                {
+                    item.ActionList.Add(this.makeRecord(item));
+                }
+                if (item.NewAnniversaryMonth != null)
+                {
+                    item.ActionList.Add(this.makeRecord(item)); ;
+                }
+                if (item.NewInvoicePrequency != null)
+                {
+                    item.ActionList.Add(this.makeRecord(item));
+                }
+                if (item.NewLicencedDbs != null)
+                {
+                    item.ActionList.Add(this.makeRecord(item));
+                }
+                if (item.NewLicencedDbsFee != null)
+                {
+                    item.ActionList.Add(this.makeRecord(item));
+                }
+                if (item.NewLicencedUsers != null)
+                {
+                    item.ActionList.Add(this.makeRecord(item));
+                }
+                if (item.NewSupportIncluded != null)
+                {
+                    item.ActionList.Add(this.makeRecord(item));
+                }
+            }
+            return new ClientContractAuditLogListEnvelope(totalRecordCount, list);
+        }
+        private AuditLog makeRecord(ClientContractAuditLog clientContractAuditLog)
+        {
+            SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == clientContractAuditLog.ActionBy);
+            AuditLog record = new AuditLog();
+            if (clientContractAuditLog.NewFee != null)
+            {
+                record.Action = "Fee";
+                record.NewValue = "$"+ clientContractAuditLog.NewFee;
+                record.PrevValue = "$" + clientContractAuditLog.PrevFee;
+                record.Entity = clientContractAuditLog.Entity;
+                if (spStaff != null)
+                {
+                    record.ActionBy = spStaff.SfName;
+                }
+                record.ContractAction = clientContractAuditLog.Actions;
+            }
+            if (clientContractAuditLog.NewAnniversaryMonth != null)
+            {
+                record.Action = "AnniversaryMonth";
+                record.NewValue = clientContractAuditLog.NewAnniversaryMonth;
+                record.PrevValue = clientContractAuditLog.PrevAnniversaryMonth;
+                record.Entity= clientContractAuditLog.Entity;
+                if (spStaff != null)
+                {
+                    record.ActionBy = spStaff.SfName;
+                };
+                record.ContractAction = clientContractAuditLog.Actions;
+
+            }
+            if (clientContractAuditLog.NewInvoicePrequency != null)
+            {
+                record.Action = "InvoicePrequency";
+                record.NewValue = clientContractAuditLog.NewInvoicePrequency;
+                record.PrevValue = clientContractAuditLog.PrevInvoicePrequency;
+                record.Entity = clientContractAuditLog.Entity;
+                if (spStaff != null)
+                {
+                    record.ActionBy = spStaff.SfName;
+                }
+                record.ContractAction = clientContractAuditLog.Actions;
+            }
+            if (clientContractAuditLog.NewLicencedDbs != null)
+            {
+                record.Action = "LicencedDbs";
+                record.NewValue = clientContractAuditLog.NewLicencedDbs.ToString();
+                record.PrevValue = clientContractAuditLog.PrevLicencedDbs.ToString();
+                record.Entity = clientContractAuditLog.Entity;
+                if (spStaff != null)
+                {
+                    record.ActionBy = spStaff.SfName;
+                }
+                record.ContractAction = clientContractAuditLog.Actions;
+            }
+            if (clientContractAuditLog.NewLicencedDbsFee != null)
+            {
+                record.Action = "LicencedDbsFee";
+                record.NewValue ="&"+ clientContractAuditLog.NewLicencedDbsFee;
+                record.PrevValue = "$" + clientContractAuditLog.PrevLicencedDbsFee;
+                record.Entity = clientContractAuditLog.Entity;
+                if (spStaff != null)
+                {
+                    record.ActionBy = spStaff.SfName;
+                }
+                record.ContractAction = clientContractAuditLog.Actions;
+            }
+            if (clientContractAuditLog.NewLicencedUsers != null)
+            {
+                record.Action = "LicencedUsers";
+                record.NewValue = clientContractAuditLog.NewLicencedUsers.ToString();
+                record.PrevValue = clientContractAuditLog.PrevLicencedUsers.ToString();
+                record.Entity = clientContractAuditLog.Entity;
+                if (spStaff != null)
+                {
+                    record.ActionBy = spStaff.SfName;
+                }
+                record.ContractAction = clientContractAuditLog.Actions;
+            }
+            if (clientContractAuditLog.NewSupportIncluded != null)
+            {
+                record.Action = "SupportIncluded";
+                record.NewValue = clientContractAuditLog.NewSupportIncluded.ToString();
+                record.PrevValue = clientContractAuditLog.PrevSupportIncluded.ToString();
+                record.Entity = clientContractAuditLog.Entity;
+                if (spStaff != null)
+                {
+                    record.ActionBy = spStaff.SfName;
+                }
+                record.ContractAction = clientContractAuditLog.Actions;
+            }
+            return record;
+        }
+        public ClientContractAuditLogListEnvelope GetListByDateEnvelope(ClientContractAuditLogListHelper listHelper)
+        {
+            var query = GetQueryCriterion(listHelper);
+            int totalRecordCount = query.Count();
+            List<ClientContractAuditLog> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+            list = list.Where(x => x.ActionDate.HasValue).DistinctBy(x => x.ActionDate.Value.Date).ToList();
+            foreach (ClientContractAuditLog item in list)
+            {
+                item.IsShow = 0;
+                List<ClientContractAuditLog> listByDate = this._ctx.ClientContractAuditLogs.Where(x => x.ActionDate.Value.Date == item.ActionDate.Value.Date).ToList();
+                item.ActionList = new List<AuditLog>();
+                foreach (ClientContractAuditLog data in listByDate)
+                {
+                    
+                    if (data.NewFee != null)
+                    {
+                        item.ActionList.Add(this.makeRecord(data));
+                    }
+                    if (data.NewAnniversaryMonth != null)
+                    {
+                        item.ActionList.Add(this.makeRecord(data)); ;
+                    }
+                    if (data.NewInvoicePrequency != null)
+                    {
+                        item.ActionList.Add(this.makeRecord(data));
+                    }
+                    if (data.NewLicencedDbs != null)
+                    {
+                        item.ActionList.Add(this.makeRecord(data));
+                    }
+                    if (data.NewLicencedDbsFee != null)
+                    {
+                        item.ActionList.Add(this.makeRecord(data));
+                    }
+                    if (data.NewLicencedUsers != null)
+                    {
+                        item.ActionList.Add(this.makeRecord(data));
+                    }
+                    if (data.NewSupportIncluded != null)
+                    {
+                        item.ActionList.Add(this.makeRecord(data));
+                    }
+                }
+            }
+            return new ClientContractAuditLogListEnvelope(totalRecordCount, list);
+        }
     }
 }

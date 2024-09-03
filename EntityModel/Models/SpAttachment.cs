@@ -32,4 +32,6 @@ public partial class SpAttachment
     public int AtUpsfrn { get; set; }
 
     public string AtCrlogin { get; set; } = null!;
+
+    public int? TsRecno { get; set; }
 }

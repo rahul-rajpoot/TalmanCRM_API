@@ -112,6 +112,7 @@ namespace BusinessTeir.BusinessObjects
             List<SpTimesheet> spTimesheetList = GetSpTimesheetRepository().GetListBySrNo(srNo);
             foreach (SpTimesheet spTimesheet in spTimesheetList)
             {
+                spTimesheet.IsShow = 0;
                 if (spTimesheet.TsSfrecno != null)
                 {
                     SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == spTimesheet.TsSfrecno);
@@ -127,6 +128,7 @@ namespace BusinessTeir.BusinessObjects
                 spTimesheet.StartTime= spTimesheet.TsSttime.TimeOfDay.Hours.ToString("00") + ":"+spTimesheet.TsSttime.TimeOfDay.Minutes.ToString("00");
                 decimal totalMinutes = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime) + spTimesheet.TsMinutes;
                 spTimesheet.EndTime = GetSpTimesheetRepository().DecimalMinutesToTime(totalMinutes);
+                spTimesheet.timeShetAttachmentList = GetAttachmentRepository().GetListByTsRecno(spTimesheet.TsRecno);
             }
             return spTimesheetList;
         }
@@ -191,13 +193,31 @@ namespace BusinessTeir.BusinessObjects
             response.success = true;
             return response;
         }
+        //public ErrorMessageException TimeSheetSummary(SpTimesheetListHelper listHelper)
+        //{
+        //    ErrorMessageException response = new ErrorMessageException();
+
+        //    List<SpTimesheet> timeSheet = GetSpTimesheetRepository().GetTimeSheetListPdf(listHelper);
+
+        //    response.body = new StaffTimeSheetSummary(this._btx, this._ctx, this._signedInUserPrivilege).PrintStaffTimeSheetSummary(timeSheet, listHelper.StartDate, listHelper.EndDate,listHelper.StaffData);
+
+        //    response.success = true;
+        //    return response;
+        //}
+
         public ErrorMessageException TimeSheetSummary(SpTimesheetListHelper listHelper)
         {
             ErrorMessageException response = new ErrorMessageException();
 
-            List<SpTimesheet> timeSheet = GetSpTimesheetRepository().GetTimeSheetListPdf(listHelper);
+            var startDate = DateTime.Parse(listHelper.StartDate);
+            var endDate = DateTime.Parse(listHelper.EndDate);
 
-            response.body = new StaffTimeSheetSummary(this._btx, this._ctx, this._signedInUserPrivilege).PrintStaffTimeSheetSummary(timeSheet, listHelper.StartDate, listHelper.EndDate,listHelper.StaffData);
+            List<SpTimesheet> timeSheet = GetSpTimesheetRepository()
+                .GetTimeSheetListPdf(listHelper)
+                .Where(x => x.TsSttime >= startDate && x.TsSttime <= endDate && listHelper.StaffData.Equals((int?)x.TsSfrecno)).ToList();
+
+            response.body = new StaffTimeSheetSummary(this._btx, this._ctx, this._signedInUserPrivilege)
+                .PrintStaffTimeSheetSummary(timeSheet, startDate.ToString("yyyy-MM-dd"), endDate.ToString("yyyy-MM-dd"), listHelper.StaffData);
 
             response.success = true;
             return response;

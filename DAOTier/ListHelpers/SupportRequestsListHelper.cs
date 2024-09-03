@@ -118,6 +118,8 @@ namespace DAOTier.ListHelpers
 
         public string? NextActionEndDate { get; set; }
 
-        public string QuickSearch { get; set; }
+        public string? QuickSearch { get; set; }
+
+        public bool? Dashbord { get; set; }
     }
 }

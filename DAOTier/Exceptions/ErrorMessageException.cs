@@ -9,6 +9,8 @@ namespace DAOTier.Exceptions
         public bool errors { get; set; }
         public int level { get; set; }
         public String errorMsg { get; set; }
+        public String setMessage { get; set; }
+        public String fileName { get; set; }
         public byte[] body { get; set; }
 
         public ErrorMessageException()

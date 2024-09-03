@@ -22,24 +22,6 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<SpAttachment> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
-            //foreach (var SpAttachment in list)
-            //{
-            //    SpModification? spModification = this._ctx.SpModifications.FirstOrDefault(x => x.MoRecno.Equals(SpAttachment.AtMorecno));
-            //    if (spModification != null)
-            //    {
-            //        SpModSrLink? spModSrLink = this._ctx.SpModSrLinks.FirstOrDefault(x => x.MsMono.Equals(spModification.MoNo));
-            //        if (spModSrLink != null)
-            //        {                        
-            //            SpSupportRequest? spSupportRequests = this._ctx.SpSupportRequests.FirstOrDefault(x => x.SrNo.Equals(spModSrLink.MsSrno));
-            //            if (spSupportRequests != null)
-            //            {
-            //                SpAttachment.msmono = spModSrLink.MsMono;
-            //                SpAttachment.mssrno = spModSrLink.MsSrno;
-            //            }
-
-            //        }
-            //    }
-            //}
             return new AttachmentListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpAttachment> GetQueryCriterion(AttachmentListHelper listHelper)
@@ -94,6 +76,29 @@ namespace DAOTeir.Repository
         public List<SpAttachment> GetListBySrNo(int srNo)
         {
             List<SpAttachment> SpAttachmentList = this._ctx.SpAttachments.Where(x => x.AtSrrecno == srNo).ToList();
+            foreach (SpAttachment spAttachment in SpAttachmentList)
+            {
+                string[] parts = spAttachment.AtFname.Split(new[] { "\\" }, StringSplitOptions.None);
+                if (parts.Length > 0)
+                {
+                    int lastIndex = parts.Length - 1;
+                    spAttachment.FileName = parts[lastIndex];
+                }
+            }
+            return SpAttachmentList;
+        }
+        public List<SpAttachment> GetListByTsRecno(int tsRecno)
+        {
+            List<SpAttachment> SpAttachmentList = this._ctx.SpAttachments.Where(x => x.TsRecno == tsRecno).ToList();
+            foreach (SpAttachment spAttachment in SpAttachmentList)
+            {
+                string[] parts = spAttachment.AtFname.Split(new[] { "\\" }, StringSplitOptions.None);
+                if (parts.Length > 0)
+                {
+                    int lastIndex = parts.Length - 1;
+                    spAttachment.FileName = parts[lastIndex];
+                }
+            }
             return SpAttachmentList;
         }
         public void Delete(int atRecno)
@@ -101,11 +106,19 @@ namespace DAOTeir.Repository
             try
             {
                 var attachment = this._ctx.SpAttachments.FirstOrDefault(c => c.AtRecno == atRecno);
-
-                if (attachment != null)
+                if (attachment!=null)
                 {
-                    this._ctx.SpAttachments.Remove(attachment);
-                    this._ctx.SaveChanges();
+                    if (File.Exists(attachment.AtFname))
+                    {
+                        // Delete the file
+                        File.Delete(attachment.AtFname);
+                        this._ctx.SpAttachments.Remove(attachment);
+                        this._ctx.SaveChanges();
+                    }
+                    else
+                    {
+                        Console.WriteLine("File not found.");
+                    }
                 }
             }
             catch (Exception e)
