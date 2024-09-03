@@ -39,6 +39,11 @@ namespace BusinessTeir.BusinessObjects
                     clientContractAuditLog.ActionDate = DateTime.Now;
                     clientContractAuditLog.Actions = "Create";
                     clientContractAuditLog.Entity = "Contract";
+                    clientContractAuditLog.NewFee = spContract.CoUserfee;
+                    clientContractAuditLog.NewInvoicePrequency = spContract.CoInvfreq;
+                    clientContractAuditLog.NewAnniversaryMonth = spContract.CoInvmnth;
+                    clientContractAuditLog.NewSupportIncluded = spContract.CoSupphrs;
+                    clientContractAuditLog.NewLicencedDbs = spContract.CoDbs;
                     GetClientContractAuditLogRepository().Create(clientContractAuditLog);
                     transaction.Commit();
                 }
@@ -87,6 +92,7 @@ namespace BusinessTeir.BusinessObjects
                     if (spContract.CoCurr == null) { spContract.CoCurr = "        "; }
 
                     GetContractRepository().Update(spContract);
+
                     ClientContractAuditLog clientContractAuditLog = new ClientContractAuditLog();
                     clientContractAuditLog.RecNo = 0;
                     clientContractAuditLog.RecordNo = spContract.CoRecno;
@@ -177,12 +183,6 @@ namespace BusinessTeir.BusinessObjects
                 try
                 {
                     var contract = GetContractRepository().Get(spContract.CoRecno);
-                    contract.CoInvfreq = spContract.CoInvfreq;
-                    contract.CoInvmnth = spContract.CoInvmnth;
-                    contract.CoUserfee = spContract.CoUserfee;
-                    contract.CoSupphrs = spContract.CoSupphrs;
-                    GetContractRepository().Update(contract);
-
                     ClientContractAuditLog clientContractAuditLog = new ClientContractAuditLog();
                     clientContractAuditLog.RecNo = 0;
                     clientContractAuditLog.RecordNo = spContract.CoRecno;
@@ -215,6 +215,11 @@ namespace BusinessTeir.BusinessObjects
                         clientContractAuditLog.NewLicencedDbs = spContract.CoDbs;
                     }
                     GetClientContractAuditLogRepository().Create(clientContractAuditLog);
+                    contract.CoInvfreq = spContract.CoInvfreq;
+                    contract.CoInvmnth = spContract.CoInvmnth;
+                    contract.CoUserfee = spContract.CoUserfee;
+                    contract.CoSupphrs = spContract.CoSupphrs;
+                    GetContractRepository().Update(contract);
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -229,7 +234,5 @@ namespace BusinessTeir.BusinessObjects
         {
             GetContractRepository().changeStatusInActive(coRecno);
         }
-
-
     }
 }

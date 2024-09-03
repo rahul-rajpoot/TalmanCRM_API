@@ -386,7 +386,14 @@ namespace DAOTeir.Repository
             List<SpSupportRequest> list = query.ToList();
             foreach (var item in list)
             {
-                
+                item.SRModificationLit = new List<SpModification>();
+                List<SpModSrLink> spModSrLinkList = this._ctx.SpModSrLinks.Where(x=>x.MsSrno.Equals(item.SrRecno)).ToList();
+
+                foreach (var data in spModSrLinkList) 
+                {
+                    SpModification spModification = this._ctx.SpModifications.FirstOrDefault(x=>x.MoNo.Equals(data.MsMono));
+                    item.SRModificationLit.Add(spModification);
+                }
             }
             return new SupportRequestsListEnvelope(totalRecordCount, list);
         }

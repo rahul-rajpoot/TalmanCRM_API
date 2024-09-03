@@ -44,6 +44,7 @@ namespace EntityModel.Models
         [NotMapped]
         public int? StagingStatus { get; set; }
 
-
+        [NotMapped]
+        public List<SpModification>? SRModificationLit { get; set; }
     }
 }

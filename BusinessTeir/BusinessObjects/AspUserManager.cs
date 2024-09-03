@@ -96,7 +96,7 @@ namespace BusinessTeir.BusinessObjects
                     clientContractAuditLog.RecNo = 0;
                     clientContractAuditLog.RecordNo = contracts.CoRecno;
                     clientContractAuditLog.ActionDate = DateTime.Now;
-                    clientContractAuditLog.Actions = "Add User Count";
+                    clientContractAuditLog.Actions = "Update";
                     clientContractAuditLog.Entity = "Contract";
                     if (prevCount != contract.CoUsers)
                     {
