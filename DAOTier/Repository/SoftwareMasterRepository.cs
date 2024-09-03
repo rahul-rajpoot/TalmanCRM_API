@@ -202,5 +202,13 @@ namespace DAOTeir.Repository
             return new SoftwareMasterListEnvelope(list.Count, list);
         }
 
+        public List<SpSoftwareMaster> GetprogramList(int releaseNo)
+        {
+            var query = string.Format("SELECT * FROM spSoftwareMaster WHERE sm_recno IN (SELECT mo_smrecno FROM spModifications WHERE mo_mrrecno IN (SELECT mr_recno FROM spMajorReleases WHERE mr_recno={0}))", releaseNo);
+
+            List<SpSoftwareMaster> list = this._ctx.SpSoftwareMasters.FromSqlRaw<SpSoftwareMaster>(query).ToList();
+            return list;
+        }
+
     }
 }

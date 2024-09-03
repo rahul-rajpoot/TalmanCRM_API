@@ -26,6 +26,10 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetSoftwareMasterRepository().GetSpSoftwareMastersList();
         }
+        public List<SpSoftwareMaster> GetprogramList(int releaseNo)
+        {
+            return GetSoftwareMasterRepository().GetprogramList(releaseNo);
+        }
         public void Create(SpSoftwareMaster spSoftwareMaster)
         {
             using (var transaction = this._ctx.Database.BeginTransaction())

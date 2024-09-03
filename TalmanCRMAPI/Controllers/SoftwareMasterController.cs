@@ -82,6 +82,14 @@ namespace TalmanCRMAPI.Controllers
             List<SpSoftwareMaster> envelope = this._btx.GetSoftwareMasterManager().LinkedSoft1();
             return envelope;
         }
+        [HttpGet("programListByrelease")]
+        public List<SpSoftwareMaster> GetprogramList(int releaseNo)
+        {
+            List<SpSoftwareMaster> list = this._btx.GetSoftwareMasterManager().GetprogramList(releaseNo);
+            return list;
+        }
+
+
 
         [HttpGet("programList")]
         public SoftwareMasterListEnvelope SoftwareMasterListForProgram([FromQuery] SoftwareMasterListHelper listHelper)
