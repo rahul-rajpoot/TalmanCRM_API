@@ -11,6 +11,10 @@ namespace EntityModel.Models
         public List<AuditLog>? ActionList { get; set; }
         [NotMapped]
         public int IsShow { get; set; }
+        [NotMapped]
+        public string? ActionByName { get; set; }
+        [NotMapped]
+        public string? ClientName { get; set; }
 
     }
     public partial class AuditLog

@@ -24,13 +24,13 @@ namespace TalmanCRMAPI.Controllers
         //{
         //    return this._btx.GetSpStaffManager().Get(SfRecno);
         //}
-        //[HttpPost]
-        //[Route("Create/")]
-        //public SpStaff SaveStaff([FromBody] SpStaff spStaff)
-        //{
-        //    this._btx.GetSpStaffManager().Create(spStaff);
-        //    return spStaff;
-        //}
+        [HttpPost]
+        [Route("Create/")]
+        public Payment SavePayment([FromBody] Payment payment)
+        {
+            this._btx.GetPaymentManager().Create(payment);
+            return payment;
+        }
         //[HttpPost]
         //[Route("Update/")]
         //public SpStaff UpdateStaff([FromBody] SpStaff spStaff)

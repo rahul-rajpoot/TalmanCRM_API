@@ -23,7 +23,7 @@ public partial class Payment
 
     public decimal? Total { get; set; }
 
-    public decimal? TotalAmountPay { get; set; }
+    public decimal? Credit { get; set; }
 
     public int? Status { get; set; }
 

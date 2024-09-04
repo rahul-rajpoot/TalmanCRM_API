@@ -2,9 +2,6 @@ using DAOTeir.Framework.Utils;
 using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
-using Microsoft.EntityFrameworkCore;
-using DAOTier.UtilDtos;
-using System.Text.RegularExpressions;
 
 namespace DAOTeir.Repository
 {
@@ -39,18 +36,10 @@ namespace DAOTeir.Repository
         {
             IQueryable<Payment> query = this._ctx.Payments;
             var predicate = PredicateBuilder.True<Payment>();
-            //if (!String.IsNullOrEmpty(listHelper.SfName) && listHelper.SfName!="null")
-            //{
-            //    predicate = predicate.And(p => p.SfName.Equals(listHelper.SfName));
-            //}
-            //if (!String.IsNullOrEmpty(listHelper.SfNo) && listHelper.SfNo != "null")
-            //{
-            //    predicate = predicate.And(p => p.SfNo.Equals(listHelper.SfNo));
-            //}
-            //if (listHelper.SfRecno > 0)
-            //{
-            //    predicate = predicate.And(p => p.SfRecno.Equals(listHelper.SfRecno));
-            //}
+            if (listHelper.ClientRecNo>0 && listHelper.ClientRecNo != null)
+            {
+                predicate = predicate.And(p => p.ClientRecNo.Equals(listHelper.ClientRecNo));
+            }
             //if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             //{
             //    predicate = predicate.And(p => p.SfName.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.SfDept.ToLower().Contains(listHelper.QuickSearch.ToLower())
@@ -76,21 +65,21 @@ namespace DAOTeir.Repository
             List<Payment> list = this._ctx.Payments.ToList();
             return new PaymentListEnvelope(list.Count, list);
         }
-        public void Delete(int sfRecno)
+        public void Delete(int Recno)
         {
             try
             {
-                var staff = this._ctx.SpStaffs.FirstOrDefault(c => c.SfRecno == sfRecno);
+                var payment = this._ctx.Payments.FirstOrDefault(c => c.RecNo == Recno);
 
-                if (staff != null)
+                if (payment != null)
                 {
-                    this._ctx.SpStaffs.Remove(staff);
+                    this._ctx.Payments.Remove(payment);
                     this._ctx.SaveChanges();
                 }
             }
             catch (Exception e)
             {
-                throw new Exception("Problem while deleting contact from DB: " + e.Message, e);
+                throw new Exception("Problem while deleting Payment from DB: " + e.Message, e);
             }
         }
     }

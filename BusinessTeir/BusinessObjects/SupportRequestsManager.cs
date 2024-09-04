@@ -189,7 +189,6 @@ namespace BusinessTeir.BusinessObjects
             {
                 listHelper = new SupportRequestsListHelper();
             }
-            listHelper.Dashbord = true;
             listHelper.SrLogsfrn = this._signedInUserPrivilege.recno;
             return GetSupportRequestsRepository().GetSRListForDashbord(listHelper);
         }

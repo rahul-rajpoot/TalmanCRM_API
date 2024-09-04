@@ -443,7 +443,7 @@ CREATE TABLE [dbo].[payment](
     [comments] [text] ,
     [client_rec_no] [int] NOT NULL,
     [total] [decimal](18,2) ,
-    [total_amount_pay] [decimal](18,2) ,
+    [credit] [decimal](18,2) ,
     [status] [int] ,
     [total_amt_allocated] [decimal](18,2) ,
     [last_allocated_date] [datetime] ,

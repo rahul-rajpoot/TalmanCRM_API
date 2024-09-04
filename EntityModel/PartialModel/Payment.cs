@@ -8,6 +8,12 @@ namespace EntityModel.Models
     public partial class Payment
     {
         [NotMapped]
-        public string? ClientName { get; set; }        
+        public string? ClientName { get; set; }
+        [NotMapped]
+        public List<Invoice>? invoiceItemList { get; set; }
+        [NotMapped]
+        public List<InvoicePayment>? invoicePaymentList { get; set; }
+        [NotMapped]
+        public decimal? LeftTo { get; set; }
     }
 }

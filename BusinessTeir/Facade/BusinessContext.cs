@@ -159,5 +159,9 @@ namespace Business.Facade
         {
             return new DocumentPrintTemplatesManager(this._signedInUserPrivilege);
         }
+        public InvoicePaymentManager GetInvoicePaymentManager()
+        {
+            return new InvoicePaymentManager(this._signedInUserPrivilege);
+        }
     }
 }

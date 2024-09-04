@@ -21,6 +21,24 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<ClientContractAuditLog> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+            foreach (var item in list)
+            {
+                SpContract contract = this._ctx.SpContracts.FirstOrDefault(x => x.CoCurecno == (int?)item.RecordNo);
+                SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == (int?)item.ActionBy);
+                if (spStaff != null)
+                {
+                    item.ActionByName = spStaff.SfName;
+                }
+                if (contract != null)
+                {
+
+                    SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == (int?)contract.CoCurecno);
+                    if (spStaff != null)
+                    {
+                        item.ClientName = client.CuName;
+                    }
+                }
+            }
             return new ClientContractAuditLogListEnvelope(totalRecordCount, list);
         }
         public IQueryable<ClientContractAuditLog> GetQueryCriterion(ClientContractAuditLogListHelper listHelper)
@@ -92,6 +110,21 @@ namespace DAOTeir.Repository
             List<ClientContractAuditLog> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
             foreach (ClientContractAuditLog item in list)
             {
+                SpContract contract = this._ctx.SpContracts.FirstOrDefault(x => x.CoCurecno == (int?)item.RecordNo);
+                SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == (int?)item.ActionBy);
+                if (spStaff != null)
+                {
+                    item.ActionByName = spStaff.SfName;
+                }
+                if (contract != null)
+                {
+
+                    SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == (int?)contract.CoCurecno);
+                    if (spStaff != null)
+                    {
+                        item.ClientName = client.CuName;
+                    }
+                }
                 item.ActionList = new List<AuditLog>();
                 if (item.NewFee != null)
                 {
@@ -223,6 +256,21 @@ namespace DAOTeir.Repository
             list = list.Where(x => x.ActionDate.HasValue).DistinctBy(x => x.ActionDate.Value.Date).ToList();
             foreach (ClientContractAuditLog item in list)
             {
+                SpContract contract = this._ctx.SpContracts.FirstOrDefault(x => x.CoCurecno == (int?)item.RecordNo);
+                SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == (int?)item.ActionBy);
+                if (spStaff != null)
+                {
+                    item.ActionByName = spStaff.SfName;
+                }
+                if (contract != null)
+                {
+
+                    SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == (int?)contract.CoCurecno);
+                    if (spStaff != null)
+                    {
+                        item.ClientName = client.CuName;
+                    }
+                }
                 item.IsShow = 0;
                 List<ClientContractAuditLog> listByDate = this._ctx.ClientContractAuditLogs.Where(x => x.ActionDate.Value.Date == item.ActionDate.Value.Date).ToList();
                 item.ActionList = new List<AuditLog>();

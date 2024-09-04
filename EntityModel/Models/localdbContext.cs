@@ -710,6 +710,9 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.Comments)
                 .HasColumnType("text")
                 .HasColumnName("comments");
+            entity.Property(e => e.Credit)
+                .HasColumnType("decimal(18, 2)")
+                .HasColumnName("credit");
             entity.Property(e => e.LastAllocatedDate)
                 .HasColumnType("datetime")
                 .HasColumnName("last_allocated_date");
@@ -728,9 +731,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.Total)
                 .HasColumnType("decimal(18, 2)")
                 .HasColumnName("total");
-            entity.Property(e => e.TotalAmountPay)
-                .HasColumnType("decimal(18, 2)")
-                .HasColumnName("total_amount_pay");
             entity.Property(e => e.TotalAmtAllocated)
                 .HasColumnType("decimal(18, 2)")
                 .HasColumnName("total_amt_allocated");

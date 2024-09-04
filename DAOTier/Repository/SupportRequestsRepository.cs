@@ -138,9 +138,9 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.SrBugfix.Equals(listHelper.SrBugfix));
             }
-            if (listHelper.Dashbord!=null)
+            if (listHelper.StatusNotIn!=null)
             {
-                predicate = predicate.And(p => p.SrStat!= "COMPLETED ");
+                predicate = predicate.And(p => !p.SrStat.Contains( listHelper.StatusNotIn));
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
@@ -386,12 +386,14 @@ namespace DAOTeir.Repository
             List<SpSupportRequest> list = query.ToList();
             foreach (var item in list)
             {
+                item.IsShow = 0;
                 item.SRModificationLit = new List<SpModification>();
                 List<SpModSrLink> spModSrLinkList = this._ctx.SpModSrLinks.Where(x=>x.MsSrno.Equals(item.SrRecno)).ToList();
 
                 foreach (var data in spModSrLinkList) 
                 {
                     SpModification spModification = this._ctx.SpModifications.FirstOrDefault(x=>x.MoNo.Equals(data.MsMono));
+                    if (spModification == null) continue;
                     item.SRModificationLit.Add(spModification);
                 }
             }

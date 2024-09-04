@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using NodaTime;
+using static iTextSharp.text.pdf.AcroFields;
 
 namespace EntityModel.Models
 {
@@ -46,5 +47,7 @@ namespace EntityModel.Models
 
         [NotMapped]
         public List<SpModification>? SRModificationLit { get; set; }
+        [NotMapped]
+        public int?IsShow {  get; set; }
     }
 }

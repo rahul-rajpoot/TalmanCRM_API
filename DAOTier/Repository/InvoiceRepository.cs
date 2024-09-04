@@ -23,7 +23,7 @@ namespace DAOTeir.Repository
             int totalRecordCount = query.Count();
             List<Invoice> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
 
-            foreach (Invoice invoice in list)
+           /* foreach (Invoice invoice in list)
             {
                 List<InvoiceItem> invoiceitem = this._ctx.InvoiceItems.Where(x => x.InvoiceNumber == invoice.InvoiceNumber).ToList();
                 invoice.invoiceItemList = invoiceitem;
@@ -35,7 +35,7 @@ namespace DAOTeir.Repository
                     invoice.creditTo = client.CreditAmount;
                     invoice.leftTo = client.TotalDueAmount;
                 }
-            }
+            }*/
             return new InvoiceListEnvelope(totalRecordCount, list);
         }
         private IQueryable<Invoice> GetQueryCriterion(InvoiceListHelper listHelper)
@@ -52,7 +52,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.Status.Equals(listHelper.Status));
             }
-
+            if (listHelper.CuRecNo != null && listHelper.CuRecNo>0)
+            {
+                predicate = predicate.And(p => p.CuRecNo.Equals(listHelper.CuRecNo));
+            }
             if (listHelper.invoiceDateFromDate != null && listHelper.invoiceDateEndDate != null)
             {
                 DateTime fromDate = DateTime.Parse(listHelper.invoiceDateFromDate);

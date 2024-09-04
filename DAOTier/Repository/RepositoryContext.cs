@@ -173,5 +173,9 @@ namespace DAOTeir.Repository
         {
             return new DocumentPrintTemplatesRepository(this._ctx);
         }
+        public InvoicePaymentRepository GetInvoicePaymentRepository()
+        {
+            return new InvoicePaymentRepository(this._ctx);
+        }
     }
 }

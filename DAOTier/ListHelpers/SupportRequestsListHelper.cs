@@ -120,6 +120,6 @@ namespace DAOTier.ListHelpers
 
         public string? QuickSearch { get; set; }
 
-        public bool? Dashbord { get; set; }
+        public string? StatusNotIn { get; set; }
     }
 }
