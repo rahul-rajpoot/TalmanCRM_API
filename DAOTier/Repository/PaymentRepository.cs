@@ -49,6 +49,10 @@ namespace DAOTeir.Repository
             return query;
 
         }
+        public Payment Get(int recNo)
+        {
+            return this._ctx.Payments.FirstOrDefault(x => x.RecNo == recNo);
+        }
         public Payment Create(Payment payment)
         {
             this._ctx.Payments.Add(payment);

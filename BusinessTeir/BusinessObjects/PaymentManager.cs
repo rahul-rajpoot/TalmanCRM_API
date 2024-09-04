@@ -25,6 +25,16 @@ namespace BusinessTeir.BusinessObjects
             }
             return GetPaymentRepository().GetListEnvelope(listHelper);
         }
+        public Payment Get(int recno)
+        {
+            Payment payment = GetPaymentRepository().Get(recno);
+            SpClient client = GetClientRepository().GetByRecNo(payment.ClientRecNo);
+            if (client != null)
+            {
+                payment.ClientName = client.CuName;
+            }
+            return payment;
+        }
         public void Create(Payment payment)
         {
            using (var transaction = this._ctx.Database.BeginTransaction())
@@ -33,6 +43,7 @@ namespace BusinessTeir.BusinessObjects
               {
                     payment.LastAllocatedDate= DateTime.Now;
                     payment.PaidStatusRecordedOn = DateTime.Now;
+                    payment.Status = 0;
                     payment.PaidStatusRecordedBy=this._signedInUserPrivilege.recno;
                     GetPaymentRepository().Create(payment);
                     SpClient clent = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == payment.ClientRecNo);

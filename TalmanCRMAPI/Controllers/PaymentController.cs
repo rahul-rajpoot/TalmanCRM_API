@@ -19,11 +19,11 @@ namespace TalmanCRMAPI.Controllers
             PaymentListEnvelope envelope = this._btx.GetPaymentManager().GetListEnvelope(listHelper);
             return envelope;
         }
-        //[HttpGet("{sfRecno}")]
-        //public SpStaff GetStaff(int SfRecno)
-        //{
-        //    return this._btx.GetSpStaffManager().Get(SfRecno);
-        //}
+        [HttpGet("{recNo}")]
+        public Payment GetPaymentByRecno(int recNo)
+        {
+            return this._btx.GetPaymentManager().Get(recNo);
+        }
         [HttpPost]
         [Route("Create/")]
         public Payment SavePayment([FromBody] Payment payment)
@@ -31,64 +31,6 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetPaymentManager().Create(payment);
             return payment;
         }
-        //[HttpPost]
-        //[Route("Update/")]
-        //public SpStaff UpdateStaff([FromBody] SpStaff spStaff)
-        //{
-        //    this._btx.GetSpStaffManager().Update(spStaff);
-        //    return spStaff;
-        //}
-        //[HttpPost]
-        //[Route("DeleteStaff/{id}")]
-        //public void deleteStaff(int id)
-        //{
-        //    this._btx.GetSpStaffManager().Delete(id);
-        //}
-        //[HttpGet("Staff/list")]
-        //public StaffListEnvelope ReasonList()
-        //{
-        //    StaffListEnvelope envelope = this._btx.GetSpStaffManager().GetDropdownList();
-        //    return envelope;
-        //}
-
-        //[HttpPost]
-        //[Route("StatusChange/{id}/{status}")]
-        //public void StatusChange(int id, int status)
-        //{
-        //    this._btx.GetSpStaffManager().UpdateStatus(id, status);
-        //}
-
-        //[HttpGet]
-        //[Route("CheckCodeEmail/{code}/{email}")]
-        //public IActionResult CheckCodeEmail(string code, string email)
-        //{
-        //    string test = this._btx.GetSpStaffManager().CheckCodeEmail(code, email);
-        //    var serializedResult = JsonConvert.SerializeObject(test);
-        //    return Ok(serializedResult);
-        //}
-
-        //[HttpGet]
-        //[Route("CheckEmail/{recno}/{email}")]
-        //public IActionResult CheckEmail(int recno, string email)
-        //{
-        //    string test = this._btx.GetSpStaffManager().CheckEmail(recno, email);
-        //    var serializedResult = JsonConvert.SerializeObject(test);
-        //    return Ok(serializedResult);
-        //}
-
-        //[HttpPost]
-        //[Route("ResetStaffPassword/{recno}")]
-        //public void ResetPassword(int recno)
-        //{
-        //    this._btx.GetSpStaffManager().ResetPassword(recno);
-
-        //}
-        //[HttpGet("fullList")]
-        //public StaffListEnvelope FullList([FromQuery] StaffListHelper listHelper)
-        //{
-        //    StaffListEnvelope envelope = this._btx.GetSpStaffManager().FullList(listHelper);
-        //    return envelope;
-        //}
     }
 }
 
