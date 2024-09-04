@@ -33,6 +33,11 @@ namespace BusinessTeir.BusinessObjects
             {
                 payment.ClientName = client.CuName;
             }
+            SpStaff staff = GetStaffRepository().Get(payment.PaidStatusRecordedBy);
+            if (staff != null)
+            {
+                payment.PaymentRecordedBy = staff.SfName;
+            }
             return payment;
         }
         public void Create(Payment payment)

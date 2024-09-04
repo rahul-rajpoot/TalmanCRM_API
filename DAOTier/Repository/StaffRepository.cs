@@ -65,7 +65,7 @@ namespace DAOTeir.Repository
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }
-        public SpStaff Get(int sfRecno)
+        public SpStaff Get(int? sfRecno)
         {
 
             SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == sfRecno);

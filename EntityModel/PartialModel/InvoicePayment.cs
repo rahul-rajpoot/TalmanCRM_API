@@ -8,9 +8,8 @@ namespace EntityModel.Models
     public partial class InvoicePayment
     {
         [NotMapped]
-        public string? ViewPaymentmethod { get; set; }
-
-        [NotMapped]
         public decimal? totalpayment { get; set; }
+        [NotMapped]
+        public string? PaymentRecordedBy { get; set; }
     }
 }

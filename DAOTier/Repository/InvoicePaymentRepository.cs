@@ -5,6 +5,8 @@ using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
 using NodaTime;
+using NPOI.POIFS.Properties;
+using System.Linq;
 
 namespace DAOTier.Repository
 {
@@ -23,12 +25,12 @@ namespace DAOTier.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<InvoicePayment> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
-            foreach (InvoicePayment invoicePayment in list)
+            foreach (var item in list)
             {
-                Payment Payment = this._ctx.Payments.Where(x => x.RecNo == invoicePayment.PaymentRecno).FirstOrDefault();
-                if (Payment != null)
+                SpStaff staff = this._ctx.SpStaffs.FirstOrDefault(x=>x.SfRecno.Equals(item.Appliedby));
+                if (staff != null)
                 {
-                    invoicePayment.ViewPaymentmethod = Payment.PaymentMethod;
+                    item.PaymentRecordedBy = staff.SfName;
                 }
             }
             return new InvoicePaymentListEnvelope(totalRecordCount, list);
