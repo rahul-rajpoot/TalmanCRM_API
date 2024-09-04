@@ -128,42 +128,42 @@ namespace DAOTeir.Repository
                 item.ActionList = new List<AuditLog>();
                 if (item.NewFee != null)
                 {
-                    item.ActionList.Add(this.makeRecord(item));
+                    item.ActionList.Add(this.makeRecord(item,"Fee"));
                 }
                 if (item.NewAnniversaryMonth != null)
                 {
-                    item.ActionList.Add(this.makeRecord(item)); ;
+                    item.ActionList.Add(this.makeRecord(item, "AnniversaryMonth")); ;
                 }
                 if (item.NewInvoicePrequency != null)
                 {
-                    item.ActionList.Add(this.makeRecord(item));
+                    item.ActionList.Add(this.makeRecord(item, "InvoicePrequency"));
                 }
                 if (item.NewLicencedDbs != null)
                 {
-                    item.ActionList.Add(this.makeRecord(item));
+                    item.ActionList.Add(this.makeRecord(item, "LicencedDbs"));
                 }
                 if (item.NewLicencedDbsFee != null)
                 {
-                    item.ActionList.Add(this.makeRecord(item));
+                    item.ActionList.Add(this.makeRecord(item, "LicencedDbsFee"));
                 }
                 if (item.NewLicencedUsers != null)
                 {
-                    item.ActionList.Add(this.makeRecord(item));
+                    item.ActionList.Add(this.makeRecord(item, "LicencedUsers"));
                 }
                 if (item.NewSupportIncluded != null)
                 {
-                    item.ActionList.Add(this.makeRecord(item));
+                    item.ActionList.Add(this.makeRecord(item, "SupportIncluded"));
                 }
             }
             return new ClientContractAuditLogListEnvelope(totalRecordCount, list);
         }
-        private AuditLog makeRecord(ClientContractAuditLog clientContractAuditLog)
+        public AuditLog makeRecord(ClientContractAuditLog clientContractAuditLog, string action)
         {
             SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == clientContractAuditLog.ActionBy);
             AuditLog record = new AuditLog();
-            if (clientContractAuditLog.NewFee != null)
+            if (action == "Fee")
             {
-                record.Action = "Fee";
+                record.Action = action;
                 record.NewValue = "$"+ clientContractAuditLog.NewFee;
                 record.PrevValue = "$" + clientContractAuditLog.PrevFee;
                 record.Entity = clientContractAuditLog.Entity;
@@ -173,9 +173,9 @@ namespace DAOTeir.Repository
                 }
                 record.ContractAction = clientContractAuditLog.Actions;
             }
-            if (clientContractAuditLog.NewAnniversaryMonth != null)
+            if (action == "AnniversaryMonth")
             {
-                record.Action = "AnniversaryMonth";
+                record.Action = action;
                 record.NewValue = clientContractAuditLog.NewAnniversaryMonth;
                 record.PrevValue = clientContractAuditLog.PrevAnniversaryMonth;
                 record.Entity= clientContractAuditLog.Entity;
@@ -186,9 +186,9 @@ namespace DAOTeir.Repository
                 record.ContractAction = clientContractAuditLog.Actions;
 
             }
-            if (clientContractAuditLog.NewInvoicePrequency != null)
+            if (action == "InvoicePrequency")
             {
-                record.Action = "InvoicePrequency";
+                record.Action = action;
                 record.NewValue = clientContractAuditLog.NewInvoicePrequency;
                 record.PrevValue = clientContractAuditLog.PrevInvoicePrequency;
                 record.Entity = clientContractAuditLog.Entity;
@@ -198,9 +198,9 @@ namespace DAOTeir.Repository
                 }
                 record.ContractAction = clientContractAuditLog.Actions;
             }
-            if (clientContractAuditLog.NewLicencedDbs != null)
+            if (action == "LicencedDbs")
             {
-                record.Action = "LicencedDbs";
+                record.Action = action;
                 record.NewValue = clientContractAuditLog.NewLicencedDbs.ToString();
                 record.PrevValue = clientContractAuditLog.PrevLicencedDbs.ToString();
                 record.Entity = clientContractAuditLog.Entity;
@@ -210,9 +210,9 @@ namespace DAOTeir.Repository
                 }
                 record.ContractAction = clientContractAuditLog.Actions;
             }
-            if (clientContractAuditLog.NewLicencedDbsFee != null)
+            if (action == "LicencedDbsFee")
             {
-                record.Action = "LicencedDbsFee";
+                record.Action = action;
                 record.NewValue ="&"+ clientContractAuditLog.NewLicencedDbsFee;
                 record.PrevValue = "$" + clientContractAuditLog.PrevLicencedDbsFee;
                 record.Entity = clientContractAuditLog.Entity;
@@ -222,9 +222,9 @@ namespace DAOTeir.Repository
                 }
                 record.ContractAction = clientContractAuditLog.Actions;
             }
-            if (clientContractAuditLog.NewLicencedUsers != null)
+            if (action == "LicencedUsers")
             {
-                record.Action = "LicencedUsers";
+                record.Action = action;
                 record.NewValue = clientContractAuditLog.NewLicencedUsers.ToString();
                 record.PrevValue = clientContractAuditLog.PrevLicencedUsers.ToString();
                 record.Entity = clientContractAuditLog.Entity;
@@ -234,9 +234,9 @@ namespace DAOTeir.Repository
                 }
                 record.ContractAction = clientContractAuditLog.Actions;
             }
-            if (clientContractAuditLog.NewSupportIncluded != null)
+            if (action == "SupportIncluded")
             {
-                record.Action = "SupportIncluded";
+                record.Action = action;
                 record.NewValue = clientContractAuditLog.NewSupportIncluded.ToString();
                 record.PrevValue = clientContractAuditLog.PrevSupportIncluded.ToString();
                 record.Entity = clientContractAuditLog.Entity;
@@ -276,34 +276,35 @@ namespace DAOTeir.Repository
                 item.ActionList = new List<AuditLog>();
                 foreach (ClientContractAuditLog data in listByDate)
                 {
-                    
-                    if (data.NewFee != null)
+
+                    item.ActionList = new List<AuditLog>();
+                    if (item.NewFee != null)
                     {
-                        item.ActionList.Add(this.makeRecord(data));
+                        item.ActionList.Add(this.makeRecord(item, "Fee"));
                     }
-                    if (data.NewAnniversaryMonth != null)
+                    if (item.NewAnniversaryMonth != null)
                     {
-                        item.ActionList.Add(this.makeRecord(data)); ;
+                        item.ActionList.Add(this.makeRecord(item, "AnniversaryMonth")); ;
                     }
-                    if (data.NewInvoicePrequency != null)
+                    if (item.NewInvoicePrequency != null)
                     {
-                        item.ActionList.Add(this.makeRecord(data));
+                        item.ActionList.Add(this.makeRecord(item, "InvoicePrequency"));
                     }
-                    if (data.NewLicencedDbs != null)
+                    if (item.NewLicencedDbs != null)
                     {
-                        item.ActionList.Add(this.makeRecord(data));
+                        item.ActionList.Add(this.makeRecord(item, "LicencedDbs"));
                     }
-                    if (data.NewLicencedDbsFee != null)
+                    if (item.NewLicencedDbsFee != null)
                     {
-                        item.ActionList.Add(this.makeRecord(data));
+                        item.ActionList.Add(this.makeRecord(item, "LicencedDbsFee"));
                     }
-                    if (data.NewLicencedUsers != null)
+                    if (item.NewLicencedUsers != null)
                     {
-                        item.ActionList.Add(this.makeRecord(data));
+                        item.ActionList.Add(this.makeRecord(item, "LicencedUsers"));
                     }
-                    if (data.NewSupportIncluded != null)
+                    if (item.NewSupportIncluded != null)
                     {
-                        item.ActionList.Add(this.makeRecord(data));
+                        item.ActionList.Add(this.makeRecord(item, "SupportIncluded"));
                     }
                 }
             }
