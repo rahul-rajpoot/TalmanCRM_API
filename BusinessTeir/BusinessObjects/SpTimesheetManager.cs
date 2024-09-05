@@ -193,18 +193,6 @@ namespace BusinessTeir.BusinessObjects
             response.success = true;
             return response;
         }
-        //public ErrorMessageException TimeSheetSummary(SpTimesheetListHelper listHelper)
-        //{
-        //    ErrorMessageException response = new ErrorMessageException();
-
-        //    List<SpTimesheet> timeSheet = GetSpTimesheetRepository().GetTimeSheetListPdf(listHelper);
-
-        //    response.body = new StaffTimeSheetSummary(this._btx, this._ctx, this._signedInUserPrivilege).PrintStaffTimeSheetSummary(timeSheet, listHelper.StartDate, listHelper.EndDate,listHelper.StaffData);
-
-        //    response.success = true;
-        //    return response;
-        //}
-
         public ErrorMessageException TimeSheetSummary(SpTimesheetListHelper listHelper)
         {
             ErrorMessageException response = new ErrorMessageException();
@@ -221,6 +209,50 @@ namespace BusinessTeir.BusinessObjects
 
             response.success = true;
             return response;
+        }
+
+        public List<SpTimesheet> GetListforDashboardByMono(int MoRecno)
+        {
+            List<SpTimesheet> spTimesheetList = GetSpTimesheetRepository().GetListByMoNo(MoRecno);
+            foreach (SpTimesheet spTimesheet in spTimesheetList)
+            {
+                if (spTimesheet.TsSfrecno != null)
+                {
+                    SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == spTimesheet.TsSfrecno);
+                    spTimesheet.StaffnameAvtar = GenerateShortName(spStaff.SfName);
+                    spTimesheet.StaffName = spStaff.SfName;
+                }
+                spTimesheet.StartTime = spTimesheet.TsSttime.TimeOfDay.Hours.ToString("00") + ":" + spTimesheet.TsSttime.TimeOfDay.Minutes.ToString("00");
+                decimal totalMinutes = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime) + spTimesheet.TsMinutes;
+                spTimesheet.EndTime = GetSpTimesheetRepository().DecimalMinutesToTime(totalMinutes);
+            }
+            return spTimesheetList;
+        }
+
+        public List<SpTimesheet> GetListForDashBoardBySrNo(int srNo)
+        {
+            List<SpTimesheet> spTimesheetList = GetSpTimesheetRepository().GetListBySrNo(srNo);
+            foreach (SpTimesheet spTimesheet in spTimesheetList)
+            {
+                spTimesheet.IsShow = 0;
+                if (spTimesheet.TsSfrecno != null)
+                {
+                    SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == spTimesheet.TsSfrecno);
+                    spTimesheet.StaffnameAvtar = GenerateShortName(spStaff.SfName);
+                    spTimesheet.StaffName = spStaff.SfName;
+                    SpContact ClientContact = this._ctx.SpContacts.FirstOrDefault(x => x.CtRecno == spTimesheet.TsCuCtrecno);
+                    if (ClientContact != null)
+                    {
+                        spTimesheet.ClientNameAvtar = GenerateShortName(ClientContact.CtName);
+                        spTimesheet.ClientName = ClientContact.CtName;
+                    }
+                }
+                spTimesheet.StartTime = spTimesheet.TsSttime.TimeOfDay.Hours.ToString("00") + ":" + spTimesheet.TsSttime.TimeOfDay.Minutes.ToString("00");
+                decimal totalMinutes = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime) + spTimesheet.TsMinutes;
+                spTimesheet.EndTime = GetSpTimesheetRepository().DecimalMinutesToTime(totalMinutes);
+                spTimesheet.timeShetAttachmentList = GetAttachmentRepository().GetListByTsRecno(spTimesheet.TsRecno);
+            }
+            return spTimesheetList;
         }
     }
 }
