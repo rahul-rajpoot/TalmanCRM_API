@@ -255,7 +255,7 @@ namespace DAOTeir.Repository
             list = list.Where(x => x.ActionDate.HasValue).DistinctBy(x => x.ActionDate.Value.Date).ToList();
             foreach (ClientContractAuditLog item in list)
             {
-                SpContract contract = this._ctx.SpContracts.FirstOrDefault(x => x.CoCurecno == (int?)item.RecordNo);
+                SpContract contract = this._ctx.SpContracts.FirstOrDefault(x => x.CoRecno == (int?)item.RecordNo);
                 SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == (int?)item.ActionBy);
                 if (spStaff != null)
                 {
