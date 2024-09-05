@@ -23,21 +23,8 @@ namespace DAOTeir.Repository
             List<ClientContractAuditLog> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
             foreach (var item in list)
             {
-                SpContract contract = this._ctx.SpContracts.FirstOrDefault(x => x.CoCurecno == (int?)item.RecordNo);
-                SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == (int?)item.ActionBy);
-                if (spStaff != null)
-                {
-                    item.ActionByName = spStaff.SfName;
-                }
-                if (contract != null)
-                {
-
-                    SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == (int?)contract.CoCurecno);
-                    if (spStaff != null)
-                    {
-                        item.ClientName = client.CuName;
-                    }
-                }
+                item.ActionByName = this.setActionByName(item);
+                item.ClientName = this.setClientName(item);
             }
             return new ClientContractAuditLogListEnvelope(totalRecordCount, list);
         }
@@ -57,15 +44,15 @@ namespace DAOTeir.Repository
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Recno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
         }
-        
+
         public ClientContractAuditLog Get(int RecNo)
         {
             return this._ctx.ClientContractAuditLogs.FirstOrDefault(x => x.RecNo == RecNo);
         }
         public void Create(ClientContractAuditLog clientContractAuditLog)
         {
-             this._ctx.ClientContractAuditLogs.Add(clientContractAuditLog);
-             this._ctx.SaveChanges();
+            this._ctx.ClientContractAuditLogs.Add(clientContractAuditLog);
+            this._ctx.SaveChanges();
         }
 
         public void Update(ClientContractAuditLog clientContractAuditLog)
@@ -110,24 +97,12 @@ namespace DAOTeir.Repository
             List<ClientContractAuditLog> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
             foreach (ClientContractAuditLog item in list)
             {
-                SpContract contract = this._ctx.SpContracts.FirstOrDefault(x => x.CoCurecno == (int?)item.RecordNo);
-                SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == (int?)item.ActionBy);
-                if (spStaff != null)
-                {
-                    item.ActionByName = spStaff.SfName;
-                }
-                if (contract != null)
-                {
-                    SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == (int?)contract.CoCurecno);
-                    if (client != null)
-                    {
-                        item.ClientName = client.CuName;
-                    }
-                }
+                item.ActionByName = this.setActionByName(item);
+                item.ClientName = this.setClientName(item);
                 item.ActionList = new List<AuditLog>();
                 if (item.NewFee != null)
                 {
-                    item.ActionList.Add(this.makeRecord(item,"Fee"));
+                    item.ActionList.Add(this.makeRecord(item, "Fee"));
                 }
                 if (item.NewAnniversaryMonth != null)
                 {
@@ -163,7 +138,7 @@ namespace DAOTeir.Repository
             if (action == "Fee")
             {
                 record.Action = action;
-                record.NewValue = "$"+ clientContractAuditLog.NewFee;
+                record.NewValue = "$" + clientContractAuditLog.NewFee;
                 record.PrevValue = "$" + clientContractAuditLog.PrevFee;
                 record.Entity = clientContractAuditLog.Entity;
                 if (spStaff != null)
@@ -177,7 +152,7 @@ namespace DAOTeir.Repository
                 record.Action = action;
                 record.NewValue = clientContractAuditLog.NewAnniversaryMonth;
                 record.PrevValue = clientContractAuditLog.PrevAnniversaryMonth;
-                record.Entity= clientContractAuditLog.Entity;
+                record.Entity = clientContractAuditLog.Entity;
                 if (spStaff != null)
                 {
                     record.ActionBy = spStaff.SfName;
@@ -212,7 +187,7 @@ namespace DAOTeir.Repository
             if (action == "LicencedDbsFee")
             {
                 record.Action = action;
-                record.NewValue ="&"+ clientContractAuditLog.NewLicencedDbsFee;
+                record.NewValue = "&" + clientContractAuditLog.NewLicencedDbsFee;
                 record.PrevValue = "$" + clientContractAuditLog.PrevLicencedDbsFee;
                 record.Entity = clientContractAuditLog.Entity;
                 if (spStaff != null)
@@ -255,21 +230,10 @@ namespace DAOTeir.Repository
             list = list.Where(x => x.ActionDate.HasValue).DistinctBy(x => x.ActionDate.Value.Date).ToList();
             foreach (ClientContractAuditLog item in list)
             {
-                SpContract contract = this._ctx.SpContracts.FirstOrDefault(x => x.CoRecno == (int?)item.RecordNo);
-                SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == (int?)item.ActionBy);
-                if (spStaff != null)
-                {
-                    item.ActionByName = spStaff.SfName;
-                }
-                if (contract != null)
-                {
 
-                    SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == (int?)contract.CoCurecno);
-                    if (client != null)
-                    {
-                        item.ClientName = client.CuName;
-                    }
-                }
+                item.ActionByName = this.setActionByName(item);
+                item.ClientName = this.setClientName(item);
+
                 item.IsShow = 0;
                 List<ClientContractAuditLog> listByDate = this._ctx.ClientContractAuditLogs.Where(x => x.ActionDate.Value.Date == item.ActionDate.Value.Date).ToList();
                 item.ActionList = new List<AuditLog>();
@@ -308,6 +272,28 @@ namespace DAOTeir.Repository
                 }
             }
             return new ClientContractAuditLogListEnvelope(totalRecordCount, list);
+        }
+        private string setClientName(ClientContractAuditLog item)
+        {
+            SpContract contract = this._ctx.SpContracts.FirstOrDefault(x => x.CoRecno == (int?)item.RecordNo);
+            if (contract != null)
+            {
+                SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == (int?)contract.CoCurecno);
+                if (client != null)
+                {
+                    item.ClientName = client.CuName;
+                }
+            }
+            return item.ClientName;
+        }
+        private string setActionByName(ClientContractAuditLog item)
+        {
+            SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == (int?)item.ActionBy);
+            if (spStaff != null)
+            {
+                item.ActionByName = spStaff.SfName;
+            }
+            return item.ActionByName;
         }
     }
 }
