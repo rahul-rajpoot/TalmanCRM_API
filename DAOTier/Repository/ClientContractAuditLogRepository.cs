@@ -119,7 +119,7 @@ namespace DAOTeir.Repository
                 if (contract != null)
                 {
                     SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == (int?)contract.CoCurecno);
-                    if (spStaff != null)
+                    if (client != null)
                     {
                         item.ClientName = client.CuName;
                     }
@@ -265,7 +265,7 @@ namespace DAOTeir.Repository
                 {
 
                     SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == (int?)contract.CoCurecno);
-                    if (spStaff != null)
+                    if (client != null)
                     {
                         item.ClientName = client.CuName;
                     }

@@ -97,6 +97,7 @@ namespace BusinessTeir.BusinessObjects
                     clientContractAuditLog.RecNo = 0;
                     clientContractAuditLog.RecordNo = spContract.CoRecno;
                     clientContractAuditLog.ActionDate = DateTime.Now;
+                    clientContractAuditLog.ActionBy = this._signedInUserPrivilege.recno;
                     clientContractAuditLog.Actions = "Update";
                     clientContractAuditLog.Entity = "Contract";
                     if (spContract.CoUserfee != contract.CoUserfee)
@@ -153,6 +154,7 @@ namespace BusinessTeir.BusinessObjects
                     clientContractAuditLog.RecNo = 0;
                     clientContractAuditLog.RecordNo = spContract.CoRecno;
                     clientContractAuditLog.ActionDate = DateTime.Now;
+                    clientContractAuditLog.ActionBy = this._signedInUserPrivilege.recno;
                     clientContractAuditLog.Actions = "Update";
                     clientContractAuditLog.Entity = "Contract";
                     if (spContract.CoDbs != contract.CoDbs)
@@ -187,6 +189,7 @@ namespace BusinessTeir.BusinessObjects
                     clientContractAuditLog.RecNo = 0;
                     clientContractAuditLog.RecordNo = spContract.CoRecno;
                     clientContractAuditLog.ActionDate = DateTime.Now;
+                    clientContractAuditLog.ActionBy = this._signedInUserPrivilege.recno;
                     clientContractAuditLog.Actions = "Update";
                     clientContractAuditLog.Entity = "Contract";
                     if (spContract.CoUserfee != contract.CoUserfee)
