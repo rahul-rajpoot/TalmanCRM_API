@@ -386,6 +386,17 @@ namespace DAOTeir.Repository
             List<SpSupportRequest> list = query.ToList();
             foreach (var item in list)
             {
+                if (item.SrNactd!=null)
+                {
+                    if (item.SrNactd==DateTime.Now)
+                    {
+                        item.ScheduleStatus = "Today";
+                    }
+                    if (item.SrNactd > DateTime.Now)
+                    {
+                        item.ScheduleStatus = "Past";
+                    }
+                }
                 item.IsShow = 0;
                 item.SRModificationLit = new List<SpModification>();
                 List<SpModSrLink> spModSrLinkList = this._ctx.SpModSrLinks.Where(x=>x.MsSrno.Equals(item.SrRecno)).ToList();

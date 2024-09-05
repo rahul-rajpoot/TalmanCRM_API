@@ -49,5 +49,9 @@ namespace EntityModel.Models
         public List<SpModification>? SRModificationLit { get; set; }
         [NotMapped]
         public int?IsShow {  get; set; }
+        [NotMapped]
+        public string? ScheduleStatus { get; set; }
+
+
     }
 }
