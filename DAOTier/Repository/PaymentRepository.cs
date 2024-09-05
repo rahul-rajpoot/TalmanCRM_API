@@ -20,13 +20,16 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<Payment> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
-            foreach (Payment payment in list) {
+            foreach (Payment payment in list)
+            {
 
-                if (payment.ClientRecNo != null) {
+                if (payment.ClientRecNo != null)
+                {
 
                     SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == payment.ClientRecNo);
 
-                    if (client != null) {
+                    if (client != null)
+                    {
                         payment.ClientName = client.CuName;
                     }
                 }
@@ -38,7 +41,7 @@ namespace DAOTeir.Repository
         {
             IQueryable<Payment> query = this._ctx.Payments;
             var predicate = PredicateBuilder.True<Payment>();
-            if (listHelper.ClientRecNo>0 && listHelper.ClientRecNo != null)
+            if (listHelper.ClientRecNo > 0 && listHelper.ClientRecNo != null)
             {
                 predicate = predicate.And(p => p.ClientRecNo.Equals(listHelper.ClientRecNo));
             }
