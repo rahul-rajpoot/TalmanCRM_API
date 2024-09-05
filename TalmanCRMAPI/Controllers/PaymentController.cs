@@ -31,6 +31,11 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetPaymentManager().Create(payment);
             return payment;
         }
+        [HttpPost("DeletePayment/{recno}")]
+        public void DeletePayment(int recno)
+        {
+            this._btx.GetPaymentManager().DeletePayment(recno);
+        }
     }
 }
 
