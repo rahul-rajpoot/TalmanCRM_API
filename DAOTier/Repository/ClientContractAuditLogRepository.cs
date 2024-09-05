@@ -133,18 +133,17 @@ namespace DAOTeir.Repository
         }
         public AuditLog makeRecord(ClientContractAuditLog clientContractAuditLog, string action)
         {
-            SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == clientContractAuditLog.ActionBy);
+           
             AuditLog record = new AuditLog();
+            record.ActionBy = this.setActionByName(clientContractAuditLog);
+            record.ClientName = this.setClientName(clientContractAuditLog);
             if (action == "Fee")
             {
                 record.Action = action;
                 record.NewValue = "$" + clientContractAuditLog.NewFee;
                 record.PrevValue = "$" + clientContractAuditLog.PrevFee;
                 record.Entity = clientContractAuditLog.Entity;
-                if (spStaff != null)
-                {
-                    record.ActionBy = spStaff.SfName;
-                }
+               
                 record.ContractAction = clientContractAuditLog.Actions;
             }
             if (action == "AnniversaryMonth")
@@ -153,10 +152,7 @@ namespace DAOTeir.Repository
                 record.NewValue = clientContractAuditLog.NewAnniversaryMonth;
                 record.PrevValue = clientContractAuditLog.PrevAnniversaryMonth;
                 record.Entity = clientContractAuditLog.Entity;
-                if (spStaff != null)
-                {
-                    record.ActionBy = spStaff.SfName;
-                };
+                
                 record.ContractAction = clientContractAuditLog.Actions;
 
             }
@@ -166,10 +162,7 @@ namespace DAOTeir.Repository
                 record.NewValue = clientContractAuditLog.NewInvoicePrequency;
                 record.PrevValue = clientContractAuditLog.PrevInvoicePrequency;
                 record.Entity = clientContractAuditLog.Entity;
-                if (spStaff != null)
-                {
-                    record.ActionBy = spStaff.SfName;
-                }
+                
                 record.ContractAction = clientContractAuditLog.Actions;
             }
             if (action == "LicencedDbs")
@@ -178,10 +171,7 @@ namespace DAOTeir.Repository
                 record.NewValue = clientContractAuditLog.NewLicencedDbs.ToString();
                 record.PrevValue = clientContractAuditLog.PrevLicencedDbs.ToString();
                 record.Entity = clientContractAuditLog.Entity;
-                if (spStaff != null)
-                {
-                    record.ActionBy = spStaff.SfName;
-                }
+                
                 record.ContractAction = clientContractAuditLog.Actions;
             }
             if (action == "LicencedDbsFee")
@@ -190,10 +180,7 @@ namespace DAOTeir.Repository
                 record.NewValue = "&" + clientContractAuditLog.NewLicencedDbsFee;
                 record.PrevValue = "$" + clientContractAuditLog.PrevLicencedDbsFee;
                 record.Entity = clientContractAuditLog.Entity;
-                if (spStaff != null)
-                {
-                    record.ActionBy = spStaff.SfName;
-                }
+                
                 record.ContractAction = clientContractAuditLog.Actions;
             }
             if (action == "LicencedUsers")
@@ -202,10 +189,7 @@ namespace DAOTeir.Repository
                 record.NewValue = clientContractAuditLog.NewLicencedUsers.ToString();
                 record.PrevValue = clientContractAuditLog.PrevLicencedUsers.ToString();
                 record.Entity = clientContractAuditLog.Entity;
-                if (spStaff != null)
-                {
-                    record.ActionBy = spStaff.SfName;
-                }
+                
                 record.ContractAction = clientContractAuditLog.Actions;
             }
             if (action == "SupportIncluded")
@@ -214,10 +198,7 @@ namespace DAOTeir.Repository
                 record.NewValue = clientContractAuditLog.NewSupportIncluded.ToString();
                 record.PrevValue = clientContractAuditLog.PrevSupportIncluded.ToString();
                 record.Entity = clientContractAuditLog.Entity;
-                if (spStaff != null)
-                {
-                    record.ActionBy = spStaff.SfName;
-                }
+                
                 record.ContractAction = clientContractAuditLog.Actions;
             }
             return record;
