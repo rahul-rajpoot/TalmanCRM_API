@@ -32,6 +32,8 @@ namespace EntityModel.Models
         public int IsShow { get; set; }
         [NotMapped]
         public List<SpAttachment>? timeShetAttachmentList { get; set; }
+        [NotMapped]
+        public int? count { get; set; }
     }
 
     public class timeSheetHourForDashboard

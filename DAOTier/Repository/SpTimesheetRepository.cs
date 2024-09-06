@@ -75,6 +75,17 @@ namespace DAOTeir.Repository
                 DateTime EndDate = listHelper.EndDate == null ? DateTime.Now : DateTime.Parse(listHelper.EndDate);
                 predicate = predicate.And(p => p.TsSttime >= StartDate && p.TsSttime <= EndDate);
             }
+            if (listHelper.SrWithFilter != null)
+            {
+                if (listHelper.SrWithFilter == "chargable")
+                {
+                    predicate = predicate.And(p => p.TsChgeF.Equals(true));
+                }
+                if (listHelper.SrWithFilter == "non-Chargable")
+                {
+                    predicate = predicate.And(p => p.TsChgeF.Equals(false));
+                }
+            }
             if (listHelper.TsChgeF == true)
             {
                 predicate = predicate.And(p => p.TsChgeF.Equals(listHelper.TsChgeF));
@@ -83,6 +94,7 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.TsChgeF.Equals(listHelper.TsChgeF));
             }
+            
 
             DateTime minSqlDate = new DateTime(1753, 1, 1);
             DateTime maxSqlDate = new DateTime(9999, 12, 31);

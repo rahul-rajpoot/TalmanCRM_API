@@ -203,5 +203,15 @@ namespace DAOTeir.Repository
 
             return new StaffListEnvelope(totalRecordCount, list);
         }
+        public List<SpStaff> GetStaffListPdf(StaffListHelper listHelper)
+        {
+            IQueryable<SpStaff> query = GetQueryCriterion(listHelper);
+            return query.OrderByDescending(x => x.SfRecno).ToList();
+        }
+        public List<SpStaff> GetList()
+        {
+            List<SpStaff> list = this._ctx.SpStaffs.ToList();
+            return list;
+        }
     }
 }

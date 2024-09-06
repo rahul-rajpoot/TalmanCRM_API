@@ -19,7 +19,7 @@ namespace DAOTier.ListHelpers
 
         public decimal TsMinutes { get; set; }
 
-        public bool TsChgeF { get; set; }
+        public bool? TsChgeF { get; set; }
 
         public bool TsComplet { get; set; }
 
@@ -50,6 +50,9 @@ namespace DAOTier.ListHelpers
         public int? CuRecno { get; set; }
         public string StartDate { get; set; }
         public string EndDate { get; set; }
-        public int? StaffData { get; set; } // This could be a string, or a list depending on how you process it
+        //public int? StaffData { get; set; } // This could be a string, or a list depending on how you process it
+        public List<int> StaffData { get; set; } // or int[] StaffData depending on your needs
+        public string? SrWithFilter { get; set; }
+
     }
 }
