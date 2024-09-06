@@ -19,9 +19,9 @@ namespace TalmanCRMAPI.Controllers
         }
 
         [HttpGet("GetDashBoardTimesheetListbySrNo/{srNo}")]
-        public List<SpTimesheet> GetTimesheetListbySrNo(int srNo)
+        public List<timeSheetHourForDashboard> GetTimesheetListbySrNo(int srNo)
         {
-            return this._btx.GetSpTimesheetManager().GetListBySrNo(srNo);
+            return this._btx.GetSpTimesheetManager().GetListForDashboardBySrNo(srNo);
         }
         [HttpGet("GetDashBoardTimesheetListbyMoRecno/{MoRecno}")]
         public List<SpTimesheet> GetTimesheetListbyMono(int MoRecno)

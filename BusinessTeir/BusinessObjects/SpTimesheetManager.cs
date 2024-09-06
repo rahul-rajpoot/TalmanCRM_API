@@ -35,17 +35,17 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                   if (TimeSpan.TryParse(spTimesheet.StartTime, out TimeSpan stratTime))
-                   {
-                      // Create a new DateTime by combining date part from TsChgdate and time part from timeToAdd
-                      spTimesheet.TsSttime = new DateTime(
-                      spTimesheet.TsSttime.Year, spTimesheet.TsSttime.Month, spTimesheet.TsSttime.Day,
-                      stratTime.Hours, stratTime.Minutes, stratTime.Seconds);
-                   }
-                    
+                    if (TimeSpan.TryParse(spTimesheet.StartTime, out TimeSpan stratTime))
+                    {
+                        // Create a new DateTime by combining date part from TsChgdate and time part from timeToAdd
+                        spTimesheet.TsSttime = new DateTime(
+                        spTimesheet.TsSttime.Year, spTimesheet.TsSttime.Month, spTimesheet.TsSttime.Day,
+                        stratTime.Hours, stratTime.Minutes, stratTime.Seconds);
+                    }
+
                     decimal startTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime);
                     decimal endTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.EndTime);
-                    spTimesheet.TsMinutes  = startTimeInDecimal - (endTimeInDecimal);
+                    spTimesheet.TsMinutes = startTimeInDecimal - (endTimeInDecimal);
                     spTimesheet.TsCrdate = DateTime.Now;
                     spTimesheet.TsCrlogin = "";
 
@@ -85,12 +85,12 @@ namespace BusinessTeir.BusinessObjects
                     decimal startTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime);
                     decimal endTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.EndTime);
                     spTimesheet.TsMinutes = startTimeInDecimal - (endTimeInDecimal);
-                    spTimesheet.TsUpdate=DateTime.Now;
+                    spTimesheet.TsUpdate = DateTime.Now;
                     spTimesheet.TsUplogin = "";
                     if (spTimesheet.TsCrlogin == null)
                     {
                         spTimesheet.TsCrlogin = "";
-                        spTimesheet.TsCrdate = DateTime.Now;    
+                        spTimesheet.TsCrdate = DateTime.Now;
                     }
                     GetSpTimesheetRepository().Update(spTimesheet);
                     transaction.Commit();
@@ -125,13 +125,90 @@ namespace BusinessTeir.BusinessObjects
                         spTimesheet.ClientName = ClientContact.CtName;
                     }
                 }
-                spTimesheet.StartTime= spTimesheet.TsSttime.TimeOfDay.Hours.ToString("00") + ":"+spTimesheet.TsSttime.TimeOfDay.Minutes.ToString("00");
+                spTimesheet.StartTime = spTimesheet.TsSttime.TimeOfDay.Hours.ToString("00") + ":" + spTimesheet.TsSttime.TimeOfDay.Minutes.ToString("00");
                 decimal totalMinutes = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime) + spTimesheet.TsMinutes;
                 spTimesheet.EndTime = GetSpTimesheetRepository().DecimalMinutesToTime(totalMinutes);
                 spTimesheet.timeShetAttachmentList = GetAttachmentRepository().GetListByTsRecno(spTimesheet.TsRecno);
             }
             return spTimesheetList;
         }
+
+        public List<timeSheetHourForDashboard> GetListForDashboardBySrNo(int srNo)
+        {
+            int startHours = 5;
+            int endHours = 23;
+            int overTimeHours = 18;
+
+            List<timeSheetHourForDashboard> _timeSheetHourForDashboard = new List<timeSheetHourForDashboard>();
+
+            List<SpTimesheet> spTimesheetList = GetSpTimesheetRepository().GetListBySrNo(srNo);
+            foreach (SpTimesheet spTimesheet in spTimesheetList)
+            {
+                spTimesheet.IsShow = 0;
+                if (spTimesheet.TsSfrecno != null)
+                {
+                    SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == spTimesheet.TsSfrecno);
+                    spTimesheet.StaffnameAvtar = GenerateShortName(spStaff.SfName);
+                    spTimesheet.StaffName = spStaff.SfName;
+                    SpContact ClientContact = this._ctx.SpContacts.FirstOrDefault(x => x.CtRecno == spTimesheet.TsCuCtrecno);
+                    if (ClientContact != null)
+                    {
+                        spTimesheet.ClientNameAvtar = GenerateShortName(ClientContact.CtName);
+                        spTimesheet.ClientName = ClientContact.CtName;
+                    }
+                }
+                spTimesheet.StartTime = spTimesheet.TsSttime.TimeOfDay.Hours.ToString("00") + ":" + spTimesheet.TsSttime.TimeOfDay.Minutes.ToString("00");
+                decimal totalMinutes = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime) + spTimesheet.TsMinutes;
+                spTimesheet.EndTime = GetSpTimesheetRepository().DecimalMinutesToTime(totalMinutes);
+                spTimesheet.timeShetAttachmentList = GetAttachmentRepository().GetListByTsRecno(spTimesheet.TsRecno);
+            }
+
+            List<SpTimesheet> _spTimesheetList;
+            for (int i = startHours; i <= endHours; i++)
+            {
+                string hours = i.ToString().PadLeft(2, '0');
+                List<timeSheetMinuteForDashboard> minuteList = new List<timeSheetMinuteForDashboard>();
+
+                _spTimesheetList = new List<SpTimesheet>();
+                for (int j = 0; j < 60; j += 15)
+                {
+                    string minute = j.ToString().PadLeft(2, '0');
+                    TimeOnly newStartTime = TimeOnly.Parse(string.Format("{0}:{1}", hours, minute));
+                    TimeOnly newEndTime;
+                    if (j + 15 == 60)
+                    {
+                        if ((i + 1) != 24)
+                        {
+                            newEndTime = TimeOnly.Parse(string.Format("{0}:{1}", i + 1, "00"));
+                        }
+                        else
+                        {
+                            newEndTime = TimeOnly.Parse(string.Format("{0}:{1}", "00", "00"));
+                        }
+                    }
+                    else
+                    {
+                        newEndTime = TimeOnly.Parse(string.Format("{0}:{1}", hours, (j + 15).ToString().PadLeft(2, '0')));
+                    }
+                    _spTimesheetList = spTimesheetList.Where(x => TimeOnly.Parse(x.StartTime) >= newStartTime && TimeOnly.Parse(x.EndTime) <= newEndTime).ToList();
+                    timeSheetMinuteForDashboard _minute = new timeSheetMinuteForDashboard
+                    {
+                        Minute = minute,
+                        TimeSheetList = _spTimesheetList,
+                    };
+                    minuteList.Add(_minute);
+                }
+                timeSheetHourForDashboard _hour = new timeSheetHourForDashboard
+                {
+                    Hour = hours,
+                    IsWorkingHours = i > overTimeHours ? 0 : 1,
+                    minuteList = minuteList
+                };
+                _timeSheetHourForDashboard.Add(_hour);
+            }
+            return _timeSheetHourForDashboard;
+        }
+
         public static string GenerateShortName(string fullName)
         {
             StringBuilder shortNameBuilder = new StringBuilder();
@@ -188,7 +265,7 @@ namespace BusinessTeir.BusinessObjects
 
             List<SpTimesheet> timeSheet = GetSpTimesheetRepository().GetTimeSheetListPdf(listHelper);
 
-            response.body = new StaffTimeSheetDetail(this._btx, this._ctx, this._signedInUserPrivilege).PrintStaffTimeSheetDetail(timeSheet, listHelper.StartDate, listHelper.EndDate,listHelper.StaffData);
+            response.body = new StaffTimeSheetDetail(this._btx, this._ctx, this._signedInUserPrivilege).PrintStaffTimeSheetDetail(timeSheet, listHelper.StartDate, listHelper.EndDate, listHelper.StaffData);
 
             response.success = true;
             return response;
