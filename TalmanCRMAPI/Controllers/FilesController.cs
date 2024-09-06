@@ -1,6 +1,7 @@
 ﻿using EntityModel.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace TalmanCRMAPI.Controllers
 {
@@ -12,33 +13,7 @@ namespace TalmanCRMAPI.Controllers
         {
 
         }
-        [HttpPost("save")]
-        public async Task<IActionResult> SaveFile([FromBody] dynamic request)
-        {
-            if (request == null || string.IsNullOrEmpty(request) || string.IsNullOrEmpty(request))
-            {
-                return BadRequest("Invalid file data.");
-            }
 
-            try
-            {
-                // Define the path to the folder where the file should be saved
-                var filePath = Path.Combine("YourFolderName", request);
-
-                // Ensure the directory exists
-                Directory.CreateDirectory(Path.GetDirectoryName(filePath));
-
-                // Write the file content to the specified path
-                await System.IO.File.WriteAllTextAsync(filePath, request);
-
-                return Ok("File saved successfully.");
-            }
-            catch (System.Exception ex)
-            {
-                // Log the error (ex.Message) and return a server error response
-                return StatusCode(500, $"Internal server error: {ex.Message}");
-            }
-        }
 
         [HttpGet("all-files")]
         public IActionResult GetAllFiles(string folderPath)
@@ -53,18 +28,17 @@ namespace TalmanCRMAPI.Controllers
 
                 foreach (var file in filteredFiles)
                 {
-                    fileList.Add(Path.GetFileName(file)); // Get only file names, not full paths
+                    fileList.Add(Path.GetFileName(file)); 
                 }
                 return Ok(fileList);
             }
             catch (DirectoryNotFoundException)
             {
-                return NotFound("The specified directory was not found.");
+                return null;
             }
             catch (Exception ex)
             {
-                // Catch any other exceptions
-                return StatusCode(500, $"Internal server error: {ex.Message}");
+                return null;
             }
         }
     }
