@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Linq;
 
 namespace TalmanCRMAPI.Controllers
 {
@@ -21,8 +22,8 @@ namespace TalmanCRMAPI.Controllers
             try
             {
                 string[] files = Directory.GetFiles(folderPath);
-
-                var filteredFiles = files.Where(file => file.Contains("MX")).ToArray();
+                var keywords = new[] { "MX", "COREMETA", "DBCXREG", "SDTMETA", "SDTUSER" };
+                var filteredFiles = files.Where(file => keywords.Any(keyword => file.Contains(keyword))).ToArray();
 
                 List<string> fileList = new List<string>();
 
