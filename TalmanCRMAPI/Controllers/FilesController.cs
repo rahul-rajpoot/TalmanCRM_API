@@ -39,5 +39,33 @@ namespace TalmanCRMAPI.Controllers
                 return StatusCode(500, $"Internal server error: {ex.Message}");
             }
         }
+
+        [HttpGet("all-files")]
+        public IActionResult GetAllFiles(string folderPath)
+        {
+            try
+            {
+                string[] files = Directory.GetFiles(folderPath);
+
+                var filteredFiles = files.Where(file => file.Contains("MX")).ToArray();
+
+                List<string> fileList = new List<string>();
+
+                foreach (var file in filteredFiles)
+                {
+                    fileList.Add(Path.GetFileName(file)); // Get only file names, not full paths
+                }
+                return Ok(fileList);
+            }
+            catch (DirectoryNotFoundException)
+            {
+                return NotFound("The specified directory was not found.");
+            }
+            catch (Exception ex)
+            {
+                // Catch any other exceptions
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
+        }
     }
 }
