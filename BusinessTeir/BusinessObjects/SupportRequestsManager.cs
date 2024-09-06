@@ -35,7 +35,8 @@ namespace BusinessTeir.BusinessObjects
                     spSupportRequest.SrChgdate=DateTime.Now;
                     spSupportRequest.SrOutdate = DateTime.Now;
                     spSupportRequest.SrReqdate = DateTime.Now;
-                    spSupportRequest.SrEdelvd = DateTime.Now; 
+                    spSupportRequest.SrEdelvd = DateTime.Now;
+                    spSupportRequest.SrLogsfrn = this._signedInUserPrivilege.recno;
                     if (spSupportRequest.createSrNactd != null)
                     {
                         spSupportRequest.SrNactd = (DateTime)spSupportRequest.createSrNactd;
@@ -114,7 +115,8 @@ namespace BusinessTeir.BusinessObjects
                         spSupportRequest.SrChgdate = (DateTime)spSupportRequest.createSrChgdate;
                     }
                     if(spSupportRequest.SrInvno==null) { spSupportRequest.SrInvno = "        ";}
-                    
+                    spSupportRequest.SrUpsfrn = this._signedInUserPrivilege.recno;
+                    if (spSupportRequest.SrBugfix == null) { spSupportRequest.SrBugfix = "        "; }
                     GetSupportRequestsRepository().Update(spSupportRequest);
                     transaction.Commit();
                 }

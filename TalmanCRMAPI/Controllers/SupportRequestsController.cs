@@ -31,10 +31,10 @@ namespace TalmanCRMAPI.Controllers
         }
         [HttpPost]
         [Route("Update/")]
-        public SpSupportRequest UpdateSupportRequest([FromBody] SpSupportRequest cargo)
+        public SpSupportRequest UpdateSupportRequest([FromBody] SpSupportRequest spSupportRequest)
         {
-            this._btx.GetSupportRequestsManager().Update(cargo);
-            return cargo;
+            this._btx.GetSupportRequestsManager().Update(spSupportRequest);
+            return spSupportRequest;
         }
         /*[HttpPost]
         [Route("deleteCargo/{id}")]
