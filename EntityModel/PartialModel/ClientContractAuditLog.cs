@@ -31,5 +31,7 @@ namespace EntityModel.Models
         public string? PrevValue { get; set; }
         [NotMapped]
         public string? NewValue { get; set; }
+        [NotMapped]
+        public string? ClientName { get; set; }
     }
 }

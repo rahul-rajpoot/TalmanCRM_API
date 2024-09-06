@@ -87,15 +87,15 @@ namespace BusinessTeir.BusinessObjects
               }
            }
         }
-        public void Update(Payment payment)
-        {
-            GetPaymentRepository().Update(payment);               
-        }
         public void ChangeClientDetails(decimal? LeftTo, int cuRecno, decimal? CreditTo)
         {
             string querys = String.Format("UPDATE spClients SET total_due_amount={1}, credit_amount={2} WHERE cu_recno='{0}'", cuRecno, LeftTo, CreditTo);
             this._ctx.Database.ExecuteSqlRaw(querys);
             this._ctx.SaveChanges();
+        }
+        public void DeletePayment(int recno)
+        {
+            GetPaymentRepository().DeletePayment(recno);
         }
     }
 }

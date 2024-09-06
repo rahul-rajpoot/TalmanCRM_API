@@ -115,7 +115,6 @@ namespace TalmanCRMAPI.Controllers
                 return response;
             }
         }
-
     }
 }
 

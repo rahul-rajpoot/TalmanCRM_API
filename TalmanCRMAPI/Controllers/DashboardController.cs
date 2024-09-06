@@ -17,6 +17,17 @@ namespace TalmanCRMAPI.Controllers
             SupportRequestsListEnvelope envelope = this._btx.GetSupportRequestsManager().GetSRListForDashbord(listHelper);
             return envelope;
         }
+
+        [HttpGet("GetDashBoardTimesheetListbySrNo/{srNo}")]
+        public List<timeSheetHourForDashboard> GetTimesheetListbySrNo(int srNo)
+        {
+            return this._btx.GetSpTimesheetManager().GetListForDashboardBySrNo(srNo);
+        }
+        [HttpGet("GetDashBoardTimesheetListbyMoRecno/{MoRecno}")]
+        public List<SpTimesheet> GetTimesheetListbyMono(int MoRecno)
+        {
+            return this._btx.GetSpTimesheetManager().GetListByMono(MoRecno);
+        }
     } 
 }
 
