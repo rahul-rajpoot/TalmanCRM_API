@@ -70,7 +70,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             Font font6 = FontFactory.GetFont("verdena", 10, Font.BOLD, new BaseColor(31, 73, 125));
             Font urlFont = FontFactory.GetFont("verdena", 10, Font.UNDERLINE, new BaseColor(31, 73, 125));
 
-            SpClient client = _btx.GetClientManager().GetClientRepository().GetBySuRecno((int)quote.CuRecNo);
+            SpClient client = _btx.GetClientManager().GetClientRepository().GetByCuRecno(quote.CuRecNo);
 
             SpContact contact = _btx.GetSpContactsManager().GetContactRepository().Get((int)quote.CuCtRecno);
 

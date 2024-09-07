@@ -30,7 +30,7 @@ namespace BusinessTeir.BusinessObjects
 
             foreach (Invoice invoice in invoiceListEnvelope.results)
             {
-                SpClient spClient = GetClientRepository().GetBySuRecno(invoice.CuRecNo);
+                SpClient spClient = GetClientRepository().GetByCuRecno(invoice.CuRecNo);
                 if (spClient!=null)
                 {
                     invoice.ClientName = spClient.CuName;
@@ -79,6 +79,26 @@ namespace BusinessTeir.BusinessObjects
                         item.InvoiceNumber = invoice.InvoiceNumber;
                         GetInvoiceItemRepository().Create(item);
                     }
+
+
+                    InvoiceItem invoiceItem = GetInvoiceItemRepository().Get(invoice.InvoiceNumber);
+                    SpStaff spStaff = GetStaffRepository().Get(this._signedInUserPrivilege.recno);
+                    // SpContact spContact = GetContactRepository().Get(supportRequests.SrContact);
+
+
+                    Emailqueue emailqueue = new Emailqueue();
+
+                    emailqueue.CreatedBy = this._signedInUserPrivilege.recno.ToString();
+                    emailqueue.FromEmail = "tcc@talman.com.au"; ;
+                    emailqueue.ToEmail = null;
+                    emailqueue.CcEmail = null;
+                    emailqueue.BccEmail = null;
+                    emailqueue.Subject = invoiceItem.ItemDescription;
+                    emailqueue.LastUpdated = DateTime.Now;
+
+
+                    GetEmailqueueRepository().Create(emailqueue);
+
                     transaction.Commit();
                 }
                 catch (Exception e)

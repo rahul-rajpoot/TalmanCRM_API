@@ -14,11 +14,13 @@ namespace EmailService
 
             var stagingEmailService = new StagingSupportEmailService();
 
+            SendEmailService sendEmailService = new SendEmailService();
+            sendEmailService.GetEmailList();
 
             //var testString = "NORMAL priority mod #32643 (WP2CLASS) status was changed from SCHEDULED to ASSIGNED by SI (SR 109428)";
 
             //Console.WriteLine($"result:{stagingEmailService.GetSRNumberFromSubjectLine(testString)}");
-            //;
+            //; 
 
             var intervaltime = 150; // time in minutes interval
             var lastruntime = DateTime.UtcNow.AddMinutes(-intervaltime);

@@ -45,7 +45,7 @@ namespace TalmanCRMAPI.Controllers
                 return this._btx.GetInvoiceManager().PrintInvoice(listHelper);
             }
             catch (Exception ex)
-            {
+            { 
                 ErrorMessageException response = new ErrorMessageException();
                 PrintingLog printingLog = new PrintingLog();
                 printingLog.Path = ex.InnerException.ToString();
