@@ -22,6 +22,7 @@ namespace TalmanCRMAPI.Controllers
         [HttpPost]
         public LoginResponseModel Login([FromBody] LoginModel loginDetails)
         {
+            var role = "Customer";
             SpStaff login = new AuthManager().GetAuthToken(loginDetails.loginId, loginDetails.password);
             if (login == null) return new LoginResponseModel(false, "Invalid Username or Password.");
             if(login.Status!=1) return new LoginResponseModel(false, "User is "+ login.StatusDesc(login.Status));
@@ -32,12 +33,13 @@ namespace TalmanCRMAPI.Controllers
 
             AuthDetails authDetails = new AuthDetails()
             {
-                recno = login.SfRecno, 
+                recno = login.SfRecno,
                 loginId = login.SfEmail,
                 authToken = login.AuthToken,
                 password = login.Password,
                 name = login.SfName,
-                email= login.SfEmail,
+                email = login.SfEmail,
+                role = role,
             };
 
             return new LoginResponseModel(true, "", authDetails); ;

@@ -126,5 +126,19 @@ namespace DAOTeir.Repository
                 throw new Exception("Problem while deleting Attachment from DB: " + e.Message, e);
             }
         }
+        public List<SpAttachment> GetListByModRecno(int MoRecno)
+        {
+            List<SpAttachment> SpAttachmentList = this._ctx.SpAttachments.Where(x => x.AtMorecno == MoRecno).ToList();
+            foreach (SpAttachment spAttachment in SpAttachmentList)
+            {
+                string[] parts = spAttachment.AtFname.Split(new[] { "\\" }, StringSplitOptions.None);
+                if (parts.Length > 0)
+                {
+                    int lastIndex = parts.Length - 1;
+                    spAttachment.FileName = parts[lastIndex];
+                }
+            }
+            return SpAttachmentList;
+        }
     }
 }

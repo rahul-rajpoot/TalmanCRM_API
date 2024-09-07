@@ -100,5 +100,12 @@ namespace TalmanCRMAPI.Controllers
                 return response;
             }
         }
+        [HttpPost]
+        [Route("changeStatus")]
+        public SpModification changeStatus([FromBody] SpModification spModification)
+        {
+            this._btx.GetModificationManager().ChangeStatus(spModification);
+            return spModification;
+        }
     }
 }

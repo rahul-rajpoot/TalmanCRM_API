@@ -38,6 +38,13 @@ namespace TalmanCRMAPI.Controllers
             return spAttachment;
         }
         [HttpPost]
+        [Route("CreateModAttachment/")]
+        public SpAttachment CreateModAttachment([FromBody] SpAttachment spAttachment)
+        {
+            this._btx.GetAttachmentManager().CreateModAttachment(spAttachment);
+            return spAttachment;
+        }
+        [HttpPost]
         [Route("Update/")]
         public SpAttachment UpdateApplication([FromBody] SpAttachment spAttachment)
         {
@@ -55,6 +62,11 @@ namespace TalmanCRMAPI.Controllers
         public List<SpAttachment> getSRAttachmentList(int srNo)
         {
             return this._btx.GetAttachmentManager().GetListBySrNo(srNo);
+        }
+        [HttpGet("getModAttachmentList/{moRecno}")]
+        public List<SpAttachment> getModAttachmentList(int moRecno)
+        {
+            return this._btx.GetAttachmentManager().GetListByMoRecno(moRecno);
         }
     }
 }

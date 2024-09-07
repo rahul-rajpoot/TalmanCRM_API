@@ -84,6 +84,37 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
+        public void CreateModAttachment(SpAttachment spAttachment)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string filePath = @"C:\ModAttachment\"; // Replace with your desired file path
+                    if (!Directory.Exists(filePath))
+                    {
+                        // If it does not exist, create the directory
+                        Directory.CreateDirectory(filePath);
+                    }
+                    GetAttachmentRepository().Create(spAttachment);
+                    filePath = filePath + spAttachment.AtRecno + "_" + spAttachment.AtFname;
+                    using (FileStream fileStream = new FileStream(filePath, FileMode.Create))
+                    using (BinaryWriter writer = new BinaryWriter(fileStream))
+                    {
+                        writer.Write(spAttachment.AttachmentContent);
+                    }
+                    spAttachment.AtFname = filePath;
+                    GetAttachmentRepository().Update(spAttachment);
+                    transaction.Commit();
+
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while creating Aplication it's dependents in DB: " + e.StackTrace);
+                }
+            }
+        }
         public void Update(SpAttachment spAttachment)
         {
             using (var transaction = this._ctx.Database.BeginTransaction())
@@ -109,6 +140,12 @@ namespace BusinessTeir.BusinessObjects
         {
             List<SpAttachment> spAttachmentList = GetAttachmentRepository().GetListBySrNo(srNo);
             
+            return spAttachmentList;
+        }
+        public List<SpAttachment> GetListByMoRecno(int MoRecno)
+        {
+            List<SpAttachment> spAttachmentList = GetAttachmentRepository().GetListByModRecno(MoRecno);
+
             return spAttachmentList;
         }
         public void Delete(int atRecno)

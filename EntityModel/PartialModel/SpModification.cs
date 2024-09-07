@@ -74,6 +74,10 @@ namespace EntityModel.Models
         public string? InQaStaffBy { get; set; }
         [NotMapped]
         public string? QaDoneBy { get; set; }
+        [NotMapped]
+        public string? ChangeStatus { get; set; }
+        [NotMapped]
+        public bool? applyIsAssign { get; set; }
     }
 
 }

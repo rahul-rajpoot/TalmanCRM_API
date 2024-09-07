@@ -27,5 +27,6 @@ namespace EntityModel.Models
         //public int securityrole { get; set; }
         public string email { get; set; }
         public int status { get; set; }
+        public string role { get; set; }
     }
 }

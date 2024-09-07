@@ -5,6 +5,8 @@ using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using Microsoft.ReportingServices.Interfaces;
+using System.Net.NetworkInformation;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -41,8 +43,9 @@ namespace BusinessTeir.BusinessObjects
                     spModification.MoTstokdt = Convert.ToDateTime("1753-1-1 12:00:00.000");
                     spModification.MoSchdt = Convert.ToDateTime("1753-1-1 12:00:00.000");
                     spModification.MoQadt = Convert.ToDateTime("1753-1-1 12:00:00.000");
-                    spModification.MoDatein = Convert.ToDateTime("1753-1-1 12:00:00.000");
-                    spModification.MoStatus = "LOGGED";
+                    spModification.MoDatein = DateTime.Now;
+                    spModification.MoStatus = "LOGGED    ";
+                    spModification.MoLogsfrn = this._signedInUserPrivilege.recno;
                     if (spModification.MoDatereq != null)
                     {
                         spModification.MoDatereq = (DateTime)spModification.MoDatereq;
@@ -50,7 +53,15 @@ namespace BusinessTeir.BusinessObjects
                     spModification.MoNo = "-";
                     var modification= GetModificationRepository().Create(spModification);
                     spModification.MoNo= modification.MoRecno.ToString();
+
                     GetModificationRepository().Update(modification);
+                    SpModSrLink spModSrLink = new SpModSrLink();
+                    spModSrLink.MsMono = modification.MoNo;
+                    spModSrLink.MsSrno = modification.srNo;
+                    spModSrLink.MsCrdate = DateTime.Now;
+                    spModSrLink.MsChgdate = DateTime.Now;
+                    spModSrLink.MsCrsfrn=this._signedInUserPrivilege.recno;
+                    GetModSrLinkRepository().Create(spModSrLink);
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -254,7 +265,7 @@ namespace BusinessTeir.BusinessObjects
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while Update Support Requests it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while Update Modification it's dependents in DB: " + e.StackTrace);
                 }
                 return spModification;
             }
@@ -291,6 +302,204 @@ namespace BusinessTeir.BusinessObjects
 
             response.success = true;
             return response;
+        }
+        public ErrorMessageException ChangeStatus(SpModification spModification)
+        {
+            ErrorMessageException response = new ErrorMessageException();
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    SpModification modification = GetModificationRepository().GetbyMoRecno(spModification.MoRecno);
+                    var oldStatus = modification.MoStatus;
+                    if (spModification.ChangeStatus.Equals("APPROVED  "))
+                    {
+                        modification.MoChgdate = DateTime.Now;
+                        modification.MoUpsfrn = this._signedInUserPrivilege.recno;
+                        if (modification != null)
+                        {
+                            modification.MoStatus = spModification.ChangeStatus;
+                            modification.MoAppdt=DateTime.Now;
+                            modification.MoAppsfrn=this._signedInUserPrivilege.recno;
+                        }
+                    }
+                    if (spModification.ChangeStatus.Equals("SCHEDULED "))
+                    {
+                        if (modification != null)
+                        {
+                            modification.MoStatus = spModification.ChangeStatus;
+                            modification.MoSchdt = DateTime.Now;
+                            modification.MoSchsfrn = spModification.MoSchsfrn;
+                            modification.MoSeq= spModification.MoSeq;
+                            if (spModification.applyIsAssign == true)
+                            {
+                                modification.MoAppdt = DateTime.Now;
+                                modification.MoAppsfrn = this._signedInUserPrivilege.recno;
+                                this.addHistory(modification.MoRecno, "APPROVED  ", oldStatus);
+                                oldStatus = "APPROVED  ";
+                            }
+                        }
+                    }
+                    if (spModification.ChangeStatus.Equals("ASSIGNED  "))
+                    {
+                        if (modification != null)
+                        {
+                            if (modification.MoSchsfrn == this._signedInUserPrivilege.recno)
+                            {
+                                modification.MoStatus = spModification.ChangeStatus;
+                                modification.MoAssdt = DateTime.Now;
+                                modification.MoAsgsfrn = this._signedInUserPrivilege.recno;
+                            }
+                            else 
+                            {
+                                response.errorMsg = "Only Can Assign by change status In Development";
+                            }
+                        }
+                    }
+                    if (spModification.ChangeStatus.Equals("VALIDATION READY"))
+                    {
+                        if (modification != null)
+                        {
+                            if (modification.MoAsgsfrn == this._signedInUserPrivilege.recno)
+                            {
+                                modification.MoStatus = spModification.ChangeStatus;
+                                modification.ValidationReadyDate = DateTime.Now;
+                                modification.ValidationReadyBy = this._signedInUserPrivilege.recno;
+                            }
+                            else
+                            {
+                                response.errorMsg = "Only Can Assign by change status Validation Ready";
+                            }
+                        }
+                    }
+                    if (spModification.ChangeStatus.Equals("TESTING   "))
+                    {
+                        if (modification != null)
+                        {
+                            modification.MoStatus = spModification.ChangeStatus;
+                            modification.MoTstdt = DateTime.Now;
+                            modification.MoVerstst = spModification.MoVerstst;
+                        }
+                    }
+                    if (spModification.ChangeStatus.Equals("TESTED-OK "))
+                    {
+                        if (modification != null)
+                        {
+                            modification.MoStatus = spModification.ChangeStatus;
+                            modification.MoTstokdt = DateTime.Now;
+                            modification.MoTstsfrn = this._signedInUserPrivilege.recno;
+                        }
+                    }
+                    if (spModification.ChangeStatus.Equals("ASSFORQA"))
+                    {
+                        if (modification != null)
+                        {
+                            modification.MoStatus = spModification.ChangeStatus;
+                            modification.AssignForQaDate = DateTime.Now;
+                            modification.AssignForQaBy = spModification.AssignForQaBy;
+                        }
+                    }
+                    if (spModification.ChangeStatus.Equals("INQA"))
+                    {
+                        if (modification != null)
+                        {
+                            if (modification.AssignForQaBy == this._signedInUserPrivilege.recno)
+                            {
+                                modification.MoStatus = spModification.ChangeStatus;
+                                modification.InQaDate = DateTime.Now;
+                                modification.InQaBy = this._signedInUserPrivilege.recno;
+                            }
+                            else
+                            {
+                                response.errorMsg = "Only Qa Assign Can change status In Qa";
+                            }
+                        }
+                    }
+                    if (spModification.ChangeStatus.Equals("QA-DONE   "))
+                    {
+                        if (modification != null)
+                        {
+                            if (modification.MoAsgsfrn == this._signedInUserPrivilege.recno)
+                            {
+                                modification.MoStatus = spModification.ChangeStatus;
+                                modification.InQaDate = DateTime.Now;
+                                modification.InQaBy = this._signedInUserPrivilege.recno;
+                            }
+                            else
+                            {
+                                response.errorMsg = "Only Qa Assign Can change status Qa Done";
+                            }
+                        }
+                    }
+                    if (spModification.ChangeStatus.Equals("CUST TEST "))
+                    {
+                        if (modification != null)
+                        {
+                            modification.MoStatus = spModification.ChangeStatus;
+                            modification.MoCutstdt = DateTime.Now;
+                            modification.MoCutstsf = this._signedInUserPrivilege.recno;
+                            modification.MoCutst = spModification.MoCutst;
+                        }
+                    }
+                    /*if (spModification.ChangeStatus.Equals("CUST TSTOK"))
+                    { 
+                        if (modification != null)
+                        {
+                            modification.MoStatus = spModification.ChangeStatus;
+                            modification.Mocu = DateTime.Now;
+                            modification.MoCutstsf = this._signedInUserPrivilege.recno;
+                            modification.MoCutst = spModification.MoCutst;
+                        }
+                    }*/
+                    if (spModification.ChangeStatus.Equals("COMPLETED"))
+                    {
+                        if (modification != null)
+                        {
+                            modification.MoStatus = spModification.ChangeStatus;
+                            modification.MoDatecom = DateTime.Now;
+                            modification.MoComsfrn = this._signedInUserPrivilege.recno;
+                            modification.MoVerscom = spModification.MoVerscom;
+                        }
+                    }
+                    if (spModification.ChangeStatus.Equals("CANCELLED "))
+                    {
+                        if (modification != null)
+                        {
+                            modification.MoStatus = spModification.ChangeStatus;
+                        }
+                    }
+                    GetModificationRepository().Update(modification);
+                    this.addHistory(modification.MoRecno, spModification.ChangeStatus, oldStatus);
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while Update Modification Status it's dependents in DB: " + e.StackTrace);
+                }
+                return response;
+            }
+        }
+        public SpModStatusHistory addHistory(int MoRecno,string ChangeStatus,string MoStatus)
+        {
+            SpModStatusHistory modStatusHistory = new SpModStatusHistory();
+            modStatusHistory.ShRecno = 0;
+            modStatusHistory.ShAsgsfrn = this._signedInUserPrivilege.recno;
+            modStatusHistory.ShCrdate = DateTime.Now;
+            modStatusHistory.ShMorecno = MoRecno;
+            modStatusHistory.ShOldstat = MoStatus;
+            modStatusHistory.ShNewstat = ChangeStatus;
+            if (ChangeStatus.Equals("SCHEDULED "))
+            {
+                modStatusHistory.ShNewstat = "ASSIGNED  ";
+            }
+            modStatusHistory.ShNewstat = ChangeStatus;
+            modStatusHistory.ShUpdate = DateTime.Now;
+            modStatusHistory.ShChgdate = DateTime.Now;
+            modStatusHistory.ShDate = DateTime.Now;
+            modStatusHistory.ShUpsfrn = this._signedInUserPrivilege.recno;
+            GetModStatusHistoryRepository().Create(modStatusHistory);
+            return modStatusHistory;
         }
     }
 }
