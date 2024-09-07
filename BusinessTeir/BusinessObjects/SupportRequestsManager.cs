@@ -4,6 +4,9 @@ using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
 using static iTextSharp.text.pdf.AcroFields;
+using NodaTime;
+using NPOI.XWPF.UserModel;
+
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -55,6 +58,26 @@ namespace BusinessTeir.BusinessObjects
                     supportRequests.SrNo = supportRequests.SrRecno.ToString();
 
                     GetSupportRequestsRepository().Update(supportRequests);
+
+                    SpClient spClient = GetClientRepository().GetByRecNo(supportRequests.SrCurecno);
+                    SpStaff spStaff = GetStaffRepository().Get(this._signedInUserPrivilege.recno);
+                    // SpContact spContact = GetContactRepository().Get(supportRequests.SrContact);
+
+
+                    Emailqueue emailqueue = new Emailqueue();
+
+                    //emailqueue.CreatedBy = this._signedInUserPrivilege.recno.ToString();
+                    emailqueue.FromEmail = "tcc@talman.com.au"; ;
+                    emailqueue.ToEmail = null;
+                    emailqueue.CcEmail = null;
+                    emailqueue.BccEmail = null;
+                    emailqueue.Subject = supportRequests.SrGendesc;
+                    emailqueue.LastUpdated = DateTime.Now;
+
+
+                    GetEmailqueueRepository().Create(emailqueue);
+
+
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -194,5 +217,20 @@ namespace BusinessTeir.BusinessObjects
             listHelper.SrLogsfrn = this._signedInUserPrivilege.recno;
             return GetSupportRequestsRepository().GetSRListForDashbord(listHelper);
         }
+
+        //public void Create(Emailqueue emailqueue)
+        //{
+        //    emailqueue.CreatedBy = this._signedInUserPrivilege.name;
+        //    emailqueue.CcEmail = emailqueue.CcEmail;
+        //    emailqueue.BccEmail = emailqueue.BccEmail;
+        //    emailqueue.Subject = emailqueue.Subject;
+        //    emailqueue.Subject = emailqueue.Subject;
+        //    emailqueue.ReplyTo = emailqueue.ReplyTo;
+        //    emailqueue.FromEmail = emailqueue.FromEmail;
+        //    emailqueue.ToEmail = emailqueue.ToEmail;
+
+        //    GetEmailqueueRepository().Create(emailqueue);
+        //}
+
     }
 }

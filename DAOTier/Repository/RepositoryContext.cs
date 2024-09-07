@@ -177,5 +177,12 @@ namespace DAOTeir.Repository
         {
             return new InvoicePaymentRepository(this._ctx);
         }
-    }
+
+        public InvoiceServiceRepository GetInvoiceServiceRepository()
+        {
+            return new InvoiceServiceRepository(this._ctx);
+        }
+    
+
+}
 }
