@@ -155,7 +155,7 @@ namespace BusinessTeir.BusinessObjects
             SpSupportRequest spSupportRequest = GetSupportRequestsRepository().Get(SrNo);
             if (spSupportRequest !=null && spSupportRequest.SrCurecno>0)
             {
-                SpClient client = GetClientRepository().GetBySuRecno(spSupportRequest.SrCurecno);
+                SpClient client = GetClientRepository().GetByCuRecno(spSupportRequest.SrCurecno);
                 if(client != null)
                 {
                     spSupportRequest.clientCuNo=client.CuNo;
