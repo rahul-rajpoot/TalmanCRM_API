@@ -190,6 +190,89 @@ namespace DAOTeir.Repository
         public SpModification Get(int Id)
         {
             SpModification spModification = this._ctx.SpModifications.FirstOrDefault(x => x.MoRecno == Id);
+            SpModSrLink spModSrLink = this._ctx.SpModSrLinks.FirstOrDefault(x => x.MsMono.Equals(spModification.MoNo));
+            if (spModSrLink != null)
+            {
+                SpSupportRequest supportRequest = this._ctx.SpSupportRequests.FirstOrDefault(x => x.SrNo.Equals(spModSrLink.MsSrno));
+                if (supportRequest != null)
+                {
+                    spModification.srNo = supportRequest.SrNo;
+                    spModification.srStatus = supportRequest.SrStat;
+                    SpClient clients = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(supportRequest.SrCurecno));
+                    if (clients != null)
+                    {
+                        spModification.Client = clients.CuNo;
+                    }
+
+                }
+
+            }
+            SpSoftwareMaster softwareMaster = this._ctx.SpSoftwareMasters.FirstOrDefault(x => x.SmRecno.Equals(spModification.MoSmrecno));
+            if (softwareMaster != null)
+            {
+                spModification.program = softwareMaster.SmInname;
+            }
+            SpStaff assignstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(spModification.MoAsgsfrn));
+            if (assignstaff != null)
+            {
+                spModification.assign = assignstaff.SfNo;
+            }
+            SpStaff Loggedstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(spModification.MoLogsfrn));
+            if (Loggedstaff != null)
+            {
+                spModification.logged = Loggedstaff.SfNo;
+            }
+            SpStaff Approvedstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(spModification.MoAppsfrn));
+            if (Approvedstaff != null)
+            {
+                spModification.ApprovedBy = Approvedstaff.SfNo;
+            }
+            SpStaff StaffInDevelopmentBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(spModification.MoAsgsfrn));
+            if (StaffInDevelopmentBy != null)
+            {
+                spModification.InDevelopmentBy = StaffInDevelopmentBy.SfNo;
+            }
+            SpStaff StaffScheduleBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(spModification.MoSchsfrn));
+            if (StaffScheduleBy != null)
+            {
+                spModification.ScheduleBy = StaffScheduleBy.SfNo;
+            }
+            SpStaff StaffvelidationReadyBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(spModification.ValidationReadyBy));
+            if (StaffvelidationReadyBy != null)
+            {
+                spModification.ValidReadyBy = StaffvelidationReadyBy.SfNo;
+            }
+            SpStaff StaffTestedOkBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(spModification.MoTstsfrn));
+            if (StaffTestedOkBy != null)
+            {
+                spModification.TestOkBy = StaffTestedOkBy.SfNo;
+            }
+            SpStaff StaffAssignForQaBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(spModification.AssignForQaBy));
+            if (StaffAssignForQaBy != null)
+            {
+                spModification.AssiForQaBy = StaffAssignForQaBy.SfNo;
+            }
+            SpStaff StaffInQaBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(spModification.InQaBy));
+            if (StaffInQaBy != null)
+            {
+                spModification.InQaStaffBy = StaffInQaBy.SfNo;
+            }
+            SpStaff StaffQaDoneBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(spModification.MoQasfrn));
+            if (StaffQaDoneBy != null)
+            {
+                spModification.QaDoneBy = StaffQaDoneBy.SfNo;
+            }
+            SpStaff StaffCustTestBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(spModification.MoQasfrn));
+            if (StaffQaDoneBy != null)
+            {
+                spModification.QaDoneBy = StaffQaDoneBy.SfNo;
+            }
+            SpMajorRelease majorRelease = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno.Equals(spModification.MoMrrecno));
+            if (majorRelease != null)
+            {
+                spModification.relNo = majorRelease.MrRelno;
+            }
+
             return spModification;
         }
         public SpModification GetByMoNo(string MoNo)

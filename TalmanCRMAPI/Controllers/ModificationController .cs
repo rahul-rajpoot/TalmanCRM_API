@@ -102,10 +102,9 @@ namespace TalmanCRMAPI.Controllers
         }
         [HttpPost]
         [Route("changeStatus")]
-        public SpModification changeStatus([FromBody] SpModification spModification)
+        public ErrorMessageException changeStatus([FromBody] SpModification spModification)
         {
-            this._btx.GetModificationManager().ChangeStatus(spModification);
-            return spModification;
+            return this._btx.GetModificationManager().ChangeStatus(spModification); ;
         }
     }
 }

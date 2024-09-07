@@ -356,7 +356,7 @@ namespace BusinessTeir.BusinessObjects
                             }
                         }
                     }
-                    if (spModification.ChangeStatus.Equals("VALIDATION READY"))
+                    if (spModification.ChangeStatus.Equals("VALIDREADY"))
                     {
                         if (modification != null)
                         {
