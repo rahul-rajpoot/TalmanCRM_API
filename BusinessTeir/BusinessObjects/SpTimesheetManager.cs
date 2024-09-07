@@ -308,12 +308,19 @@ namespace BusinessTeir.BusinessObjects
             ErrorMessageException response = new ErrorMessageException();
 
             List<SpTimesheet> timeSheet = GetSpTimesheetRepository().GetTimeSheetListPdf(listHelper);
+            if (timeSheet != null && timeSheet.Count > 0)
+            {
+                List<SpStaff> staff = GetStaffRepository().GetList().Where(s => listHelper.StaffData.Contains(s.SfRecno)).ToList();
 
-            List<SpStaff> staff = GetStaffRepository().GetList().Where(s => listHelper.StaffData.Contains(s.SfRecno)).ToList();
+                response.body = new StaffTimeSheetDetail(this._btx, this._ctx, this._signedInUserPrivilege).PrintStaffTimeSheetDetail(timeSheet, listHelper.StartDate, listHelper.EndDate, staff);
 
-            response.body = new StaffTimeSheetDetail(this._btx, this._ctx, this._signedInUserPrivilege).PrintStaffTimeSheetDetail(timeSheet, listHelper.StartDate, listHelper.EndDate, staff);
-
-            response.success = true;
+                response.success = true;
+            }
+            if (timeSheet.Count == 0)
+            {
+                response.errorMsg = "No Record Found.";
+                response.success = false;
+            }            
             return response;
         }
 
