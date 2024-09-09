@@ -37,7 +37,7 @@ namespace TalmanCRMAPI.Controllers
                 authToken = login.AuthToken,
                 password = login.Password,
                 name = login.Name,
-                role = login.UserType=="C"?"Customer":"Staff",
+                role = login.UserType=="C    "?"Customer":"Staff",
             };
 
             return new LoginResponseModel(true, "", authDetails); ;
