@@ -174,6 +174,10 @@ namespace DAOTier.ListHelpers
 
         public string CuUser2 { get; set; } = null!;
 
+        public string StartDate { get; set; }
+
+        public string EndDate { get; set; }
+
         public string QuickSearch { get; set; }
     }
 }

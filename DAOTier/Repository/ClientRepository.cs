@@ -65,6 +65,13 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.CuTown.Equals(listHelper.CuTown));
             }
+            if (listHelper.StartDate != null && listHelper.EndDate != null)
+            {
+                DateTime StartDate = listHelper.StartDate == null ? DateTime.Now : DateTime.Parse(listHelper.StartDate);
+                DateTime EndDate = listHelper.EndDate == null ? DateTime.Now : DateTime.Parse(listHelper.EndDate);
+                predicate = predicate.And(p => p.CuCrdate >= StartDate && p.CuCrdate <= EndDate);
+            }
+
 
             if (!String.IsNullOrEmpty(listHelper.CuNo) && listHelper.CuNo != "undefined")
             {
@@ -289,6 +296,11 @@ namespace DAOTeir.Repository
 
             return spClient;
 
+        }
+        public List<SpClient> GetClientListOnStartandEndDate(ClientListHelper listHelper)
+        {
+            IQueryable<SpClient> query = GetQueryCriterion(listHelper);
+            return query.OrderByDescending(x => x.CuNo).ToList();
         }
 
     }

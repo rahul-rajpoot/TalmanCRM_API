@@ -329,5 +329,10 @@ namespace DAOTeir.Repository
             IQueryable<SpTimesheet> query = GetQueryCriterion(listHelper);
             return query.OrderByDescending(x => x.TsRecno).ToList();
         }
+        public List<SpTimesheet> GetTimeSheetListClientPdf(SpTimesheetListHelper listHelper)
+        {
+            IQueryable<SpTimesheet> query = GetQueryCriterion(listHelper);
+            return query.OrderByDescending(x => x.TsRecno).ToList();
+        }
     }
 }

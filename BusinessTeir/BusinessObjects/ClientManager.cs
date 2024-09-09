@@ -1,5 +1,8 @@
-﻿using BusinessTeir.Framework.Utils;
+﻿using Business.Facade;
+using BusinessTeir.ExportImport.Export.Client;
+using BusinessTeir.Framework.Utils;
 using DAOTeir.ListHelpers;
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -9,9 +12,11 @@ namespace BusinessTeir.BusinessObjects
 {
     public class ClientManager : RootManager
     {
+        protected BusinessContext _btx;
         public ClientManager(SignedInUserPrivilege signedInUserPrivilege)
         {
             this._signedInUserPrivilege = signedInUserPrivilege;
+            _btx = new BusinessContext(this._signedInUserPrivilege);
         }
         public ClientListEnvelope GetListEnvelope(ClientListHelper listHelper)
         {
@@ -267,6 +272,24 @@ namespace BusinessTeir.BusinessObjects
         public List<SpClientSystem> GetClientSyaytemListByCuNo(int CuRecno)
         {
             return GetClientRepository().GetSystemList(CuRecno);
+        }
+        public ErrorMessageException SlaTimeSummaryReport(SpTimesheetListHelper listHelper)
+        {
+            ErrorMessageException response = new ErrorMessageException();
+
+            List<SpTimesheet> timeSheet = GetSpTimesheetRepository().GetTimeSheetListClientPdf(listHelper);
+            if (timeSheet != null && timeSheet.Count > 0)
+            {
+                response.body = new CustomerSlaTimes(this._btx, this._ctx, this._signedInUserPrivilege).PrintCustomerSlaTimesSummary(timeSheet, listHelper.StartDate, listHelper.EndDate,listHelper.CuRecno);
+
+                response.success = true;
+            }
+            if (timeSheet.Count == 0)
+            {
+                response.errorMsg = "No Record Found.";
+                response.success = false;
+            }
+            return response;
         }
     }
 }

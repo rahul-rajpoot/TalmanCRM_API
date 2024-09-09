@@ -1,4 +1,5 @@
 ﻿
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -97,7 +98,27 @@ namespace TalmanCRMAPI.Controllers
         {
             return this._btx.GetClientManager().GetClientSyaytemListByCuNo(CuRecno);
         }
-
+        [HttpGet]
+        [Route("SlaTimeSummaryReport/")]
+        public ErrorMessageException SlaTimeSummaryReport([FromQuery] SpTimesheetListHelper listHelper)
+        {
+            try
+            {
+                return this._btx.GetClientManager().SlaTimeSummaryReport(listHelper);
+            }
+            catch (Exception ex)
+            {
+                ErrorMessageException response = new ErrorMessageException();
+                PrintingLog printingLog = new PrintingLog();
+                printingLog.Path = ex.InnerException.ToString();
+                printingLog.Message = ex.Message;
+                printingLog.StackTrace = ex.StackTrace;
+                printingLog.Time = DateTime.Now;
+                this._btx.GetQuotationManager().printlog(printingLog);
+                response.errorMsg = ex.InnerException.ToString();
+                return response;
+            }
+        }
     }
 }
 
