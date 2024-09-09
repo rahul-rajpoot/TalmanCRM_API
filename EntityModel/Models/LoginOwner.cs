@@ -7,7 +7,7 @@ public partial class LoginOwner
 {
     public int RecNo { get; set; }
 
-    public string LoginId { get; set; } = null!;
+    public int? LoginId { get; set; }
 
     public int? EntityRecNo { get; set; }
 }

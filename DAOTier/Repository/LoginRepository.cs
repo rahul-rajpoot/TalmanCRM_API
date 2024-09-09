@@ -76,7 +76,7 @@ namespace DAOTier.Repository
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
         }
-        public void Create(Login login)
+        public Login Create(Login login)
 
         {
             Login Login_dbInstance = this._ctx.Logins.FirstOrDefault(x => x.RecNo.Equals(login.RecNo));
@@ -101,6 +101,7 @@ namespace DAOTier.Repository
                     throw new ErrorMessageException(String.Format("Problem while creating User. Error: {0}", ex.Message));
                 }
             }
+            return login;
         }
 
         public void Update(Login login)

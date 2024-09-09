@@ -711,10 +711,7 @@ public partial class localdbContext : DbContext
 
             entity.Property(e => e.RecNo).HasColumnName("rec_no");
             entity.Property(e => e.EntityRecNo).HasColumnName("entity_rec_no");
-            entity.Property(e => e.LoginId)
-                .HasMaxLength(50)
-                .IsUnicode(false)
-                .HasColumnName("login_id");
+            entity.Property(e => e.LoginId).HasColumnName("login_id");
         });
 
         modelBuilder.Entity<Payment>(entity =>

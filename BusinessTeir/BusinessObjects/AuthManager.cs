@@ -13,23 +13,23 @@ namespace BusinessTeir.BusinessObjects
 
         }
 
-        public SpStaff GetAuthToken(string loginId, string password)
+        public Login GetAuthToken(string loginId, string password)
         {
-            SpStaff login = GetStaffRepository().GetLogin(loginId, password);
+            Login login = GetLoginRepository().GetLogin(loginId, password);
             if (login == null|| !login.Password.Equals(password)) return null;
             return login;
         }
 
-        public SpStaff GetByAuthToken(string authToken)
+        public Login GetByAuthToken(string authToken)
         {
-            SpStaff login = GetStaffRepository().GetByAuthToken(authToken);
+            Login login = GetLoginRepository().GetByAuthToken(authToken);
             return login;
         }
 
         public string ResetAuthToken(long Recno)
         {
             string authToken = Guid.NewGuid().ToString();
-            GetStaffRepository().UpdateAuthToken(Recno, authToken);
+            GetLoginRepository().UpdateAuthToken(Recno, authToken);
             return authToken;
         }
     }
