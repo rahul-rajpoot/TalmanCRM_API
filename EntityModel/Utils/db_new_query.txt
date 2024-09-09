@@ -504,3 +504,22 @@ Alter Table spAttachments ADD ts_recno int;
 ----------------------------------------------------------------------------
 ALTER TABLE spMajorReleases ADD finalize_tin_file VARBINARY(MAX);
 
+
+
+-------------------------------------------------------------------------
+CREATE TABLE [dbo].[Login_owner]
+(
+    [rec_no] INT IDENTITY(1,1) NOT FOR REPLICATION NOT NULL,
+    login_id int,
+	entity_rec_no int
+    CONSTRAINT [Login_owner_pkey] PRIMARY KEY ([rec_no])
+);
+-----------------------------------------------------------------------------
+
+ALTER TABLE Login ADD user_type char(5);
+----------------------------------------------------------------------------
+
+ALTER TABLE spModifications ADD mo_cutoksf int;
+
+ALTER TABLE spModifications ADD mo_cutokdt datetime;
+

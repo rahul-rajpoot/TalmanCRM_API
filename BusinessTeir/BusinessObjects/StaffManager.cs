@@ -57,6 +57,22 @@ namespace BusinessTeir.BusinessObjects
                         emailqueue.SentTime = DateTime.Now;
                         emailqueue.Status = 0;
                     }
+                    Login createLogin = new Login()
+                    {
+                        RecNo = 0,
+                        LoginId = spStaff.SfEmail,
+                        Password = password,
+                        UserType = "S",
+                        Name = spStaff.SfName,
+                    };
+                    Login login = GetLoginRepository().Create(createLogin);
+
+                    LoginOwner loginOwner = new LoginOwner()
+                    {
+                        RecNo = 0,
+                        LoginId = (int)login.RecNo,
+                        EntityRecNo = spStaff.SfRecno,
+                    };
                     GetEmailqueueRepository().Create(emailqueue);
                     transaction.Commit();
                 }

@@ -201,6 +201,7 @@ namespace BusinessTeir.BusinessObjects
                 timeSheetHourForDashboard _hour = new timeSheetHourForDashboard
                 {
                     Hour = hours,
+                    SRModType = "SR",
                     IsWorkingHours = i > overTimeHours ? 0 : 1,
                     minuteList = minuteList
                 };
@@ -258,7 +259,7 @@ namespace BusinessTeir.BusinessObjects
         public void printlog(PrintingLog printing)
         {
             GetSpTimesheetRepository().printlog(printing);
-        }       
+        }
 
         public List<SpTimesheet> GetListforDashboardByMono(int MoRecno)
         {
@@ -320,7 +321,7 @@ namespace BusinessTeir.BusinessObjects
             {
                 response.errorMsg = "No Record Found.";
                 response.success = false;
-            }            
+            }
             return response;
         }
 

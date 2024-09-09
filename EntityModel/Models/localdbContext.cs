@@ -43,6 +43,8 @@ public partial class localdbContext : DbContext
 
     public virtual DbSet<Login> Logins { get; set; }
 
+    public virtual DbSet<LoginOwner> LoginOwners { get; set; }
+
     public virtual DbSet<Payment> Payments { get; set; }
 
     public virtual DbSet<PrintingLog> PrintingLogs { get; set; }
@@ -694,6 +696,22 @@ public partial class localdbContext : DbContext
                 .IsUnicode(false)
                 .HasColumnName("password");
             entity.Property(e => e.Status).HasColumnName("status");
+            entity.Property(e => e.UserType)
+                .HasMaxLength(5)
+                .IsUnicode(false)
+                .IsFixedLength()
+                .HasColumnName("user_type");
+        });
+
+        modelBuilder.Entity<LoginOwner>(entity =>
+        {
+            entity.HasKey(e => e.RecNo).HasName("Login_owner_pkey");
+
+            entity.ToTable("Login_owner");
+
+            entity.Property(e => e.RecNo).HasColumnName("rec_no");
+            entity.Property(e => e.EntityRecNo).HasColumnName("entity_rec_no");
+            entity.Property(e => e.LoginId).HasColumnName("login_id");
         });
 
         modelBuilder.Entity<Payment>(entity =>
@@ -2642,6 +2660,10 @@ public partial class localdbContext : DbContext
                 .IsFixedLength()
                 .HasColumnName("mo_crlogin");
             entity.Property(e => e.MoCrsfrn).HasColumnName("mo_crsfrn");
+            entity.Property(e => e.MoCutokdt)
+                .HasColumnType("datetime")
+                .HasColumnName("mo_cutokdt");
+            entity.Property(e => e.MoCutoksf).HasColumnName("mo_cutoksf");
             entity.Property(e => e.MoCutst).HasColumnName("mo_cutst");
             entity.Property(e => e.MoCutstdt)
                 .HasDefaultValueSql("('')")
