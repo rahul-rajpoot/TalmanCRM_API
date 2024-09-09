@@ -42,7 +42,10 @@ namespace EntityModel.Models
         public string? Hour { get; set; }
 
         [NotMapped]
-        public int? IsWorkingHours { get; set; }
+        public int? IsWorkingHours { get; set; }        
+
+        [NotMapped]
+        public string SRModType { get; set; }
 
         [NotMapped]
         public List<timeSheetMinuteForDashboard>? minuteList { get; set; }
