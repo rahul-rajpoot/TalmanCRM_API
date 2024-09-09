@@ -90,6 +90,21 @@ namespace DAOTeir.Repository
             this._ctx.SpMajorReleases.Update(spMajorRelease);
             this._ctx.SaveChanges();
         }
+
+        public bool SaveTinFile(byte[] fileName, int recNo)
+        {
+            var result = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno == recNo);
+            if (result != null)
+            {
+                result.FinalizeTinFile = fileName;
+                this._ctx.Entry(result).State = EntityState.Modified;
+                this._ctx.Entry(result).Property(e => e.MrRecno).IsModified = false;
+                this._ctx.SaveChanges();
+                return true;
+            }
+            return false;
+        }
+
         public MajorReleaseListEnvelope GetDropdownList()
         {
             List<SpMajorRelease> list = this._ctx.SpMajorReleases.ToList();

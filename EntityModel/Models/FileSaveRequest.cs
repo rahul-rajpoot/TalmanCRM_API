@@ -8,7 +8,10 @@ namespace EntityModel.Models
 {
     public class FileSaveRequest
     {
-        public string Filename { get; set; }
-        public string FileContent { get; set; }
+        public string Filename { get; set; }=null!;
+        public string FileContent { get; set; } = null!;
+        public int recNo { get; set; }
+
+
     }
 }

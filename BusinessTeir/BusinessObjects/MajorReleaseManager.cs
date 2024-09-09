@@ -74,6 +74,12 @@ namespace BusinessTeir.BusinessObjects
         {
             GetMajorReleaseRepository().Delete(mrRecno);
         }
+        public bool SaveTinFile(byte[] fileName, int recNo)
+        {
+           return GetMajorReleaseRepository().SaveTinFile(fileName, recNo);
+        }
+
+
         public MajorReleaseListEnvelope GetDropdownList()
         {
             return GetMajorReleaseRepository().GetDropdownListNo();

@@ -3,6 +3,8 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.AspNetCore.Mvc;
+using NPOI.HPSF;
+using System.Text;
 using TalmanCRMAPI.Controllers;
 
 namespace TalmanCRMAPI.Controllers
@@ -73,5 +75,21 @@ namespace TalmanCRMAPI.Controllers
             MajorReleaseListEnvelope envelope = this._btx.GetMajorReleaseManager().FullList(listHelper);
             return envelope;
         }
+
+        [HttpPut("savetinFile")]
+        public IActionResult SaveTileFile([FromBody] dynamic fileRequest)
+        {
+             string str = fileRequest;
+             byte[] byteArray = Encoding.UTF8.GetBytes(str);
+             this._btx.GetMajorReleaseManager().SaveTinFile(byteArray, fileRequest);
+             return Ok(true);
+        }
+
+        //[HttpGet("downloadTinfile")]
+        //public MajorReleaseListEnvelope DownloadTinFile()
+        //{
+        //    MajorReleaseListEnvelope envelope = this._btx.GetMajorReleaseManager().FullList(listHelper);
+        //    return envelope;
+        //}
     }
 }
