@@ -22,6 +22,11 @@ namespace BusinessTeir.BusinessObjects
             {
                 listHelper = new SupportRequestsListHelper();
             }
+            SpClient client = this.GetClientRepository().GetByCuRecno(this._signedInUserPrivilege.recno);
+            if (client != null)
+            {
+                listHelper.SrCurecno = client.CuRecno;
+            }
             return GetSupportRequestsRepository().GetListEnvelope(listHelper);
         }
         public void Create(SpSupportRequest spSupportRequest)

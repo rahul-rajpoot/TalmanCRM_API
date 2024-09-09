@@ -26,6 +26,12 @@ namespace BusinessTeir.BusinessObjects
             {
                 listHelper = new InvoiceListHelper();
             }
+            SpClient client = this.GetClientRepository().GetByCuRecno(this._signedInUserPrivilege.recno);
+            if (client != null)
+            {
+                listHelper.CuRecNo=client.CuRecno;
+            }
+
             InvoiceListEnvelope invoiceListEnvelope= GetInvoiceRepository().GetListEnvelope(listHelper);
 
             foreach (Invoice invoice in invoiceListEnvelope.results)
@@ -79,13 +85,8 @@ namespace BusinessTeir.BusinessObjects
                         item.InvoiceNumber = invoice.InvoiceNumber;
                         GetInvoiceItemRepository().Create(item);
                     }
-
-
                     InvoiceItem invoiceItem = GetInvoiceItemRepository().Get(invoice.InvoiceNumber);
                     SpStaff spStaff = GetStaffRepository().Get(this._signedInUserPrivilege.recno);
-                    // SpContact spContact = GetContactRepository().Get(supportRequests.SrContact);
-
-
                     Emailqueue emailqueue = new Emailqueue();
 
                     emailqueue.CreatedBy = this._signedInUserPrivilege.recno.ToString();

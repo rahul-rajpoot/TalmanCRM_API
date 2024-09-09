@@ -20,14 +20,14 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<SpSupportRequest> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
-            foreach (var item in list)
-            {
+           foreach( var item in list)
+           {
                 SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.SrCurecno));
                 if (spClient != null)
                 {
                     item.clientCuNo = spClient.CuName;
                 }
-                SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(item.SrLogsfrn));
+                SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x=>x.SfRecno.Equals(item.SrLogsfrn));
                 if (spStaff != null)
                 {
                     item.loggedBy = spStaff.SfName;
@@ -44,7 +44,7 @@ namespace DAOTeir.Repository
                 }
                 if (!String.IsNullOrEmpty(item.SrQuotno))
                 {
-                    item.SrQuotno = null;
+                   item.SrQuotno =null;
                 }
                 if (!String.IsNullOrEmpty(item.SrInvno))
                 {
@@ -66,11 +66,11 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.SrContact.Equals(listHelper.SrContact));
             }
-            if (!String.IsNullOrEmpty(listHelper.SrNo) && listHelper.SrNo != "undefined")
+            if (!String.IsNullOrEmpty(listHelper.SrNo)&& listHelper.SrNo!="undefined")
             {
                 predicate = predicate.And(p => p.SrNo.Equals(listHelper.SrNo));
             }
-            if (listHelper.SrCurecno > 0)
+            if (listHelper.SrCurecno>0&& listHelper.SrCurecno!=null)
             {
                 predicate = predicate.And(p => p.SrCurecno.Equals(listHelper.SrCurecno));
             }
@@ -138,9 +138,9 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.SrBugfix.Equals(listHelper.SrBugfix));
             }
-            if (listHelper.StatusNotIn != null)
+            if (listHelper.StatusNotIn!=null)
             {
-                predicate = predicate.And(p => !p.SrStat.Contains(listHelper.StatusNotIn));
+                predicate = predicate.And(p => !p.SrStat.Contains( listHelper.StatusNotIn));
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
@@ -204,7 +204,7 @@ namespace DAOTeir.Repository
                 {
                     case "client":
                         //listHelper.SrCurecno = int.Parse(filter.value);
-
+                        
                         if (filter.value != null)
                         {
                             listHelper.SrCurecno = int.Parse(filter.value);
@@ -334,7 +334,7 @@ namespace DAOTeir.Repository
                         break;
                 }
             }
-
+            
         }
         public SupportRequestsListEnvelope GetAllList(SupportRequestsListHelper listHelper)
         {
@@ -386,24 +386,24 @@ namespace DAOTeir.Repository
             List<SpSupportRequest> list = query.ToList();
             foreach (var item in list)
             {
-                if (item.SrNactd != null)
+                if (item.SrNactd!=null)
                 {
-                    if (Convert.ToDateTime(item.SrNactd.ToString("dd/MM/yyyy")) == Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")))
+                    if (item.SrNactd==DateTime.Now)
                     {
                         item.ScheduleStatus = "Today";
                     }
-                    if (item.SrNactd < Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")))
+                    if (item.SrNactd > DateTime.Now)
                     {
                         item.ScheduleStatus = "Past";
                     }
                 }
                 item.IsShow = 0;
                 item.SRModificationLit = new List<SpModification>();
-                List<SpModSrLink> spModSrLinkList = this._ctx.SpModSrLinks.Where(x => x.MsSrno.Trim().Equals(item.SrRecno.ToString().Trim())).ToList();
+                List<SpModSrLink> spModSrLinkList = this._ctx.SpModSrLinks.Where(x=>x.MsSrno.Equals(item.SrRecno)).ToList();
 
-                foreach (var data in spModSrLinkList)
+                foreach (var data in spModSrLinkList) 
                 {
-                    SpModification spModification = this._ctx.SpModifications.FirstOrDefault(x => x.MoNo.Equals(data.MsMono));
+                    SpModification spModification = this._ctx.SpModifications.FirstOrDefault(x=>x.MoNo.Equals(data.MsMono));
                     if (spModification == null) continue;
                     item.SRModificationLit.Add(spModification);
                 }

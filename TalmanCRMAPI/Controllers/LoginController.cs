@@ -22,24 +22,22 @@ namespace TalmanCRMAPI.Controllers
         [HttpPost]
         public LoginResponseModel Login([FromBody] LoginModel loginDetails)
         {
-            var role = "Staff";
-            SpStaff login = new AuthManager().GetAuthToken(loginDetails.loginId, loginDetails.password);
+            Login login = new AuthManager().GetAuthToken(loginDetails.loginId, loginDetails.password);
             if (login == null) return new LoginResponseModel(false, "Invalid Username or Password.");
             if(login.Status!=1) return new LoginResponseModel(false, "User is "+ login.StatusDesc(login.Status));
             if (string.IsNullOrEmpty(login.AuthToken))
             {
-                login.AuthToken = new AuthManager().ResetAuthToken(login.SfRecno);
+                login.AuthToken = new AuthManager().ResetAuthToken(login.RecNo);
             }
 
             AuthDetails authDetails = new AuthDetails()
             {
-                recno = login.SfRecno,
-                loginId = login.SfEmail,
+                recno = login.RecNo,
+                loginId = login.LoginId,
                 authToken = login.AuthToken,
                 password = login.Password,
-                name = login.SfName,
-                email = login.SfEmail,
-                role = role,
+                name = login.Name,
+                role = login.UserType=="C"?"Customer":"Staff",
             };
 
             return new LoginResponseModel(true, "", authDetails); ;

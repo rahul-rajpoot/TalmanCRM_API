@@ -9,5 +9,12 @@ namespace EntityModel.Models
     {
         [NotMapped]
         public int role { get; set; }
+        public string? StatusDesc(int status)
+        {
+            if (status == 1) return "Active";
+            if (status == 2) return "Suspended";
+            if (status == 3) return "Gone";
+            return null;
+        }
     }
 }

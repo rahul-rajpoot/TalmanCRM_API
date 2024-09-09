@@ -157,6 +157,10 @@ public partial class SpModification
 
     public bool? IsQaRequired { get; set; }
 
+    public int? MoCutoksf { get; set; }
+
+    public DateTime? MoCutokdt { get; set; }
+
     public virtual ICollection<Sptstlog> Sptstlogs { get; set; } = new List<Sptstlog>();
 
     public virtual ICollection<Spusrt> Spusrts { get; set; } = new List<Spusrt>();

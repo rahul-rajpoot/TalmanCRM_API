@@ -390,7 +390,7 @@ namespace BusinessTeir.BusinessObjects
                             modification.MoTstsfrn = this._signedInUserPrivilege.recno;
                         }
                     }
-                    if (spModification.ChangeStatus.Equals("ASSFORQA"))
+                    if (spModification.ChangeStatus.Equals("ASSFORQA  "))
                     {
                         if (modification != null)
                         {
@@ -441,17 +441,16 @@ namespace BusinessTeir.BusinessObjects
                             modification.MoCutst = spModification.MoCutst;
                         }
                     }
-                    /*if (spModification.ChangeStatus.Equals("CUST TSTOK"))
-                    { 
+                    if (spModification.ChangeStatus.Equals("CUST TSTOK"))
+                    {
                         if (modification != null)
                         {
                             modification.MoStatus = spModification.ChangeStatus;
-                            modification.Mocu = DateTime.Now;
-                            modification.MoCutstsf = this._signedInUserPrivilege.recno;
-                            modification.MoCutst = spModification.MoCutst;
+                            modification.MoCutokdt = DateTime.Now;
+                            modification.MoCutoksf = this._signedInUserPrivilege.recno;
                         }
-                    }*/
-                    if (spModification.ChangeStatus.Equals("COMPLETED"))
+                    }
+                    if (spModification.ChangeStatus.Equals("COMPLETED "))
                     {
                         if (modification != null)
                         {
@@ -493,7 +492,6 @@ namespace BusinessTeir.BusinessObjects
             {
                 modStatusHistory.ShNewstat = "ASSIGNED  ";
             }
-            modStatusHistory.ShNewstat = ChangeStatus;
             modStatusHistory.ShUpdate = DateTime.Now;
             modStatusHistory.ShChgdate = DateTime.Now;
             modStatusHistory.ShDate = DateTime.Now;

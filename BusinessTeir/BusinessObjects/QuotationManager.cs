@@ -24,6 +24,11 @@ namespace BusinessTeir.BusinessObjects
             {
                 listHelper = new QuotationListHelper();
             }
+            SpClient client = this.GetClientRepository().GetByCuRecno(this._signedInUserPrivilege.recno);
+            if (client != null)
+            {
+                listHelper.CuRecNo = client.CuRecno;
+            }
             return GetQuotationRepository().GetListEnvelope(listHelper);
         }
         public Quotation Get(int Recno)

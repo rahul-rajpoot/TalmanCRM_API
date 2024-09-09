@@ -31,7 +31,29 @@ namespace BusinessTeir.BusinessObjects
                     spContact.CtBirthdt = DateTime.Now;
                     spContact.CtChgdate = DateTime.Now;
                     spContact.CtCnfrmdt = DateTime.Now;
-                    GetContactRepository().Create(spContact);                    
+                    GetContactRepository().Create(spContact);
+                    Login login = GetLoginRepository().GetByLoginId(spContact.CtCrmlogid);
+                    if (login == null && spContact.CtCrmstatusf == true)
+                    {
+                        Login createLogin = new Login
+                        {
+                            LoginId = spContact.CtCrmlogid,
+                            Password = spContact.CtCrmpaswrd,
+                            UserType = "C",
+                            Name =spContact.CtName
+                        };
+                        login = GetLoginRepository().Create(createLogin);
+                    }
+                    if (spContact.CtCrmstatusf == true)
+                    {
+                        LoginOwner loginOwner = new LoginOwner
+                        {
+                            RecNo = 0,
+                            LoginId = (int)login.RecNo,
+                            EntityRecNo = spContact.CtRecno,
+                        };
+                    }
+                   
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -64,7 +86,7 @@ namespace BusinessTeir.BusinessObjects
         }
         public SpContact Get(int ctRec)
         {
-            SpContact spContact = GetContactRepository().Get(ctRec);          
+            SpContact spContact = GetContactRepository().Get(ctRec);
             return spContact;
         }
         public List<SpContact> GetDetailByCtCuRecno(int ctCurecno)

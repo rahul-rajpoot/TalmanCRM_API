@@ -39,5 +39,7 @@ public partial class SpMajorRelease
 
     public int? Status { get; set; }
 
+    public byte[]? FinalizeTinFile { get; set; }
+
     public virtual ICollection<SpControl> SpControls { get; set; } = new List<SpControl>();
 }
