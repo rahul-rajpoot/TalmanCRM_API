@@ -70,7 +70,7 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.SrNo.Equals(listHelper.SrNo));
             }
-            if (listHelper.SrCurecno>0)
+            if (listHelper.SrCurecno>0&& listHelper.SrCurecno!=null)
             {
                 predicate = predicate.And(p => p.SrCurecno.Equals(listHelper.SrCurecno));
             }

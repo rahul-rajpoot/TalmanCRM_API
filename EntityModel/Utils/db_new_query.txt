@@ -501,4 +501,6 @@ CREATE TABLE [dbo].[document_print_template]
 );
 -----------------------------------------------------------------------
 Alter Table spAttachments ADD ts_recno int;
+----------------------------------------------------------------------------
+ALTER TABLE spMajorReleases ADD finalize_tin_file VARBINARY(MAX);
 

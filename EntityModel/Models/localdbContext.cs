@@ -2326,6 +2326,7 @@ public partial class localdbContext : DbContext
             entity.HasIndex(e => e.MrRelno, "uix_MR_RELNO").IsUnique();
 
             entity.Property(e => e.MrRecno).HasColumnName("mr_recno");
+            entity.Property(e => e.FinalizeTinFile).HasColumnName("finalize_tin_file");
             entity.Property(e => e.MrActdate)
                 .HasDefaultValueSql("('')")
                 .HasColumnType("datetime")

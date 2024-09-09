@@ -390,7 +390,7 @@ namespace BusinessTeir.BusinessObjects
                             modification.MoTstsfrn = this._signedInUserPrivilege.recno;
                         }
                     }
-                    if (spModification.ChangeStatus.Equals("ASSFORQA"))
+                    if (spModification.ChangeStatus.Equals("ASSFORQA  "))
                     {
                         if (modification != null)
                         {
@@ -493,7 +493,6 @@ namespace BusinessTeir.BusinessObjects
             {
                 modStatusHistory.ShNewstat = "ASSIGNED  ";
             }
-            modStatusHistory.ShNewstat = ChangeStatus;
             modStatusHistory.ShUpdate = DateTime.Now;
             modStatusHistory.ShChgdate = DateTime.Now;
             modStatusHistory.ShDate = DateTime.Now;
