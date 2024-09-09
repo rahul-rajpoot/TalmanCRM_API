@@ -16,4 +16,6 @@ public partial class Login
     public string Name { get; set; } = null!;
 
     public string AuthToken { get; set; } = null!;
+
+    public string? UserType { get; set; }
 }
