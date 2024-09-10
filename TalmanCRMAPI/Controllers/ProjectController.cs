@@ -57,6 +57,12 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetProjectManager().onActiveProject(PjRecno);
         }
+        [HttpGet("All/list")]
+        public ProjectListEnvelope ReasonList()
+        {
+            ProjectListEnvelope envelope = this._btx.GetProjectManager().GetDropdownList();
+            return envelope;
+        }
     }
 }
 
