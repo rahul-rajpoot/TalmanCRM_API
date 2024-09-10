@@ -5,6 +5,7 @@ using BusinessTeir.Framework.Utils;
 using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
+using DAOTier.UtilDtos;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
 using NPOI.OpenXmlFormats.Spreadsheet;
@@ -45,9 +46,12 @@ namespace BusinessTeir.BusinessObjects
 
                     decimal startTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime);
                     decimal endTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.EndTime);
-                    spTimesheet.TsMinutes = startTimeInDecimal - (endTimeInDecimal);
+                    spTimesheet.TsMinutes = endTimeInDecimal - startTimeInDecimal;
                     spTimesheet.TsCrdate = DateTime.Now;
                     spTimesheet.TsCrlogin = "";
+
+                    spTimesheet.StartTime = DateHelper.RoundUp(spTimesheet.TsSttime).ToString("hh:ss");
+                    spTimesheet.EndTime = TimeOnly.Parse(spTimesheet.StartTime).AddMinutes((double)spTimesheet.TsMinutes).ToString();
 
                     if (spTimesheet.TsLinkedSR == true)
                     {
