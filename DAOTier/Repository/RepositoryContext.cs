@@ -182,7 +182,10 @@ namespace DAOTeir.Repository
         {
             return new InvoiceServiceRepository(this._ctx);
         }
-    
+        public LoginRoleRepository GetLoginRoleRepository()
+        {
+            return new LoginRoleRepository(this._ctx);
+        }
 
-}
+    }
 }

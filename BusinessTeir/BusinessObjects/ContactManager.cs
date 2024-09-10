@@ -40,20 +40,21 @@ namespace BusinessTeir.BusinessObjects
                             LoginId = spContact.CtCrmlogid,
                             Password = spContact.CtCrmpaswrd,
                             UserType = "C",
-                            Name =spContact.CtName
+                            Name = spContact.CtName
                         };
                         login = GetLoginRepository().Create(createLogin);
                     }
                     if (spContact.CtCrmstatusf == true)
                     {
-                        LoginOwner loginOwner = new LoginOwner
+                        LoginRole loginOwner = new LoginRole
                         {
                             RecNo = 0,
                             LoginId = (int)login.RecNo,
                             EntityRecNo = spContact.CtRecno,
                         };
+                        GetLoginRoleRepository().Create(loginOwner);
                     }
-                   
+
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -77,7 +78,43 @@ namespace BusinessTeir.BusinessObjects
                     GetContactRepository().Update(spContact);
                     if (spContact.CtCrmstatusf != true)
                     {
+                        LoginRole loginRoles = GetLoginRoleRepository().GetByCtRecno(spContact.CtRecno);
+                        if (loginRoles != null)
+                        {
+                            List<LoginRole> loginRoleList = GetLoginRoleRepository().GetListByLoginid(loginRoles.LoginId);
+                            if (loginRoleList != null && loginRoleList.Count == 1)
+                            {
+                                GetLoginRepository().Delete(loginRoleList[0].EntityRecNo);
+                            }
+                            GetLoginRoleRepository().Delete(loginRoles);
+                        }
+                    }
+                    else
+                    {
+                        LoginRole loginRoles = GetLoginRoleRepository().GetByCtRecno(spContact.CtRecno);
+                        if (loginRoles == null)
+                        {
+                            Login login = GetLoginRepository().GetByLoginId(spContact.CtCrmlogid);
+                            if (login == null)
+                            {
+                                Login createLogin = new Login
+                                {
+                                    LoginId = spContact.CtCrmlogid,
+                                    Password = spContact.CtCrmpaswrd,
+                                    UserType = "C",
+                                    Name = spContact.CtName
+                                };
+                                login = GetLoginRepository().Create(createLogin);
+                            }
 
+                            LoginRole loginOwner = new LoginRole
+                            {
+                                RecNo = 0,
+                                LoginId = (int)login.RecNo,
+                                EntityRecNo = spContact.CtRecno,
+                            };
+                            GetLoginRoleRepository().Create(loginOwner);
+                        }
                     }
                     transaction.Commit();
                 }
@@ -104,6 +141,16 @@ namespace BusinessTeir.BusinessObjects
         }
         public void Delete(int ctRecno)
         {
+            LoginRole loginRoles = GetLoginRoleRepository().GetByCtRecno(ctRecno);
+            if (loginRoles != null)
+            {
+                List<LoginRole> loginRoleList = GetLoginRoleRepository().GetListByLoginid(loginRoles.LoginId);
+                if (loginRoleList != null && loginRoleList.Count == 1)
+                {
+                    GetLoginRepository().Delete(loginRoleList[0].EntityRecNo);
+                }
+                GetLoginRoleRepository().Delete(loginRoles);
+            }
             GetContactRepository().Delete(ctRecno);
         }
     }

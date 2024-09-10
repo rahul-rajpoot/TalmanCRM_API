@@ -18,15 +18,10 @@ namespace TalmanCRMAPI.Controllers
             return envelope;
         }
 
-        [HttpGet("GetDashBoardTimesheetListbySrNo/{srNo}")]
-        public List<timeSheetHourForDashboard> GetTimesheetListbySrNo(int srNo)
+        [HttpPost("GetDashBoardTimesheetList/{date}")]
+        public List<timeSheetHourForDashboard> GetTimesheetListbySrNo(DateTime date)
         {
-            return this._btx.GetSpTimesheetManager().GetListForDashboardBySrNo(srNo);
-        }
-        [HttpGet("GetDashBoardTimesheetListbyMoRecno/{MoRecno}")]
-        public List<SpTimesheet> GetTimesheetListbyMono(int MoRecno)
-        {
-            return this._btx.GetSpTimesheetManager().GetListByMono(MoRecno);
+            return this._btx.GetSpTimesheetManager().GetListForDashboardBySrNo(date);
         }
     } 
 }
