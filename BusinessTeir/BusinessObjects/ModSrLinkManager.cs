@@ -57,21 +57,25 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetModSrLinkRepository().Get(Id);
         }
-        public void Delete(SpModSrLink  spModSrLink)
+        public void Delete(int recno)
         {
-            /*using (var transaction = this._ctx.Database.BeginTransaction())
+            using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
                 {
-                    GetModSrLinkRepository().Delete(spModSrLink);
-                    transaction.Commit();
+                    SpModSrLink spModSrLink =GetModSrLinkRepository().Get(recno);
+                    if (spModSrLink!=null)
+                    {
+                        GetModSrLinkRepository().Delete(spModSrLink);
+                        transaction.Commit();
+                    }
                 }
                 catch (Exception e)
                 {
                     transaction.Rollback();
                     throw new Exception("Problem while Delete User it's dependents in DB: " + e.StackTrace);
                 }
-            }*/
+            }
         }
         public List<SpModSrLink> GetSRModLinkbySrNo(string srNo)
         {

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace EntityModel.Models;
 
-public partial class LoginOwner
+public partial class LoginRole
 {
     public int RecNo { get; set; }
 

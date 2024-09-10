@@ -43,7 +43,7 @@ public partial class localdbContext : DbContext
 
     public virtual DbSet<Login> Logins { get; set; }
 
-    public virtual DbSet<LoginOwner> LoginOwners { get; set; }
+    public virtual DbSet<LoginRole> LoginRoles { get; set; }
 
     public virtual DbSet<Payment> Payments { get; set; }
 
@@ -703,11 +703,11 @@ public partial class localdbContext : DbContext
                 .HasColumnName("user_type");
         });
 
-        modelBuilder.Entity<LoginOwner>(entity =>
+        modelBuilder.Entity<LoginRole>(entity =>
         {
             entity.HasKey(e => e.RecNo).HasName("Login_owner_pkey");
 
-            entity.ToTable("Login_owner");
+            entity.ToTable("Login_role");
 
             entity.Property(e => e.RecNo).HasColumnName("rec_no");
             entity.Property(e => e.EntityRecNo).HasColumnName("entity_rec_no");

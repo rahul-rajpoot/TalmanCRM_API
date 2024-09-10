@@ -36,13 +36,7 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetModSrLinkManager().Update(spModSrLink);
             return spModSrLink;
         }
-        /*[HttpPost]
-        [Route("Delete/")]
-        public SpUserTable DeleteUser([FromBody] SpUserTable spUser)
-        {
-            this._btx.GetSpUserTablesManager().Delete(spUser);
-            return spUser;
-        }*/
+       
         [HttpGet("GetSRModLinkbySrNo/{srNo}")]
         public List<SpModSrLink> GetSRModLinkbySrNo(string srNo)
         {
@@ -60,6 +54,14 @@ namespace TalmanCRMAPI.Controllers
         {
             return this._btx.GetModSrLinkManager().linkSRToModification(SrNo, MoNo); 
         }
+
+        [HttpPost]
+        [Route("delete/{recno}")]
+        public void delete(int recno)
+        {
+            this._btx.GetModSrLinkManager().Delete(recno);
+        }
+
     }
 }
 

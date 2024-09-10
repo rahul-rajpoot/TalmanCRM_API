@@ -75,6 +75,10 @@ namespace BusinessTeir.BusinessObjects
                     spContact.CtChgdate = (DateTime)spContact.createCtChgdate;
                     spContact.CtCnfrmdt = (DateTime)spContact.createCtCnfrmdt;
                     GetContactRepository().Update(spContact);
+                    if (spContact.CtCrmstatusf != true)
+                    {
+
+                    }
                     transaction.Commit();
                 }
                 catch (Exception e)
