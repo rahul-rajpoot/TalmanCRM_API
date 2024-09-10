@@ -133,7 +133,7 @@ namespace BusinessTeir.BusinessObjects
             return spTimesheetList;
         }
 
-        public List<timeSheetHourForDashboard> GetListForDashboardBySrNo(int srNo)
+        public List<timeSheetHourForDashboard> GetListForDashboardBySrNo(DateTime date)
         {
             int startHours = 5;
             int endHours = 23;
@@ -141,7 +141,7 @@ namespace BusinessTeir.BusinessObjects
 
             List<timeSheetHourForDashboard> _timeSheetHourForDashboard = new List<timeSheetHourForDashboard>();
 
-            List<SpTimesheet> spTimesheetList = GetSpTimesheetRepository().GetListBySrNo(srNo);
+            List<SpTimesheet> spTimesheetList = GetSpTimesheetRepository().GetListByDate(date);
             foreach (SpTimesheet spTimesheet in spTimesheetList)
             {
                 spTimesheet.IsShow = 0;
