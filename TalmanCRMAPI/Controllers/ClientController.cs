@@ -119,6 +119,12 @@ namespace TalmanCRMAPI.Controllers
                 return response;
             }
         }
+        [HttpGet("All/list")]
+        public ClientListEnvelope ClientList()
+        {
+            ClientListEnvelope envelope = this._btx.GetClientManager().GetDropdownList();
+            return envelope;
+        }
     }
 }
 
