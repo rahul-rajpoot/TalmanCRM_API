@@ -57,6 +57,7 @@ namespace BusinessTeir.BusinessObjects
                         emailqueue.SentTime = DateTime.Now;
                         emailqueue.Status = 0;
                     }
+                    GetEmailqueueRepository().Create(emailqueue);
                     Login createLogin = new Login()
                     {
                         RecNo = 0,
@@ -67,13 +68,13 @@ namespace BusinessTeir.BusinessObjects
                     };
                     Login login = GetLoginRepository().Create(createLogin);
 
-                    LoginOwner loginOwner = new LoginOwner()
+                    LoginRole loginOwner = new LoginRole()
                     {
                         RecNo = 0,
                         LoginId = (int)login.RecNo,
                         EntityRecNo = spStaff.SfRecno,
                     };
-                    GetEmailqueueRepository().Create(emailqueue);
+                    GetLoginRoleRepository().Create(loginOwner);
                     transaction.Commit();
                 }
                 catch (Exception e)

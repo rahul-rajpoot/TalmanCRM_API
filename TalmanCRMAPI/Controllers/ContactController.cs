@@ -12,19 +12,19 @@ namespace TalmanCRMAPI.Controllers
     public class ContactController : RootApiController
     {                
         [HttpGet("list")]
-        public ContactListEnvelope LocationsList([FromQuery] ContactListHelper listHelper)
+        public ContactListEnvelope ContactList([FromQuery] ContactListHelper listHelper)
         {
             ContactListEnvelope envelope = this._btx.GetSpContactsManager().GetListEnvelope(listHelper);
             return envelope;
         }
         [HttpGet("{CtRecno}")]
-        public SpContact GetPortVisit(int CtRecno)
+        public SpContact GetContact(int CtRecno)
         {
             return this._btx.GetSpContactsManager().Get(CtRecno);
         }
         [HttpPost]
         [Route("Create/")]
-        public SpContact SaveCargo([FromBody] SpContact spContact)
+        public SpContact ContactCargo([FromBody] SpContact spContact)
         {
             this._btx.GetSpContactsManager().Create(spContact);
             return spContact;

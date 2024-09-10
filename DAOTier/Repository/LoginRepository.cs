@@ -121,5 +121,19 @@ namespace DAOTier.Repository
                 }
             }
         }
+        public void Delete(int? recNo)
+        {
+            try
+            {
+                Login login = this._ctx.Logins.FirstOrDefault(x => x.RecNo == recNo);
+                this._ctx.Logins.Remove(login);
+                this._ctx.SaveChanges();
+
+            }
+            catch (Exception e)
+            {
+                throw new Exception("Problem while deleting Login from DB: " + e.Message, e);
+            }
+        }
     }
 }

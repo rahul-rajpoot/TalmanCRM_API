@@ -136,19 +136,9 @@ namespace DAOTeir.Repository
         .Where(x => x.SrCurecno == cuRecno)
         .Select(p => p.SrRecno)
         .ToList();
-            /*List<SpSupportRequest> list = this._ctx.SpSupportRequests.Where(x => x.SrCurecno == cuRecno).ToList();
-            List<int> getListSupportRecno = list.Select(p => p.SrRecno).ToList();*/
             return getListSupportRecno;
         }
-       /* private List<int> GetListStaff(int? sfRecno)
-        {
-            List<int> getListStaffRecno= this._ctx.SpStaffs
-        .Where(x => x.SfRecno == sfRecno)
-        .Select(p => p.SfRecno)
-        .ToList();
-           
-            return getListStaffRecno;
-        }*/
+      
         public SpTimesheet Get(int TsRecno)
         {
             SpTimesheet spTimesheet = this._ctx.SpTimesheets.FirstOrDefault(x => x.TsRecno == TsRecno);    
@@ -165,12 +155,16 @@ namespace DAOTeir.Repository
             this._ctx.SpTimesheets.Update(spTimesheet);
             this._ctx.SaveChanges();
         }
-        public List<SpTimesheet> GetListBySrNo(int srNo)
+        public List<SpTimesheet> GetListByDate(DateTime date)
         {
-            List<SpTimesheet> spTimesheetList = this._ctx.SpTimesheets.Where(x => x.TsSrrecno == srNo).ToList();
+            List<SpTimesheet> spTimesheetList = this._ctx.SpTimesheets.Where(x => x.TsSttime == date).ToList();
             return spTimesheetList;
         }
-
+        public List<SpTimesheet> GetListBySrNo(int srRecno)
+        {
+            List<SpTimesheet> spTimesheetList = this._ctx.SpTimesheets.Where(x => x.TsSrrecno == srRecno).ToList();
+            return spTimesheetList;
+        }
 
         public List<SpTimesheet> GetListByMoNo(int MoRecno)
         {
@@ -268,7 +262,6 @@ namespace DAOTeir.Repository
                             {
                                 listHelper.TsSrrecno= spSupportRequest.SrRecno;
                             }
-                                //listHelper.CuRecno = int.Parse(filter.value);
                         }
 
                         break;
@@ -282,7 +275,6 @@ namespace DAOTeir.Repository
                             {
                                 listHelper.TsSfrecno = spStaff.SfRecno;
                             }
-                            //listHelper.CuRecno = int.Parse(filter.value);
                         }
                         break;
 
@@ -296,18 +288,6 @@ namespace DAOTeir.Repository
                             listHelper.TsChgeF = true;
                         }
                         break;
-
-                    // case "fromDate":
-                    //     if (DateTime.TryParse(filter.value, out DateTime fromDate))
-                    //         listHelper.PjFrdate = fromDate;
-                    //     break;
-                    // case "toDate":
-                    //     if (DateTime.TryParse(filter.value, out DateTime toDate))
-                    //         listHelper.PjTodate = toDate;
-                    //     break; ;
-                    // case "Desc":
-                    //     listHelper.PjDesc = filter.value;
-                    //     break;
                     default:
                         break;
                 }
