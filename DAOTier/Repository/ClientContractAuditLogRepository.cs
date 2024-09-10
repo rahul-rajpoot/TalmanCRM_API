@@ -3,6 +3,8 @@ using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using DAOTier.Exceptions;
+using DAOTier.UtilDtos;
+using System.Text.RegularExpressions;
 
 
 namespace DAOTeir.Repository
@@ -30,12 +32,25 @@ namespace DAOTeir.Repository
         }
         public IQueryable<ClientContractAuditLog> GetQueryCriterion(ClientContractAuditLogListHelper listHelper)
         {
+            this.SetAdvancedGridFilters(listHelper);
             IQueryable<ClientContractAuditLog> query = this._ctx.ClientContractAuditLogs;
             var predicate = PredicateBuilder.True<ClientContractAuditLog>();
 
             if (listHelper.RecNo > 0)
             {
                 predicate = predicate.And(p => p.RecNo == listHelper.RecNo);
+            }
+            if (listHelper.ActionBy > 0)
+            {
+                predicate = predicate.And(p => p.ActionBy == listHelper.ActionBy);
+            }
+            if (!String.IsNullOrEmpty(listHelper.Actions))
+            {
+                predicate = predicate.And(p => p.Actions == listHelper.Actions);
+            }
+            if (listHelper.ActionDate != null)
+            {
+                predicate = predicate.And(p => p.ActionDate >= (listHelper.ActionDate));
             }
             if (listHelper.RecordNo > 0)
             {
@@ -275,6 +290,51 @@ namespace DAOTeir.Repository
                 item.ActionByName = spStaff.SfName;
             }
             return item.ActionByName;
+        }
+
+        private void SetAdvancedGridFilters(ClientContractAuditLogListHelper listHelper)
+        {
+            if (string.IsNullOrEmpty(listHelper.advancedFilters)) return;
+            List<GridFilter> filters = new List<GridFilter>();
+
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("[", "");
+            listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
+
+            foreach (Match match in Regex.Matches(listHelper.advancedFilters, @"\{[^}]+\}"))
+            {
+                if (match.Value.StartsWith("{"))
+                {
+                    string param = match.Value.Trim().Replace("{", "").Replace("}", "");
+                    string[] tokens = param.Split(',');
+                    if (tokens.Length < 2) continue;
+                    filters.Add(new GridFilter(tokens[0].Split(':')[1].Trim('"'), "eq", tokens[1].Split(':')[1].Trim('"')));
+                }
+            }
+
+            foreach (GridFilter filter in filters)
+            {
+                switch (filter.property)
+                {
+                    case "ClientName":
+                        listHelper.Actions = filter.value;
+                        break;
+
+                    case "actions":
+                        listHelper.Actions = filter.value;
+                        break;
+
+                    case "actionBy":
+                        listHelper.ActionBy = int.Parse( filter.value);
+                        break;
+
+                    case "actionDate":
+                        string Cmpstrtdt = filter.value.Replace("T00", "");
+                        listHelper.ActionDate = DateTime.Parse(Cmpstrtdt);
+                        break;
+                    default:
+                        break;
+                }
+            }
         }
     }
 }

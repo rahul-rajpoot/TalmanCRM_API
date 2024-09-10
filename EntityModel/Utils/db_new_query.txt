@@ -507,7 +507,7 @@ ALTER TABLE spMajorReleases ADD finalize_tin_file VARBINARY(MAX);
 
 
 -------------------------------------------------------------------------
-CREATE TABLE [dbo].[Login_owner]
+CREATE TABLE [dbo].[Login_role]
 (
     [rec_no] INT IDENTITY(1,1) NOT FOR REPLICATION NOT NULL,
     login_id int,
