@@ -236,6 +236,39 @@ namespace BusinessTeir.BusinessObjects
 
         //    GetEmailqueueRepository().Create(emailqueue);
         //}
+        public void changeStatusOutstand(string srRecno)
+        {
+            GetSupportRequestsRepository().changeStatusOutstand(srRecno);
+        }
+
+        public void changeStatusApprove(string srRecno)
+        {
+            GetSupportRequestsRepository().changeStatusApprove(srRecno);
+        }
+        public void changeStatusComplete(string srRecno)
+        {
+            GetSupportRequestsRepository().changeStatusComplete(srRecno);
+        }
+
+        public void changeStatusModLogged(string srRecno)
+        {
+            GetSupportRequestsRepository().changeStatusModLogged(srRecno);
+        }
+
+        public void changeStatusModApproved(string srRecno)
+        {
+            GetSupportRequestsRepository().changeStatusModApproved(srRecno);
+        }
+
+        public void changeStatusModCompleted(string srRecno)
+        {
+            GetSupportRequestsRepository().changeStatusModCompleted(srRecno);
+        }
+
+        public void changeStatusInfo(string srRecno)
+        {
+            GetSupportRequestsRepository().changeStatusInfo(srRecno);
+        }
 
     }
 }

@@ -62,6 +62,59 @@ namespace TalmanCRMAPI.Controllers
             SupportRequestsListEnvelope envelope = this._btx.GetSupportRequestsManager().GetAllList(listHelper);
             return envelope;
         }
+
+
+        [HttpPost]
+        [Route("changeStatusOutstand/{srRecno}")]
+        public void changeStatusOutstand(string srRecno)
+        {
+            this._btx.GetSupportRequestsManager().changeStatusOutstand(srRecno);
+        }
+
+
+        [HttpPost]
+        [Route("changeStatusApprove/{srRecno}")]
+        public void changeStatusApprove(string srRecno)
+        {
+            this._btx.GetSupportRequestsManager().changeStatusApprove(srRecno);
+        }
+
+
+        [HttpPost]
+        [Route("changeStatusComplete/{srRecno}")]
+        public void changeStatusComplete(string srRecno)
+        {
+            this._btx.GetSupportRequestsManager().changeStatusComplete(srRecno);
+        }
+
+        [HttpPost]
+        [Route("changeStatusModLogged/{srRecno}")]
+        public void changeStatusModLogged(string srRecno)
+        {
+            this._btx.GetSupportRequestsManager().changeStatusModLogged(srRecno);
+        }
+
+        [HttpPost]
+        [Route("changeStatusModApproved/{srRecno}")]
+        public void changeStatusModApproved(string srRecno)
+        {
+            this._btx.GetSupportRequestsManager().changeStatusModApproved(srRecno);
+        }
+
+        [HttpPost]
+        [Route("changeStatusModCompleted/{srRecno}")]
+        public void changeStatusModCompleted(string srRecno)
+        {
+            this._btx.GetSupportRequestsManager().changeStatusModCompleted(srRecno);
+        }
+
+        [HttpPost]
+        [Route("changeStatusInfo/{srRecno}")]
+        public void changeStatusInfo(string srRecno)
+        {
+            this._btx.GetSupportRequestsManager().changeStatusInfo(srRecno);
+        }
+
     }
    
 }
