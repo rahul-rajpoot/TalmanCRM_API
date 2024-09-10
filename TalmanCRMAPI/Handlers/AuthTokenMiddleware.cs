@@ -43,13 +43,13 @@ public class AuthTokenMiddleware
                     authToken = authToken;
                 }
                 Login login = new AuthManager().GetByAuthToken(authToken);
-/*
-                if (login == null)
-                {
-                    context.Response.StatusCode = 401;
-                    await context.Response.WriteAsync("Unauthorized client");
-                    return;
-                }*/
+                /*
+                                if (login == null)
+                                {
+                                    context.Response.StatusCode = 401;
+                                    await context.Response.WriteAsync("Unauthorized client");
+                                    return;
+                                }*/
 
                 //List<Igxxurole> roles = new AuthManager().GetRoles(igxxusere.UserId);
                 //if (roles != null)
@@ -71,7 +71,8 @@ public class AuthTokenMiddleware
                     name = login.Name,
                     loginId = login.LoginId,
                     authToken = login.AuthToken,
-                    recno = (int)login.RecNo
+                    recno = (int)login.RecNo,
+                    userType = login.UserType
                 };
                 context.Items.Add("BusinessContext", new BusinessContext(authPrivilages));
             }

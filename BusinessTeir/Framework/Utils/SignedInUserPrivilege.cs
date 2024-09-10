@@ -10,6 +10,7 @@ namespace BusinessTeir.Framework.Utils
         public string? loginId { get; set; }
         public String name { get; set; }
         public String authToken { get; set; }
+        public String userType { get; set; }
 
     }
 }

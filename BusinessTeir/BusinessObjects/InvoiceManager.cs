@@ -26,10 +26,13 @@ namespace BusinessTeir.BusinessObjects
             {
                 listHelper = new InvoiceListHelper();
             }
-            SpClient client = this.GetClientRepository().GetByCuRecno(this._signedInUserPrivilege.recno);
-            if (client != null)
+            if (this._signedInUserPrivilege.userType.ToString() == "C")
             {
-                listHelper.CuRecNo=client.CuRecno;
+                SpClient client = this.GetClientRepository().GetByCuRecno(this._signedInUserPrivilege.recno);
+                if (client != null)
+                {
+                    listHelper.CuRecNo = client.CuRecno;
+                }
             }
 
             InvoiceListEnvelope invoiceListEnvelope= GetInvoiceRepository().GetListEnvelope(listHelper);

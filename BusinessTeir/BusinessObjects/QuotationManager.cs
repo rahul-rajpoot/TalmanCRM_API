@@ -24,10 +24,13 @@ namespace BusinessTeir.BusinessObjects
             {
                 listHelper = new QuotationListHelper();
             }
-            SpClient client = this.GetClientRepository().GetByCuRecno(this._signedInUserPrivilege.recno);
-            if (client != null)
+            if (this._signedInUserPrivilege.userType.ToString() == "C")
             {
-                listHelper.CuRecNo = client.CuRecno;
+                SpClient client = this.GetClientRepository().GetByCuRecno(this._signedInUserPrivilege.recno);
+                if (client != null)
+                {
+                    listHelper.CuRecNo = client.CuRecno;
+                }
             }
             return GetQuotationRepository().GetListEnvelope(listHelper);
         }
