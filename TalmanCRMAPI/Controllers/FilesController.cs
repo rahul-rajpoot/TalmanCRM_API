@@ -15,17 +15,15 @@ namespace TalmanCRMAPI.Controllers
 
         }
 
-
         [HttpGet("all-files")]
         public IActionResult GetAllFiles(string folderPath)
         {
+            List<string> fileList = new List<string>();
             try
             {
                 string[] files = Directory.GetFiles(folderPath);
                 var keywords = new[] { "MX", "COREMETA", "DBCXREG", "SDTMETA", "SDTUSER" };
                 var filteredFiles = files.Where(file => keywords.Any(keyword => file.Contains(keyword))).ToArray();
-
-                List<string> fileList = new List<string>();
 
                 foreach (var file in filteredFiles)
                 {
@@ -35,11 +33,11 @@ namespace TalmanCRMAPI.Controllers
             }
             catch (DirectoryNotFoundException)
             {
-                return null;
+                return BadRequest(fileList);
             }
             catch (Exception ex)
             {
-                return null;
+                return BadRequest(fileList);
             }
         }
     }

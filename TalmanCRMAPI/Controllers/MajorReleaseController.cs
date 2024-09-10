@@ -3,8 +3,10 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 using NPOI.HPSF;
 using System.Text;
+using System.Text.Json.Nodes;
 using TalmanCRMAPI.Controllers;
 
 namespace TalmanCRMAPI.Controllers
@@ -77,19 +79,35 @@ namespace TalmanCRMAPI.Controllers
         }
 
         [HttpPut("savetinFile")]
-        public IActionResult SaveTileFile([FromBody] dynamic fileRequest)
+        public IActionResult SaveTileFile([FromBody] FileRequest fileRequest)
         {
-             string str = fileRequest;
-             byte[] byteArray = Encoding.UTF8.GetBytes(str);
-             this._btx.GetMajorReleaseManager().SaveTinFile(byteArray, fileRequest);
-             return Ok(true);
+            if (fileRequest != null)
+            {
+                try
+                {
+                    string jsonString = JsonConvert.SerializeObject(fileRequest, Formatting.Indented);
+                    var reqObj = JsonConvert.DeserializeObject<FileRequest>(jsonString);
+                    byte[] byteArray = Encoding.UTF8.GetBytes(reqObj.FileContent);
+                    this._btx.GetMajorReleaseManager().SaveTinFile(byteArray, reqObj.recNo);
+                    return Ok(true);
+                }
+                catch (Exception)
+                {
+                    return BadRequest(true);
+                }
+            }
+            return BadRequest(true);
         }
 
-        //[HttpGet("downloadTinfile")]
-        //public MajorReleaseListEnvelope DownloadTinFile()
-        //{
-        //    MajorReleaseListEnvelope envelope = this._btx.GetMajorReleaseManager().FullList(listHelper);
-        //    return envelope;
-        //}
+        [HttpGet("downloadTinfile")]
+        public IActionResult DownloadTinFile(int recNo)
+        {
+            if (recNo!=0)
+            {
+                var result = this._btx.GetMajorReleaseManager().GetTinFile(recNo);
+                return Ok(result);
+            }
+            return BadRequest("Invalid Request");
+        }
     }
 }
