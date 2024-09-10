@@ -22,11 +22,14 @@ namespace BusinessTeir.BusinessObjects
             {
                 listHelper = new SupportRequestsListHelper();
             }
-            //SpClient client = this.GetClientRepository().GetByCuRecno(this._signedInUserPrivilege.recno);
-            //if (client != null)
-            //{
-            //    listHelper.SrCurecno = client.CuRecno;
-            //}
+            if (this._signedInUserPrivilege.userType.ToString() == "C")
+            {
+                SpClient client = this.GetClientRepository().GetByCuRecno(this._signedInUserPrivilege.recno);
+                if (client != null)
+                {
+                    listHelper.SrCurecno = client.CuRecno;
+                }
+            }
             return GetSupportRequestsRepository().GetListEnvelope(listHelper);
         }
         public void Create(SpSupportRequest spSupportRequest)
@@ -40,7 +43,7 @@ namespace BusinessTeir.BusinessObjects
                     spSupportRequest.SrDepdate = DateTime.Now;
                     spSupportRequest.SrInvdate = DateTime.Now;
                     spSupportRequest.SrCrdate = DateTime.Now;
-                    spSupportRequest.SrChgdate=DateTime.Now;
+                    spSupportRequest.SrChgdate = DateTime.Now;
                     spSupportRequest.SrOutdate = DateTime.Now;
                     spSupportRequest.SrReqdate = DateTime.Now;
                     spSupportRequest.SrEdelvd = DateTime.Now;
@@ -142,7 +145,7 @@ namespace BusinessTeir.BusinessObjects
                     {
                         spSupportRequest.SrChgdate = (DateTime)spSupportRequest.createSrChgdate;
                     }
-                    if(spSupportRequest.SrInvno==null) { spSupportRequest.SrInvno = "        ";}
+                    if (spSupportRequest.SrInvno == null) { spSupportRequest.SrInvno = "        "; }
                     spSupportRequest.SrUpsfrn = this._signedInUserPrivilege.recno;
                     if (spSupportRequest.SrBugfix == null) { spSupportRequest.SrBugfix = "        "; }
                     GetSupportRequestsRepository().Update(spSupportRequest);
@@ -158,12 +161,12 @@ namespace BusinessTeir.BusinessObjects
         public SpSupportRequest Get(string SrNo)
         {
             SpSupportRequest spSupportRequest = GetSupportRequestsRepository().Get(SrNo);
-            if (spSupportRequest !=null && spSupportRequest.SrCurecno>0)
+            if (spSupportRequest != null && spSupportRequest.SrCurecno > 0)
             {
                 SpClient client = GetClientRepository().GetByCuRecno(spSupportRequest.SrCurecno);
-                if(client != null)
+                if (client != null)
                 {
-                    spSupportRequest.clientCuNo=client.CuNo;
+                    spSupportRequest.clientCuNo = client.CuNo;
                 }
                 SpStaff spStaff = GetStaffRepository().Get(spSupportRequest.SrAsgsfrn);
                 if (spStaff != null)
@@ -184,7 +187,7 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                   var supportRequest = GetSupportRequestsRepository().GetbySrRecno(spSupportRequest.SrRecno);
+                    var supportRequest = GetSupportRequestsRepository().GetbySrRecno(spSupportRequest.SrRecno);
                     if (supportRequest != null)
                     {
                         supportRequest.SrDescription = spSupportRequest.SrDescription;
@@ -202,7 +205,7 @@ namespace BusinessTeir.BusinessObjects
         }
         public List<SpSupportRequest> GetAllList()
         {
-            List<SpSupportRequest> allList = GetSupportRequestsRepository().GetAllList();           
+            List<SpSupportRequest> allList = GetSupportRequestsRepository().GetAllList();
             return allList;
         }
         public SupportRequestsListEnvelope GetAllList(SupportRequestsListHelper listHelper)
