@@ -105,6 +105,20 @@ namespace DAOTeir.Repository
             return false;
         }
 
+        public SpMajorRelease GetTinFile(int recNo)
+        {
+            if (recNo != 0) 
+            {
+                var result = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno == recNo);
+                if (result != null)
+                {
+                    return result;
+                }   
+            }
+            return null;
+        }
+
+
         public MajorReleaseListEnvelope GetDropdownList()
         {
             List<SpMajorRelease> list = this._ctx.SpMajorReleases.ToList();

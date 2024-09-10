@@ -78,8 +78,10 @@ namespace BusinessTeir.BusinessObjects
         {
            return GetMajorReleaseRepository().SaveTinFile(fileName, recNo);
         }
-
-
+        public SpMajorRelease GetTinFile(int recNo)
+        {
+            return GetMajorReleaseRepository().GetTinFile(recNo);
+        }
         public MajorReleaseListEnvelope GetDropdownList()
         {
             return GetMajorReleaseRepository().GetDropdownListNo();
