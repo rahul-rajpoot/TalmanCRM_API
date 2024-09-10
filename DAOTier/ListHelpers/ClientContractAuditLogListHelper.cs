@@ -46,5 +46,11 @@ namespace DAOTier.ListHelpers
         public string? PrevAnniversaryMonth { get; set; }
 
         public string? NewAnniversaryMonth { get; set; }
+        public decimal? PreCpiIncrement { get; set; }
+
+        public decimal? NewCpiIncrement { get; set; }
+
+        public int? CpiIncrementRecNo { get; set; }
+
     }
 }

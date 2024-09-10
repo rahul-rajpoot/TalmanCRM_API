@@ -56,6 +56,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.RecordNo == listHelper.RecordNo);
             }
+            if (listHelper.CpiIncrementRecNo > 0)
+            {
+                predicate = predicate.And(p => p.CpiIncrementRecNo == listHelper.CpiIncrementRecNo);
+            }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Recno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
         }
