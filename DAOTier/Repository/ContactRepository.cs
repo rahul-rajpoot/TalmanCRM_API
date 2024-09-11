@@ -188,6 +188,11 @@ namespace DAOTeir.Repository
             List<SpContact> list = this._ctx.SpContacts.ToList();
             return new ContactListEnvelope(list.Count, list);
         }
+        public SpContact GetContactName(int? ctRecno)
+        {
+            SpContact spContact = this._ctx.SpContacts.FirstOrDefault(x => x.CtRecno == ctRecno);
+            return spContact;
+        }
 
     }
 }

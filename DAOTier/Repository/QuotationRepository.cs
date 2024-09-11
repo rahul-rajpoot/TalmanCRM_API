@@ -34,8 +34,10 @@ namespace DAOTeir.Repository
                 SpContact? contact= this._ctx.SpContacts.FirstOrDefault(x=>x.CtRecno.Equals(quatation.CuCtRecno));
                 if (contact != null) {
                     quatation.contactName = contact.CtName;
+                    quatation.ctName = contact.CtName;
+
                 }
-                
+
             }
             return new QuotationListEnvelope(totalRecordCount, list);
         }

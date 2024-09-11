@@ -24,11 +24,14 @@ namespace DAOTeir.Repository
         }
         public UserListEnvelope GetAllList(UserListHelper listHelper)
         {
-            var query = GetQueryCriterion(listHelper);
-            int totalRecordCount = query.Count();
-            List<SpUserTable> list = query.ToList();
+            //var query = GetQueryCriterion(listHelper);
+            //int totalRecordCount = query.Count();
+            //List<SpUserTable> list = query.ToList();
 
-            return new UserListEnvelope(totalRecordCount, list);
+            //return new UserListEnvelope(totalRecordCount, list);
+
+            List<SpUserTable> list = this._ctx.SpUserTables.ToList();
+            return new UserListEnvelope(list.Count, list);
         }
         private IQueryable<SpUserTable> GetQueryCriterion(UserListHelper listHelper)
         {

@@ -55,6 +55,9 @@ namespace EntityModel.Models
         {
             get { return string.Format("{0} ({1})", this.SrGendesc, this.SrNo); }
         }
-
+        [NotMapped]
+        public int? ctRecno { get; set; }
+        [NotMapped]
+        public string? category { get; set; }
     }
 }

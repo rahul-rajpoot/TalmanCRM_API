@@ -82,12 +82,7 @@ namespace DAOTeir.Repository
         {
             this._ctx.SpStaffs.Update(spStaff);
             this._ctx.SaveChanges();
-        }
-        public StaffListEnvelope GetDropdownList()
-        {
-            List<SpStaff> list = this._ctx.SpStaffs.ToList();
-            return new StaffListEnvelope(list.Count, list);
-        }
+        }       
         public void Delete(int sfRecno)
         {
             try
@@ -213,5 +208,11 @@ namespace DAOTeir.Repository
             List<SpStaff> list = this._ctx.SpStaffs.ToList();
             return list;
         }
+        public StaffListEnvelope GetDropdownList()
+        {
+            List<SpStaff> list = this._ctx.SpStaffs.Where(x => x.Status == 1).ToList();
+            return new StaffListEnvelope(list.Count, list);
+        }
+
     }
 }

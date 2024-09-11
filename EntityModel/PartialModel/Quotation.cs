@@ -15,6 +15,8 @@ public partial class Quotation
     [NotMapped]
     public string contactName { get; set; }
     [NotMapped]
+    public string ctName { get; set; }
+    [NotMapped]
     public string reviewbyName { get; set; }
     [NotMapped]
   public List<QuoteAuditLog>? quoteAuditLogs { get; set; }

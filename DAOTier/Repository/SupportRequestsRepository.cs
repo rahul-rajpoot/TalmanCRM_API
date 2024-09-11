@@ -54,6 +54,18 @@ namespace DAOTeir.Repository
                 {
                     item.SrCatg = null;
                 }
+                SpContact contact = this._ctx.SpContacts.FirstOrDefault(x => x.CtName.Equals(item.SrContact));
+                if (contact != null)
+                {
+                    item.ctRecno = contact.CtRecno;
+                }
+                SpUserTable spUserTable = this._ctx.SpUserTables.FirstOrDefault(x => x.UtRecno.Equals(item.SrNo));
+                if (spUserTable != null)
+                {
+                    item.SrCatg = spUserTable.UtDesc;
+                }
+
+
             }
             return new SupportRequestsListEnvelope(totalRecordCount, list);
         }

@@ -21,10 +21,10 @@ namespace BusinessTeir.BusinessObjects
         }
         public UserListEnvelope GetAllList(UserListHelper listHelper)
         {
-            if (listHelper == null)
-            {
-                listHelper = new UserListHelper();
-            }
+            //if (listHelper == null)
+            //{
+            //    listHelper = new UserListHelper();
+            //}
             return GetUserRepository().GetAllList(listHelper);
         }
         public void Create(SpUserTable spUser)
