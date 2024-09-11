@@ -85,6 +85,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.CuRecno.Equals(listHelper.CuRecno));
             }
+            if (listHelper.ContactRecno > 0 && listHelper.ContactRecno!=null)
+            {
+                predicate = predicate.And(p => p.CuRecno.Equals(listHelper.ContactRecno));
+            }
             if (listHelper.CuObsolF == true)
             {
                 predicate = predicate.And(p => p.CuObsolF.Equals(listHelper.CuObsolF));
@@ -93,15 +97,18 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.CuObsolF.Equals(listHelper.CuObsolF));
             }
+            if (listHelper.SystemRecno>0&& listHelper.SystemRecno!=null)
+            {
+                List<int> systemCurecNoList = this.GetCurecnoBasisOnSystem(listHelper.SystemRecno);
+                if (systemCurecNoList.Count > 0)
+                {
+                    predicate = predicate.And(p => systemCurecNoList.Contains(p.CuRecno));
+                }
+            }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
                 predicate = predicate.And(p => p.CuName.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.CuAdd1.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.CuAdd2.StartsWith(listHelper.QuickSearch) || p.CuTown.StartsWith(listHelper.QuickSearch) || p.CuNo.StartsWith(listHelper.QuickSearch));
             }
-
-            //if (!String.IsNullOrEmpty(listHelper.QuickSearch))
-            //{
-            //    predicate = predicate.And(p => p.CuRecno.ToString().Equals(listHelper.QuickSearch));
-            //}
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "CuNo" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
             
@@ -233,7 +240,15 @@ namespace DAOTeir.Repository
                     case "cuIndstry":
                         listHelper.CuIndstry = filter.value == "null" ? null : filter.value;
                         break;
-                   
+
+                    case "cuSystem":
+                        filter.value = filter.value == "null" ? null : filter.value;
+                        if (filter.value != null)
+                        {
+                            listHelper.SystemRecno = int .Parse(filter.value);
+                        }
+                        break;
+
                     case "cuObsolF":
                         if (filter.value != "true")
                         {
@@ -250,10 +265,14 @@ namespace DAOTeir.Repository
                         filter.value = filter.value == "null" ? null : filter.value;
                         if (filter.value != null)
                         {
-                            SpContact spContact = this._ctx.SpContacts.FirstOrDefault(x => x.CtCurecno == int.Parse(filter.value));
+                            SpContact spContact = this._ctx.SpContacts.FirstOrDefault(x => x.CtRecno == int.Parse(filter.value));
                             if (spContact != null)
                             {
-                                listHelper.CuRecno = spContact.CtRecno;
+                                listHelper.ContactRecno = spContact.CtCurecno;
+                            }
+                            else
+                            {
+                                listHelper.ContactRecno = 0;
                             }
 
                         }
@@ -281,19 +300,12 @@ namespace DAOTeir.Repository
         public SpClientRelease GetClientRelease(int? cuNo)
         {
             SpClientRelease spClientRelease = this._ctx.SpClientReleases.FirstOrDefault(x => x.CrCurecno == cuNo);
-            if (spClientRelease != null)
-            {
-
-            }
-
             return spClientRelease;
         }
 
         public SpClient GetClient(string CuName)
         {
             SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuName == CuName);
-
-
             return spClient;
 
         }
@@ -302,6 +314,11 @@ namespace DAOTeir.Repository
             IQueryable<SpClient> query = GetQueryCriterion(listHelper);
             return query.OrderByDescending(x => x.CuNo).ToList();
         }
-
+        private List<int> GetCurecnoBasisOnSystem(int systemRecno)
+        {
+            var cuRecNoList = this._ctx.SpClientSystems.Where(x => x.CsRecno.Equals(systemRecno)).ToList();
+            List<int> getCuRecno = cuRecNoList.Select(p => p.CsCurecno).ToList();
+            return getCuRecno;
+        }
     }
 }

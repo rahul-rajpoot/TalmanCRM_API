@@ -35,11 +35,6 @@ namespace DAOTeir.Repository
                     contacts.clientName = client.CuName;
                     contacts.ClientNo = client.CuNo;
                 }
-                /*SpClient? spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRegncde.Equals(contacts.regncode));
-                if (spClient != null)
-                {
-                    contacts.regncode = spClient.CuRegncde;
-                }*/
             }
             return new ContactListEnvelope(totalRecordCount, list);
         }
@@ -87,9 +82,7 @@ namespace DAOTeir.Repository
         }
         public SpContact Get(int Id)
         {
-
-            SpContact spContact = this._ctx.SpContacts.FirstOrDefault(x => x.CtRecno == Id);
-            
+            SpContact spContact = this._ctx.SpContacts.FirstOrDefault(x => x.CtRecno == Id); 
             return spContact;
         }
         public SpContact Create(SpContact spContact)
@@ -131,8 +124,6 @@ namespace DAOTeir.Repository
                 throw new Exception("Problem while deleting contact from DB: " + e.Message, e);
             }
         }
-
-
         private void SetAdvancedGridFilters(ContactListHelper listHelper)
         {
             if (string.IsNullOrEmpty(listHelper.advancedFilters)) return;

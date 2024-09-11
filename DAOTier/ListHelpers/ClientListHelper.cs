@@ -178,6 +178,9 @@ namespace DAOTier.ListHelpers
 
         public string EndDate { get; set; }
 
+        public int ContactRecno { get; set; }
+
+        public int SystemRecno { get; set; }
         public string QuickSearch { get; set; }
     }
 }
