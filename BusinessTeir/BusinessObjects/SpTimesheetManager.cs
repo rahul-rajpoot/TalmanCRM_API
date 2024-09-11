@@ -194,7 +194,7 @@ namespace BusinessTeir.BusinessObjects
                     {
                         newEndTime = TimeOnly.Parse(string.Format("{0}:{1}", hours, (j + 15).ToString().PadLeft(2, '0')));
                     }
-                    _spTimesheetList = spTimesheetList.Where(x => TimeOnly.Parse(x.StartTime) >= newStartTime && TimeOnly.Parse(x.EndTime) <= newEndTime).ToList();
+                    _spTimesheetList = spTimesheetList.Where(x => TimeOnly.Parse(x.StartTime) >= newStartTime && TimeOnly.Parse(x.StartTime) < newEndTime).ToList();
                     timeSheetMinuteForDashboard _minute = new timeSheetMinuteForDashboard
                     {
                         Minute = minute,

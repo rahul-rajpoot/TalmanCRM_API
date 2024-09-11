@@ -18,10 +18,11 @@ namespace TalmanCRMAPI.Controllers
             return envelope;
         }
 
-        [HttpPost("GetDashBoardTimesheetList/{date}")]
-        public List<timeSheetHourForDashboard> GetTimesheetListbySrNo(DateTime date)
+        [HttpPost("GetDashBoardTimesheetList/{customDate}")]
+        public List<timeSheetHourForDashboard> GetTimesheetListbySrNo(string customDate)
         {
-            return this._btx.GetSpTimesheetManager().GetListForDashboardBySrNo(date);
+            customDate = customDate.Replace("$","/");
+            return this._btx.GetSpTimesheetManager().GetListForDashboardBySrNo(Convert.ToDateTime(customDate));
         }
     } 
 }

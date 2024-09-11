@@ -157,7 +157,7 @@ namespace DAOTeir.Repository
         }
         public List<SpTimesheet> GetListByDate(DateTime date)
         {
-            List<SpTimesheet> spTimesheetList = this._ctx.SpTimesheets.Where(x => x.TsSttime == date).ToList();
+            List<SpTimesheet> spTimesheetList = this._ctx.SpTimesheets.Where(x => x.TsSttime.Year == date.Year && x.TsSttime.Month == date.Month && x.TsSttime.Day == date.Day).ToList();
             return spTimesheetList;
         }
         public List<SpTimesheet> GetListBySrNo(int srRecno)

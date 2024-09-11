@@ -399,7 +399,7 @@ namespace DAOTeir.Repository
                 }
                 item.IsShow = 0;
                 item.SRModificationLit = new List<SpModification>();
-                List<SpModSrLink> spModSrLinkList = this._ctx.SpModSrLinks.Where(x=>x.MsSrno.Equals(item.SrRecno)).ToList();
+                List<SpModSrLink> spModSrLinkList = this._ctx.SpModSrLinks.Where(x=>x.MsSrno.Trim().Equals(item.SrRecno.ToString().Trim())).ToList();
 
                 foreach (var data in spModSrLinkList) 
                 {
