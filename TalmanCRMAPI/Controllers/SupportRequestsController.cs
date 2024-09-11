@@ -36,13 +36,6 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetSupportRequestsManager().Update(spSupportRequest);
             return spSupportRequest;
         }
-        /*[HttpPost]
-        [Route("deleteCargo/{id}")]
-        public void deleteCargo(Guid id)
-        {
-            this._btx.GetSupportRequestsManager().Delete(id);
-        }*/
-
         [HttpPost]
         [Route("saveDescription/")]
         public SpSupportRequest SaveDescription([FromBody] SpSupportRequest spSupportRequest)
