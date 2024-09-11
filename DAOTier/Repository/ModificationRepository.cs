@@ -520,5 +520,10 @@ namespace DAOTeir.Repository
             IQueryable<SpModification> query = GetQueryCriterion(listHelper);
             return query.OrderByDescending(x => x.MoNo).ToList();
         }
+        public ModificationListEnvelope GetAllDropdownList()
+        {
+            List<SpModification> list = this._ctx.SpModifications.ToList();
+            return new ModificationListEnvelope(list.Count, list);
+        }
     }
 }
