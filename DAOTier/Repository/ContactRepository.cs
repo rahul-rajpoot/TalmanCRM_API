@@ -192,6 +192,11 @@ namespace DAOTeir.Repository
                 }
             }
         }
+        public ContactListEnvelope GetAllDropdownList()
+        {
+            List<SpContact> list = this._ctx.SpContacts.ToList();
+            return new ContactListEnvelope(list.Count, list);
+        }
 
     }
 }

@@ -106,5 +106,11 @@ namespace TalmanCRMAPI.Controllers
         {
             return this._btx.GetModificationManager().ChangeStatus(spModification); ;
         }
+        [HttpGet("All/list")]
+        public ModificationListEnvelope ClientList()
+        {
+            ModificationListEnvelope envelope = this._btx.GetModificationManager().GetAllDropdownList();
+            return envelope;
+        }
     }
 }

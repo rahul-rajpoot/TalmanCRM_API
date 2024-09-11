@@ -153,5 +153,9 @@ namespace BusinessTeir.BusinessObjects
             }
             GetContactRepository().Delete(ctRecno);
         }
+        public ContactListEnvelope GetAllDropdownList()
+        {
+            return GetContactRepository().GetAllDropdownList();
+        }
     }
 }

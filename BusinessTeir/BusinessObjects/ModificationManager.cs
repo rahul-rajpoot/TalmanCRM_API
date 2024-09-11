@@ -499,5 +499,9 @@ namespace BusinessTeir.BusinessObjects
             GetModStatusHistoryRepository().Create(modStatusHistory);
             return modStatusHistory;
         }
+        public ModificationListEnvelope GetAllDropdownList()
+        {
+            return GetModificationRepository().GetAllDropdownList();
+        }
     }
 }
