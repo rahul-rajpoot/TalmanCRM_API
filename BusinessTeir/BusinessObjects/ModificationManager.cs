@@ -312,7 +312,7 @@ namespace BusinessTeir.BusinessObjects
                 {
                     SpModification modification = GetModificationRepository().GetbyMoRecno(spModification.MoRecno);
                     var oldStatus = modification.MoStatus;
-                    if (spModification.ChangeStatus.Equals("APPROVED  "))
+                    if (spModification.ChangeStatus.Equals("APPROVED"))
                     {
                         modification.MoChgdate = DateTime.Now;
                         modification.MoUpsfrn = this._signedInUserPrivilege.recno;
@@ -323,7 +323,7 @@ namespace BusinessTeir.BusinessObjects
                             modification.MoAppsfrn=this._signedInUserPrivilege.recno;
                         }
                     }
-                    if (spModification.ChangeStatus.Equals("SCHEDULED "))
+                    if (spModification.ChangeStatus.Equals("SCHEDULED"))
                     {
                         if (modification != null)
                         {
@@ -340,7 +340,7 @@ namespace BusinessTeir.BusinessObjects
                             }
                         }
                     }
-                    if (spModification.ChangeStatus.Equals("ASSIGNED  "))
+                    if (spModification.ChangeStatus.Equals("ASSIGNED"))
                     {
                         if (modification != null)
                         {
@@ -372,7 +372,7 @@ namespace BusinessTeir.BusinessObjects
                             }
                         }
                     }
-                    if (spModification.ChangeStatus.Equals("TESTING   "))
+                    if (spModification.ChangeStatus.Equals("TESTING"))
                     {
                         if (modification != null)
                         {
@@ -381,7 +381,7 @@ namespace BusinessTeir.BusinessObjects
                             modification.MoVerstst = spModification.MoVerstst;
                         }
                     }
-                    if (spModification.ChangeStatus.Equals("TESTED-OK "))
+                    if (spModification.ChangeStatus.Equals("TESTED-OK"))
                     {
                         if (modification != null)
                         {
@@ -390,7 +390,7 @@ namespace BusinessTeir.BusinessObjects
                             modification.MoTstsfrn = this._signedInUserPrivilege.recno;
                         }
                     }
-                    if (spModification.ChangeStatus.Equals("ASSFORQA  "))
+                    if (spModification.ChangeStatus.Equals("ASSFORQA"))
                     {
                         if (modification != null)
                         {
@@ -415,7 +415,7 @@ namespace BusinessTeir.BusinessObjects
                             }
                         }
                     }
-                    if (spModification.ChangeStatus.Equals("QA-DONE   "))
+                    if (spModification.ChangeStatus.Equals("QA-DONE"))
                     {
                         if (modification != null)
                         {
@@ -431,7 +431,7 @@ namespace BusinessTeir.BusinessObjects
                             }
                         }
                     }
-                    if (spModification.ChangeStatus.Equals("CUST TEST "))
+                    if (spModification.ChangeStatus.Equals("CUST TEST"))
                     {
                         if (modification != null)
                         {
@@ -450,7 +450,7 @@ namespace BusinessTeir.BusinessObjects
                             modification.MoCutoksf = this._signedInUserPrivilege.recno;
                         }
                     }
-                    if (spModification.ChangeStatus.Equals("COMPLETED "))
+                    if (spModification.ChangeStatus.Equals("COMPLETED"))
                     {
                         if (modification != null)
                         {
@@ -460,7 +460,7 @@ namespace BusinessTeir.BusinessObjects
                             modification.MoVerscom = spModification.MoVerscom;
                         }
                     }
-                    if (spModification.ChangeStatus.Equals("CANCELLED "))
+                    if (spModification.ChangeStatus.Equals("CANCELLED"))
                     {
                         if (modification != null)
                         {

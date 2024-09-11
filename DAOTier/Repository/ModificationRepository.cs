@@ -33,7 +33,7 @@ namespace DAOTeir.Repository
                         if (supportRequest != null)
                         {
                             record.srNo = supportRequest.SrNo;
-                            record.srStatus=supportRequest.SrStat;
+                            record.srStatus = supportRequest.SrStat;
                             SpClient clients = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(supportRequest.SrCurecno));
                             if (clients != null)
                             {
@@ -41,9 +41,9 @@ namespace DAOTeir.Repository
                             }
 
                         }
-                        
+
                     }
-                    SpSoftwareMaster softwareMaster = this._ctx.SpSoftwareMasters.FirstOrDefault(x=>x.SmRecno.Equals(record.MoSmrecno));
+                    SpSoftwareMaster softwareMaster = this._ctx.SpSoftwareMasters.FirstOrDefault(x => x.SmRecno.Equals(record.MoSmrecno));
                     if (softwareMaster != null)
                     {
                         record.program = softwareMaster.SmInname;
@@ -113,20 +113,20 @@ namespace DAOTeir.Repository
             return new ModificationListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpModification> GetQueryCriterion(ModificationListHelper listHelper)
-        {   
+        {
             this.SetAdvancedGridFilters(listHelper);
             IQueryable<SpModification> query = this._ctx.SpModifications;
             var predicate = PredicateBuilder.True<SpModification>();
-            if (!String.IsNullOrEmpty(listHelper.MoNo) && listHelper.MoNo!="null")
-            {
-                predicate = predicate.And(p => p.MoNo.Equals(listHelper.MoNo));
-            }
+            /* if (!String.IsNullOrEmpty(listHelper.MoNo) && listHelper.MoNo!="null")
+             {
+                 predicate = predicate.And(p => p.MoNo.Equals(listHelper.MoNo));
+             }*/
             if (!String.IsNullOrEmpty(listHelper.MoNoFrom) && listHelper.MoNoFrom != "null")
             {
                 predicate = predicate.And(x => string.Compare(x.MoNo.Trim(), listHelper.MoNoFrom) >= 0 &&
                 string.Compare(x.MoNo.Trim(), listHelper.MoNoTo) <= 0);
             }
-  
+
             if (!String.IsNullOrEmpty(listHelper.MoVerscomFrom) && listHelper.MoVerscomFrom != "null")
             {
                 predicate = predicate.And(x => string.Compare(x.MoVerscom.Trim(), listHelper.MoVerscomFrom) >= 0 &&
@@ -172,16 +172,35 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.MoDatein <= DateTime.Parse(listHelper.endMoDatein));
             }
-            if (listHelper.startMoDatecom != null)
+            if (!String.IsNullOrEmpty(listHelper.startMoDatecom) && listHelper.startMoDatecom != "null")
             {
-                predicate = predicate.And(p => p.MoDatecom >= (listHelper.startMoDatecom));
-                predicate = predicate.And(p => p.MoDatecom <= (listHelper.endMoDatecom));
+                predicate = predicate.And(p => p.MoDatecom >= DateTime.Parse(listHelper.startMoDatecom));
+                /* predicate = predicate.And(p => p.MoDatecom >= (listHelper.startMoDatecom));
+                 predicate = predicate.And(p => p.MoDatecom <= (listHelper.endMoDatecom));*/
             }
-            if (listHelper.startMoDatereq != null)
+            if (!String.IsNullOrEmpty(listHelper.endMoDatecom) && listHelper.endMoDatecom != "null")
+            {
+                predicate = predicate.And(p => p.MoDatecom <= DateTime.Parse(listHelper.endMoDatecom));
+                /* predicate = predicate.And(p => p.MoDatecom >= (listHelper.startMoDatecom));
+                 predicate = predicate.And(p => p.MoDatecom <= (listHelper.endMoDatecom));*/
+            }
+            if (!String.IsNullOrEmpty(listHelper.startMoDatereq) && listHelper.startMoDatereq != "null")
+            {
+                predicate = predicate.And(p => p.MoDatereq >= DateTime.Parse(listHelper.startMoDatereq));
+                /* predicate = predicate.And(p => p.MoDatecom >= (listHelper.startMoDatecom));
+                 predicate = predicate.And(p => p.MoDatecom <= (listHelper.endMoDatecom));*/
+            }
+            if (!String.IsNullOrEmpty(listHelper.endMoDatereq) && listHelper.endMoDatereq != "null")
+            {
+                predicate = predicate.And(p => p.MoDatereq <= DateTime.Parse(listHelper.endMoDatereq));
+                /* predicate = predicate.And(p => p.MoDatecom >= (listHelper.startMoDatecom));
+                 predicate = predicate.And(p => p.MoDatecom <= (listHelper.endMoDatecom));*/
+            }
+            /*if (listHelper.startMoDatereq != null)
             {
                 predicate = predicate.And(p => p.MoDatereq >= (listHelper.startMoDatereq));
                 predicate = predicate.And(p => p.MoDatereq <= (listHelper.endMoDatereq));
-            }
+            }*/
 
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "MoUpdate" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
@@ -483,32 +502,38 @@ namespace DAOTeir.Repository
                         listHelper.MoPriorty = filter.value;
                         break;
                     case "modRelno":
-                        listHelper.MoMrrecno = int .Parse(filter.value);
+                        if (filter.value != null && filter.value != "null")
+                        {
+                            listHelper.MoMrrecno = int.Parse(filter.value);
+                        }
                         break;
                     case "modSource":
-                        listHelper.MoSmrecno = int.Parse(filter.value);
+                        if (filter.value != null && filter.value != "null")
+                        {
+                            listHelper.MoSmrecno = int.Parse(filter.value);
+                        }
                         break;
                     case "inputStrtdate":
                         listHelper.startMoDatein = filter.value.Replace("T00", "");
                         break;
                     case "inputEnddate":
-                        listHelper.endMoDatein= filter.value.Replace("T00", ""); ;
+                        listHelper.endMoDatein = filter.value.Replace("T00", "");
                         break;
-                    case "Completedstartdate":
-                        string Cmpstrtdt = filter.value.Replace("T00", "");
-                        listHelper.startMoDatecom = DateTime.Parse(Cmpstrtdt);
+                    case "completedstartdate":
+                        /*  string Cmpstrtdt = filter.value.Replace("T00", "");*/
+                        listHelper.startMoDatecom = filter.value.Replace("T00", "");
                         break;
-                    case "Completedenddate":
-                        string Cmpendtdt = filter.value.Replace("T00", "");
-                        listHelper.endMoDatecom = DateTime.Parse(Cmpendtdt);
+                    case "completedenddate":
+                        /*string Cmpendtdt = filter.value.Replace("T00", "");*/
+                        listHelper.endMoDatecom = filter.value.Replace("T00", "");
                         break;
-                    case "Requiredstartdate":
-                        string startMoDatereq = filter.value.Replace("T00", "");
-                        listHelper.startMoDatereq = DateTime.Parse(startMoDatereq);
+                    case "requiredstartdate":
+                        /*string startMoDatereq = filter.value.Replace("T00", "");*/
+                        listHelper.startMoDatereq = filter.value.Replace("T00", "");
                         break;
-                    case "Requiredenddate":
-                        string endMoDatereq = filter.value.Replace("T00", "");
-                        listHelper.endMoDatereq = DateTime.Parse(filter.value);
+                    case "requiredenddate":
+                        /*string endMoDatereq = filter.value.Replace("T00", "");*/
+                        listHelper.endMoDatereq = filter.value.Replace("T00", "");
                         break;
                     default:
                         break;

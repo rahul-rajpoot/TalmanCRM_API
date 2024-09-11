@@ -140,17 +140,18 @@ namespace DAOTier.ListHelpers
         public bool MoOtherinfo { get; set; }
 
         public bool MoScopewrk { get; set; }
+
         public string? startMoDatein { get; set; }
 
         public string? endMoDatein { get; set; }
 
-        public DateTime? startMoDatecom { get; set; }
+        public string? startMoDatecom { get; set; }
 
-        public DateTime? endMoDatecom { get; set; }
+        public string? endMoDatecom { get; set; }
 
-        public DateTime? startMoDatereq { get; set; }
+        public string? startMoDatereq { get; set; }
 
-        public DateTime? endMoDatereq { get; set; }
+        public string? endMoDatereq { get; set; }
 
         public string? MoNoFrom { get; set; } = null!;
 
