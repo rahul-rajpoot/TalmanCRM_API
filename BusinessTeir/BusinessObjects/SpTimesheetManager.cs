@@ -45,14 +45,14 @@ namespace BusinessTeir.BusinessObjects
                     }
 
                     decimal startTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime);
-                    decimal endTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.EndTime);
-                    spTimesheet.TsMinutes = endTimeInDecimal - startTimeInDecimal;
+                  /*  decimal endTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.EndTime);
+                    spTimesheet.TsMinutes = endTimeInDecimal - startTimeInDecimal;*/
                     spTimesheet.TsCrdate = DateTime.Now;
-                    spTimesheet.TsCrlogin = "";
+                    spTimesheet.TsCrlogin = this._signedInUserPrivilege.name;
 
                     spTimesheet.StartTime = DateHelper.RoundUp(spTimesheet.TsSttime).ToString("hh:ss");
-                    spTimesheet.EndTime = TimeOnly.Parse(spTimesheet.StartTime).AddMinutes((double)spTimesheet.TsMinutes).ToString();
-
+                    /*spTimesheet.EndTime = TimeOnly.Parse(spTimesheet.StartTime).AddMinutes((double)spTimesheet.TsMinutes).ToString();
+*/
                     if (spTimesheet.TsLinkedSR == true)
                     {
 
@@ -85,15 +85,14 @@ namespace BusinessTeir.BusinessObjects
                         spTimesheet.TsSttime.Year, spTimesheet.TsSttime.Month, spTimesheet.TsSttime.Day,
                         stratTime.Hours, stratTime.Minutes, stratTime.Seconds);
                     }
-
                     decimal startTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime);
-                    decimal endTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.EndTime);
-                    spTimesheet.TsMinutes = startTimeInDecimal - (endTimeInDecimal);
+                   /* decimal endTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.EndTime);
+                    spTimesheet.TsMinutes = startTimeInDecimal - (endTimeInDecimal);*/
                     spTimesheet.TsUpdate = DateTime.Now;
-                    spTimesheet.TsUplogin = "";
+                    spTimesheet.TsUplogin = this._signedInUserPrivilege.name;
                     if (spTimesheet.TsCrlogin == null)
                     {
-                        spTimesheet.TsCrlogin = "";
+                        spTimesheet.TsCrlogin = this._signedInUserPrivilege.name;
                         spTimesheet.TsCrdate = DateTime.Now;
                     }
                     GetSpTimesheetRepository().Update(spTimesheet);

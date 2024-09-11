@@ -51,7 +51,10 @@ namespace EntityModel.Models
         public int?IsShow {  get; set; }
         [NotMapped]
         public string? ScheduleStatus { get; set; }
-
+        public string descWithNo
+        {
+            get { return string.Format("{0} ({1})", this.SrGendesc, this.SrNo); }
+        }
 
     }
 }

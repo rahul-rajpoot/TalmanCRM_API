@@ -78,6 +78,10 @@ namespace EntityModel.Models
         public string? ChangeStatus { get; set; }
         [NotMapped]
         public bool? applyIsAssign { get; set; }
+        public string modDescWithNo
+        {
+            get { return string.Format("{0} ({1})", this.MoGendesc, this.MoNo); }
+        }
     }
 
 }
