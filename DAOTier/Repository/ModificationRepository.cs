@@ -164,43 +164,38 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.MoDetdesc.Equals(listHelper.MoDetdesc));
             }
-            if (!String.IsNullOrEmpty(listHelper.startMoDatein) && listHelper.startMoDatein != "null")
+            if (listHelper.startMoDatein != null && listHelper.endMoDatein != null)
             {
-                predicate = predicate.And(p => p.MoDatein >= DateTime.Parse(listHelper.startMoDatein));
+                DateTime fromDate = DateTime.Parse(listHelper.startMoDatein);
+                DateTime endDate = DateTime.Parse(listHelper.endMoDatein);
+
+                predicate = predicate.And(p => p.MoDatein >= fromDate && p.MoDatein <= endDate);
             }
-            if (!String.IsNullOrEmpty(listHelper.endMoDatein) && listHelper.endMoDatein != "null")
+            if (listHelper.startMoDatecom != null && listHelper.endMoDatecom != null)
             {
-                predicate = predicate.And(p => p.MoDatein <= DateTime.Parse(listHelper.endMoDatein));
+                DateTime fromDate = DateTime.Parse(listHelper.startMoDatecom);
+                DateTime endDate = DateTime.Parse(listHelper.endMoDatecom);
+
+                predicate = predicate.And(p => p.MoDatecom >= fromDate && p.MoDatecom <= endDate);
             }
-            if (!String.IsNullOrEmpty(listHelper.startMoDatecom) && listHelper.startMoDatecom != "null")
+            if (listHelper.startMoDatereq != null && listHelper.endMoDatereq != null)
             {
-                predicate = predicate.And(p => p.MoDatecom >= DateTime.Parse(listHelper.startMoDatecom));
-                /* predicate = predicate.And(p => p.MoDatecom >= (listHelper.startMoDatecom));
-                 predicate = predicate.And(p => p.MoDatecom <= (listHelper.endMoDatecom));*/
+                DateTime fromDate = DateTime.Parse(listHelper.startMoDatereq);
+                DateTime endDate = DateTime.Parse(listHelper.endMoDatereq);
+
+                predicate = predicate.And(p => p.MoDatereq >= fromDate && p.MoDatereq <= endDate);
             }
-            if (!String.IsNullOrEmpty(listHelper.endMoDatecom) && listHelper.endMoDatecom != "null")
-            {
-                predicate = predicate.And(p => p.MoDatecom <= DateTime.Parse(listHelper.endMoDatecom));
-                /* predicate = predicate.And(p => p.MoDatecom >= (listHelper.startMoDatecom));
-                 predicate = predicate.And(p => p.MoDatecom <= (listHelper.endMoDatecom));*/
-            }
+            
             if (!String.IsNullOrEmpty(listHelper.startMoDatereq) && listHelper.startMoDatereq != "null")
             {
                 predicate = predicate.And(p => p.MoDatereq >= DateTime.Parse(listHelper.startMoDatereq));
-                /* predicate = predicate.And(p => p.MoDatecom >= (listHelper.startMoDatecom));
-                 predicate = predicate.And(p => p.MoDatecom <= (listHelper.endMoDatecom));*/
+                
             }
             if (!String.IsNullOrEmpty(listHelper.endMoDatereq) && listHelper.endMoDatereq != "null")
             {
                 predicate = predicate.And(p => p.MoDatereq <= DateTime.Parse(listHelper.endMoDatereq));
-                /* predicate = predicate.And(p => p.MoDatecom >= (listHelper.startMoDatecom));
-                 predicate = predicate.And(p => p.MoDatecom <= (listHelper.endMoDatecom));*/
+          
             }
-            /*if (listHelper.startMoDatereq != null)
-            {
-                predicate = predicate.And(p => p.MoDatereq >= (listHelper.startMoDatereq));
-                predicate = predicate.And(p => p.MoDatereq <= (listHelper.endMoDatereq));
-            }*/
 
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "MoUpdate" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
@@ -513,28 +508,49 @@ namespace DAOTeir.Repository
                             listHelper.MoSmrecno = int.Parse(filter.value);
                         }
                         break;
-                    case "inputStrtdate":
-                        listHelper.startMoDatein = filter.value.Replace("T00", "");
+                    case "inputDate":
+
+                        if (filter.value != null)
+                        {
+                            string[] dates = filter.value.Split('-');
+                            if (dates.Length == 2)
+                            {
+                                string startDate = dates[0];
+                                string endDate = dates[1];
+                                listHelper.startMoDatein = startDate;
+                                listHelper.endMoDatein = endDate;
+                            }
+                        }
                         break;
-                    case "inputEnddate":
-                        listHelper.endMoDatein = filter.value.Replace("T00", "");
+                    case "completeDate":
+
+                        if (filter.value != null)
+                        {
+                            string[] dates = filter.value.Split('-');
+                            if (dates.Length == 2)
+                            {
+                                string startDate = dates[0];
+                                string endDate = dates[1];
+                                listHelper.startMoDatecom = startDate;
+                                listHelper.endMoDatecom = endDate;
+                            }
+                        }
                         break;
-                    case "completedstartdate":
-                        /*  string Cmpstrtdt = filter.value.Replace("T00", "");*/
-                        listHelper.startMoDatecom = filter.value.Replace("T00", "");
+                    case "requireDate":
+
+                        if (filter.value != null)
+                        {
+                            string[] dates = filter.value.Split('-');
+                            if (dates.Length == 2)
+                            {
+                                string startDate = dates[0];
+                                string endDate = dates[1];
+                                listHelper.startMoDatereq = startDate;
+                                listHelper.endMoDatereq = endDate;
+                            }
+                        }
                         break;
-                    case "completedenddate":
-                        /*string Cmpendtdt = filter.value.Replace("T00", "");*/
-                        listHelper.endMoDatecom = filter.value.Replace("T00", "");
-                        break;
-                    case "requiredstartdate":
-                        /*string startMoDatereq = filter.value.Replace("T00", "");*/
-                        listHelper.startMoDatereq = filter.value.Replace("T00", "");
-                        break;
-                    case "requiredenddate":
-                        /*string endMoDatereq = filter.value.Replace("T00", "");*/
-                        listHelper.endMoDatereq = filter.value.Replace("T00", "");
-                        break;
+                    
                     default:
                         break;
                 }
