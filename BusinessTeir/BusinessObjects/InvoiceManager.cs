@@ -26,14 +26,14 @@ namespace BusinessTeir.BusinessObjects
             {
                 listHelper = new InvoiceListHelper();
             }
-            if (this._signedInUserPrivilege.userType.ToString() == "C")
-            {
-                SpClient client = this.GetClientRepository().GetByCuRecno(this._signedInUserPrivilege.recno);
-                if (client != null)
-                {
-                    listHelper.CuRecNo = client.CuRecno;
-                }
-            }
+            //if (this._signedInUserPrivilege.userType.ToString() == "C")
+            //{
+            //    SpClient client = this.GetClientRepository().GetByCuRecno(this._signedInUserPrivilege.recno);
+            //    if (client != null)
+            //    {
+            //        listHelper.CuRecNo = client.CuRecno;
+            //    }
+            //}
 
             InvoiceListEnvelope invoiceListEnvelope= GetInvoiceRepository().GetListEnvelope(listHelper);
 

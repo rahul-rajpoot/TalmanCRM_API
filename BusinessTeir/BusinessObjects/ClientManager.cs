@@ -245,6 +245,10 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetClientRepository().GetDetailByCtCuRecno(cuRecno);
         }
+        public List<SpClient> GetClientListByLoginRecNo(int loginRecNo)
+        {
+            return GetClientRepository().GetClientListByLoginRecNo(loginRecNo);
+        }
         public ClientReleaseListEnvelope ClientListByReleaseNo(ClientReleaseListHelper listHelper)
         {
             return GetClientRepository().ClientListByReleaseNo(listHelper);
