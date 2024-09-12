@@ -59,5 +59,7 @@ namespace EntityModel.Models
         public int? ctRecno { get; set; }
         [NotMapped]
         public string? category { get; set; }
+        [NotMapped]
+        public string? ChangeStatus { get; set; }
     }
 }

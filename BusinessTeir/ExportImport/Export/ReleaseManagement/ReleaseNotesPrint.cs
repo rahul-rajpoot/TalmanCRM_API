@@ -126,7 +126,6 @@ namespace BusinessTeir.ExportImport.Export.ReleaseManagemnet
 
             if (classChangeList!=null && classChangeList.Count > 0)
             {
-
                 DocumentPrintTemplate documentPrintTemplate = this._btx.GetDocumentPrintTemplatesManager().GetDocumentPrintTemplatesRepository().getDetails("ReleaseNotesSummaryLogo");
                 Image companyLogo = Image.GetInstance(documentPrintTemplate.TemplateFileBody);
 

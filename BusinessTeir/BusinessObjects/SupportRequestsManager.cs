@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using static iTextSharp.text.pdf.AcroFields;
 using NodaTime;
 using NPOI.XWPF.UserModel;
+using DAOTier.Exceptions;
 
 
 namespace BusinessTeir.BusinessObjects
@@ -225,53 +226,53 @@ namespace BusinessTeir.BusinessObjects
             listHelper.SrLogsfrn = this._signedInUserPrivilege.recno;
             return GetSupportRequestsRepository().GetSRListForDashbord(listHelper);
         }
-
-        //public void Create(Emailqueue emailqueue)
-        //{
-        //    emailqueue.CreatedBy = this._signedInUserPrivilege.name;
-        //    emailqueue.CcEmail = emailqueue.CcEmail;
-        //    emailqueue.BccEmail = emailqueue.BccEmail;
-        //    emailqueue.Subject = emailqueue.Subject;
-        //    emailqueue.Subject = emailqueue.Subject;
-        //    emailqueue.ReplyTo = emailqueue.ReplyTo;
-        //    emailqueue.FromEmail = emailqueue.FromEmail;
-        //    emailqueue.ToEmail = emailqueue.ToEmail;
-
-        //    GetEmailqueueRepository().Create(emailqueue);
-        //}
-        public void changeStatusOutstand(string srRecno)
+        public ErrorMessageException ChangeStatus(SpSupportRequest spSupportRequest)
         {
-            GetSupportRequestsRepository().changeStatusOutstand(srRecno);
+            ErrorMessageException response = new ErrorMessageException();
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    SpSupportRequest supportRequest = GetSupportRequestsRepository().GetbySrRecno(spSupportRequest.SrRecno);
+                    if (supportRequest != null)
+                    {
+                        var oldStatus = supportRequest.SrStat;
+                        supportRequest.SrUpdate = DateTime.Now;
+                        supportRequest.SrUpsfrn = this._signedInUserPrivilege.recno;
+                        /*if (spSupportRequest.ChangeStatus.Equals("OUTSTAND"))
+                        {
+                            supportRequest.SrStat = spSupportRequest.ChangeStatus;
+                        }*/
+                        supportRequest.SrStat = spSupportRequest.ChangeStatus;
+                        GetSupportRequestsRepository().Update(supportRequest);
+                        this.addHistory(supportRequest.SrRecno, spSupportRequest.ChangeStatus, oldStatus);
+                    }
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while Update Support Request Status it's dependents in DB: " + e.StackTrace);
+                }
+                return response;
+            }
         }
-
-        public void changeStatusApprove(string srRecno)
+        public SpSrstatusHistory addHistory(int srRecno, string ChangeStatus, string srStatus)
         {
-            GetSupportRequestsRepository().changeStatusApprove(srRecno);
-        }
-        public void changeStatusComplete(string srRecno)
-        {
-            GetSupportRequestsRepository().changeStatusComplete(srRecno);
-        }
+            SpSrstatusHistory srstatusHistory = new SpSrstatusHistory()
+            {
+                SsRecno = 0,
+                SsCrdate = DateTime.Now,
+                SsCrlogin = this._signedInUserPrivilege.name,
+                SsNewstat = ChangeStatus,
+                SsOldstat = srStatus,
+                SsSrrecno = srRecno,
+                SsUpdate = DateTime.Now,
+                SsUplogin = this._signedInUserPrivilege.name,
 
-        public void changeStatusModLogged(string srRecno)
-        {
-            GetSupportRequestsRepository().changeStatusModLogged(srRecno);
+            };
+            GetSpSrstatusHistoryRepository().Create(srstatusHistory);
+            return srstatusHistory;
         }
-
-        public void changeStatusModApproved(string srRecno)
-        {
-            GetSupportRequestsRepository().changeStatusModApproved(srRecno);
-        }
-
-        public void changeStatusModCompleted(string srRecno)
-        {
-            GetSupportRequestsRepository().changeStatusModCompleted(srRecno);
-        }
-
-        public void changeStatusInfo(string srRecno)
-        {
-            GetSupportRequestsRepository().changeStatusInfo(srRecno);
-        }
-
     }
 }
