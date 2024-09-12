@@ -165,12 +165,12 @@ namespace DAOTeir.Repository
                         filter.value = filter.value == "null" ? null : filter.value;
                         if (filter.value != null)
                         {
-                            SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuName == filter.value);
-                            if (spClient != null)
-                            {
-                                listHelper.CtCurecno = spClient.CuRecno;
-                            }
-                            //listHelper.CuRecno = int.Parse(filter.value);
+                            /*SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuName == filter.value);
+                           if (spClient != null)
+                        {
+                                 listHelper.CtCurecno = spClient.CuRecno;
+                           }*/
+                            listHelper.CtCurecno = int.Parse(filter.value);
                         }
 
                         break;
