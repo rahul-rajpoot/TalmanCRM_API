@@ -78,6 +78,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.SrContact.Equals(listHelper.SrContact));
             }
+            if (!String.IsNullOrEmpty(listHelper.SrNo))
+            {
+                predicate = predicate.And(p => p.SrNo.Equals(listHelper.SrNo));
+            }
             if (!String.IsNullOrEmpty(listHelper.SrNo) && listHelper.SrNo != "undefined")
             {
                 predicate = predicate.And(p => p.SrNo.Equals(listHelper.SrNo));
@@ -97,6 +101,10 @@ namespace DAOTeir.Repository
             if (!String.IsNullOrEmpty(listHelper.SrCatg) && listHelper.SrCatg != "null")
             {
                 predicate = predicate.And(p => p.SrCatg.Equals(listHelper.SrCatg));
+            }
+            if (!String.IsNullOrEmpty(listHelper.SrStat) && listHelper.SrStat != "null")
+            {
+                predicate = predicate.And(p => p.SrStat.Equals(listHelper.SrStat));
             }
             if (!String.IsNullOrEmpty(listHelper.SrDescription) && listHelper.SrDescription != "null")
             {
@@ -222,6 +230,15 @@ namespace DAOTeir.Repository
                             listHelper.SrCurecno = int.Parse(filter.value);
                         }
                         break;
+
+                    case "srCurecno":
+                        //listHelper.SrCurecno = int.Parse(filter.value);
+
+                        if (filter.value != null)
+                        {
+                            listHelper.SrCurecno = int.Parse(filter.value);
+                        }
+                        break;
                     case "priority":
 
                         if (filter.value != null)
@@ -233,6 +250,20 @@ namespace DAOTeir.Repository
                         if (filter.value != null)
                         {
                             listHelper.SrPjrecno = int.Parse(filter.value);
+                        }
+                        break;
+
+                    case "srNo":
+                        if (filter.value != null)
+                        {
+                            listHelper.SrNo = filter.value == "null" ? null : filter.value;
+                        }
+                        break;
+
+                    case "srStat":
+                        if (filter.value != null)
+                        {
+                            listHelper.SrStat = filter.value;
                         }
                         break;
 
@@ -266,6 +297,13 @@ namespace DAOTeir.Repository
                         break;
 
                     case "general":
+                        if (filter.value != null)
+                        {
+                            listHelper.SrGendesc = filter.value;
+                        }
+                        break;
+
+                    case "srGendesc":
                         if (filter.value != null)
                         {
                             listHelper.SrGendesc = filter.value;
