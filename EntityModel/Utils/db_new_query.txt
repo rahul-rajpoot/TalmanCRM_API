@@ -523,3 +523,7 @@ ALTER TABLE spModifications ADD mo_cutoksf int;
 
 ALTER TABLE spModifications ADD mo_cutokdt datetime;
 
+-------------------------------------------------------------------------------------
+
+alter table spSupportRequests add mod_Awaiting_status_flag bit;
+

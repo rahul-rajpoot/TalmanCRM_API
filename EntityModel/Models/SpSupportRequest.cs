@@ -107,6 +107,8 @@ public partial class SpSupportRequest
 
     public string? SrSource { get; set; }
 
+    public bool? ModAwaitingStatusFlag { get; set; }
+
     public virtual ICollection<SpSrbudgetHour> SpSrbudgetHours { get; set; } = new List<SpSrbudgetHour>();
 
     public virtual ICollection<SpSrstatusHistory> SpSrstatusHistories { get; set; } = new List<SpSrstatusHistory>();

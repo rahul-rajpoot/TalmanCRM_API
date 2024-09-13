@@ -3585,6 +3585,7 @@ public partial class localdbContext : DbContext
             entity.HasIndex(e => e.SrPjrecno, "SR_PJRECNO");
 
             entity.Property(e => e.SrRecno).HasColumnName("sr_recno");
+            entity.Property(e => e.ModAwaitingStatusFlag).HasColumnName("mod_Awaiting_status_flag");
             entity.Property(e => e.SrAsgsfrn).HasColumnName("sr_asgsfrn");
             entity.Property(e => e.SrAsgupd).HasColumnName("sr_asgupd");
             entity.Property(e => e.SrBudhour)
