@@ -77,30 +77,17 @@ namespace DAOTier.Repository
             this._ctx.SaveChanges();
         }
         public Login Create(Login login)
-
         {
             Login Login_dbInstance = this._ctx.Logins.FirstOrDefault(x => x.RecNo.Equals(login.RecNo));
             if (Login_dbInstance != null)
             {
                 throw new Exception("Problem while creating User");
             }
-            using (var transaction = this._ctx.Database.BeginTransaction())
+            if (Login_dbInstance == null)
             {
-                try
-                {
-                    if (Login_dbInstance == null)
-                    {
-                        this._ctx.Logins.Add(login);
-                    }
-                    this._ctx.SaveChanges();
-                    transaction.Commit();
-                }
-                catch (Exception ex)
-                {
-                    transaction.Rollback();
-                    throw new ErrorMessageException(String.Format("Problem while creating User. Error: {0}", ex.Message));
-                }
+                this._ctx.Logins.Add(login);
             }
+            this._ctx.SaveChanges();
             return login;
         }
 
@@ -126,9 +113,11 @@ namespace DAOTier.Repository
             try
             {
                 Login login = this._ctx.Logins.FirstOrDefault(x => x.RecNo == recNo);
-                this._ctx.Logins.Remove(login);
-                this._ctx.SaveChanges();
-
+                if (login != null) 
+                {
+                    this._ctx.Logins.Remove(login);
+                    this._ctx.SaveChanges();
+                }
             }
             catch (Exception e)
             {

@@ -20,7 +20,7 @@ namespace BusinessTeir.BusinessObjects
             return GetContactRepository().GetListEnvelope(listHelper);
         }
         public void Create(SpContact spContact)
-        {
+        {   
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
@@ -40,7 +40,8 @@ namespace BusinessTeir.BusinessObjects
                             LoginId = spContact.CtCrmlogid,
                             Password = spContact.CtCrmpaswrd,
                             UserType = "C",
-                            Name = spContact.CtName
+                            Name = spContact.CtName,
+                            AuthToken = new Guid().ToString(),
                         };
                         login = GetLoginRepository().Create(createLogin);
                     }

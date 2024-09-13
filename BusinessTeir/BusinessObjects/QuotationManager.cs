@@ -7,6 +7,7 @@ using EntityModel.Models;
 using DAOTier.Exceptions;
 using Microsoft.CodeAnalysis.VisualBasic.Syntax;
 using System.Transactions;
+using System.Collections.Generic;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -127,7 +128,18 @@ namespace BusinessTeir.BusinessObjects
         }
         public List<Quotation> GetQuotationListBySrRecno(int srNo)
         {
-            return GetQuotationRepository().GetQuotationListBySrRecno(srNo);
+            List < Quotation > quotationList = new List<Quotation>();
+            quotationList= GetQuotationRepository().GetQuotationListBySrRecno(srNo);
+            foreach (Quotation quotation in quotationList) 
+            {
+                SpStaff spStaff = GetStaffRepository().Get(quotation.CreatedBy);
+                if (spStaff != null) 
+                {
+                    quotation.CreatedByName = spStaff.SfName;
+                }
+                
+            }
+            return quotationList;
         }
 
         public Quotation UpdateStatus(Quotation quotation)
