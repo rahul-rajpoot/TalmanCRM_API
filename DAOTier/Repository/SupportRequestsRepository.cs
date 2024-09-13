@@ -246,6 +246,15 @@ namespace DAOTeir.Repository
                             listHelper.SrPrty = filter.value;
                         }
                         break;
+
+                    case "srPrty":
+
+                        if (filter.value != null)
+                        {
+                            listHelper.SrPrty = filter.value;
+                        }
+                        break;
+
                     case "project":
                         if (filter.value != null)
                         {
