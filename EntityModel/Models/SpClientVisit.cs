@@ -28,8 +28,4 @@ public partial class SpClientVisit
     public int VsUpsfrn { get; set; }
 
     public string VsCrlogin { get; set; } = null!;
-
-    public virtual SpClient VsCurecnoNavigation { get; set; } = null!;
-
-    public virtual SpStaff VsSfrecnoNavigation { get; set; } = null!;
 }

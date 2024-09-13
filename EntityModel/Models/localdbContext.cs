@@ -1763,16 +1763,6 @@ public partial class localdbContext : DbContext
                 .IsFixedLength()
                 .HasColumnName("vs_uplogin");
             entity.Property(e => e.VsUpsfrn).HasColumnName("vs_upsfrn");
-
-            entity.HasOne(d => d.VsCurecnoNavigation).WithMany(p => p.SpClientVisits)
-                .HasForeignKey(d => d.VsCurecno)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("fk_vs_curecno_cu_recno");
-
-            entity.HasOne(d => d.VsSfrecnoNavigation).WithMany(p => p.SpClientVisits)
-                .HasForeignKey(d => d.VsSfrecno)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("fk_vs_sfrecno_sf_recno");
         });
 
         modelBuilder.Entity<SpContact>(entity =>

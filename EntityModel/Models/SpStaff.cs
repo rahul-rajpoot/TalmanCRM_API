@@ -67,8 +67,6 @@ public partial class SpStaff
 
     public int Status { get; set; }
 
-    public virtual ICollection<SpClientVisit> SpClientVisits { get; set; } = new List<SpClientVisit>();
-
     public virtual ICollection<SpControl> SpControls { get; set; } = new List<SpControl>();
 
     public virtual ICollection<Sphol> Sphols { get; set; } = new List<Sphol>();

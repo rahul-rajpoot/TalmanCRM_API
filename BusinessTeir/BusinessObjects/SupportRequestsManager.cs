@@ -23,14 +23,6 @@ namespace BusinessTeir.BusinessObjects
             {
                 listHelper = new SupportRequestsListHelper();
             }
-            //if (this._signedInUserPrivilege.userType.ToString() == "C")
-            //{
-            //    SpClient client = this.GetClientRepository().GetByCuRecno(this._signedInUserPrivilege.recno);
-            //    if (client != null)
-            //    {
-            //        listHelper.SrCurecno = client.CuRecno;
-            //    }
-            //}
             return GetSupportRequestsRepository().GetListEnvelope(listHelper);
         }
         public void Create(SpSupportRequest spSupportRequest)
@@ -53,40 +45,30 @@ namespace BusinessTeir.BusinessObjects
                     {
                         spSupportRequest.SrNactd = (DateTime)spSupportRequest.createSrNactd;
                     }
+                    if (spSupportRequest.ModAwaitingStatusFlag == true)
+                    {
+                        spSupportRequest.SrStat = "AWT MO ACT";
+                    }
                     spSupportRequest.SrInvno = "        ";
                     spSupportRequest.SrNo = " ";
-
                     if (spSupportRequest.SrCreateSR == true)
                     {
-
                         string query = string.Format("UPDATE [dbo].[StagingSupportEmail] SET status ={1} , action_at =  SYSDATETIME()  WHERE id = {0}", spSupportRequest.StagingId, spSupportRequest.StagingStatus);
                         this._ctx.Database.ExecuteSqlRaw(query);
-
                     }
                     var supportRequests = GetSupportRequestsRepository().Create(spSupportRequest);
                     supportRequests.SrNo = supportRequests.SrRecno.ToString();
-
                     GetSupportRequestsRepository().Update(supportRequests);
-
                     SpClient spClient = GetClientRepository().GetByRecNo(supportRequests.SrCurecno);
                     SpStaff spStaff = GetStaffRepository().Get(this._signedInUserPrivilege.recno);
-                    // SpContact spContact = GetContactRepository().Get(supportRequests.SrContact);
-
-
                     Emailqueue emailqueue = new Emailqueue();
-
-                    //emailqueue.CreatedBy = this._signedInUserPrivilege.recno.ToString();
                     emailqueue.FromEmail = "tcc@talman.com.au"; ;
                     emailqueue.ToEmail = null;
                     emailqueue.CcEmail = null;
                     emailqueue.BccEmail = null;
                     emailqueue.Subject = supportRequests.SrGendesc;
                     emailqueue.LastUpdated = DateTime.Now;
-
-
                     GetEmailqueueRepository().Create(emailqueue);
-
-
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -149,6 +131,10 @@ namespace BusinessTeir.BusinessObjects
                     if (spSupportRequest.SrInvno == null) { spSupportRequest.SrInvno = "        "; }
                     spSupportRequest.SrUpsfrn = this._signedInUserPrivilege.recno;
                     if (spSupportRequest.SrBugfix == null) { spSupportRequest.SrBugfix = "        "; }
+                    if (spSupportRequest.ModAwaitingStatusFlag == true)
+                    {
+                        spSupportRequest.SrStat = "AWT MO ACT";
+                    }
                     GetSupportRequestsRepository().Update(spSupportRequest);
                     transaction.Commit();
                 }
@@ -228,35 +214,79 @@ namespace BusinessTeir.BusinessObjects
         }
         public ErrorMessageException ChangeStatus(SpSupportRequest spSupportRequest)
         {
-            ErrorMessageException response = new ErrorMessageException();
+            var response = new ErrorMessageException();
+
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
                 {
-                    SpSupportRequest supportRequest = GetSupportRequestsRepository().GetbySrRecno(spSupportRequest.SrRecno);
-                    if (supportRequest != null)
+                    var supportRequest = GetSupportRequestsRepository().GetbySrRecno(spSupportRequest.SrRecno);
+                    if (supportRequest == null)
                     {
-                        var oldStatus = supportRequest.SrStat;
-                        supportRequest.SrUpdate = DateTime.Now;
-                        supportRequest.SrUpsfrn = this._signedInUserPrivilege.recno;
-                        /*if (spSupportRequest.ChangeStatus.Equals("OUTSTAND"))
-                        {
-                            supportRequest.SrStat = spSupportRequest.ChangeStatus;
-                        }*/
-                        supportRequest.SrStat = spSupportRequest.ChangeStatus;
-                        GetSupportRequestsRepository().Update(supportRequest);
-                        this.addHistory(supportRequest.SrRecno, spSupportRequest.ChangeStatus, oldStatus);
+                        response.errorMsg = "Support request not found.";
+                        return response;
                     }
+
+                    var oldStatus = supportRequest.SrStat;
+                    supportRequest.SrUpdate = DateTime.Now;
+                    supportRequest.SrUpsfrn = this._signedInUserPrivilege.recno;
+
+                    // Handle the case where status change requires additional checks
+                    if (spSupportRequest.ChangeStatus.Equals("COMPLETED", StringComparison.OrdinalIgnoreCase) && spSupportRequest.ChangeStatus.Equals("MOD COMP", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var spModSrLink = GetModSrLinkRepository().GetListBySrNo(supportRequest.SrNo);
+                        if (spModSrLink != null && spModSrLink.Count > 0)
+                        {
+                            foreach (var link in spModSrLink)
+                            {
+                                var spModification = GetModificationRepository().GetByMoNo(link.MsMono);
+                                if (spModification == null)
+                                {
+                                    response.errorMsg = "Modification not found for MoNo " + link.MsMono;
+                                    return response;
+                                }
+
+                                if (spModification.MoStatus.Trim().Equals("COMPLETED", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    // All modifications must be completed to proceed
+                                    supportRequest.SrStat = spSupportRequest.ChangeStatus;
+                                }
+                                else
+                                {
+                                    response.errorMsg = "Status of modification " + spModification.MoNo + " is not completed.";
+                                    return response;
+                                }
+                            }
+                        }
+                        else
+                        {
+                            response.errorMsg = "No linked modifications found.";
+                            return response;
+                        }
+                    }
+                    else
+                    {
+                        supportRequest.SrStat = spSupportRequest.ChangeStatus;
+                    }
+
+                    GetSupportRequestsRepository().Update(supportRequest);
+                    this.addHistory(supportRequest.SrRecno, spSupportRequest.ChangeStatus, oldStatus);
+
                     transaction.Commit();
                 }
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while Update Support Request Status it's dependents in DB: " + e.StackTrace);
+                    // Consider logging the exception details somewhere for further analysis
+                    response.errorMsg = "An error occurred while updating the support request status: " + e.Message;
+                    // Optionally, log the stack trace if needed
+                    // Log.Error("Exception details: " + e.StackTrace);
                 }
+
                 return response;
             }
         }
+
         public SpSrstatusHistory addHistory(int srRecno, string ChangeStatus, string srStatus)
         {
             SpSrstatusHistory srstatusHistory = new SpSrstatusHistory()
