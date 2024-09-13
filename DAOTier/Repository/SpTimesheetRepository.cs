@@ -117,11 +117,11 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.TsSfrecno.Equals(listHelper.TsSfrecno));
             }
-            /*if (listHelper.CuRecno > 0)
+            if (listHelper.CuRecno > 0 && listHelper.CuRecno != null)
             {
-                List<int> TsSrRecNo = this.GetListClientFromSupport(listHelper.CuRecno);
-                predicate = predicate.And(p => TsSrRecNo.Contains(p.TsSrrecno));
-            }*/
+                List<int> SrRecNoList = this.GetListClientFromSupport(listHelper.CuRecno);
+               predicate = predicate.And(p => SrRecNoList.Contains(p.TsSrrecno));                
+            }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
                 predicate = predicate.And(p => p.TsNotes.Contains(listHelper.QuickSearch)  || p.TsGendesc.Contains(listHelper.QuickSearch) || p.TsSrrecno.Equals(listHelper.QuickSearch) || p.TsMorecno.Equals(listHelper.QuickSearch));
@@ -132,10 +132,7 @@ namespace DAOTeir.Repository
 
         private List<int> GetListClientFromSupport(int? cuRecno)
         {
-            List<int> getListSupportRecno = this._ctx.SpSupportRequests
-        .Where(x => x.SrCurecno == cuRecno)
-        .Select(p => p.SrRecno)
-        .ToList();
+            List<int> getListSupportRecno = this._ctx.SpSupportRequests.Where(x => x.SrCurecno == cuRecno).Select(p => p.SrRecno).ToList();
             return getListSupportRecno;
         }
       
@@ -257,11 +254,7 @@ namespace DAOTeir.Repository
                         filter.value = filter.value == "null" ? null : filter.value;
                         if (filter.value != null)
                         {
-                            SpSupportRequest spSupportRequest = this._ctx.SpSupportRequests.FirstOrDefault(x => x.SrCurecno == int.Parse(filter.value)); 
-                            if (spSupportRequest != null)
-                            {
-                                listHelper.TsSrrecno= spSupportRequest.SrRecno;
-                            }
+                            listHelper.CuRecno = int.Parse(filter.value);
                         }
 
                         break;

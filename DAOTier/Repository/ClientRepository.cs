@@ -100,10 +100,7 @@ namespace DAOTeir.Repository
             if (listHelper.SystemRecno > 0 && listHelper.SystemRecno != null)
             {
                 List<int> systemCurecNoList = this.GetCurecnoBasisOnSystem(listHelper.SystemRecno);
-                if (systemCurecNoList.Count > 0)
-                {
-                    predicate = predicate.And(p => systemCurecNoList.Contains(p.CuRecno));
-                }
+               predicate = predicate.And(p => systemCurecNoList.Contains(p.CuRecno));
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {

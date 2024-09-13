@@ -13,7 +13,7 @@ namespace TalmanCRMAPI.Controllers
     public class ClientController : RootApiController
     {
         [HttpGet("list")]
-        public ClientListEnvelope LocationsList([FromQuery] ClientListHelper listHelper)
+        public ClientListEnvelope ClientList([FromQuery] ClientListHelper listHelper)
         {
             ClientListEnvelope envelope = this._btx.GetClientManager().GetListEnvelope(listHelper);
             return envelope;
@@ -29,13 +29,6 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetClientManager().Create(spClient);
             return spClient;
-        }
-        [HttpPost]
-        [Route("editCargo/")]
-        public SpClient editCargo([FromBody] SpClient cargo)
-        {
-            this._btx.GetClientManager().Update(cargo);
-            return cargo;
         }
         [HttpPost("UpdateClient")]
         public void CreateOrUpdateCustomer([FromBody] SpClient spClient)
@@ -54,20 +47,6 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetClientManager().UpdateClientForTech(spClient);
         }
-
-
-        /* [Route("CreateClient/")]
-         public SpClient SaveCargo([FromBody] SpClient spClient)
-         {
-             this._btx.GetClientManager().Create(spClient);
-             return spClient;
-         }*/
-        /*[HttpPost]
-        [Route("DeleteClient")]
-        public void deleteCargo(Guid cuNo)
-        {
-            this._btx.GetClientManager().Delete(cuNo);
-        }*/
 
         [HttpGet("GetDetailByCuRecno/{cuRecno}")]
         public List<SpClient> GetDetailByCtCuRecno(int cuRecno)
