@@ -272,13 +272,9 @@ namespace DAOTeir.Repository
                         break;
 
                     case "tsChgeF":
-                        if (filter.value != "true")
+                        if (filter.value != null)
                         {
-                            listHelper.TsChgeF = false;
-                        }
-                        else
-                        {
-                            listHelper.TsChgeF = true;
+                            listHelper.SrWithFilter = filter.value;
                         }
                         break;
                     default:
