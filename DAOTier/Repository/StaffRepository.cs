@@ -211,6 +211,7 @@ namespace DAOTeir.Repository
         public StaffListEnvelope GetDropdownList()
         {
             List<SpStaff> list = this._ctx.SpStaffs.Where(x => x.Status == 1).ToList();
+            list= list.OrderBy(x=> x.SfName).ToList();
             return new StaffListEnvelope(list.Count, list);
         }
 
