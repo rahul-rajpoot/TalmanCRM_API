@@ -22,7 +22,7 @@ namespace DAOTeir.Repository
             List<SpClientVisit> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
             foreach (var item in list)
             {
-                SpStaff spStaffTo = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(item.VsCurecno));
+                SpStaff spStaffTo = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(item.VsSfrecno));
                 if (spStaffTo != null)
                 {
                     item.staff = spStaffTo.SfName;
@@ -43,6 +43,10 @@ namespace DAOTeir.Repository
             if (listHelper.VsCurecno > 0)
             {
                 predicate = predicate.And(p => p.VsCurecno.Equals(listHelper.VsCurecno));
+            }
+            if (listHelper.VsSfrecno > 0)
+            {
+                predicate = predicate.And(p => p.VsSfrecno.Equals(listHelper.VsSfrecno));
             }
 
             if (listHelper.VsRecno > 0)
