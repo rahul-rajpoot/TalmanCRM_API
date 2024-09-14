@@ -352,7 +352,7 @@ namespace BusinessTeir.BusinessObjects
                             }
                             else 
                             {
-                                response.errorMsg = "Only Can Assign by change status In Development";
+                                response.errorMsg = "Only assigned staff can change the status to In Development";
                             }
                         }
                     }
@@ -368,7 +368,7 @@ namespace BusinessTeir.BusinessObjects
                             }
                             else
                             {
-                                response.errorMsg = "Only Can Assign by change status Validation Ready";
+                                response.errorMsg = "Only assigned staff can change the status to Validation Ready";
                             }
                         }
                     }
@@ -411,7 +411,7 @@ namespace BusinessTeir.BusinessObjects
                             }
                             else
                             {
-                                response.errorMsg = "Only Qa Assign Can change status In Qa";
+                                response.errorMsg = "Only assigned QA staff can change the status to In QA";
                             }
                         }
                     }
@@ -427,7 +427,7 @@ namespace BusinessTeir.BusinessObjects
                             }
                             else
                             {
-                                response.errorMsg = "Only Qa Assign Can change status Qa Done";
+                                response.errorMsg = "Only assigned QA staff can change the status to QA OK";
                             }
                         }
                     }
