@@ -172,15 +172,15 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellRefValue.PaddingTop = 5;
             _pdfTableDetails.AddCell(cellRefValue);
 
-            PdfPCell cellRe = new PdfPCell(new Phrase("Re:", font4));
-            cellRe.Border = 0;
-            cellRe.PaddingTop = 5;
-            _pdfTableDetails.AddCell(cellRe);
+            //PdfPCell cellRe = new PdfPCell(new Phrase("Re:", font4));
+            //cellRe.Border = 0;
+            //cellRe.PaddingTop = 5;
+            //_pdfTableDetails.AddCell(cellRe);
 
-            PdfPCell cellReValue = new PdfPCell(new Phrase("QUOTE NO: "+(quote.QuoteNo ?? "") , font5));
-            cellReValue.Border = 0;
-            cellReValue.PaddingTop = 5;
-            _pdfTableDetails.AddCell(cellReValue);
+            //PdfPCell cellReValue = new PdfPCell(new Phrase("QUOTE NO: "+(quote.QuoteNo ?? "") , font5));
+            //cellReValue.Border = 0;
+            //cellReValue.PaddingTop = 5;
+            //_pdfTableDetails.AddCell(cellReValue);
 
             _document.Add(_pdfTableDetails);
 

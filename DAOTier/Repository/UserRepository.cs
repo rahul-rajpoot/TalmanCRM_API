@@ -41,6 +41,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.UtName.Equals(listHelper.UtName));
             }
+            if (!String.IsNullOrEmpty(listHelper.UtDesc))
+            {
+                predicate = predicate.And(p => p.UtDesc.Equals(listHelper.UtDesc));
+            }
             if (!String.IsNullOrEmpty(listHelper.UtCode))
             {
                 predicate = predicate.And(p => p.UtCode.Equals(listHelper.UtCode));
