@@ -304,5 +304,9 @@ namespace BusinessTeir.BusinessObjects
             GetSpSrstatusHistoryRepository().Create(srstatusHistory);
             return srstatusHistory;
         }
+        public SupportRequestsListEnvelope GetAllDropdownList()
+        {
+            return GetSupportRequestsRepository().GetAllDropdownList();
+        }
     }
 }

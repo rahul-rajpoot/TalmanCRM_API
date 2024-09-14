@@ -469,5 +469,10 @@ namespace DAOTeir.Repository
             }
             return new SupportRequestsListEnvelope(totalRecordCount, list);
         }
+        public SupportRequestsListEnvelope GetAllDropdownList()
+        {
+            List<SpSupportRequest> list = this._ctx.SpSupportRequests.ToList();
+            return new SupportRequestsListEnvelope(list.Count, list);
+        }
     }
 }
