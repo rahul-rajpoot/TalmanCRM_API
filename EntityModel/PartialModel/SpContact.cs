@@ -18,7 +18,7 @@ namespace EntityModel.Models
         public string ctry { get; set; }
 
         [NotMapped]
-        public string sysType { get; set; }
+        public string cuType { get; set; }
         [NotMapped]
         public DateTime? createCtCrdate { get; set; }
         [NotMapped]

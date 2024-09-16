@@ -76,10 +76,9 @@ namespace DAOTier.ListHelpers
         public string CtCrlogin { get; set; } = null!;
 
         public string CtWebdnn { get; set; } = null!;
+        public string CuType { get; set; } = null!;
 
         public bool CtManflg { get; set; }
-
-        public virtual SpClient CtCurecnoNavigation { get; set; } = null!;
 
         public string QuickSearch { get; set; }
     }

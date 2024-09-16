@@ -18,18 +18,6 @@ namespace TalmanCRMAPI.Controllers
             StagingSupportEmailListEnvelope envelope = this._btx.GetStagingSupportEmailManager().GetListEnvelope(listHelper);
             return envelope;
         }
-        //[HttpGet("{Id}")]
-        //public StagingSupportEmail GetStagingSupportEmail(int Id)
-        //{
-        //    return this._btx.GetStagingEmailManager().Get(Id);
-        //}
-        //[HttpPost]
-        //[Route("Create/")]
-        //public StagingSupportEmail Save([FromBody] StagingSupportEmail StagingSupportEmail)
-        //{
-        //    this._btx.GetStagingEmailManager().Create(StagingSupportEmail);
-        //    return StagingSupportEmail;
-        //}
         [HttpPost]
         [Route("Update/")]
         public StagingSupportEmail Update([FromBody] StagingSupportEmail StagingSupportEmail)
@@ -51,30 +39,6 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetStagingSupportEmailManager().changeStatusDiscardEmail(id,status);
         }
-
-        //[HttpGet("Major/list")]
-        //public MajorReleaseListEnvelope MajorReleaseList()
-        //{
-        //    MajorReleaseListEnvelope envelope = this._btx.GetMajorReleaseManager().GetDropdownList();
-        //    return envelope;
-        //}
-
-        /*[HttpPost]
-        [Route("delete/{id}")]
-        public void deleteCargo(Guid id)
-        {
-            this._btx.GetSupportRequestsManager().Delete(id);
-        }*/
-        //[HttpGet("GetTimesheetListbySrNo/{srNo}")]
-        //public List<SpTimesheet> GetTimesheetListbySrNo(int srNo)
-        //{
-        //    return this._btx.GetSpTimesheetManager().GetListBySrNo(srNo);
-        //}
-        //[HttpGet("GetTimesheetListbyMoRecno/{MoRecno}")]
-        //public List<SpTimesheet> GetTimesheetListbyMono(int MoRecno)
-        //{
-        //    return this._btx.GetSpTimesheetManager().GetListByMono(MoRecno);
-        //}
     }
 }
 

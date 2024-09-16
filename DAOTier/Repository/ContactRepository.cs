@@ -21,14 +21,8 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<SpContact> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
-
             foreach (var contacts in list)
             {
-                SpClientSystem? spClientSystem = this._ctx.SpClientSystems.FirstOrDefault(x => x.CsCurecno.Equals(contacts.CtCurecno));
-                if (spClientSystem != null)
-                {
-                    contacts.sysType = spClientSystem.CsSystype;
-                }
                 SpClient? client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(contacts.CtCurecno));
                 if (client != null)
                 {
@@ -167,8 +161,12 @@ namespace DAOTeir.Repository
                         {                          
                             listHelper.CtCurecno = int.Parse(filter.value);
                         }
-
                         break;
+
+                    case "cuType":
+                        listHelper.CuType = filter.value == "null" ? null : filter.value;
+                        break;
+
                     case "ctState":
                         listHelper.CtState = filter.value == "null" ? null : filter.value;
                         break;
