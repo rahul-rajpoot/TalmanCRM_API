@@ -35,6 +35,9 @@ namespace DAOTier.ListHelpers
         public bool PjDefault { get; set; }
 
         public string PjCrlogin { get; set; } = null!;
+        public string? startInDate { get; set; }
+
+        public string? endInDate { get; set; }
         public string QuickSearch { get; set; } = null!;
         }
 }

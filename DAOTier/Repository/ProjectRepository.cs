@@ -30,25 +30,26 @@ namespace DAOTeir.Repository
             this.SetAdvancedGridFilters(listHelper);
             IQueryable<SpProject> query = this._ctx.SpProjects;
             var predicate = PredicateBuilder.True<SpProject>();
-            if (!String.IsNullOrEmpty(listHelper.PjNo) && listHelper.PjNo!= "undefined")
+            if (!String.IsNullOrEmpty(listHelper.PjNo) && listHelper.PjNo!= "undefined" && listHelper.PjNo != "null")
             {
                 predicate = predicate.And(p => p.PjNo.Equals(listHelper.PjNo));
             }
-            if (!String.IsNullOrEmpty(listHelper.PjName) && listHelper.PjName != "undefined")
+            if (!String.IsNullOrEmpty(listHelper.PjName) && listHelper.PjName != "undefined" && listHelper.PjName != "null")
             {
                 predicate = predicate.And(p => p.PjName.Equals(listHelper.PjName));
             }
-            DateTime minSqlDate = new DateTime(1753, 1, 1);
-            DateTime maxSqlDate = new DateTime(9999, 12, 31);
-
-            if (listHelper.PjFrdate != null && listHelper.PjFrdate >= minSqlDate && listHelper.PjFrdate <= maxSqlDate)
+            if (!String.IsNullOrEmpty(listHelper.PjStatus) && listHelper.PjStatus != "undefined" && listHelper.PjStatus != "null")
             {
-                predicate = predicate.And(p => p.PjFrdate >= listHelper.PjFrdate);
+                predicate = predicate.And(p => p.PjStatus.Equals(listHelper.PjStatus));
             }
-
-            if (listHelper.PjTodate != null && listHelper.PjTodate >= minSqlDate && listHelper.PjTodate <= maxSqlDate)
+            if (listHelper.startInDate != null && listHelper.endInDate != null)
             {
-                predicate = predicate.And(p => p.PjTodate <= listHelper.PjTodate);
+                DateTime fromDate = DateTime.Parse(listHelper.startInDate);
+                DateTime endDate = DateTime.Parse(listHelper.endInDate);
+
+                // Apply the predicate to filter projects within the specified date range
+                predicate = predicate.And(p => p.PjFrdate >= fromDate && p.PjFrdate <= endDate);
+                predicate = predicate.And(p => p.PjTodate >= fromDate && p.PjTodate <= endDate);
             }
             if (listHelper.PjRecno > 0)
             {
@@ -60,9 +61,7 @@ namespace DAOTeir.Repository
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "PjRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
-
         }
-
         public void onInactiveProject(int PjRecno)
         {
             using (var transaction = this._ctx.Database.BeginTransaction())
@@ -73,10 +72,7 @@ namespace DAOTeir.Repository
                     this._ctx.Database.ExecuteSqlRaw(query);
                     this._ctx.SaveChanges();
                     transaction.Commit();
-
                 }
-
-
                 catch (Exception e)
                 {
                     transaction.Rollback();
@@ -99,8 +95,6 @@ namespace DAOTeir.Repository
                     transaction.Commit();
 
                 }
-
-
                 catch (Exception e)
                 {
                     transaction.Rollback();
@@ -108,8 +102,6 @@ namespace DAOTeir.Repository
                 }
             }
         }
-
-
         public SpProject Get(string? Id)
         {
 
@@ -191,17 +183,23 @@ namespace DAOTeir.Repository
                     case "projectName":
                         listHelper.PjName = filter.value;
                         break;
-                    case "fromDate":
-                        if (DateTime.TryParse(filter.value, out DateTime fromDate))
-                            listHelper.PjFrdate = fromDate;
-                        break;
-                    case "toDate":
-                        if (DateTime.TryParse(filter.value, out DateTime toDate))
-                            listHelper.PjTodate = toDate;
+
+                    case "inputDate":
+
+                        if (filter.value != null)
+                        {
+                            string[] dates = filter.value.Split('-');
+                            if (dates.Length == 2)
+                            {
+                                string startDate = dates[0];
+                                string endDate = dates[1];
+                                listHelper.startInDate = startDate;
+                                listHelper.endInDate = endDate;
+                            }
+                        }
                         break;
                 }
             }
-
         }
         public void onActiveProject(int PjRecno)
         {
@@ -213,10 +211,7 @@ namespace DAOTeir.Repository
                     this._ctx.Database.ExecuteSqlRaw(query);
                     this._ctx.SaveChanges();
                     transaction.Commit();
-
                 }
-
-
                 catch (Exception e)
                 {
                     transaction.Rollback();

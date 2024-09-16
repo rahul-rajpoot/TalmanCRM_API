@@ -24,12 +24,6 @@ namespace DAOTeir.Repository
         }
         public UserListEnvelope GetAllList(UserListHelper listHelper)
         {
-            //var query = GetQueryCriterion(listHelper);
-            //int totalRecordCount = query.Count();
-            //List<SpUserTable> list = query.ToList();
-
-            //return new UserListEnvelope(totalRecordCount, list);
-
             List<SpUserTable> list = this._ctx.SpUserTables.ToList();
             return new UserListEnvelope(list.Count, list);
         }
@@ -49,6 +43,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.UtCode.Equals(listHelper.UtCode));
             }
+            if (!String.IsNullOrEmpty(listHelper.UtStatus))
+            {
+                predicate = predicate.And(p => p.UtStatus.Equals(listHelper.UtStatus));
+            }
             if (listHelper.UtRecno > 0)
             {
                 predicate = predicate.And(p => p.UtRecno.Equals(listHelper.UtRecno));
@@ -59,8 +57,7 @@ namespace DAOTeir.Repository
                 || p.UtCode.ToLower().Contains(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "UtRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
-            return query;
-            
+            return query;           
         }
 
         public void onInactiveUserTable(int UtRecno)
@@ -73,10 +70,7 @@ namespace DAOTeir.Repository
                     this._ctx.Database.ExecuteSqlRaw(query);
                     this._ctx.SaveChanges();
                     transaction.Commit();
-
                 }
-
-
                 catch (Exception e)
                 {
                     transaction.Rollback();
@@ -94,10 +88,7 @@ namespace DAOTeir.Repository
                     this._ctx.Database.ExecuteSqlRaw(query);
                     this._ctx.SaveChanges();
                     transaction.Commit();
-
                 }
-
-
                 catch (Exception e)
                 {
                     transaction.Rollback();
@@ -105,12 +96,9 @@ namespace DAOTeir.Repository
                 }
             }
         }
-
         public SpUserTable Get(int Id)
         {
-
             SpUserTable spUserTable = this._ctx.SpUserTables.FirstOrDefault(x => x.UtRecno == Id);
-            
             return spUserTable;
         }
         public SpUserTable Create(SpUserTable spUserTable)
@@ -139,7 +127,6 @@ namespace DAOTeir.Repository
             try
             {
                 var user = this._ctx.SpUserTables.FirstOrDefault(c => c.UtRecno == utRecno);
-
                 if (user != null)
                 {
                     this._ctx.SpUserTables.Remove(user);
@@ -150,7 +137,6 @@ namespace DAOTeir.Repository
             {
                 throw new Exception("Problem while deleting contact from DB: " + e.Message, e);
             }
-
         }
     }
 }

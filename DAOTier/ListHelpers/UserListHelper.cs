@@ -56,7 +56,9 @@ namespace DAOTier.ListHelpers
         public DateTime UtCrdate { get; set; }
 
         public string UtCrlogin { get; set; } = null!;
+        public int? UtType { get; set; }
 
+        public string? UtStatus { get; set; }
         public string QuickSearch { get; set; }
     }
 }
