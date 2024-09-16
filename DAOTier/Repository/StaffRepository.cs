@@ -21,7 +21,6 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<SpStaff> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
-
             return new StaffListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpStaff> GetQueryCriterion(StaffListHelper listHelper)
@@ -52,7 +51,6 @@ namespace DAOTeir.Repository
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "SfRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
-
         }
         public SpStaff GetLogin(string loginId, string password)
         {
@@ -71,9 +69,7 @@ namespace DAOTeir.Repository
         }
         public SpStaff Get(int? sfRecno)
         {
-
             SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == sfRecno);
-
             return spStaff;
         }
         public SpStaff Create(SpStaff spStaff)
@@ -92,7 +88,6 @@ namespace DAOTeir.Repository
             try
             {
                 var staff = this._ctx.SpStaffs.FirstOrDefault(c => c.SfRecno == sfRecno);
-
                 if (staff != null)
                 {
                     this._ctx.SpStaffs.Remove(staff);
@@ -103,13 +98,11 @@ namespace DAOTeir.Repository
             {
                 throw new Exception("Problem while deleting contact from DB: " + e.Message, e);
             }
-
         }
 
         public void UpdateStatus(int id, int status)
         {
             DateTime sfendate = DateTime.Now;
-
             string query = string.Format("UPDATE spStaff SET status='{0}' , sf_endate='{1}' WHERE sf_recno='{2}'", status, sfendate.ToString("yyyy-MM-dd"), id);
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
@@ -120,8 +113,6 @@ namespace DAOTeir.Repository
             string query = string.Format("UPDATE spStaff SET password='{0}' , sf_update='{1}' , sf_upsfrn='{2}' WHERE sf_recno='{3}'", password, sfupdate.ToString("yyyy-MM-dd HH:mm:ss.fff"), recno, recno);
             this._ctx.Database.ExecuteSqlRaw(query);
             this._ctx.SaveChanges();
-
-
         }
 
         public string CheckCodeEmail(string code, string email)
@@ -161,13 +152,9 @@ namespace DAOTeir.Repository
         private void SetAdvancedGridFilters(StaffListHelper listHelper)
         {
             if (string.IsNullOrEmpty(listHelper.advancedFilters)) return;
-
             List<GridFilter> filters = new List<GridFilter>();
-
             listHelper.advancedFilters = listHelper.advancedFilters.Replace("[", "");
             listHelper.advancedFilters = listHelper.advancedFilters.Replace("]", "");
-
-
             foreach (Match match in Regex.Matches(listHelper.advancedFilters, @"\{[^}]+\}"))
             {
                 if (match.Value.StartsWith("{"))
@@ -206,7 +193,6 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<SpStaff> list = query.ToList();
-
             return new StaffListEnvelope(totalRecordCount, list);
         }
         public List<SpStaff> GetStaffListPdf(StaffListHelper listHelper)
@@ -225,6 +211,5 @@ namespace DAOTeir.Repository
             list= list.OrderBy(x=> x.SfName).ToList();
             return new StaffListEnvelope(list.Count, list);
         }
-
     }
 }
