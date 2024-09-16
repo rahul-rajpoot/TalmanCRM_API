@@ -3,6 +3,7 @@ using BusinessTeir.Framework.Utils;
 using EntityModel.Models;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
+using NPOI.SS.Formula.Functions;
 using NPOI.SS.UserModel;
 using static NPOI.HSSF.Util.HSSFColor;
 
@@ -91,7 +92,7 @@ namespace BusinessTeir.ExportImport.Export.TimeSheet
                     count = g.Count()
                 }).ToList();
 
-                if (staffTimeSheets.Count > 0)
+                if (staffTimeSheets.Count >= 0)
                 {
                     int totalMinutes = (int)staffTimeSheets.Sum(ts => ts.TsMinutes);
 
@@ -177,12 +178,26 @@ namespace BusinessTeir.ExportImport.Export.TimeSheet
                             header(timeSheet);
                         }
                     }
-                    PdfContentByte cb = writer.DirectContent;
-                    float yPos = cb.PdfDocument.GetVerticalPosition(true);
-                    cb.SetLineWidth(0.5f);
-                    cb.MoveTo(_document.LeftMargin, yPos - 0);
-                    cb.LineTo(_document.PageSize.Width - _document.RightMargin, yPos - 0);
-                    cb.Stroke();
+                    if (staffTimeSheets.Count == 0)
+                    {
+                        PdfContentByte cb = writer.DirectContent;
+                        float yPos = cb.PdfDocument.GetVerticalPosition(true);
+                        cb.SetLineWidth(0.5f);
+                        cb.MoveTo(_document.LeftMargin, yPos - 0);
+                        cb.LineTo(_document.PageSize.Width - _document.RightMargin, yPos - 0);
+                        cb.Stroke();
+
+                        PdfPTable Table = new PdfPTable(1);
+                        Table.WidthPercentage = 100;
+                        Table.SetWidths(new float[] { 100f });
+                        Font Font = FontFactory.GetFont("verdena", 8f, Font.BOLD, new BaseColor(0, 0, 0));
+
+                        PdfPCell cell = new PdfPCell(new Phrase("No Record found for Staff: ("+staff.SfName.Trim() + ") in the given Date Range.", Font));
+                        cell.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+                        cell.Border = PdfPCell.NO_BORDER;
+                        Table.AddCell(cell);
+                        _document.Add(Table);
+                    }
 
                     PdfPTable finalTable = new PdfPTable(9);
                     finalTable.WidthPercentage = 100;
@@ -195,19 +210,41 @@ namespace BusinessTeir.ExportImport.Export.TimeSheet
                         emptyCell.Border = PdfPCell.NO_BORDER;
                         finalTable.AddCell(emptyCell);
                     }
-                    var count = staffTimeSheets.Count;
-                    PdfPCell CntTotal = new PdfPCell(new Phrase(count.ToString(), finalFont));
-                    CntTotal.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
-                    CntTotal.Border = PdfPCell.NO_BORDER;
-                    finalTable.AddCell(CntTotal);
-
-                    string totalFormattedTime = ConvertDecimalMinutesToTimeFormat(totalMinutes);
-                    PdfPCell timeTotal = new PdfPCell(new Phrase(totalFormattedTime, finalFont));
-                    timeTotal.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
-                    timeTotal.Border = PdfPCell.NO_BORDER;
-                    timeTotal.PaddingLeft = 10;
-                    finalTable.AddCell(timeTotal);
-                    _document.Add(finalTable);
+                    if (staffTimeSheets.Count==0)
+                    {
+                        PdfPCell CntTotal = new PdfPCell(new Phrase(" ", finalFont));
+                        CntTotal.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
+                        CntTotal.Border = PdfPCell.NO_BORDER;
+                        finalTable.AddCell(CntTotal);
+                    }
+                    else
+                    {
+                        var count = staffTimeSheets.Count;
+                        PdfPCell CntTotal = new PdfPCell(new Phrase(count.ToString(), finalFont));
+                        CntTotal.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
+                        CntTotal.Border = PdfPCell.NO_BORDER;
+                        finalTable.AddCell(CntTotal);
+                    }
+                    if (staffTimeSheets.Count == 0)
+                    {
+                        PdfPCell timeTotal = new PdfPCell(new Phrase(" ", finalFont));
+                        timeTotal.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                        timeTotal.Border = PdfPCell.NO_BORDER;
+                        timeTotal.PaddingLeft = 10;
+                        finalTable.AddCell(timeTotal);
+                        _document.Add(finalTable);
+                    }
+                    else
+                    {
+                        string totalFormattedTime = ConvertDecimalMinutesToTimeFormat(totalMinutes);
+                        PdfPCell timeTotal = new PdfPCell(new Phrase(totalFormattedTime, finalFont));
+                        timeTotal.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                        timeTotal.Border = PdfPCell.NO_BORDER;
+                        timeTotal.PaddingLeft = 10;
+                        finalTable.AddCell(timeTotal);
+                        _document.Add(finalTable);
+                    }
+                    
 
                     _document.NewPage();
                 }
@@ -351,7 +388,6 @@ namespace BusinessTeir.ExportImport.Export.TimeSheet
         public override void OnEndPage(PdfWriter writer, Document _document)
         {
             base.OnEndPage(writer, _document);
-
 
             PdfContentByte cb = writer.DirectContent;
             cb.SetLineWidth(0.5f);

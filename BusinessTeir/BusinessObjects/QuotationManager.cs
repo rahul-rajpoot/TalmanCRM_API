@@ -109,19 +109,6 @@ namespace BusinessTeir.BusinessObjects
             response.success = true;
             return response;
         }
-
-        //PrintQuote New 
-        public ErrorMessageException PrintQuote1(QuotationListHelper listHelper)
-        {
-            ErrorMessageException response = new ErrorMessageException();
-
-            List<Quotation> quote = GetQuotationRepository().GetQuotationList1(listHelper);
-
-            response.body = new QuotePrint1(this._btx, this._ctx, this._signedInUserPrivilege).PrintQuote1(quote);
-
-            response.success = true;
-            return response;
-        }
         public void printlog(PrintingLog printing)
         {
             GetQuotationRepository().printlog(printing);

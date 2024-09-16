@@ -91,12 +91,12 @@ namespace DAOTeir.Repository
             return query.OrderByDescending(x => x.RecNo).ToList();
         }
 
-        // PrintQuote new
-        public List<Quotation> GetQuotationList1(QuotationListHelper listHelper)
-        {
-            IQueryable<Quotation> query = GetQueryCriterion(listHelper);
-            return query.OrderByDescending(x => x.RecNo).ToList();
-        }
+        //// PrintQuote new
+        //public List<Quotation> GetQuotationList1(QuotationListHelper listHelper)
+        //{
+        //    IQueryable<Quotation> query = GetQueryCriterion(listHelper);
+        //    return query.OrderByDescending(x => x.RecNo).ToList();
+        //}
 
         public void printlog(PrintingLog printingLog)
         {

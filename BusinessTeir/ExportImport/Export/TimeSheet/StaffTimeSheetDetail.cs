@@ -122,291 +122,307 @@ namespace BusinessTeir.ExportImport.Export.TimeSheet
                 .Select(g => g.OrderBy(x => x.TsSttime.Date).First())  
                 .OrderBy(x => x.TsSttime.Date)  
                 .ToList();
-
-                foreach (SpTimesheet timesheet in filterList)
+                if (filterList.Count >= 0)
                 {
-                    TimeSpan totalTime = TimeSpan.Zero;
-
-                    PdfPTable _pdfTableStaff = new PdfPTable(2);
-                    _pdfTableStaff.WidthPercentage = 100;
-                    _pdfTableStaff.SetWidths(new float[] { 20f, 80f });
-
-                    Font boldFont = FontFactory.GetFont("verdena", 8.5f, Font.BOLD, new BaseColor(0, 0, 0));
-                    Font normalFont = FontFactory.GetFont("verdena", 8.5f, Font.NORMAL, new BaseColor(0, 0, 0));
-                    Font bigFont = FontFactory.GetFont("CIDFont", 10.5f, Font.BOLD, new BaseColor(0, 0, 0));
-
-                    Phrase dateRangeFrom = new Phrase();
-                    dateRangeFrom.Add(new Chunk("Date   ", boldFont));
-                    dateRangeFrom.Add(new Chunk(timesheet.TsSttime.ToString(" dddd, dd MMM yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), normalFont));
-                    PdfPCell cellDate = new PdfPCell(dateRangeFrom);
-                    cellDate.Border = 0;
-                    cellDate.PaddingTop = 10;
-                    _pdfTableStaff.AddCell(cellDate);
-
-                    Phrase staffPhrase = new Phrase();
-                    staffPhrase.Add(new Chunk("Staff   ", boldFont));
-                    staffPhrase.Add(new Chunk(staff.SfNo.Trim() + "   (" + staff.SfName.Trim() + ")", normalFont));
-                    PdfPCell cellStaff = new PdfPCell(staffPhrase);
-                    cellStaff.Border = 0;
-                    cellStaff.PaddingTop = 10;
-                    _pdfTableStaff.AddCell(cellStaff);                  
-
-                    _document.Add(_pdfTableStaff);
-
-                    PdfContentByte cb = writer.DirectContent;
-                    float yPos = cb.PdfDocument.GetVerticalPosition(true);
-                    cb.SetLineWidth(0.5f);
-                    cb.MoveTo(_document.LeftMargin, yPos - 5);
-                    cb.LineTo(_document.PageSize.Width - _document.RightMargin, yPos - 5);
-                    cb.Stroke();
-
-                    PdfPTable _pdfTableHeader = new PdfPTable(10);
-                    _pdfTableHeader.WidthPercentage = 100;
-                    _pdfTableHeader.SetWidths(new float[] { 7f, 28f, 5f, 7f, 7f, 7f, 5f, 5f, 5f, 24f });
-                    Font font1 = FontFactory.GetFont("verdena", 8.5f, Font.BOLD, new BaseColor(0, 0, 0));
-
-                    PdfPCell cellSrNo = new PdfPCell(new Phrase("SR No", font1));
-                    cellSrNo.Border = 0;
-                    cellSrNo.PaddingTop = 10;
-                    _pdfTableHeader.AddCell(cellSrNo);
-
-                    PdfPCell cellSrDescription = new PdfPCell(new Phrase("SR Description", font1));
-                    cellSrDescription.Border = 0;
-                    cellSrDescription.PaddingTop = 10;
-                    _pdfTableHeader.AddCell(cellSrDescription);
-
-                    PdfPCell cellType = new PdfPCell(new Phrase("Type", font1));
-                    cellType.Border = 0;
-                    cellType.PaddingTop = 10;
-                    _pdfTableHeader.AddCell(cellType);
-
-                    PdfPCell cellModNo = new PdfPCell(new Phrase("Mod No", font1));
-                    cellModNo.Border = 0;
-                    cellModNo.PaddingTop = 10;
-                    _pdfTableHeader.AddCell(cellModNo);
-
-                    PdfPCell cellProgram = new PdfPCell(new Phrase("Program", font1));
-                    cellProgram.Border = 0;
-                    cellProgram.PaddingTop = 10;
-                    _pdfTableHeader.AddCell(cellProgram);
-
-                    PdfPCell cellClient = new PdfPCell(new Phrase("Client", font1));
-                    cellClient.Border = 0;
-                    cellClient.PaddingTop = 10;
-                    _pdfTableHeader.AddCell(cellClient);
-
-                    PdfPCell cellStart = new PdfPCell(new Phrase("Start", font1));
-                    cellStart.Border = 0;
-                    cellStart.PaddingTop = 10;
-                    cellStart.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
-                    _pdfTableHeader.AddCell(cellStart);
-
-                    PdfPCell cellEnd = new PdfPCell(new Phrase("End", font1));
-                    cellEnd.Border = 0;
-                    cellEnd.PaddingTop = 10;
-                    cellEnd.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
-                    _pdfTableHeader.AddCell(cellEnd);
-
-                    PdfPCell cellTime = new PdfPCell(new Phrase("Time", font1));
-                    cellTime.Border = 0;
-                    cellTime.PaddingTop = 10;
-                    cellTime.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
-                    _pdfTableHeader.AddCell(cellTime);
-
-                    PdfPCell cellDescription = new PdfPCell(new Phrase("Description", font1));
-                    cellDescription.Border = 0;
-                    cellDescription.PaddingTop = 10;
-                    _pdfTableHeader.AddCell(cellDescription);
-
-                    _document.Add(_pdfTableHeader);
-
-                    double totalMinutesSum = 0;
-
-                    filterList1 = timeSheets.Where(x => x.TsSttime.Date.Equals(timesheet.TsSttime.Date) && x.TsSfrecno.Equals(staff.SfRecno)).ToList();
-                    foreach (SpTimesheet spTimesheet in filterList1)
+                    foreach (SpTimesheet timesheet in filterList)
                     {
-                        totalMinutesSum += (double)spTimesheet.TsMinutes;
+                        TimeSpan totalTime = TimeSpan.Zero;
 
-                        PdfPTable _pdfTableHeaderValue = new PdfPTable(10);
-                        _pdfTableHeaderValue.WidthPercentage = 100;
-                        _pdfTableHeaderValue.SetWidths(new float[] { 7f, 28f, 5f, 7f, 7f, 7f, 5f, 5f, 5f, 24f });
-                        Font NormalFont = FontFactory.GetFont("verdena", 8.5f, Font.NORMAL, new BaseColor(0, 0, 0));
-                        Font fontRed = FontFactory.GetFont("verdena", 8.5f, Font.NORMAL, new BaseColor(255, 0, 0));
+                        PdfPTable _pdfTableStaff = new PdfPTable(2);
+                        _pdfTableStaff.WidthPercentage = 100;
+                        _pdfTableStaff.SetWidths(new float[] { 20f, 80f });
 
-                        SpSupportRequest request = this._ctx.SpSupportRequests.FirstOrDefault(x => x.SrRecno.Equals(spTimesheet.TsSrrecno));
-                        SpModification modification = this._ctx.SpModifications.FirstOrDefault(x => x.MoRecno.Equals(spTimesheet.TsMorecno));
+                        Font boldFont = FontFactory.GetFont("verdena", 8.5f, Font.BOLD, new BaseColor(0, 0, 0));
+                        Font normalFont = FontFactory.GetFont("verdena", 8.5f, Font.NORMAL, new BaseColor(0, 0, 0));
+                        Font bigFont = FontFactory.GetFont("CIDFont", 10.5f, Font.BOLD, new BaseColor(0, 0, 0));
 
-                        if (modification != null)
+                        Phrase dateRangeFrom = new Phrase();
+                        dateRangeFrom.Add(new Chunk("Date   ", boldFont));
+                        dateRangeFrom.Add(new Chunk(timesheet.TsSttime.ToString(" dddd, dd MMM yyyy", System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat), normalFont));
+                        PdfPCell cellDate = new PdfPCell(dateRangeFrom);
+                        cellDate.Border = 0;
+                        cellDate.PaddingTop = 10;
+                        _pdfTableStaff.AddCell(cellDate);
+
+                        Phrase staffPhrase = new Phrase();
+                        staffPhrase.Add(new Chunk("Staff   ", boldFont));
+                        staffPhrase.Add(new Chunk(staff.SfNo.Trim() + "   (" + staff.SfName.Trim() + ")", normalFont));
+                        PdfPCell cellStaff = new PdfPCell(staffPhrase);
+                        cellStaff.Border = 0;
+                        cellStaff.PaddingTop = 10;
+                        _pdfTableStaff.AddCell(cellStaff);
+
+                        _document.Add(_pdfTableStaff);
+
+                        PdfContentByte cb = writer.DirectContent;
+                        float yPos = cb.PdfDocument.GetVerticalPosition(true);
+                        cb.SetLineWidth(0.5f);
+                        cb.MoveTo(_document.LeftMargin, yPos - 5);
+                        cb.LineTo(_document.PageSize.Width - _document.RightMargin, yPos - 5);
+                        cb.Stroke();
+
+                        PdfPTable _pdfTableHeader = new PdfPTable(10);
+                        _pdfTableHeader.WidthPercentage = 100;
+                        _pdfTableHeader.SetWidths(new float[] { 7f, 28f, 5f, 7f, 7f, 7f, 5f, 5f, 5f, 24f });
+                        Font font1 = FontFactory.GetFont("verdena", 8.5f, Font.BOLD, new BaseColor(0, 0, 0));
+
+                        PdfPCell cellSrNo = new PdfPCell(new Phrase("SR No", font1));
+                        cellSrNo.Border = 0;
+                        cellSrNo.PaddingTop = 10;
+                        _pdfTableHeader.AddCell(cellSrNo);
+
+                        PdfPCell cellSrDescription = new PdfPCell(new Phrase("SR Description", font1));
+                        cellSrDescription.Border = 0;
+                        cellSrDescription.PaddingTop = 10;
+                        _pdfTableHeader.AddCell(cellSrDescription);
+
+                        PdfPCell cellType = new PdfPCell(new Phrase("Type", font1));
+                        cellType.Border = 0;
+                        cellType.PaddingTop = 10;
+                        _pdfTableHeader.AddCell(cellType);
+
+                        PdfPCell cellModNo = new PdfPCell(new Phrase("Mod No", font1));
+                        cellModNo.Border = 0;
+                        cellModNo.PaddingTop = 10;
+                        _pdfTableHeader.AddCell(cellModNo);
+
+                        PdfPCell cellProgram = new PdfPCell(new Phrase("Program", font1));
+                        cellProgram.Border = 0;
+                        cellProgram.PaddingTop = 10;
+                        _pdfTableHeader.AddCell(cellProgram);
+
+                        PdfPCell cellClient = new PdfPCell(new Phrase("Client", font1));
+                        cellClient.Border = 0;
+                        cellClient.PaddingTop = 10;
+                        _pdfTableHeader.AddCell(cellClient);
+
+                        PdfPCell cellStart = new PdfPCell(new Phrase("Start", font1));
+                        cellStart.Border = 0;
+                        cellStart.PaddingTop = 10;
+                        cellStart.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+                        _pdfTableHeader.AddCell(cellStart);
+
+                        PdfPCell cellEnd = new PdfPCell(new Phrase("End", font1));
+                        cellEnd.Border = 0;
+                        cellEnd.PaddingTop = 10;
+                        cellEnd.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+                        _pdfTableHeader.AddCell(cellEnd);
+
+                        PdfPCell cellTime = new PdfPCell(new Phrase("Time", font1));
+                        cellTime.Border = 0;
+                        cellTime.PaddingTop = 10;
+                        cellTime.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+                        _pdfTableHeader.AddCell(cellTime);
+
+                        PdfPCell cellDescription = new PdfPCell(new Phrase("Description", font1));
+                        cellDescription.Border = 0;
+                        cellDescription.PaddingTop = 10;
+                        _pdfTableHeader.AddCell(cellDescription);
+
+                        _document.Add(_pdfTableHeader);
+
+                        double totalMinutesSum = 0;
+
+                        filterList1 = timeSheets.Where(x => x.TsSttime.Date.Equals(timesheet.TsSttime.Date) && x.TsSfrecno.Equals(staff.SfRecno)).ToList();
+                        foreach (SpTimesheet spTimesheet in filterList1)
                         {
-                            SpSoftwareMaster softwareMaster = this._ctx.SpSoftwareMasters.FirstOrDefault(x => x.SmRecno.Equals(modification.MoSmrecno));
-                            if (softwareMaster != null)
+                            totalMinutesSum += (double)spTimesheet.TsMinutes;
+
+                            PdfPTable _pdfTableHeaderValue = new PdfPTable(10);
+                            _pdfTableHeaderValue.WidthPercentage = 100;
+                            _pdfTableHeaderValue.SetWidths(new float[] { 7f, 28f, 5f, 7f, 7f, 7f, 5f, 5f, 5f, 24f });
+                            Font NormalFont = FontFactory.GetFont("verdena", 8.5f, Font.NORMAL, new BaseColor(0, 0, 0));
+                            Font fontRed = FontFactory.GetFont("verdena", 8.5f, Font.NORMAL, new BaseColor(255, 0, 0));
+
+                            SpSupportRequest request = this._ctx.SpSupportRequests.FirstOrDefault(x => x.SrRecno.Equals(spTimesheet.TsSrrecno));
+                            SpModification modification = this._ctx.SpModifications.FirstOrDefault(x => x.MoRecno.Equals(spTimesheet.TsMorecno));
+
+                            if (modification != null)
                             {
-                                modification.program = softwareMaster.SmInname;
+                                SpSoftwareMaster softwareMaster = this._ctx.SpSoftwareMasters.FirstOrDefault(x => x.SmRecno.Equals(modification.MoSmrecno));
+                                if (softwareMaster != null)
+                                {
+                                    modification.program = softwareMaster.SmInname;
+                                }
                             }
+                            SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(request.SrCurecno));
+
+
+                            spTimesheet.StartTime = spTimesheet.TsSttime.TimeOfDay.Hours.ToString("00") + ":" + spTimesheet.TsSttime.TimeOfDay.Minutes.ToString("00");
+                            decimal totalMinutes = this.ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime) + spTimesheet.TsMinutes;
+                            spTimesheet.EndTime = this.DecimalMinutesToTime(totalMinutes);
+
+                            PdfPCell SrNo = new PdfPCell(new Phrase(request.SrNo?.ToString().Trim() ?? " ", NormalFont));
+                            SrNo.Border = 0;
+                            SrNo.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                            SrNo.MinimumHeight = 15;
+                            //SrNo.PaddingTop = 10;
+                            _pdfTableHeaderValue.AddCell(SrNo);
+
+                            PdfPCell SrDescription = new PdfPCell(new Phrase(request.SrGendesc ?? " ", NormalFont));
+                            SrDescription.Border = 0;
+                            SrDescription.MinimumHeight = 15;
+                            //SrDescription.PaddingTop =10 ;
+                            _pdfTableHeaderValue.AddCell(SrDescription);
+
+                            string chargable = "";
+                            string bug = "";
+
+                            if (spTimesheet.TsChgeF == true)
+                            {
+                                chargable = "C";
+                            }
+                            else
+                            {
+                                chargable = " ";
+                            }
+
+                            if (request.SrBugfix == "Y")
+                            {
+                                bug = "        B";
+                            }
+                            else
+                            {
+                                bug = " ";
+                            }
+
+                            Phrase pagePhrase = new Phrase();
+
+                            Chunk chargableChunk = new Chunk(chargable, fontRed);
+                            pagePhrase.Add(chargableChunk);
+
+                            Chunk bugChunk = new Chunk(bug, normalFont);
+                            pagePhrase.Add(bugChunk);
+
+                            // Create a new PdfPCell and add the phrase
+                            PdfPCell Type = new PdfPCell(pagePhrase);
+                            Type.HorizontalAlignment = Element.ALIGN_LEFT;
+                            //Type.PaddingTop = 3;
+                            //Type.MinimumHeight = 15;
+                            Type.Border = 0;
+                            _pdfTableHeaderValue.AddCell(Type);
+
+
+                            PdfPCell ModNo = new PdfPCell(new Phrase(spTimesheet.TsMorecno == 0 ? " " : spTimesheet.TsMorecno.ToString(), NormalFont));
+                            ModNo.MinimumHeight = 15;
+                            //ModNo.PaddingTop = 10;
+                            ModNo.Border = 0;
+                            _pdfTableHeaderValue.AddCell(ModNo);
+
+                            if (modification != null)
+                            {
+                                PdfPCell Program = new PdfPCell(new Phrase(modification.program ?? " ", NormalFont));
+                                Program.Border = 0;
+                                Program.MinimumHeight = 15;
+                                //Program.PaddingTop = 10;
+                                _pdfTableHeaderValue.AddCell(Program);
+                            }
+                            else
+                            {
+                                PdfPCell Program = new PdfPCell(new Phrase(" ", NormalFont));
+                                Program.Border = 0;
+                                Program.MinimumHeight = 15;
+                                //Program.PaddingTop = 10;
+                                _pdfTableHeaderValue.AddCell(Program);
+                            }
+
+                            PdfPCell Client = new PdfPCell(new Phrase(client.CuNo ?? " ", NormalFont));
+                            Client.Border = 0;
+                            Client.MinimumHeight = 15;
+                            //Client.PaddingTop = 10;
+                            _pdfTableHeaderValue.AddCell(Client);
+
+                            PdfPCell Start = new PdfPCell(new Phrase(spTimesheet.StartTime ?? " ", NormalFont));
+                            Start.Border = 0;
+                            Start.MinimumHeight = 15;
+                            Start.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+                            // Start.PaddingTop = 10;
+                            _pdfTableHeaderValue.AddCell(Start);
+
+                            PdfPCell End = new PdfPCell(new Phrase(spTimesheet.EndTime ?? " ", NormalFont));
+                            End.Border = 0;
+                            End.MinimumHeight = 15;
+                            //End.PaddingTop = 10;
+                            End.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+                            _pdfTableHeaderValue.AddCell(End);
+
+                            string Timee = ConvertDecimalMinutesToTimeFormat((double)spTimesheet.TsMinutes);
+                            PdfPCell Time = new PdfPCell(new Phrase(Timee, NormalFont));
+                            Time.Border = 0;
+                            Time.MinimumHeight = 15;
+                            Time.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+                            //Time.PaddingTop = 10;
+                            _pdfTableHeaderValue.AddCell(Time);
+
+                            if (spTimesheet != null)
+                            {
+                                PdfPCell Description = new PdfPCell(new Phrase(spTimesheet.TsGendesc ?? " ", NormalFont));
+                                Description.Border = 0;
+                                Description.MinimumHeight = 15;
+                                //Description.PaddingTop = 10;
+                                _pdfTableHeaderValue.AddCell(Description);
+                            }
+                            else
+                            {
+                                PdfPCell Description = new PdfPCell(new Phrase(" ", NormalFont));
+                                Description.Border = 0;
+                                Description.MinimumHeight = 15;
+                                //Description.PaddingTop = 10;
+                                _pdfTableHeaderValue.AddCell(Description);
+                            }
+
+                            _document.Add(_pdfTableHeaderValue);
                         }
-                        SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(request.SrCurecno));
 
+                        PdfContentByte cb1 = writer.DirectContent;
+                        float yPos1 = cb.PdfDocument.GetVerticalPosition(true);
+                        cb.SetLineWidth(0.5f);
+                        cb.MoveTo(_document.LeftMargin, yPos1 - 0);
+                        cb.LineTo(_document.PageSize.Width - _document.RightMargin, yPos1 - 0);
+                        cb.Stroke();
 
-                        spTimesheet.StartTime = spTimesheet.TsSttime.TimeOfDay.Hours.ToString("00") + ":" + spTimesheet.TsSttime.TimeOfDay.Minutes.ToString("00");
-                        decimal totalMinutes = this.ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime) + spTimesheet.TsMinutes;
-                        spTimesheet.EndTime = this.DecimalMinutesToTime(totalMinutes);
+                        PdfPTable finalTable = new PdfPTable(10);
+                        finalTable.WidthPercentage = 100;
+                        finalTable.SetWidths(new float[] { 7f, 28f, 5f, 7f, 7f, 7f, 5f, 5f, 5f, 24f });
+                        Font finalFont = FontFactory.GetFont("verdena", 8.5f, Font.BOLD, new BaseColor(0, 0, 0));
 
-                        PdfPCell SrNo = new PdfPCell(new Phrase(request.SrNo?.ToString().Trim() ?? " ", NormalFont));
-                        SrNo.Border = 0;
-                        SrNo.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
-                        SrNo.MinimumHeight = 15;
-                        //SrNo.PaddingTop = 10;
-                        _pdfTableHeaderValue.AddCell(SrNo);
-
-                        PdfPCell SrDescription = new PdfPCell(new Phrase(request.SrGendesc ?? " ", NormalFont));
-                        SrDescription.Border = 0;
-                        SrDescription.MinimumHeight = 15;
-                        //SrDescription.PaddingTop =10 ;
-                        _pdfTableHeaderValue.AddCell(SrDescription);
-
-                        string chargable = "";
-                        string bug = "";
-
-                        if (spTimesheet.TsChgeF == true)
+                        for (int i = 0; i < 8; i++)
                         {
-                            chargable = "C";
-                        }
-                        else
-                        {
-                            chargable = " ";
+                            PdfPCell emptyCell = new PdfPCell(new Phrase(" ", finalFont)); // You can add " " or any other placeholder text
+                            emptyCell.Border = PdfPCell.NO_BORDER;
+                            finalTable.AddCell(emptyCell);
                         }
 
-                        if (request.SrBugfix == "Y")
-                        {
-                            bug = "        B";
-                        }
-                        else
-                        {
-                            bug = " ";
-                        }
+                        string totalFormattedTime = ConvertDecimalMinutesToTimeFormat(totalMinutesSum);
 
-                        Phrase pagePhrase = new Phrase();
+                        // Add the total time to the final cell
+                        PdfPCell TimeTotal = new PdfPCell(new Phrase(totalFormattedTime, finalFont));
+                        TimeTotal.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
+                        TimeTotal.Border = PdfPCell.NO_BORDER;
+                        TimeTotal.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+                        TimeTotal.PaddingBottom = 10;
+                        finalTable.AddCell(TimeTotal);
 
-                        Chunk chargableChunk = new Chunk(chargable, fontRed);
-                        pagePhrase.Add(chargableChunk);
-
-                        Chunk bugChunk = new Chunk(bug, normalFont);
-                        pagePhrase.Add(bugChunk);
-
-                        // Create a new PdfPCell and add the phrase
-                        PdfPCell Type = new PdfPCell(pagePhrase);
-                        Type.HorizontalAlignment = Element.ALIGN_LEFT;
-                        //Type.PaddingTop = 3;
-                        //Type.MinimumHeight = 15;
-                        Type.Border = 0;
-                        _pdfTableHeaderValue.AddCell(Type);
-
-
-                        PdfPCell ModNo = new PdfPCell(new Phrase(spTimesheet.TsMorecno == 0 ? " " : spTimesheet.TsMorecno.ToString(), NormalFont));
-                        ModNo.MinimumHeight = 15;
-                        //ModNo.PaddingTop = 10;
-                        ModNo.Border = 0;
-                        _pdfTableHeaderValue.AddCell(ModNo);
-
-                        if (modification != null)
-                        {
-                            PdfPCell Program = new PdfPCell(new Phrase(modification.program ?? " ", NormalFont));
-                            Program.Border = 0;
-                            Program.MinimumHeight = 15;
-                            //Program.PaddingTop = 10;
-                            _pdfTableHeaderValue.AddCell(Program);
-                        }
-                        else {
-                            PdfPCell Program = new PdfPCell(new Phrase(" ", NormalFont));
-                            Program.Border = 0;
-                            Program.MinimumHeight = 15;
-                            //Program.PaddingTop = 10;
-                            _pdfTableHeaderValue.AddCell(Program);
-                        }                        
-
-                        PdfPCell Client = new PdfPCell(new Phrase(client.CuNo ?? " ", NormalFont));
-                        Client.Border = 0;
-                        Client.MinimumHeight = 15;
-                        //Client.PaddingTop = 10;
-                        _pdfTableHeaderValue.AddCell(Client);
-
-                        PdfPCell Start = new PdfPCell(new Phrase(spTimesheet.StartTime ?? " ", NormalFont));
-                        Start.Border = 0;
-                        Start.MinimumHeight = 15;
-                        Start.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
-                        // Start.PaddingTop = 10;
-                        _pdfTableHeaderValue.AddCell(Start);
-
-                        PdfPCell End = new PdfPCell(new Phrase(spTimesheet.EndTime ?? " ", NormalFont));
-                        End.Border = 0;
-                        End.MinimumHeight = 15;
-                        //End.PaddingTop = 10;
-                        End.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
-                        _pdfTableHeaderValue.AddCell(End);
-
-                        string Timee = ConvertDecimalMinutesToTimeFormat((double)spTimesheet.TsMinutes);
-                        PdfPCell Time = new PdfPCell(new Phrase(Timee, NormalFont));
-                        Time.Border = 0;
-                        Time.MinimumHeight = 15;
-                        Time.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
-                        //Time.PaddingTop = 10;
-                        _pdfTableHeaderValue.AddCell(Time);
-
-                        if (spTimesheet != null)
-                        {
-                            PdfPCell Description = new PdfPCell(new Phrase(spTimesheet.TsGendesc ?? " ", NormalFont));
-                            Description.Border = 0;
-                            Description.MinimumHeight = 15;
-                            //Description.PaddingTop = 10;
-                            _pdfTableHeaderValue.AddCell(Description);
-                        }
-                        else
-                        {
-                            PdfPCell Description = new PdfPCell(new Phrase(" ", NormalFont));
-                            Description.Border = 0;
-                            Description.MinimumHeight = 15;
-                            //Description.PaddingTop = 10;
-                            _pdfTableHeaderValue.AddCell(Description);
-                        }
-
-                        _document.Add(_pdfTableHeaderValue);                        
+                        PdfPCell blank = new PdfPCell(new Phrase(" ", finalFont));
+                        blank.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+                        blank.Border = PdfPCell.NO_BORDER;
+                        blank.PaddingLeft = 10;
+                        finalTable.AddCell(blank);
+                        _document.Add(finalTable);
                     }
+                }
+                if(filterList.Count == 0) {
 
-                    PdfContentByte cb1 = writer.DirectContent;
-                    float yPos1 = cb.PdfDocument.GetVerticalPosition(true);
-                    cb.SetLineWidth(0.5f);
-                    cb.MoveTo(_document.LeftMargin, yPos1 - 0);
-                    cb.LineTo(_document.PageSize.Width - _document.RightMargin, yPos1 - 0);
-                    cb.Stroke();
+                    PdfPTable Table = new PdfPTable(1);
+                    Table.WidthPercentage = 100;
+                    Table.SetWidths(new float[] { 100f });
+                    Font bigFont = FontFactory.GetFont("CIDFont", 8.5f, Font.BOLD, new BaseColor(0, 0, 0));
 
-                    PdfPTable finalTable = new PdfPTable(10);
-                    finalTable.WidthPercentage = 100;
-                    finalTable.SetWidths(new float[] { 7f, 28f, 5f, 7f, 7f, 7f, 5f, 5f, 5f, 24f });
-                    Font finalFont = FontFactory.GetFont("verdena", 8.5f, Font.BOLD, new BaseColor(0, 0, 0));
-
-                    for (int i = 0; i < 8; i++)
-                    {
-                        PdfPCell emptyCell = new PdfPCell(new Phrase(" ", finalFont)); // You can add " " or any other placeholder text
-                        emptyCell.Border = PdfPCell.NO_BORDER;
-                        finalTable.AddCell(emptyCell);
-                    }
-
-                    string totalFormattedTime = ConvertDecimalMinutesToTimeFormat(totalMinutesSum);
-
-                    // Add the total time to the final cell
-                    PdfPCell TimeTotal = new PdfPCell(new Phrase(totalFormattedTime, finalFont));
-                    TimeTotal.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
-                    TimeTotal.Border = PdfPCell.NO_BORDER;
-                    TimeTotal.HorizontalAlignment=PdfPCell.ALIGN_CENTER;
-                    TimeTotal.PaddingBottom = 10;
-                    finalTable.AddCell(TimeTotal);
-
-                    PdfPCell blank = new PdfPCell(new Phrase(" ", finalFont));
-                    blank.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
-                    blank.Border = PdfPCell.NO_BORDER;
-                    blank.PaddingLeft = 10;
-                    finalTable.AddCell(blank);
-                    _document.Add(finalTable);
+                    PdfPCell cell = new PdfPCell(new Phrase(("No Record found for Staff: (" + staff.SfName.Trim() + ") in the given Date Range."), bigFont));
+                    cell.Border = 0;
+                    cell.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+                    Table.AddCell(cell);
+                    _document.Add(Table);
                 }
             }
             _document.Close();
