@@ -41,6 +41,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.SfRecno.Equals(listHelper.SfRecno));
             }
+            if (listHelper.Status != null)
+            {
+                predicate = predicate.And(p => p.Status.Equals(listHelper.Status));
+            }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
                 predicate = predicate.And(p => p.SfName.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.SfDept.ToLower().Contains(listHelper.QuickSearch.ToLower())
@@ -184,6 +188,13 @@ namespace DAOTeir.Repository
                       break;
                     case "staffName":
                         listHelper.SfName = filter.value;
+                        break;
+                    case "active":
+                        listHelper.Status = null;
+                        if (filter.value=="true")
+                        {
+                            listHelper.Status =1;
+                        }
                         break;
                     default:
                         break;

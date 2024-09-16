@@ -65,7 +65,7 @@ namespace DAOTier.ListHelpers
 
         public string? AuthToken { get; set; }
 
-        public int Status { get; set; }
+        public int? Status { get; set; }
 
         public string QuickSearch { get; set; }
     }
