@@ -4,6 +4,7 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using DAOTier.UtilDtos;
 using System.Text.RegularExpressions;
+using Microsoft.IdentityModel.Tokens;
 
 namespace DAOTeir.Repository
 {
@@ -50,22 +51,11 @@ namespace DAOTeir.Repository
                 {
                     item.SrInvno = null;
                 }
-                /*if (!String.IsNullOrEmpty(item.SrCatg))
-                {
-                    item.SrCatg = null;
-                }*/
                 SpContact contact = this._ctx.SpContacts.FirstOrDefault(x => x.CtName.Equals(item.SrContact));
                 if (contact != null)
                 {
                     item.ctRecno = contact.CtRecno;
                 }
-               /* SpUserTable spUserTable = this._ctx.SpUserTables.FirstOrDefault(x => x.UtRecno.Equals(item.SrNo));
-                if (spUserTable != null)
-                {
-                    item.SrCatg = spUserTable.UtDesc;
-                }
-
-*/
             }
             return new SupportRequestsListEnvelope(totalRecordCount, list);
         }
@@ -162,10 +152,25 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => !p.SrStat.Contains(listHelper.StatusNotIn));
             }
+            if (listHelper.QuoteStatus > 0 && listHelper.QuoteStatus != null)
+            {
+                List<int?> quoteSrRecnoList = this.GetSrRecnoBasisQuoteStatus(listHelper.QuoteStatus);
+                predicate = predicate.And(p => quoteSrRecnoList.Contains(p.SrRecno));
+            }
+            if (listHelper.InvStatus != null)
+            {
+                List<int?> invSrRecnoList = this.GetSrRecnoBasisInvStatus(listHelper.InvStatus);
+                predicate = predicate.And(p => invSrRecnoList.Contains(p.SrRecno));
+            }
+            if (!String.IsNullOrEmpty(listHelper.InvioceNo))
+            {
+                List<int?> invSrRecnoList = this.GetSrRecnoBasisInvNo(listHelper.InvioceNo);
+                predicate = predicate.And(p => invSrRecnoList.Contains(p.SrRecno));
+            }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
                 predicate = predicate.And(p => p.SrRecno.ToString().Contains(listHelper.QuickSearch) || p.SrContact.Contains(listHelper.QuickSearch)
-                || p.SrDetdesc.Contains(listHelper.QuickSearch));
+                || p.SrDetdesc.Contains(listHelper.QuickSearch) || p.SrGendesc.Contains(listHelper.QuickSearch.ToLower()) || p.SrGendesc.Contains(listHelper.QuickSearch));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "srIndate" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
@@ -389,6 +394,24 @@ namespace DAOTeir.Repository
                             listHelper.SrBugfix = filter.value;
                         }
                         break;
+                    case "quoteStatus":
+                        if (filter.value != null)
+                        {
+                            listHelper.QuoteStatus = int.Parse( filter.value);
+                        }
+                        break;
+                    case "invStatus":
+                        if (filter.value != null)
+                        {
+                            listHelper.InvStatus = int.Parse(filter.value);
+                        }
+                        break;
+                    case "invoiceNo":
+                        if (filter.value != null)
+                        {
+                            listHelper.InvioceNo = filter.value;
+                        }
+                        break;
                     default:
                         break;
                 }
@@ -473,6 +496,24 @@ namespace DAOTeir.Repository
         {
             List<SpSupportRequest> list = this._ctx.SpSupportRequests.ToList();
             return new SupportRequestsListEnvelope(list.Count, list);
+        }
+        private List<int?> GetSrRecnoBasisQuoteStatus(int? quoteStatus)
+        {
+            var srRecnoNoList = this._ctx.Quotations.Where(x => x.Status.Equals(quoteStatus)).ToList();
+            List<int?> getSrRecno = srRecnoNoList.Select(p => p.SrRecno).ToList();
+            return getSrRecno;
+        }
+        private List<int?> GetSrRecnoBasisInvStatus(int? invStatus)
+        {
+            var srRecnoNoList = this._ctx.Invoices.Where(x => x.Status.Equals(invStatus)).ToList();
+            List<int?> getSrRecno = srRecnoNoList.Select(p => p.SrRecNo).ToList();
+            return getSrRecno;
+        }
+        private List<int?> GetSrRecnoBasisInvNo(string? invNo)
+        {
+            var srRecnoNoList = this._ctx.Invoices.Where(x => x.InvoiceNumber.Equals(invNo)).ToList();
+            List<int?> getSrRecno = srRecnoNoList.Select(p => p.SrRecNo).ToList();
+            return getSrRecno;
         }
     }
 }

@@ -121,5 +121,8 @@ namespace DAOTier.ListHelpers
         public string? QuickSearch { get; set; }
 
         public string? StatusNotIn { get; set; }
+        public int? InvStatus { get; set; }
+        public int? QuoteStatus { get; set; }
+        public string? InvioceNo { get; set; }
     }
 }

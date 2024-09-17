@@ -27,9 +27,9 @@ namespace DAOTeir.Repository
                 {
                     quatation.ClientName = spClient.CuName;
                 }
-                Login? login = this._ctx.Logins.FirstOrDefault(x => x.RecNo.Equals(quatation.CreatedBy));
-                if (login != null) {
-                    quatation.CreatedByName= login.Name;
+                SpStaff? staff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(quatation.CreatedBy));
+                if (staff != null) {
+                    quatation.CreatedByName= staff.SfName;
                 }
                 SpContact? contact= this._ctx.SpContacts.FirstOrDefault(x=>x.CtRecno.Equals(quatation.CuCtRecno));
                 if (contact != null) {

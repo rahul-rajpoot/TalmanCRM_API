@@ -43,12 +43,13 @@ public class AuthTokenMiddleware
                     authToken = authToken;
                 }
                 Login login = new AuthManager().GetByAuthToken(authToken);
+                LoginRole loginRole = new AuthManager().GetLoginRole((int)login.RecNo);
                 SignedInUserPrivilege authPrivilages = new SignedInUserPrivilege()
                 {
                     name = login.Name,
                     loginId = login.LoginId,
                     authToken = login.AuthToken,
-                    recno = (int)login.RecNo,
+                    recno = login.UserType != "C    " ? (int)loginRole.EntityRecNo : (int)login.RecNo,
                     userType = login.UserType
                 };
                 context.Items.Add("BusinessContext", new BusinessContext(authPrivilages));
