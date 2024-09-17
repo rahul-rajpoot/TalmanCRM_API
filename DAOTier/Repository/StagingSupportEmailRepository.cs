@@ -47,12 +47,15 @@ namespace DAOTier.Repository
             if (!String.IsNullOrEmpty(listHelper.CcEmail))
             {
                 predicate = predicate.And(p => p.CcEmail.Contains(listHelper.CcEmail));
-
             }
-
             if (listHelper.Status >= 0)
             {
                 predicate = predicate.And(p => p.Status.Equals(listHelper.Status));
+            }
+            if (!String.IsNullOrEmpty(listHelper.QuickSearch))
+            {
+                predicate = predicate.And(p => p.FromEmail.Contains(listHelper.QuickSearch.ToLower()) || p.FromEmail.Contains(listHelper.QuickSearch) || p.ToEmail.Contains(listHelper.QuickSearch.ToLower()) || p.ToEmail.Contains(listHelper.QuickSearch)
+                || p.CcEmail.Contains(listHelper.QuickSearch.ToLower()) || p.CcEmail.Contains(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Id" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
