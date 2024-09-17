@@ -156,6 +156,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.MoPriorty.Equals(listHelper.MoPriorty));
             }
+            if (!String.IsNullOrEmpty(listHelper.MoStatus) && listHelper.MoStatus != "null")
+            {
+                predicate = predicate.And(p => p.MoStatus.Equals(listHelper.MoStatus));
+            }
             if (!String.IsNullOrEmpty(listHelper.MoGendesc) && listHelper.MoGendesc != "null")
             {
                 predicate = predicate.And(p => p.MoGendesc.Equals(listHelper.MoGendesc));
@@ -195,6 +199,15 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.MoDatereq <= DateTime.Parse(listHelper.endMoDatereq));
           
+            }
+
+            if (listHelper.MoLogsfrn > 0)
+            {
+                predicate = predicate.And(p => p.MoLogsfrn.Equals(listHelper.MoLogsfrn));
+            }
+            if (listHelper.MoAsgsfrn > 0)
+            {
+                predicate = predicate.And(p => p.MoAsgsfrn.Equals(listHelper.MoAsgsfrn));
             }
 
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "MoUpdate" : listHelper.orderByParam, listHelper.isSortOrderDescending);
@@ -496,6 +509,30 @@ namespace DAOTeir.Repository
                     case "modPriorty":
                         listHelper.MoPriorty = filter.value;
                         break;
+                    case "moStatus":
+                        listHelper.MoStatus = filter.value;
+                        break;
+                    /*case "assign":
+                        listHelper.MoStatus = filter.value;
+                        break;
+                    case "logged":
+                        listHelper.MoStatus = filter.value;
+                        break;*/
+
+                    case "loggedby":
+                        if (filter.value != null)
+                        {
+                            listHelper.MoLogsfrn = int.Parse(filter.value);
+                        }
+                        break;
+
+                    case "assignto":
+                        if (filter.value != null)
+                        {
+                            listHelper.MoAsgsfrn = int.Parse(filter.value);
+                        }
+                        break;
+
                     case "modRelno":
                         if (filter.value != null && filter.value != "null")
                         {
