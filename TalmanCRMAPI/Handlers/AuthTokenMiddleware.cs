@@ -43,29 +43,6 @@ public class AuthTokenMiddleware
                     authToken = authToken;
                 }
                 Login login = new AuthManager().GetByAuthToken(authToken);
-                /*
-                                if (login == null)
-                                {
-                                    context.Response.StatusCode = 401;
-                                    await context.Response.WriteAsync("Unauthorized client");
-                                    return;
-                                }*/
-
-                //List<Igxxurole> roles = new AuthManager().GetRoles(igxxusere.UserId);
-                //if (roles != null)
-                //{
-                //    Igxxurole? customerRole = roles.FirstOrDefault(x => x.RoleName.Equals( Role.Customer ));
-
-                //    if (customerRole != null)
-                //    {
-                //        igxxusere.isCustomer = true;
-                //    }
-                //}
-
-                //List<Igxxgrope> groups = new AuthManager().GetGroups(igxxusere.UserId);
-                //List<Igxxacce> accessPermissions = new AuthManager().GetAccessPermissions(igxxusere.UserId, roles, groups);
-
-
                 SignedInUserPrivilege authPrivilages = new SignedInUserPrivilege()
                 {
                     name = login.Name,

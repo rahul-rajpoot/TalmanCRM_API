@@ -49,6 +49,10 @@ namespace DAOTeir.Repository
         {
             return this._ctx.LoginRoles.FirstOrDefault(x => x.EntityRecNo.Equals(recNo));
         }
+        public LoginRole GetByLoginid(int? loginId)
+        {
+            return this._ctx.LoginRoles.FirstOrDefault(x => x.LoginId.Equals(loginId));
+        }
         public List<LoginRole> GetListByLoginid(int? loginId)
         {
             return this._ctx.LoginRoles.Where(x => x.LoginId.Equals(loginId)).ToList();

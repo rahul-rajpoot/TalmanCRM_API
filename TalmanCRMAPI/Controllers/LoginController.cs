@@ -29,10 +29,14 @@ namespace TalmanCRMAPI.Controllers
             {
                 login.AuthToken = new AuthManager().ResetAuthToken(login.RecNo);
             }
-
+            LoginRole loginRole = new AuthManager().GetLoginRole((int)login.RecNo);
+            if (loginRole == null && login.UserType != "C    ")
+            {
+                loginRole= new AuthManager().createLoginRole(login);
+            }
             AuthDetails authDetails = new AuthDetails()
             {
-                recno = login.RecNo,
+                recno = login.UserType != "C    "?(int)loginRole.EntityRecNo:login.RecNo,
                 loginId = login.LoginId,
                 authToken = login.AuthToken,
                 password = login.Password,
@@ -40,7 +44,7 @@ namespace TalmanCRMAPI.Controllers
                 role = login.UserType=="C    "?"Customer":"Staff",
             };
 
-            return new LoginResponseModel(true, "", authDetails); ;
+            return new LoginResponseModel(true, "", authDetails);
         }
     }
 }

@@ -72,6 +72,11 @@ namespace DAOTeir.Repository
             SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == sfRecno);
             return spStaff;
         }
+        public SpStaff GetByLoginEmail(string? email)
+        {
+            SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfEmail == email);
+            return spStaff;
+        }
         public SpStaff Create(SpStaff spStaff)
         {
             this._ctx.SpStaffs.Add(spStaff);
