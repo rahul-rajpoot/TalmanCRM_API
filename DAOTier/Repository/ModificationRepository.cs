@@ -200,6 +200,10 @@ namespace DAOTeir.Repository
                 predicate = predicate.And(p => p.MoDatereq <= DateTime.Parse(listHelper.endMoDatereq));
           
             }
+            if (!String.IsNullOrEmpty(listHelper.MoStatus) && listHelper.MoStatus != "null")
+            {
+                predicate = predicate.And(p => p.MoStatus.Equals(listHelper.MoStatus));
+            }
 
             if (listHelper.MoLogsfrn > 0)
             {
@@ -512,22 +516,16 @@ namespace DAOTeir.Repository
                     case "moStatus":
                         listHelper.MoStatus = filter.value;
                         break;
-                    /*case "assign":
-                        listHelper.MoStatus = filter.value;
-                        break;
-                    case "logged":
-                        listHelper.MoStatus = filter.value;
-                        break;*/
-
+                    
                     case "loggedby":
-                        if (filter.value != null)
+                        if (!string.IsNullOrEmpty(filter.value) && filter.value != "null")
                         {
                             listHelper.MoLogsfrn = int.Parse(filter.value);
                         }
                         break;
 
                     case "assignto":
-                        if (filter.value != null)
+                        if (!string.IsNullOrEmpty(filter.value) && filter.value != "null")
                         {
                             listHelper.MoAsgsfrn = int.Parse(filter.value);
                         }
