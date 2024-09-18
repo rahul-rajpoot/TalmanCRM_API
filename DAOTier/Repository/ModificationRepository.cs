@@ -43,6 +43,17 @@ namespace DAOTeir.Repository
                         }
 
                     }
+                    SpProject spProject = this._ctx.SpProjects.FirstOrDefault(x => x.PjRecno.Equals(record.MoPrgnote));
+                    if (spProject != null)
+                    {
+                        record.pjno = spProject.PjNo;
+
+                    }
+                    SpApplication spApplication = this._ctx.SpApplications.FirstOrDefault(x => x.AmRecno.Equals(record.MoAppsfrn));
+                    if (spApplication != null)
+                    {
+                        record.app = spApplication.AmGendesc;
+                    }
                     SpSoftwareMaster softwareMaster = this._ctx.SpSoftwareMasters.FirstOrDefault(x => x.SmRecno.Equals(record.MoSmrecno));
                     if (softwareMaster != null)
                     {
