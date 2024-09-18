@@ -41,7 +41,8 @@ namespace BusinessTeir.BusinessObjects
                             Password = spContact.CtCrmpaswrd,
                             UserType = "C",
                             Name = spContact.CtName,
-                            AuthToken = new Guid().ToString(),
+                            Status = 1,
+                            AuthToken = Guid.NewGuid().ToString()
                         };
                         login = GetLoginRepository().Create(createLogin);
                     }

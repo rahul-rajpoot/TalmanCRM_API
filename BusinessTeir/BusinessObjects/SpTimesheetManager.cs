@@ -119,8 +119,16 @@ namespace BusinessTeir.BusinessObjects
                 if (spTimesheet.TsSfrecno != null)
                 {
                     SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == spTimesheet.TsSfrecno);
-                    spTimesheet.StaffnameAvtar = GenerateShortName(spStaff.SfName);
-                    spTimesheet.StaffName = spStaff.SfName;
+                    if (spStaff != null) 
+                    {
+                        spTimesheet.StaffnameAvtar = GenerateShortName(spStaff.SfName);
+                        spTimesheet.StaffName = spStaff.SfName;
+                    }
+                    else
+                    {
+                        spTimesheet.StaffnameAvtar = GenerateShortName("Talman");
+                        spTimesheet.StaffName = "Talman";
+                    }
                     SpContact ClientContact = this._ctx.SpContacts.FirstOrDefault(x => x.CtRecno == spTimesheet.TsCuCtrecno);
                     if (ClientContact != null)
                     {

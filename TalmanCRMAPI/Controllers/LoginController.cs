@@ -36,7 +36,7 @@ namespace TalmanCRMAPI.Controllers
             }
             AuthDetails authDetails = new AuthDetails()
             {
-                recno = login.UserType != "C    "?(int)loginRole.EntityRecNo:login.RecNo,
+                recno = login.RecNo,
                 loginId = login.LoginId,
                 authToken = login.AuthToken,
                 password = login.Password,
