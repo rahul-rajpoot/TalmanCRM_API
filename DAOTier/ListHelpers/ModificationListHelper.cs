@@ -161,6 +161,8 @@ namespace DAOTier.ListHelpers
 
         public string? MoVerscomTo { get; set; } = null!;
 
+        public string? QuickSearch { get; set; }
+
 
     }
 }

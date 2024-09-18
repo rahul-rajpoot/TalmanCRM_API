@@ -6,7 +6,13 @@ using NodaTime;
 namespace EntityModel.Models
 {
     public partial class SpModification
-    { 
+    {
+        
+        [NotMapped]
+        public string? pjno { get; set; }
+
+        [NotMapped]
+        public string? app { get; set; }
         [NotMapped]
         public string? program { get; set; }
         [NotMapped]

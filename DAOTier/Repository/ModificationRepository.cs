@@ -43,21 +43,23 @@ namespace DAOTeir.Repository
                         }
 
                     }
-                    SpProject spProject = this._ctx.SpProjects.FirstOrDefault(x => x.PjRecno.Equals(record.MoPrgnote));
-                    if (spProject != null)
-                    {
-                        record.pjno = spProject.PjNo;
-
-                    }
-                    SpApplication spApplication = this._ctx.SpApplications.FirstOrDefault(x => x.AmRecno.Equals(record.MoAppsfrn));
-                    if (spApplication != null)
-                    {
-                        record.app = spApplication.AmGendesc;
-                    }
+                    
+                    
                     SpSoftwareMaster softwareMaster = this._ctx.SpSoftwareMasters.FirstOrDefault(x => x.SmRecno.Equals(record.MoSmrecno));
                     if (softwareMaster != null)
                     {
                         record.program = softwareMaster.SmInname;
+                        SpApplication spApplication = this._ctx.SpApplications.FirstOrDefault(x => x.AmRecno.Equals(softwareMaster.SmAmrecno));
+                        if (spApplication != null)
+                        {
+                            record.app = spApplication.AmGendesc;
+                            SpProject spProject = this._ctx.SpProjects.FirstOrDefault(x => x.PjRecno.Equals(spApplication.AmPjrecno));
+                            if (spProject != null)
+                            {
+                                record.pjno = spProject.PjNo;
+
+                            }
+                        }
                     }
                     SpStaff assignstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoAsgsfrn));
                     if (assignstaff != null)
@@ -223,6 +225,10 @@ namespace DAOTeir.Repository
             if (listHelper.MoAsgsfrn > 0)
             {
                 predicate = predicate.And(p => p.MoAsgsfrn.Equals(listHelper.MoAsgsfrn));
+            }
+            if (!String.IsNullOrEmpty(listHelper.QuickSearch))
+            {
+                predicate = predicate.And(p => p.MoNo.Contains(listHelper.QuickSearch));
             }
 
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "MoUpdate" : listHelper.orderByParam, listHelper.isSortOrderDescending);
