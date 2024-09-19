@@ -7,7 +7,12 @@ using static iTextSharp.text.pdf.AcroFields;
 namespace EntityModel.Models
 {
     public partial class SpSupportRequest
-    {        
+    {
+
+        [NotMapped]
+        public string? teliphone { get; set; }
+        [NotMapped]
+        public string? abbreviated { get; set; }
         [NotMapped]
         public string? clientCuNo { get; set; }
         [NotMapped]

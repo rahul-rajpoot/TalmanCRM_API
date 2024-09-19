@@ -27,6 +27,17 @@ namespace DAOTeir.Repository
                 {
                     item.clientCuNo = spClient.CuName;
                 }
+
+                SpClient spClientPhone = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.SrCurecno));
+                if (spClientPhone != null)
+                {
+                    item.teliphone = spClientPhone.CuTelno;
+                }
+                SpClient spClientAvraite = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.SrCurecno));
+                if (spClientAvraite != null)
+                {
+                    item.abbreviated = spClientAvraite.CuAbvdial;
+                }
                 SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(item.SrLogsfrn));
                 if (spStaff != null)
                 {
@@ -424,6 +435,16 @@ namespace DAOTeir.Repository
                 if (spClient != null)
                 {
                     item.clientCuNo = spClient.CuName;
+                }
+                SpClient spClientPhone = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.SrCurecno));
+                if (spClientPhone != null)
+                {
+                    item.teliphone = spClientPhone.CuTelno;
+                }
+                SpClient spClientAvraite = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.SrCurecno));
+                if (spClientAvraite != null)
+                {
+                    item.abbreviated = spClientAvraite.CuAbvdial;
                 }
                 SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(item.SrAsgsfrn));
                 if (spStaff != null)
