@@ -26,6 +26,7 @@ namespace DAOTeir.Repository
                 if (spClient != null)
                 {
                     item.clientCuNo = spClient.CuName;
+                    item.clientTelPhone = spClient.CuTelno;
                 }
 
                 SpClient spClientPhone = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.SrCurecno));

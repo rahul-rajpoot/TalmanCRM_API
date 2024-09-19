@@ -66,5 +66,8 @@ namespace EntityModel.Models
         public string? category { get; set; }
         [NotMapped]
         public string? ChangeStatus { get; set; }
+
+        [NotMapped]
+        public string? clientTelPhone { get; set; }
     }
 }
