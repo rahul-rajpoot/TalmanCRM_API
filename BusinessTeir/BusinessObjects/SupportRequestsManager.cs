@@ -7,6 +7,8 @@ using static iTextSharp.text.pdf.AcroFields;
 using NodaTime;
 using NPOI.XWPF.UserModel;
 using DAOTier.Exceptions;
+using Newtonsoft.Json.Linq;
+using Microsoft.ReportingServices.ReportProcessing.ReportObjectModel;
 
 
 namespace BusinessTeir.BusinessObjects
@@ -211,6 +213,20 @@ namespace BusinessTeir.BusinessObjects
             }
             listHelper.SrLogsfrn = this._signedInUserPrivilege.recno;
             return GetSupportRequestsRepository().GetSRListForDashbord(listHelper);
+        }
+
+        public string GetDashboardDataForSROpenVsClosed(string clientRecNo)
+        {
+            List<string> labelList = new List<string>() { "Open", "Closed"};
+            List<Double> seriesList = new List<Double>();
+
+            seriesList.Add(10.00);
+            seriesList.Add(5.00);
+
+            JObject JObjectSROpenVsClosed = new JObject(
+                             new JProperty("series", seriesList),
+                             new JProperty("labels", labelList));
+            return JObjectSROpenVsClosed.ToString();
         }
         public ErrorMessageException ChangeStatus(SpSupportRequest spSupportRequest)
         {

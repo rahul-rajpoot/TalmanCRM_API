@@ -3,6 +3,7 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json.Linq;
 using TalmanCRMAPI.Controllers;
 
 namespace TalmanCRMAPI.Controllers
@@ -23,6 +24,12 @@ namespace TalmanCRMAPI.Controllers
         {
             customDate = customDate.Replace("$","/");
             return this._btx.GetSpTimesheetManager().GetListForDashboardBySrNo(Convert.ToDateTime(customDate));
+        }
+
+        [HttpGet("SROpenVsClosed/{clientRecNo}")]
+        public string GetDashboardDataForSROpenVsClosed(string clientRecNo)
+        {
+            return this._btx.GetSupportRequestsManager().GetDashboardDataForSROpenVsClosed(clientRecNo);
         }
     } 
 }
