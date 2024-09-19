@@ -4,7 +4,6 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using DAOTier.UtilDtos;
 using System.Text.RegularExpressions;
-using Microsoft.IdentityModel.Tokens;
 
 namespace DAOTeir.Repository
 {
@@ -228,8 +227,6 @@ namespace DAOTeir.Repository
                 switch (filter.property)
                 {
                     case "client":
-                        //listHelper.SrCurecno = int.Parse(filter.value);
-
                         if (filter.value != null)
                         {
                             listHelper.SrCurecno = int.Parse(filter.value);
@@ -237,8 +234,6 @@ namespace DAOTeir.Repository
                         break;
 
                     case "srCurecno":
-                        //listHelper.SrCurecno = int.Parse(filter.value);
-
                         if (filter.value != null)
                         {
                             listHelper.SrCurecno = int.Parse(filter.value);

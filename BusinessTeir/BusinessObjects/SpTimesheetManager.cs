@@ -9,8 +9,10 @@ using DAOTier.UtilDtos;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
 using NPOI.OpenXmlFormats.Spreadsheet;
+using System.Net.Mail;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
+using static iTextSharp.text.pdf.AcroFields;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -45,8 +47,8 @@ namespace BusinessTeir.BusinessObjects
                     }
 
                     decimal startTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime);
-                  /*  decimal endTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.EndTime);
-                    spTimesheet.TsMinutes = endTimeInDecimal - startTimeInDecimal;*/
+                    /*  decimal endTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.EndTime);
+                      spTimesheet.TsMinutes = endTimeInDecimal - startTimeInDecimal;*/
                     spTimesheet.TsCrdate = DateTime.Now;
                     spTimesheet.TsCrlogin = this._signedInUserPrivilege.name;
 
@@ -60,8 +62,17 @@ namespace BusinessTeir.BusinessObjects
                         this._ctx.Database.ExecuteSqlRaw(query);
 
                     }
-                    spTimesheet.TsSfrecno=(spTimesheet.TsSfrecno == 0|| spTimesheet.TsSfrecno == null) ? this._signedInUserPrivilege.recno : spTimesheet.TsSfrecno;
+                    spTimesheet.TsSfrecno = (spTimesheet.TsSfrecno == 0 || spTimesheet.TsSfrecno == null) ? this._signedInUserPrivilege.recno : spTimesheet.TsSfrecno;
                     GetSpTimesheetRepository().Create(spTimesheet);
+
+                    if (spTimesheet.timeShetAttachmentList.Count > 0)
+                    {
+                        foreach (var item in spTimesheet.timeShetAttachmentList)
+                        {
+                            item.TsRecno= spTimesheet.TsRecno;
+                            this.CreateAttachment(item);
+                        }
+                    }
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -86,8 +97,8 @@ namespace BusinessTeir.BusinessObjects
                         stratTime.Hours, stratTime.Minutes, stratTime.Seconds);
                     }
                     decimal startTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.StartTime);
-                   /* decimal endTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.EndTime);
-                    spTimesheet.TsMinutes = startTimeInDecimal - (endTimeInDecimal);*/
+                    /* decimal endTimeInDecimal = GetSpTimesheetRepository().ConvertTimeStringToDecimalMinutes(spTimesheet.EndTime);
+                     spTimesheet.TsMinutes = startTimeInDecimal - (endTimeInDecimal);*/
                     spTimesheet.TsUpdate = DateTime.Now;
                     spTimesheet.TsUplogin = this._signedInUserPrivilege.name;
                     if (spTimesheet.TsCrlogin == null)
@@ -96,6 +107,20 @@ namespace BusinessTeir.BusinessObjects
                         spTimesheet.TsCrdate = DateTime.Now;
                     }
                     GetSpTimesheetRepository().Update(spTimesheet);
+
+                    List<SpAttachment> exitingAttachmentsList = this._ctx.SpAttachments.Where(c => c.TsRecno == spTimesheet.TsRecno).ToList();
+                    var deletedAttachFile = exitingAttachmentsList.Where(c => !spTimesheet.timeShetAttachmentList.Any(x => x.TsRecno.Equals(c.TsRecno)));
+                    foreach (var item in deletedAttachFile)
+                    {
+                        GetAttachmentRepository().DeleteByTsRecno(item);
+                    }
+                    
+                    foreach (var item in spTimesheet.timeShetAttachmentList)
+                    {
+                        if(item.AtRecno!=0) continue;
+                        item.TsRecno = spTimesheet.TsRecno;
+                        this.CreateAttachment(item);
+                    }
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -119,7 +144,7 @@ namespace BusinessTeir.BusinessObjects
                 if (spTimesheet.TsSfrecno != null)
                 {
                     SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == spTimesheet.TsSfrecno);
-                    if (spStaff != null) 
+                    if (spStaff != null)
                     {
                         spTimesheet.StaffnameAvtar = GenerateShortName(spStaff.SfName);
                         spTimesheet.StaffName = spStaff.SfName;
@@ -356,6 +381,29 @@ namespace BusinessTeir.BusinessObjects
                 response.success = false;
             }
             return response;
+        }
+        public void CreateAttachment(SpAttachment spAttachment)
+        {
+
+            string filePath = @"C:\SrAttachment\"; // Replace with your desired file path
+            if (!Directory.Exists(filePath))
+            {
+                // If it does not exist, create the directory
+                Directory.CreateDirectory(filePath);
+            }
+            spAttachment.AtUpdate = DateTime.Now;
+            spAttachment.AtCrdate = DateTime.Now;
+            spAttachment.AtCrsfrn = this._signedInUserPrivilege.recno;
+            spAttachment.AtUpsfrn = this._signedInUserPrivilege.recno;
+            GetAttachmentRepository().Create(spAttachment);
+            filePath = filePath + spAttachment.AtRecno + "_" + spAttachment.AtFname;
+            using (FileStream fileStream = new FileStream(filePath, FileMode.Create))
+            using (BinaryWriter writer = new BinaryWriter(fileStream))
+            {
+                writer.Write(spAttachment.AttachmentContent);
+            }
+            spAttachment.AtFname = filePath;           
+            GetAttachmentRepository().Update(spAttachment);
         }
     }
 }

@@ -73,6 +73,10 @@ namespace BusinessTeir.BusinessObjects
                         writer.Write(spAttachment.AttachmentContent);
                     }
                     spAttachment.AtFname = filePath;
+                    spAttachment.AtUpdate = DateTime.Now;
+                    spAttachment.AtCrdate = DateTime.Now;
+                    spAttachment.AtCrsfrn = this._signedInUserPrivilege.recno;
+                    spAttachment.AtUpsfrn = this._signedInUserPrivilege.recno;
                     GetAttachmentRepository().Update(spAttachment);
                     transaction.Commit();
 
@@ -103,6 +107,10 @@ namespace BusinessTeir.BusinessObjects
                     {
                         writer.Write(spAttachment.AttachmentContent);
                     }
+                    spAttachment.AtUpdate = DateTime.Now;
+                    spAttachment.AtCrdate = DateTime.Now;
+                    spAttachment.AtCrsfrn = this._signedInUserPrivilege.recno;
+                    spAttachment.AtUpsfrn = this._signedInUserPrivilege.recno;
                     spAttachment.AtFname = filePath;
                     GetAttachmentRepository().Update(spAttachment);
                     transaction.Commit();

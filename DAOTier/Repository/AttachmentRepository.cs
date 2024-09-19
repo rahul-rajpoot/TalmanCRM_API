@@ -18,7 +18,7 @@ namespace DAOTeir.Repository
         }
         public AttachmentListEnvelope GetListEnvelope(AttachmentListHelper listHelper)
         {
-            
+
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<SpAttachment> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
@@ -64,7 +64,7 @@ namespace DAOTeir.Repository
             this._ctx.SaveChanges();
         }
 
-       
+
         public FilterAttachmentListEnvelope GetFilteredListEnvelope(AttachmentListHelper listHelper)
         {
             /*var query = "SELECT at_date as AtDate,at_desc as AtDesc,ms_srno AS mssrno,ms_mono AS msmono,at_fname as fName FROM spModSrLink LEFT JOIN spModifications ON ms_mono = mo_no LEFT JOIN spSupportRequests ON sr_no = ms_srno RIGHT JOIN spAttachments ON at_morecno = mo_recno WHERE at_recno = at_recno order by at_recno desc";
@@ -103,27 +103,34 @@ namespace DAOTeir.Repository
         }
         public void Delete(int atRecno)
         {
-            try
+            using (var transaction = this._ctx.Database.BeginTransaction())
             {
-                var attachment = this._ctx.SpAttachments.FirstOrDefault(c => c.AtRecno == atRecno);
-                if (attachment!=null)
+                try
                 {
-                    if (File.Exists(attachment.AtFname))
+                    var attachment = this._ctx.SpAttachments.FirstOrDefault(c => c.AtRecno == atRecno);
+                    if (attachment != null)
                     {
-                        // Delete the file
-                        File.Delete(attachment.AtFname);
-                        this._ctx.SpAttachments.Remove(attachment);
-                        this._ctx.SaveChanges();
-                    }
-                    else
-                    {
-                        Console.WriteLine("File not found.");
+                        if (File.Exists(attachment.AtFname))
+                        {
+                            // Delete the file
+                            File.Delete(attachment.AtFname);
+                            this._ctx.SpAttachments.Remove(attachment);
+                            this._ctx.SaveChanges();
+                            transaction.Commit();
+                        }
+                        else
+                        {
+                            this._ctx.SpAttachments.Remove(attachment);
+                            this._ctx.SaveChanges();
+                            transaction.Commit();
+                        }
+
                     }
                 }
-            }
-            catch (Exception e)
-            {
-                throw new Exception("Problem while deleting Attachment from DB: " + e.Message, e);
+                catch (Exception e)
+                {
+                    throw new Exception("Problem while deleting Attachment from DB: " + e.Message, e);
+                }
             }
         }
         public List<SpAttachment> GetListByModRecno(int MoRecno)
@@ -139,6 +146,28 @@ namespace DAOTeir.Repository
                 }
             }
             return SpAttachmentList;
+        }
+        public void DeleteByTsRecno(SpAttachment spAttachment)
+        {
+            try
+            {
+                if (File.Exists(spAttachment.AtFname))
+                {
+                    // Delete the file
+                    File.Delete(spAttachment.AtFname);
+                    this._ctx.SpAttachments.Remove(spAttachment);
+                    this._ctx.SaveChanges();
+                }
+                else
+                {
+                    this._ctx.SpAttachments.Remove(spAttachment);
+                    this._ctx.SaveChanges();
+                }
+            }
+            catch (Exception e)
+            {
+                throw new Exception("Problem while deleting Attachment from DB: " + e.Message, e);
+            }
         }
     }
 }
