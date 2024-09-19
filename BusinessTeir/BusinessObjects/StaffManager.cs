@@ -65,6 +65,7 @@ namespace BusinessTeir.BusinessObjects
                         Password = password,
                         UserType = "S",
                         Name = spStaff.SfName,
+                        AuthToken = Guid.NewGuid().ToString(),
                     };
                     Login login = GetLoginRepository().Create(createLogin);
 
