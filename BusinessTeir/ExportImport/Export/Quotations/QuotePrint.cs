@@ -135,7 +135,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellFrom.PaddingTop = 5;
             _pdfTableDetails.AddCell(cellFrom);
 
-            PdfPCell cellFromData = new PdfPCell(new Phrase(this._signedInUserPrivilege.name ?? "", font4));
+            PdfPCell cellFromData = new PdfPCell(new Phrase(staff.SfName.ToString() ?? "", font4));
             cellFromData.Border = 0;
             cellFromData.PaddingTop = 5;
             _pdfTableDetails.AddCell(cellFromData);
@@ -214,7 +214,8 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellCostHeader.PaddingTop = 30;
             costDeliveryTable.AddCell(cellCostHeader);
 
-            PdfPCell cellCostDetails = new PdfPCell(new Phrase("Total for program- initial discussions testing and delivery:       AUD $"+quote.Charges + " + GST", font5));
+            string gstText = client.CuCtry.Trim() != "AUST" ? " + GST" : "";
+            PdfPCell cellCostDetails = new PdfPCell(new Phrase("Total for program - initial discussions testing and delivery:       AUD $" + quote.Charges + gstText, font5));
             cellCostDetails.Border = 0;
             cellCostDetails.PaddingTop = 10;
             costDeliveryTable.AddCell(cellCostDetails);

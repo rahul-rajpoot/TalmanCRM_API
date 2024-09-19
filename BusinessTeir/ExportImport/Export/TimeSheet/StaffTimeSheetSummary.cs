@@ -218,7 +218,7 @@ namespace BusinessTeir.ExportImport.Export.TimeSheet
                         finalTable.AddCell(CntTotal);
                     }
                     else
-                    {
+                  {
                         var count = staffTimeSheets.Count;
                         PdfPCell CntTotal = new PdfPCell(new Phrase(count.ToString(), finalFont));
                         CntTotal.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
