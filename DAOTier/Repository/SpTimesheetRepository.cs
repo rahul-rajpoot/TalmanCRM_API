@@ -36,11 +36,14 @@ namespace DAOTeir.Repository
                 if (spTimesheet.TsSfrecno != null)
                 {
                     SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == spTimesheet.TsSfrecno);
-                    spTimesheet.StaffName = spStaff.SfName;
-                    SpContact ClientContact = this._ctx.SpContacts.FirstOrDefault(x => x.CtRecno == spTimesheet.TsCuCtrecno);
-                    if (ClientContact != null)
+                    if (spStaff != null)
                     {
-                        spTimesheet.ClientName = ClientContact.CtName;
+                        spTimesheet.StaffName = spStaff.SfName;
+                        SpContact ClientContact = this._ctx.SpContacts.FirstOrDefault(x => x.CtRecno == spTimesheet.TsCuCtrecno);
+                        if (ClientContact != null)
+                        {
+                            spTimesheet.ClientName = ClientContact.CtName;
+                        }
                     }
                 }
                 spTimesheet.StartTime = spTimesheet.TsSttime.TimeOfDay.Hours.ToString("00") + ":" + spTimesheet.TsSttime.TimeOfDay.Minutes.ToString("00");

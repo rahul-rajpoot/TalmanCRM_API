@@ -39,12 +39,8 @@ namespace DAOTeir.Repository
                             {
                                 record.Client = clients.CuNo;
                             }
-
                         }
-
                     }
-                    
-                    
                     SpSoftwareMaster softwareMaster = this._ctx.SpSoftwareMasters.FirstOrDefault(x => x.SmRecno.Equals(record.MoSmrecno));
                     if (softwareMaster != null)
                     {
@@ -228,7 +224,7 @@ namespace DAOTeir.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.MoNo.Contains(listHelper.QuickSearch));
+                predicate = predicate.And(p => p.MoNo.Contains(listHelper.QuickSearch)||p.MoNo.Contains(listHelper.QuickSearch.ToLower())||p.MoGendesc.Contains(listHelper.QuickSearch) || p.MoGendesc.Contains(listHelper.QuickSearch.ToLower()));
             }
 
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "MoUpdate" : listHelper.orderByParam, listHelper.isSortOrderDescending);

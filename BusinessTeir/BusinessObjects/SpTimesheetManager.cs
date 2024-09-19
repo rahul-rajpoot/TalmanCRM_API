@@ -65,7 +65,7 @@ namespace BusinessTeir.BusinessObjects
                     spTimesheet.TsSfrecno = (spTimesheet.TsSfrecno == 0 || spTimesheet.TsSfrecno == null) ? this._signedInUserPrivilege.recno : spTimesheet.TsSfrecno;
                     GetSpTimesheetRepository().Create(spTimesheet);
 
-                    if (spTimesheet.timeShetAttachmentList.Count > 0)
+                    if (spTimesheet.timeShetAttachmentList!=null && spTimesheet.timeShetAttachmentList.Count > 0)
                     {
                         foreach (var item in spTimesheet.timeShetAttachmentList)
                         {
