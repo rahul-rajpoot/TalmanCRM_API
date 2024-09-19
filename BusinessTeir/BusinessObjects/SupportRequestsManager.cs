@@ -298,7 +298,7 @@ namespace BusinessTeir.BusinessObjects
             return GetSupportRequestsRepository().GetSRListForDashbord(listHelper);
         }
 
-        public string GetDashboardDataForSROpenVsClosed()
+        public string GetDashboardDataForSROpenVsClosed(string clientRecNo)
         {
             List<string> labelList = new List<string>() { "Open", "Closed"};
             List<Double> seriesList = new List<Double>();
