@@ -458,6 +458,7 @@ namespace BusinessTeir.BusinessObjects
                             modification.MoDatecom = DateTime.Now;
                             modification.MoComsfrn = this._signedInUserPrivilege.recno;
                             modification.MoVerscom = spModification.MoVerscom;
+                            this.lockRealeaseManagement(modification);
                         }
                     }
                     if (spModification.ChangeStatus.Equals("CANCELLED"))
@@ -502,6 +503,15 @@ namespace BusinessTeir.BusinessObjects
         public ModificationListEnvelope GetAllDropdownList()
         {
             return GetModificationRepository().GetAllDropdownList();
+        }
+        public void lockRealeaseManagement(SpModification modification)
+        {
+            /*SpMajorRelease majorRelease = GetMajorReleaseRepository().Get(modification.MoMrrecno);
+            if (majorRelease != null) 
+            {
+                majorRelease. 
+            }*/
+
         }
     }
 }

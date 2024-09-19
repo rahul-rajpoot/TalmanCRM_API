@@ -40,15 +40,15 @@ namespace TalmanCRMAPI.Controllers
             return spTimesheet;
         }
         
-        [HttpGet("GetTimesheetListbySrNo/{srNo}")]
-        public List<SpTimesheet> GetTimesheetListbySrNo(int srNo)
+        [HttpGet("GetTimesheetListbySrNo/{srNo}/{IsAsc}")]
+        public List<SpTimesheet> GetTimesheetListbySrNo(int srNo, int IsAsc)
         {
-            return this._btx.GetSpTimesheetManager().GetListBySrNo(srNo);
+            return this._btx.GetSpTimesheetManager().GetListBySrNo(srNo, IsAsc);
         }
-        [HttpGet("GetTimesheetListbyMoRecno/{MoRecno}")]
-        public List<SpTimesheet> GetTimesheetListbyMono(int MoRecno)
+        [HttpGet("GetTimesheetListbyMoRecno/{MoRecno}/{IsAsc}")]
+        public List<SpTimesheet> GetTimesheetListbyMono(int MoRecno, int IsAsc)
         {
-            return this._btx.GetSpTimesheetManager().GetListByMono(MoRecno);
+            return this._btx.GetSpTimesheetManager().GetListByMono(MoRecno, IsAsc);
         }
 
 

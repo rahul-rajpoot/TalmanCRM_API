@@ -70,13 +70,10 @@ namespace DAOTeir.Repository
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "MrRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
-
         }
         public SpMajorRelease Get(int Id)
         {
-
             SpMajorRelease spMajorRelease = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno == Id);
-
             return spMajorRelease;
         }
         public SpMajorRelease Create(SpMajorRelease spMajorRelease)

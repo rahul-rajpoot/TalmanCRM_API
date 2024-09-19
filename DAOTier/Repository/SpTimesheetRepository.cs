@@ -6,6 +6,7 @@ using DAOTier.UtilDtos;
 using System.Text.RegularExpressions;
 using NPOI.SS.Formula.Functions;
 using Match = System.Text.RegularExpressions.Match;
+using Org.BouncyCastle.Crypto;
 
 namespace DAOTeir.Repository
 {
@@ -160,15 +161,32 @@ namespace DAOTeir.Repository
             List<SpTimesheet> spTimesheetList = this._ctx.SpTimesheets.Where(x => x.TsSttime.Year == date.Year && x.TsSttime.Month == date.Month && x.TsSttime.Day == date.Day).ToList();
             return spTimesheetList;
         }
-        public List<SpTimesheet> GetListBySrNo(int srRecno)
+        public List<SpTimesheet> GetListBySrNo(int srRecno, int isAsc)
         {
-            List<SpTimesheet> spTimesheetList = this._ctx.SpTimesheets.Where(x => x.TsSrrecno == srRecno).ToList();
+            List<SpTimesheet> spTimesheetList = new List<SpTimesheet>();
+            if (isAsc == 1)
+            {
+                spTimesheetList = this._ctx.SpTimesheets.Where(x => x.TsSrrecno == srRecno).OrderBy(x => x.TsRecno).ToList();
+            }
+            else
+            {
+                spTimesheetList = this._ctx.SpTimesheets.Where(x => x.TsSrrecno == srRecno).OrderByDescending(x => x.TsRecno).ToList();
+            }
             return spTimesheetList;
         }
 
-        public List<SpTimesheet> GetListByMoNo(int MoRecno)
+        public List<SpTimesheet> GetListByMoNo(int MoRecno, int isAsc)
         {
-            List<SpTimesheet> spTimesheetList = this._ctx.SpTimesheets.Where(x => x.TsMorecno == MoRecno).ToList();
+            List<SpTimesheet> spTimesheetList = new List<SpTimesheet>();
+            if (isAsc == 1)
+            {
+                spTimesheetList = this._ctx.SpTimesheets.Where(x => x.TsMorecno == MoRecno).OrderBy(x=>x.TsRecno).ToList();
+            }
+            else
+            {
+                spTimesheetList = this._ctx.SpTimesheets.Where(x => x.TsMorecno == MoRecno).OrderByDescending(x => x.TsRecno).ToList();
+            }
+            
             return spTimesheetList;
         }
         public decimal ConvertTimeStringToDecimalMinutes(string timeString)
