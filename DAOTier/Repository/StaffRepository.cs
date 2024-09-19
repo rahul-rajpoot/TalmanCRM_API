@@ -30,11 +30,11 @@ namespace DAOTeir.Repository
             var predicate = PredicateBuilder.True<SpStaff>();
             if (!String.IsNullOrEmpty(listHelper.SfName) && listHelper.SfName!="null")
             {
-                predicate = predicate.And(p => p.SfName.Equals(listHelper.SfName));
+                predicate = predicate.And(p => p.SfName.Contains(listHelper.SfName));
             }
             if (!String.IsNullOrEmpty(listHelper.SfNo) && listHelper.SfNo != "null")
             {
-                predicate = predicate.And(p => p.SfNo.Equals(listHelper.SfNo));
+                predicate = predicate.And(p => p.SfNo.Contains(listHelper.SfNo));
             }
             if (listHelper.SfRecno > 0)
             {
