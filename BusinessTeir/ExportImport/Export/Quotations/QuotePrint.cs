@@ -214,11 +214,22 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             cellCostHeader.PaddingTop = 30;
             costDeliveryTable.AddCell(cellCostHeader);
 
-            string gstText = client.CuCtry.Trim() != "AUST" ? " + GST" : "";
-            PdfPCell cellCostDetails = new PdfPCell(new Phrase("Total for program - initial discussions testing and delivery:       AUD $" + quote.Charges + gstText, font5));
-            cellCostDetails.Border = 0;
-            cellCostDetails.PaddingTop = 10;
-            costDeliveryTable.AddCell(cellCostDetails);
+            if (client.CuCtry.Trim() == "AUST")
+            {              
+                PdfPCell cellCostDetails = new PdfPCell(new Phrase("Total for program - initial discussions testing and delivery:       AUD $" + quote.Charges + "  + GST  ", font5));
+                cellCostDetails.Border = 0;
+                cellCostDetails.PaddingTop = 10;
+                costDeliveryTable.AddCell(cellCostDetails);
+
+            }
+            else
+            {
+                PdfPCell cellCostDetails = new PdfPCell(new Phrase("Total for program - initial discussions testing and delivery:       AUD $" + quote.Charges, font5));
+                cellCostDetails.Border = 0;
+                cellCostDetails.PaddingTop = 10;
+                costDeliveryTable.AddCell(cellCostDetails);
+            }
+            
 
             PdfPCell cellDeliveryHeader = new PdfPCell(new Phrase("Delivery", font6));
             cellDeliveryHeader.Border = 0;
