@@ -23,6 +23,11 @@ namespace TalmanCRMAPI.Controllers
         {
             return this._btx.GetSupportRequestsManager().Get(SrNo);
         }
+        [HttpGet("getSRByRecno/{Recno}")]
+        public SpSupportRequest getSRByRecno(int Recno)
+        {
+            return this._btx.GetSupportRequestsManager().GetRecno(Recno);
+        }
         [HttpPost]
         [Route("Create/")]
         public SpSupportRequest SaveSupportRequest([FromBody] SpSupportRequest spSupportRequest)

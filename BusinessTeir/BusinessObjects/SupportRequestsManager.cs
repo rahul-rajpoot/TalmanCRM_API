@@ -152,20 +152,103 @@ namespace BusinessTeir.BusinessObjects
             SpSupportRequest spSupportRequest = GetSupportRequestsRepository().Get(SrNo);
             if (spSupportRequest != null && spSupportRequest.SrCurecno > 0)
             {
-                SpClient client = GetClientRepository().GetByCuRecno(spSupportRequest.SrCurecno);
-                if (client != null)
+                SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(spSupportRequest.SrCurecno));
+                if (spClient != null)
                 {
-                    spSupportRequest.clientCuNo = client.CuNo;
+                    spSupportRequest.clientCuNo = spClient.CuName;
+                    spSupportRequest.clientTelPhone = spClient.CuTelno;
                 }
-                SpStaff spStaff = GetStaffRepository().Get(spSupportRequest.SrAsgsfrn);
+
+                SpClient spClientPhone = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(spSupportRequest.SrCurecno));
+                if (spClientPhone != null)
+                {
+                    spSupportRequest.teliphone = spClientPhone.CuTelno;
+                }
+                SpClient spClientAvraite = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(spSupportRequest.SrCurecno));
+                if (spClientAvraite != null)
+                {
+                    spSupportRequest.abbreviated = spClientAvraite.CuAbvdial;
+                }
+                SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(spSupportRequest.SrLogsfrn));
                 if (spStaff != null)
                 {
-                    spSupportRequest.loggedBy = spStaff.SfNo;
+                    spSupportRequest.loggedBy = spStaff.SfName;
                 }
-                SpStaff spStaffTo = GetStaffRepository().Get(spSupportRequest.SrLogsfrn);
+                SpStaff spStaffTo = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(spSupportRequest.SrAsgsfrn));
                 if (spStaffTo != null)
                 {
-                    spSupportRequest.assingTo = spStaffTo.SfNo;
+                    spSupportRequest.assingTo = spStaffTo.SfName;
+                }
+                SpProject spProject = this._ctx.SpProjects.FirstOrDefault(x => x.PjRecno.Equals(spSupportRequest.SrPjrecno));
+                if (spProject != null)
+                {
+                    spSupportRequest.project = spProject.PjNo;
+                }
+                if (!String.IsNullOrEmpty(spSupportRequest.SrQuotno))
+                {
+                    spSupportRequest.SrQuotno = null;
+                }
+                if (!String.IsNullOrEmpty(spSupportRequest.SrInvno))
+                {
+                    spSupportRequest.SrInvno = null;
+                }
+                SpContact contact = this._ctx.SpContacts.FirstOrDefault(x => x.CtName.Equals(spSupportRequest.SrContact));
+                if (contact != null)
+                {
+                    spSupportRequest.ctRecno = contact.CtRecno;
+                }
+            }
+            return spSupportRequest;
+        }
+        public SpSupportRequest GetRecno(int Recno)
+        {
+            SpSupportRequest spSupportRequest = GetSupportRequestsRepository().GetbySrRecno(Recno);
+            if (spSupportRequest != null && spSupportRequest.SrCurecno > 0)
+            {
+                SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(spSupportRequest.SrCurecno));
+                if (spClient != null)
+                {
+                    spSupportRequest.clientCuNo = spClient.CuName;
+                    spSupportRequest.clientTelPhone = spClient.CuTelno;
+                }
+
+                SpClient spClientPhone = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(spSupportRequest.SrCurecno));
+                if (spClientPhone != null)
+                {
+                    spSupportRequest.teliphone = spClientPhone.CuTelno;
+                }
+                SpClient spClientAvraite = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(spSupportRequest.SrCurecno));
+                if (spClientAvraite != null)
+                {
+                    spSupportRequest.abbreviated = spClientAvraite.CuAbvdial;
+                }
+                SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(spSupportRequest.SrLogsfrn));
+                if (spStaff != null)
+                {
+                    spSupportRequest.loggedBy = spStaff.SfName;
+                }
+                SpStaff spStaffTo = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(spSupportRequest.SrAsgsfrn));
+                if (spStaffTo != null)
+                {
+                    spSupportRequest.assingTo = spStaffTo.SfName;
+                }
+                SpProject spProject = this._ctx.SpProjects.FirstOrDefault(x => x.PjRecno.Equals(spSupportRequest.SrPjrecno));
+                if (spProject != null)
+                {
+                    spSupportRequest.project = spProject.PjNo;
+                }
+                if (!String.IsNullOrEmpty(spSupportRequest.SrQuotno))
+                {
+                    spSupportRequest.SrQuotno = null;
+                }
+                if (!String.IsNullOrEmpty(spSupportRequest.SrInvno))
+                {
+                    spSupportRequest.SrInvno = null;
+                }
+                SpContact contact = this._ctx.SpContacts.FirstOrDefault(x => x.CtName.Equals(spSupportRequest.SrContact));
+                if (contact != null)
+                {
+                    spSupportRequest.ctRecno = contact.CtRecno;
                 }
             }
             return spSupportRequest;
