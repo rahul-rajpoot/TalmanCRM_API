@@ -53,5 +53,11 @@ public partial class SpTimesheet
 
     public bool TsInternalOnly { get; set; }
 
+    public string? ToEmail { get; set; }
+
+    public string? CcEmail { get; set; }
+
+    public string? ChangeStatusSrTo { get; set; }
+
     public virtual ICollection<Sphol> Sphols { get; set; } = new List<Sphol>();
 }

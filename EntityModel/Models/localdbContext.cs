@@ -33,6 +33,10 @@ public partial class localdbContext : DbContext
 
     public virtual DbSet<EmailqueueAttachment> EmailqueueAttachments { get; set; }
 
+    public virtual DbSet<Emailtemplate> Emailtemplates { get; set; }
+
+    public virtual DbSet<EmailtemplateVariable> EmailtemplateVariables { get; set; }
+
     public virtual DbSet<Invoice> Invoices { get; set; }
 
     public virtual DbSet<InvoiceItem> InvoiceItems { get; set; }
@@ -157,10 +161,7 @@ public partial class localdbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-     // => optionsBuilder.UseSqlServer("Data Source=OZDOCS;Initial Catalog=TASP;Integrated Security=True;Encrypt=True;Trust Server Certificate=True");
-        => optionsBuilder.UseSqlServer("Data Source=DESKTOP-5MOG0T1;Initial Catalog=TASP;Integrated Security=True;Encrypt=True;Trust Server Certificate=True");
-    //TASP-CRM Test live Database
-    //=> optionsBuilder.UseSqlServer("Data Source=sql-ts01; Initial Catalog=TASP-CRM;Trust Server Certificate=True;uid=ozroot;password=12345678;");
+        => optionsBuilder.UseSqlServer("Data Source=OZDOCS;Initial Catalog=TASP;Integrated Security=True;Trust Server Certificate=True;Trust Server Certificate=True");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -502,6 +503,85 @@ public partial class localdbContext : DbContext
                 .IsUnicode(false)
                 .HasColumnName("attachment_name");
             entity.Property(e => e.EmailqueueId).HasColumnName("emailqueue_id");
+        });
+
+        modelBuilder.Entity<Emailtemplate>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__emailtem__3213E83FB395FDC2");
+
+            entity.ToTable("emailtemplate");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.BccEmail)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .HasColumnName("bcc_email");
+            entity.Property(e => e.CcEmail)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .HasColumnName("cc_email");
+            entity.Property(e => e.Content)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .HasColumnName("content");
+            entity.Property(e => e.CreatedBy)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .HasColumnName("created_by");
+            entity.Property(e => e.CreatedDate)
+                .HasColumnType("datetime")
+                .HasColumnName("created_date");
+            entity.Property(e => e.Events)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .HasColumnName("events");
+            entity.Property(e => e.IsDefault).HasColumnName("is_default");
+            entity.Property(e => e.IsEnable).HasColumnName("is_enable");
+            entity.Property(e => e.LastUpdated)
+                .HasColumnType("datetime")
+                .HasColumnName("last_updated");
+            entity.Property(e => e.LastUpdatedBy)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .HasColumnName("last_updated_by");
+            entity.Property(e => e.Name)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .HasColumnName("name");
+            entity.Property(e => e.Subject)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .HasColumnName("subject");
+            entity.Property(e => e.TemplateType)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .HasColumnName("template_type");
+            entity.Property(e => e.ToEmail)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .HasColumnName("to_email");
+        });
+
+        modelBuilder.Entity<EmailtemplateVariable>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__emailtem__3213E83F93A7B315");
+
+            entity.ToTable("emailtemplate_variable");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.DefaultValue)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .HasColumnName("default_value");
+            entity.Property(e => e.IsEnable).HasColumnName("is_enable");
+            entity.Property(e => e.Name)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .HasColumnName("name");
+            entity.Property(e => e.TemplateType)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .HasColumnName("template_type");
         });
 
         modelBuilder.Entity<Invoice>(entity =>
@@ -3897,10 +3977,22 @@ public partial class localdbContext : DbContext
             entity.HasIndex(e => e.TsSttime, "TS_STTIME");
 
             entity.Property(e => e.TsRecno).HasColumnName("ts_recno");
+            entity.Property(e => e.CcEmail)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .HasColumnName("cc_email");
+            entity.Property(e => e.ChangeStatusSrTo)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .HasColumnName("change_status_sr_to");
             entity.Property(e => e.CommDirection)
                 .HasMaxLength(30)
                 .IsUnicode(false)
                 .HasColumnName("comm_direction");
+            entity.Property(e => e.ToEmail)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .HasColumnName("to_email");
             entity.Property(e => e.TsCategry)
                 .HasMaxLength(10)
                 .IsUnicode(false)

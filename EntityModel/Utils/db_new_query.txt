@@ -534,4 +534,37 @@ alter table spSupportRequests add mod_Awaiting_status_flag bit;
 -------------------------------------------------------------------------------------
 
 
+--------------------------------------------------------------------------------------
+CREATE TABLE emailtemplate
+(
+    id INT NOT NULL IDENTITY(1,1) PRIMARY KEY,
+    template_type varchar NULL,
+    name varchar NULL,
+    subject varchar NULL,
+	events varchar NULL,
+    to_email varchar NULL,
+    cc_email varchar NULL,
+    bcc_email varchar NULL,
+    content varchar NULL,
+    created_by varchar NULL,
+    created_date DATETIME NULL,
+    last_updated_by varchar NULL,
+    last_updated DATETIME NULL,
+    is_enable BIT NOT NULL DEFAULT 0,
+    is_default BIT NOT NULL DEFAULT 0
+);
 
+
+CREATE TABLE emailtemplate_variable
+(
+    id INT NOT NULL IDENTITY(1,1) PRIMARY KEY,
+    template_type varchar NULL,
+    name varchar NULL,
+    default_value varchar NULL,
+    is_enable BIT NOT NULL DEFAULT 0
+);
+
+---------------------------------------------------------------------------------------------
+alter table spTimesheet add to_email varchar;
+alter table spTimesheet add cc_email varchar;
+alter table spTimesheet add change_status_sr_to varchar;
