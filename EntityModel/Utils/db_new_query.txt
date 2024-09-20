@@ -567,4 +567,4 @@ CREATE TABLE emailtemplate_variable
 ---------------------------------------------------------------------------------------------
 alter table spTimesheet add to_email varchar;
 alter table spTimesheet add cc_email varchar;
-alter table spTimesheet add change_status_sr_to varchar;
+alter table spTimesheet add change_status_sr_to varchar(10);
