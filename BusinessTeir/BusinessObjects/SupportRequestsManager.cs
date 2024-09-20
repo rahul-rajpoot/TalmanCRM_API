@@ -62,7 +62,7 @@ namespace BusinessTeir.BusinessObjects
                     supportRequests.SrNo = supportRequests.SrRecno.ToString();
                     GetSupportRequestsRepository().Update(supportRequests);
                     SpClient spClient = GetClientRepository().GetByRecNo(supportRequests.SrCurecno);
-                    SpStaff spStaff = GetStaffRepository().Get(this._signedInUserPrivilege.recno);
+                    /*SpStaff spStaff = GetStaffRepository().Get(this._signedInUserPrivilege.recno);*/
                     Emailqueue emailqueue = new Emailqueue();
                     emailqueue.FromEmail = "tcc@talman.com.au"; ;
                     emailqueue.ToEmail = null;

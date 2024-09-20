@@ -25,7 +25,7 @@ namespace EmailService
         private readonly string _certificatePath = "c:\\script\\pnp.pfx";
         private readonly string _user = "tcc@talman.com.au";
 
-        private  localdbContext _dbContext=new localdbContext();
+        private localdbContext _dbContext = new localdbContext();
 
         public void Start(DateTime lastRuntime)
         {
@@ -46,6 +46,8 @@ namespace EmailService
         public async Task FetchAndProcessEmailsAsync(DateTime lastRuntime)
         {
             var status = 0;
+            int srRecno = 0;
+            int tsRecno = 0;
             var clientCertificate = new X509Certificate2(_certificatePath);
             var options = new ClientCertificateCredentialOptions
             {
@@ -72,124 +74,199 @@ namespace EmailService
                 {
                     string msgID = message?.Id;
                     // Checking for duplicate messages
-                    if (!isEmailDuplicate(msgID))
+                    if (isEmailDuplicate(msgID)) continue;
+
+                    var email = new StagingSupportEmail
                     {
-                        //checking SR in subject line of the messages
-                        if (ContainsSRWithNumber(message?.Subject))
+                        OutlookMessageId = message?.Id,
+                        FromEmail = message.From?.EmailAddress?.Address,
+                        FromName = message.From?.EmailAddress?.Name,
+                        ToEmail = string.Join(",", message.ToRecipients.Select(r => r.EmailAddress.Address)),
+                        CcEmail = string.Join(",", message.CcRecipients.Select(r => r.EmailAddress.Address)),
+                        Subject = message.Subject,
+                        Body = ExtractBodyContent(message.Body?.Content),
+                        StagingTime = message.ReceivedDateTime?.UtcDateTime,
+                        IsHtmlContent = message.Body?.ContentType == BodyType.Html,
+                    };
+
+                    _dbContext.StagingSupportEmails.Add(email);
+                    await _dbContext.SaveChangesAsync();
+
+                    if (!ContainsSRWithNumber(message?.Subject))
+                    {
+                        //Logic when SR is not present in incomming message subject line; checking email from client
+                        //check from email present in client table. If no SR in subject line and is from client create SR
+                        var fromEmail = message.From?.EmailAddress?.Address;
+                        List<SpContact> contactList = this._dbContext.SpContacts.Where(e => e.CtEmail.Contains(fromEmail)).ToList();
+
+                        if (contactList != null && contactList.Count == 1)
                         {
-                            //if SR is not present in database
-                            if (!SRPresentInDatabase(message?.Subject))
+                            var contact = contactList[0];
+
+                            //create a new sr record and save in database.                 
+                            SpSupportRequest supportRequest = new SpSupportRequest()
                             {
-                                //If SR is in the subject line but not in database, SR may not have been created.
-                                Console.WriteLine($"SR Number {GetSRNumberFromSubjectLine(message?.Subject)}");                                                    
-                            }
-                            else
+                                SrRecno = 0,
+                                SrCrdate = DateTime.Now,
+                                SrChgdate = DateTime.Now,
+                                SrContact = contact.CtName,
+                                SrGendesc = message?.Subject,
+                                SrDescription = message?.Body?.Content,
+                                SrStat = "New",
+                                SrIndate = Convert.ToDateTime("1899-12-30 00:00:00.000"),
+                                SrDateupd = Convert.ToDateTime("1899-12-30 00:00:00.000"),
+                                SrDepdate = Convert.ToDateTime("1899-12-30 00:00:00.000"),
+                                SrInvdate = Convert.ToDateTime("1899-12-30 00:00:00.000"),
+                                SrOutdate = Convert.ToDateTime("1899-12-30 00:00:00.000"),
+                                SrReqdate = DateTime.Now,
+                                SrEdelvd = DateTime.Now,
+                                SrLogsfrn = ' ',
+                                SrNactd = Convert.ToDateTime("1899-12-30 00:00:00.000"),
+                                SrInvno = "        ",
+                                SrNo = " ",
+                            };
+
+                            _dbContext.SpSupportRequests.Add(supportRequest);
+                            await _dbContext.SaveChangesAsync();
+                            Emailqueue emailqueue = new Emailqueue()
                             {
-                                //logic to add the email to timesheet.When SR is already created in database new emails to be added in timesheet
-                               string   SRFromMessage=GetSRNumberFromSubjectLine(message?.Subject);
-                                status = 3;
-                                var emails = message.From?.EmailAddress?.Address;
-                                SpContact contacts = this._dbContext.SpContacts.FirstOrDefault(e => e.CtEmail.Contains(emails));
-                                if (contacts!=null)
-                                {
-                                    SpSupportRequest srNumber = this._dbContext.SpSupportRequests.FirstOrDefault(e => e.SrNo == SRFromMessage);
-                                    SpTimesheet spTimesheet = new SpTimesheet()
-                                    {
-                                        TsRecno = 0,
-                                        TsSrrecno = srNumber.SrRecno,
-                                        TsMorecno = 0,
-                                        TsSttime = DateTime.Now,
-                                        TsMinutes = 0,
-                                        TsCrdate = DateTime.Now,
-                                        TsChgdate = DateTime.Now,
-                                        TsNotes = message?.Subject,
-                                        TsGendesc = ExtractBodyContent(message.Body?.Content),
-                                        CommDirection = "ClientComm",
-                                        TsCuCtrecno = srNumber.ctRecno,
-                                    };
-                                }                       
-                            }                          
+                                FromEmail = "tcc@talman.com.au",
+                                ToEmail = contact.CtEmail,
+                                CcEmail = null,
+                                BccEmail = null,
+                                Subject = supportRequest.SrGendesc,
+                                /*Body = need add body contatent*/
+                                LastUpdated = DateTime.Now,
+                            };
+                            _dbContext.Emailqueues.Add(emailqueue);
+                            await _dbContext.SaveChangesAsync();
+                            supportRequest.SrNo = supportRequest.SrRecno.ToString();
+                            srRecno = supportRequest.SrRecno;
                         }
-                        else
-                        {                           
-                            //Logic when SR is not present in incomming message subject line; checking email from client
-                            //check from email present in client table. If no SR in subject line and is from client create SR
-                            var fromEmail = message.From?.EmailAddress?.Address;
-                            SpContact contact = this._dbContext.SpContacts.FirstOrDefault(e => e.CtEmail.Contains(fromEmail));
-                            if (isEmailFromOurClient(fromEmail))
-                            {
-                                //create a new sr record and save in database.                 
-                                SpSupportRequest supportRequest = new SpSupportRequest()
-                                {
-                                    SrRecno = 0,
-                                    SrCrdate = DateTime.Now,
-                                    SrChgdate = DateTime.Now,
-                                    SrContact  = contact.CtName,
-                                    SrGendesc = message?.Subject,
-                                    SrDescription = message?.Body?.Content,
-
-                                };
-                            }
-                        }
-
-
-                        var email = new StagingSupportEmail
-                        {
-                            OutlookMessageId = message?.Id,
-                            FromEmail = message.From?.EmailAddress?.Address,
-                            FromName = message.From?.EmailAddress?.Name,
-                            ToEmail = string.Join(",", message.ToRecipients.Select(r => r.EmailAddress.Address)),
-                            CcEmail = string.Join(",", message.CcRecipients.Select(r => r.EmailAddress.Address)),
-                            Subject = message.Subject,
-                            Body = ExtractBodyContent( message.Body?.Content),
-                            StagingTime = message.ReceivedDateTime?.UtcDateTime,
-                            IsHtmlContent = message.Body?.ContentType == BodyType.Html,
-                            Status = status,
-                        };
-                  
-                        _dbContext.StagingSupportEmails.Add(email);
-                        await _dbContext.SaveChangesAsync();
-
-                        // fetching attachments for the each message
-                        if (message.HasAttachments == true)
-                        {
-                            var attachments = await graphClient.Users[_user]
-                                                   .Messages[message.Id]
-                                                   .Attachments
-                                                   .GetAsync();
-                            var outlookMsgId = message?.Id;
-
-                            foreach (var attachment in attachments?.Value)
-                            {
-                                if (attachment is FileAttachment fileAttachment)
-                                {
-
-                                    // Create a unique directory for each email based on OutlookMessageId
-                                    string emailDirectory = Path.Combine(basePath, message.Id);
-                                    Directory.CreateDirectory(emailDirectory);
-
-                                    // Create a full file path
-                                    string filePath = Path.Combine(emailDirectory, fileAttachment.Name);
-
-                                    // Save the file to the directory
-                                    await File.WriteAllBytesAsync(filePath, fileAttachment.ContentBytes);
-
-                                    var emailAttachment = new StagingSupportEmailAttachment
-                                    {
-                                        AttachmentName = fileAttachment.Name,
-                                        AttachmentContent = fileAttachment.ContentBytes,
-                                        AttachmentPath = filePath,
-                                        OutlookMessageId = outlookMsgId,
-                                        StagingSupportEmailId = email.Id
-                                    };
-                                    _dbContext.StagingSupportEmailAttachments.Add(emailAttachment);
-                                    await _dbContext.SaveChangesAsync();
-                                }
-                            }                
-                        }  
+                        continue;
                     }
+                    if (SRPresentInDatabase(message?.Subject))
+                    {
+                        string SRFromMessage = GetSRNumberFromSubjectLine(message?.Subject);
+                        SpSupportRequest supportRequest = this._dbContext.SpSupportRequests.FirstOrDefault(e => e.SrNo == SRFromMessage);
+                        status = 3;
+                        var emails = message.From?.EmailAddress?.Address;
+                        SpContact contact = this._dbContext.SpContacts.FirstOrDefault(e => e.CtEmail.Contains(emails));
+                        if (contact == null)
+                        {
+                            contact = this._dbContext.SpContacts.FirstOrDefault(e => e.CtName.Contains(supportRequest.SrContact));
+                        }
+                        SpTimesheet spTimesheet = new SpTimesheet()
+                        {
+                            TsRecno = 0,
+                            TsSrrecno = supportRequest.SrRecno,
+                            TsMorecno = 0,
+                            TsSttime = DateTime.Now,
+                            TsMinutes = 0,
+                            TsCrdate = DateTime.Now,
+                            TsChgdate = DateTime.Now,
+                            TsNotes = message?.Subject,
+                            TsGendesc = ExtractBodyContent(message.Body?.Content),
+                            CommDirection = "ClientComm",
+                            TsCuCtrecno = contact.CtRecno,
+                        };
+                        _dbContext.SpTimesheets.Add(spTimesheet);
+                        await _dbContext.SaveChangesAsync();
+                        Emailqueue emailqueue = new Emailqueue()
+                        {
+                            FromEmail = "tcc@talman.com.au",
+                            ToEmail = contact.CtEmail,
+                            CcEmail = null,
+                            BccEmail = null,
+                            Subject = supportRequest.SrGendesc,
+                            /*Body = need add body contatent*/
+                            LastUpdated = DateTime.Now,
+                        };
+                        _dbContext.Emailqueues.Add(emailqueue);
+                        await _dbContext.SaveChangesAsync();
+                        tsRecno = spTimesheet.TsRecno;
+                    }
+                    //checking SR in subject line of the messages
+                    // fetching attachments for the each message
+                    if (message.HasAttachments == true)
+                    {
+                        var attachments = await graphClient.Users[_user]
+                                               .Messages[message.Id]
+                                               .Attachments
+                                               .GetAsync();
+                        var outlookMsgId = message?.Id;
+
+                        foreach (var attachment in attachments?.Value)
+                        {
+                            if (attachment is FileAttachment fileAttachment)
+                            {
+
+                                // Create a unique directory for each email based on OutlookMessageId
+                                string emailDirectory = Path.Combine(basePath, message.Id);
+                                Directory.CreateDirectory(emailDirectory);
+
+                                // Create a full file path
+                                string filePath = Path.Combine(emailDirectory, fileAttachment.Name);
+
+                                // Save the file to the directory
+                                await File.WriteAllBytesAsync(filePath, fileAttachment.ContentBytes);
+
+                                var emailAttachment = new StagingSupportEmailAttachment
+                                {
+                                    AttachmentName = fileAttachment.Name,
+                                    AttachmentContent = fileAttachment.ContentBytes,
+                                    AttachmentPath = filePath,
+                                    OutlookMessageId = outlookMsgId,
+                                    StagingSupportEmailId = email.Id
+                                };
+                                _dbContext.StagingSupportEmailAttachments.Add(emailAttachment);
+                                await _dbContext.SaveChangesAsync();
+
+                                if (srRecno != 0 || tsRecno != 0)
+                                {
+                                    try
+                                    {
+                                        SpAttachment spAttachment = new SpAttachment();
+                                        string srAttchfilePath = @"C:\SrAttachment\"; // Replace with your desired file path
+                                        if (!Directory.Exists(filePath))
+                                        {
+                                            // If it does not exist, create the directory
+                                            Directory.CreateDirectory(filePath);
+                                        }
+                                        if (srRecno != 0)
+                                        {
+                                            spAttachment.TsRecno = tsRecno;
+                                        }
+                                        else
+                                        {
+                                            spAttachment.AtSrrecno = srRecno;
+                                        }
+                                        _dbContext.SpAttachments.Add(spAttachment);
+                                        await _dbContext.SaveChangesAsync();
+                                        srAttchfilePath = srAttchfilePath + spAttachment.AtRecno + "_" + emailAttachment.AttachmentName;
+                                        using (FileStream fileStream = new FileStream(filePath, FileMode.Create))
+                                        using (BinaryWriter writer = new BinaryWriter(fileStream))
+                                        {
+                                            writer.Write(spAttachment.AttachmentContent);
+                                        }
+                                        spAttachment.AtFname = filePath;
+                                        spAttachment.AtUpdate = DateTime.Now;
+                                        spAttachment.AtCrdate = DateTime.Now;
+                                        _dbContext.SpAttachments.Update(spAttachment);
+                                        await _dbContext.SaveChangesAsync();
+                                    }
+                                    catch (Exception e)
+                                    {
+                                        throw new Exception("Problem while creating Attachment it's dependents in DB: " + e.StackTrace);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    email.Status = status;
+                    _dbContext.StagingSupportEmails.Update(email);
+                    await _dbContext.SaveChangesAsync();
                 }
-                //await _dbContext.SaveChangesAsync();
             }
             catch (Exception ex)
             {
@@ -238,18 +315,20 @@ namespace EmailService
         }
         private bool isEmailFromOurClient(string fromEmail)
         {
-            SpContact contact= this._dbContext.SpContacts.FirstOrDefault(e=>e.CtEmail.Contains(fromEmail));
+            SpContact contact = this._dbContext.SpContacts.FirstOrDefault(e => e.CtEmail.Contains(fromEmail));
             if (contact == null) return false;
-            if (contact != null) {
+            if (contact != null)
+            {
                 return true;
             }
             return false;
         }
         private bool isEmailDuplicate(string messageId)
         {
-            StagingSupportEmail stagingSupportEmail=this._dbContext.StagingSupportEmails.FirstOrDefault(e=>e.OutlookMessageId.Contains(messageId));
+            StagingSupportEmail stagingSupportEmail = this._dbContext.StagingSupportEmails.FirstOrDefault(e => e.OutlookMessageId.Contains(messageId));
 
-            if (stagingSupportEmail != null) {
+            if (stagingSupportEmail != null)
+            {
                 return true;
             }
             return false;
