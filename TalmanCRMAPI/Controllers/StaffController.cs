@@ -89,6 +89,12 @@ namespace TalmanCRMAPI.Controllers
             StaffListEnvelope envelope = this._btx.GetSpStaffManager().FullList(listHelper);
             return envelope;
         }
+        [HttpPost]
+        [Route("changePassword/{newPassword}")]
+        public void changePassword(string newPassword)
+        {
+            this._btx.GetSpStaffManager().changePassword(newPassword);
+        }
     }
 }
 

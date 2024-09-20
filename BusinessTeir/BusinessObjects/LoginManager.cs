@@ -2,6 +2,12 @@
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using System.Text;
+using System.Security.Cryptography;
+using System.Text;
+using System.Linq;
+using Microsoft.EntityFrameworkCore;
+using NodaTime;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -26,7 +32,10 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetLoginRepository().Get(recNo);
         }
-
+        public Login GetLoginId(string loginId)
+        {
+            return GetLoginRepository().GetByLoginId(loginId);
+        }
         public void Create(Login login)
         {
             GetLoginRepository().Create(login);

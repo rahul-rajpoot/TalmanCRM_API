@@ -42,9 +42,11 @@ namespace TalmanCRMAPI.Controllers
                 password = login.Password,
                 name = login.Name,
                 role = login.UserType=="C    "?"Customer":"Staff",
+                loginRecno= (int)login.RecNo,
             };
 
             return new LoginResponseModel(true, "", authDetails);
         }
+        
     }
 }

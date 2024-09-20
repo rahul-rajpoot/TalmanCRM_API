@@ -50,7 +50,8 @@ public class AuthTokenMiddleware
                     loginId = login.LoginId,
                     authToken = login.AuthToken,
                     recno = login.UserType != "C    " ? (int)loginRole.EntityRecNo : (int)login.RecNo,
-                    userType = login.UserType
+                    userType = login.UserType,
+                    loginRecno = (int)login.RecNo,
                 };
                 context.Items.Add("BusinessContext", new BusinessContext(authPrivilages));
             }

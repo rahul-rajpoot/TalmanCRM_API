@@ -187,6 +187,15 @@ namespace BusinessTeir.BusinessObjects
             }
             return GetStaffRepository().FullList(listHelper);
         }
+        public void changePassword(string newPassword)
+        {
+            Login login =GetLoginRepository().GetByLoginId(this._signedInUserPrivilege.loginId);
+            if (login != null)
+            {
+                login.Password = newPassword;
+                GetLoginRepository().Update(login);
+            }
+        }
 
     }
 }

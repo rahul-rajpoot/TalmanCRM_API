@@ -28,5 +28,6 @@ namespace EntityModel.Models
         public string email { get; set; }
         public int status { get; set; }
         public string role { get; set; }
+        public int loginRecno { get; set; }
     }
 }
