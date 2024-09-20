@@ -122,8 +122,8 @@ namespace BusinessTeir.BusinessObjects
                     if (spClient.CuOsverno == null) { spClient.CuOsverno = "        "; }
                     if (spClient.CuPayterm == null) { spClient.CuPayterm = "        "; }
                     if (spClient.CuPgxm == null) { spClient.CuPgxm = "        "; }
-                    if (spClient.CuPsctry == null) { spClient.CuPsctry = "        "; }
-                    if (spClient.CuPspcode == null) { spClient.CuPspcode = "        "; }
+                        if (spClient.CuPsctry == null) { spClient.CuPsctry = "        "; }
+                        if (spClient.CuPspcode == null) { spClient.CuPspcode = "        "; }
                     if (spClient.CuPsstate == null) { spClient.CuPsstate = "        "; }
                     if (spClient.CuPstown == null) { spClient.CuPstown = "        "; }
                     if (spClient.CuPxverno == null) { spClient.CuPxverno = "        "; }
@@ -146,6 +146,8 @@ namespace BusinessTeir.BusinessObjects
                         if (spClient.CuUser1 == null) { spClient.CuUser1 = "        "; }
                         if (spClient.CuUser2 == null) { spClient.CuUser2 = "        "; }
                         if (spClient.CuTowncde == null) { spClient.CuTowncde = "        "; }
+                        if (spClient.CuType == null) { spClient.CuType = "        "; }
+                        if (spClient.CuIndstry == null) { spClient.CuIndstry = "        "; }
 
 
 
