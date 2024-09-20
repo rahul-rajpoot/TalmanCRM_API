@@ -70,7 +70,6 @@ namespace TalmanCRMAPI.Controllers
                 this._btx.GetSpTimesheetManager().printlog(printingLog);
                 return null;
             }
-
         }
         [HttpGet]
         [Route("TimeSheetDetails/")]

@@ -114,13 +114,16 @@ namespace BusinessTeir.BusinessObjects
                     {
                         GetAttachmentRepository().DeleteByTsRecno(item);
                     }
-                    
-                    foreach (var item in spTimesheet.timeShetAttachmentList)
+                    if (spTimesheet.timeShetAttachmentList!=null) 
                     {
-                        if(item.AtRecno!=0) continue;
-                        item.TsRecno = spTimesheet.TsRecno;
-                        this.CreateAttachment(item);
+                        foreach (var item in spTimesheet.timeShetAttachmentList)
+                        {
+                            if (item.AtRecno != 0) continue;
+                            item.TsRecno = spTimesheet.TsRecno;
+                            this.CreateAttachment(item);
+                        }
                     }
+                   
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -306,9 +309,9 @@ namespace BusinessTeir.BusinessObjects
             GetSpTimesheetRepository().printlog(printing);
         }
 
-        /*public List<SpTimesheet> GetListforDashboardByMono(int MoRecno)
+        public List<SpTimesheet> GetListforDashboardByMono(int MoRecno)
         {
-            List<SpTimesheet> spTimesheetList = GetSpTimesheetRepository().GetListByMoNo(MoRecno);
+            List<SpTimesheet> spTimesheetList = GetSpTimesheetRepository().GetListByMoNo(MoRecno,1);
             foreach (SpTimesheet spTimesheet in spTimesheetList)
             {
                 if (spTimesheet.TsSfrecno != null)
@@ -322,11 +325,11 @@ namespace BusinessTeir.BusinessObjects
                 spTimesheet.EndTime = GetSpTimesheetRepository().DecimalMinutesToTime(totalMinutes);
             }
             return spTimesheetList;
-        }*/
+        }
 
-        /*public List<SpTimesheet> GetListForDashBoardBySrNo(int srNo)
+        public List<SpTimesheet> GetListForDashBoardBySrNo(int srNo)
         {
-            List<SpTimesheet> spTimesheetList = GetSpTimesheetRepository().GetListBySrNo(srNo);
+            List<SpTimesheet> spTimesheetList = GetSpTimesheetRepository().GetListBySrNo(srNo,1);
             foreach (SpTimesheet spTimesheet in spTimesheetList)
             {
                 spTimesheet.IsShow = 0;
@@ -348,7 +351,7 @@ namespace BusinessTeir.BusinessObjects
                 spTimesheet.timeShetAttachmentList = GetAttachmentRepository().GetListByTsRecno(spTimesheet.TsRecno);
             }
             return spTimesheetList;
-        }*/
+        }
         public ErrorMessageException TimeSheetDetails(SpTimesheetListHelper listHelper)
         {
             ErrorMessageException response = new ErrorMessageException();
