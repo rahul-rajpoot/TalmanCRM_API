@@ -527,3 +527,11 @@ ALTER TABLE spModifications ADD mo_cutokdt datetime;
 
 alter table spSupportRequests add mod_Awaiting_status_flag bit;
 
+-------------------------------------------------------------------------------------
+
+*********Databae is updated on 19 september and Pulish the project successfully on server**************
+
+-------------------------------------------------------------------------------------
+
+
+
