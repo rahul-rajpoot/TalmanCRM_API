@@ -3982,8 +3982,7 @@ public partial class localdbContext : DbContext
                 .IsUnicode(false)
                 .HasColumnName("cc_email");
             entity.Property(e => e.ChangeStatusSrTo)
-                .HasMaxLength(1)
-                .IsUnicode(false)
+                .HasMaxLength(10)
                 .HasColumnName("change_status_sr_to");
             entity.Property(e => e.CommDirection)
                 .HasMaxLength(30)

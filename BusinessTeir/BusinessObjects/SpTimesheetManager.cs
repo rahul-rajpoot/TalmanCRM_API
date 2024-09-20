@@ -8,11 +8,7 @@ using DAOTier.ListHelpers;
 using DAOTier.UtilDtos;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
-using NPOI.OpenXmlFormats.Spreadsheet;
-using System.Net.Mail;
-using System.Security.Cryptography.X509Certificates;
 using System.Text;
-using static iTextSharp.text.pdf.AcroFields;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -73,6 +69,15 @@ namespace BusinessTeir.BusinessObjects
                             this.CreateAttachment(item);
                         }
                     }
+                    SpSupportRequest spSupportRequest = GetSupportRequestsRepository().GetbySrRecno(spTimesheet.TsSrrecno);
+                    if (spSupportRequest != null)
+                    {
+                        spSupportRequest.SrStat = spTimesheet.ChangeStatusSrTo;
+                        spSupportRequest.SrUpdate = DateTime.Now;
+                        spSupportRequest.SrUpsfrn = this._signedInUserPrivilege.recno;
+                        spSupportRequest.SrNactd = spTimesheet.nextActionDate == null ? Convert.ToDateTime("1753-1-1 12:00:00.000") : Convert.ToDateTime(spTimesheet.nextActionDate);
+                        GetSupportRequestsRepository().Update(spSupportRequest);
+                    }
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -123,7 +128,15 @@ namespace BusinessTeir.BusinessObjects
                             this.CreateAttachment(item);
                         }
                     }
-                   
+                    SpSupportRequest spSupportRequest = GetSupportRequestsRepository().GetbySrRecno(spTimesheet.TsSrrecno);
+                    if (spSupportRequest != null)
+                    {
+                        spSupportRequest.SrStat = spTimesheet.ChangeStatusSrTo;
+                        spSupportRequest.SrUpdate = DateTime.Now;
+                        spSupportRequest.SrUpsfrn = this._signedInUserPrivilege.recno;
+                        spSupportRequest.SrNactd = spTimesheet.nextActionDate == null ? Convert.ToDateTime("1753-1-1 12:00:00.000") : Convert.ToDateTime(spTimesheet.nextActionDate);
+                        GetSupportRequestsRepository().Update(spSupportRequest);
+                    }
                     transaction.Commit();
                 }
                 catch (Exception e)
