@@ -171,7 +171,7 @@ namespace DAOTeir.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.MoGendesc) && listHelper.MoGendesc != "null")
             {
-                predicate = predicate.And(p => p.MoGendesc.Equals(listHelper.MoGendesc));
+                predicate = predicate.And(p => p.MoGendesc.Contains(listHelper.MoGendesc));
             }
             if (!String.IsNullOrEmpty(listHelper.MoDetdesc) && listHelper.MoDetdesc != "null")
             {
