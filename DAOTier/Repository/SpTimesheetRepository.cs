@@ -186,7 +186,6 @@ namespace DAOTeir.Repository
             {
                 spTimesheetList = this._ctx.SpTimesheets.Where(x => x.TsMorecno == MoRecno).OrderByDescending(x => x.TsRecno).ToList();
             }
-            
             return spTimesheetList;
         }
         public decimal ConvertTimeStringToDecimalMinutes(string timeString)
