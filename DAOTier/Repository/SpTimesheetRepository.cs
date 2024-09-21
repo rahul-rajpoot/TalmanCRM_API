@@ -60,7 +60,7 @@ namespace DAOTeir.Repository
             var predicate = PredicateBuilder.True<SpTimesheet>();
             if (!String.IsNullOrEmpty(listHelper.TsNotes))
             {
-                predicate = predicate.And(p => p.TsNotes.Equals(listHelper.TsNotes));
+                predicate = predicate.And(p => p.TsNotes.Contains(listHelper.TsNotes));
             }
 
             if (listHelper.TsSrrecno > 0)
@@ -128,7 +128,7 @@ namespace DAOTeir.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.TsNotes.Contains(listHelper.QuickSearch)  || p.TsGendesc.Contains(listHelper.QuickSearch) || p.TsSrrecno.Equals(listHelper.QuickSearch) || p.TsMorecno.Equals(listHelper.QuickSearch));
+                predicate = predicate.And(p => p.TsNotes.Contains(listHelper.QuickSearch.ToLower())|| p.TsNotes.Contains(listHelper.QuickSearch) || p.TsGendesc.Contains(listHelper.QuickSearch) || p.TsSrrecno.Equals(listHelper.QuickSearch) || p.TsMorecno.Equals(listHelper.QuickSearch));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "tsRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;          
