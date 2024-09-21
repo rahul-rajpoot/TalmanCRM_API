@@ -23,11 +23,11 @@ public partial class Emailtemplate
 
     public string? Content { get; set; }
 
-    public string? CreatedBy { get; set; }
+    public int? CreatedBy { get; set; }
 
     public DateTime? CreatedDate { get; set; }
 
-    public string? LastUpdatedBy { get; set; }
+    public int? LastUpdatedBy { get; set; }
 
     public DateTime? LastUpdated { get; set; }
 

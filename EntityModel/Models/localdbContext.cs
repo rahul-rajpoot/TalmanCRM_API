@@ -507,32 +507,28 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<Emailtemplate>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__emailtem__3213E83FB395FDC2");
+            entity.HasKey(e => e.Id).HasName("PK__emailtem__3213E83F52BFC8C9");
 
             entity.ToTable("emailtemplate");
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.BccEmail)
-                .HasMaxLength(1)
+                .HasMaxLength(100)
                 .IsUnicode(false)
                 .HasColumnName("bcc_email");
             entity.Property(e => e.CcEmail)
-                .HasMaxLength(1)
+                .HasMaxLength(100)
                 .IsUnicode(false)
                 .HasColumnName("cc_email");
             entity.Property(e => e.Content)
-                .HasMaxLength(1)
-                .IsUnicode(false)
+                .HasColumnType("text")
                 .HasColumnName("content");
-            entity.Property(e => e.CreatedBy)
-                .HasMaxLength(1)
-                .IsUnicode(false)
-                .HasColumnName("created_by");
+            entity.Property(e => e.CreatedBy).HasColumnName("created_by");
             entity.Property(e => e.CreatedDate)
                 .HasColumnType("datetime")
                 .HasColumnName("created_date");
             entity.Property(e => e.Events)
-                .HasMaxLength(1)
+                .HasMaxLength(30)
                 .IsUnicode(false)
                 .HasColumnName("events");
             entity.Property(e => e.IsDefault).HasColumnName("is_default");
@@ -540,46 +536,41 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.LastUpdated)
                 .HasColumnType("datetime")
                 .HasColumnName("last_updated");
-            entity.Property(e => e.LastUpdatedBy)
-                .HasMaxLength(1)
-                .IsUnicode(false)
-                .HasColumnName("last_updated_by");
+            entity.Property(e => e.LastUpdatedBy).HasColumnName("last_updated_by");
             entity.Property(e => e.Name)
-                .HasMaxLength(1)
+                .HasMaxLength(30)
                 .IsUnicode(false)
                 .HasColumnName("name");
             entity.Property(e => e.Subject)
-                .HasMaxLength(1)
-                .IsUnicode(false)
+                .HasColumnType("text")
                 .HasColumnName("subject");
             entity.Property(e => e.TemplateType)
-                .HasMaxLength(1)
+                .HasMaxLength(30)
                 .IsUnicode(false)
                 .HasColumnName("template_type");
             entity.Property(e => e.ToEmail)
-                .HasMaxLength(1)
+                .HasMaxLength(100)
                 .IsUnicode(false)
                 .HasColumnName("to_email");
         });
 
         modelBuilder.Entity<EmailtemplateVariable>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__emailtem__3213E83F93A7B315");
+            entity.HasKey(e => e.Id).HasName("PK__emailtem__3213E83FA7463614");
 
             entity.ToTable("emailtemplate_variable");
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.DefaultValue)
-                .HasMaxLength(1)
-                .IsUnicode(false)
+                .HasColumnType("text")
                 .HasColumnName("default_value");
             entity.Property(e => e.IsEnable).HasColumnName("is_enable");
             entity.Property(e => e.Name)
-                .HasMaxLength(1)
+                .HasMaxLength(100)
                 .IsUnicode(false)
                 .HasColumnName("name");
             entity.Property(e => e.TemplateType)
-                .HasMaxLength(1)
+                .HasMaxLength(30)
                 .IsUnicode(false)
                 .HasColumnName("template_type");
         });
