@@ -42,28 +42,28 @@ namespace DAOTeir.Repository
             var predicate = PredicateBuilder.True<SpClient>();
             if (!String.IsNullOrEmpty(listHelper.CuName))
             {
-                predicate = predicate.And(p => p.CuName.Equals(listHelper.CuName));
+                predicate = predicate.And(p => p.CuName.Contains(listHelper.CuName));
             }
 
             if (!String.IsNullOrEmpty(listHelper.CuCtry))
             {
-                predicate = predicate.And(p => p.CuCtry.Equals(listHelper.CuCtry));
+                predicate = predicate.And(p => p.CuCtry.Contains(listHelper.CuCtry));
             }
             if (!String.IsNullOrEmpty(listHelper.CuRegncde))
             {
-                predicate = predicate.And(p => p.CuRegncde.Equals(listHelper.CuRegncde));
+                predicate = predicate.And(p => p.CuRegncde.Contains(listHelper.CuRegncde));
             }
             if (!String.IsNullOrEmpty(listHelper.CuIndstry))
             {
-                predicate = predicate.And(p => p.CuIndstry.Equals(listHelper.CuIndstry));
+                predicate = predicate.And(p => p.CuIndstry.Contains(listHelper.CuIndstry));
             }
             if (!String.IsNullOrEmpty(listHelper.CuType))
             {
-                predicate = predicate.And(p => p.CuType.Equals(listHelper.CuType));
+                predicate = predicate.And(p => p.CuType.Contains(listHelper.CuType));
             }
             if (!String.IsNullOrEmpty(listHelper.CuTown))
             {
-                predicate = predicate.And(p => p.CuTown.Equals(listHelper.CuTown));
+                predicate = predicate.And(p => p.CuTown.Contains(listHelper.CuTown));
             }
             if (listHelper.StartDate != null && listHelper.EndDate != null)
             {
@@ -75,11 +75,11 @@ namespace DAOTeir.Repository
 
             if (!String.IsNullOrEmpty(listHelper.CuNo) && listHelper.CuNo != "undefined")
             {
-                predicate = predicate.And(p => p.CuNo.Equals(listHelper.CuNo));
+                predicate = predicate.And(p => p.CuNo.Contains(listHelper.CuNo));
             }
             if (!String.IsNullOrEmpty(listHelper.CuState) && listHelper.CuState != "undefined")
             {
-                predicate = predicate.And(p => p.CuState.Equals(listHelper.CuState));
+                predicate = predicate.And(p => p.CuState.Contains(listHelper.CuState));
             }
             if (listHelper.CuRecno > 0)
             {

@@ -457,7 +457,7 @@ namespace BusinessTeir.BusinessObjects
                             modification.MoStatus = spModification.ChangeStatus;
                             modification.MoDatecom = DateTime.Now;
                             modification.MoComsfrn = this._signedInUserPrivilege.recno;
-                            modification.MoVerscom = spModification.MoVerscom;
+                            modification.MoVerscom = spModification.MoVerscom==null?" ": spModification.MoVerscom;
                             this.lockRealeaseManagement(modification);
                         }
                     }
