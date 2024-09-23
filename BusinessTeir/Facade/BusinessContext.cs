@@ -163,5 +163,9 @@ namespace Business.Facade
         {
             return new InvoicePaymentManager(this._signedInUserPrivilege);
         }
+        public EmailTemplateManager GetEmailTemplateManager()
+        {
+            return new EmailTemplateManager(this._signedInUserPrivilege);
+        }
     }
 }

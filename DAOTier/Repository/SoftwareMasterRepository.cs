@@ -57,13 +57,6 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.SmRecno == listHelper.SmRecno);
             }
-
-            //if (listHelper.ReleaseNo > 0)
-            //{
-            //    List<int> softwareMasterRecNoList = this.getSmRecNoFromReletedModification(listHelper.ReleaseNo);
-            //    predicate = predicate.And(p => softwareMasterRecNoList.Contains(p.SmRecno));
-            //}
-
             if (!string.IsNullOrEmpty(listHelper.QuickSearch))
             {
                 var search = listHelper.QuickSearch.ToLower();
@@ -153,13 +146,8 @@ namespace DAOTeir.Repository
             var queryResults = query.ToList();
 
             // Now, if you want to return a list of SpSoftwareMaster objects:
-            List<SpSoftwareMaster> results = queryResults
-                                              .Select(result => result.SoftwareMaster)
-                                              .ToList();
+            List<SpSoftwareMaster> results = queryResults.Select(result => result.SoftwareMaster).Distinct().ToList();
             return results;
-
-
-
         }
 
         public List<SpSoftwareMaster> MajorRelease1List()
@@ -173,18 +161,11 @@ namespace DAOTeir.Repository
                             SoftwareMaster = sm,
                             /*Application = app*/
                         };
-
-
             var queryResults = query.ToList();
 
             // Now, if you want to return a list of SpSoftwareMaster objects:
-            List<SpSoftwareMaster> results = queryResults
-                                              .Select(result => result.SoftwareMaster)
-                                              .ToList();
+            List<SpSoftwareMaster> results = queryResults.Select(result => result.SoftwareMaster).Distinct().ToList();
             return results;
-
-
-
         }
 
         public List<int> getSmRecNoFromReletedModification(int releaseNo)

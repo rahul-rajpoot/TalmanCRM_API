@@ -567,3 +567,14 @@ CREATE TABLE emailtemplate_variable
 alter table spTimesheet add to_email varchar;
 alter table spTimesheet add cc_email varchar;
 alter table spTimesheet add change_status_sr_to varchar(10);
+
+---------------------------------------------------------------------------------------------
+
+
+Update spStaff set status='3' where sf_name like '%(GONE)%'
+
+---------------------------------------------------------------------------------------------
+
+*********Databae is updated on 21 september and Pulish the project successfully on server**************
+
+
