@@ -42,7 +42,7 @@ namespace DAOTeir.Repository
                     softwaremasters.tfLcksfrn = spStaff1.SfNo;
                 }
             }
-            return new SoftwareMasterListEnvelope(0, list);
+            return new SoftwareMasterListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpSoftwareMaster> GetQueryCriterion(SoftwareMasterListHelper listHelper)
         {
