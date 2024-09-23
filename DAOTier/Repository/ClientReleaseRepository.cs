@@ -18,7 +18,8 @@ namespace DAOTeir.Repository
         }
         public ClientReleaseListEnvelope GetListEnvelope(ClientReleaseListHelper listHelper)
         {
-            var query = GetQueryCriterion(listHelper);            
+            var query = GetQueryCriterion(listHelper);
+            int totalRecordCount = query.Count();
             List<SpClientRelease> list = query.ToList();
             foreach (var item in list)
             {             
@@ -68,7 +69,7 @@ namespace DAOTeir.Repository
                 //    item.sendBy = spstaffSendBy.SfName;
                 //}
             }
-            return new ClientReleaseListEnvelope(0, list);
+            return new ClientReleaseListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpClientRelease> GetQueryCriterion(ClientReleaseListHelper listHelper)
         {
