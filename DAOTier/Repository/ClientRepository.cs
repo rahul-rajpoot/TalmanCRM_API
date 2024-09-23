@@ -115,7 +115,11 @@ namespace DAOTeir.Repository
             SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuNo == cuNo);
             return spClient;
         }
-
+        public SpClient GetRecNo(int cuRecNo)
+        {
+            SpClient spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == cuRecNo);
+            return spClient;
+        }
         public string commaSeperated(List<string> list)
         {
             return string.Join(", ", list);

@@ -23,6 +23,11 @@ namespace TalmanCRMAPI.Controllers
         {
             return this._btx.GetClientManager().Get(cuNo);
         }
+        [HttpGet("RecNo/{CuRecno}")]
+        public SpClient GetClintRecNo(int cuRecNo)
+        {
+            return this._btx.GetClientManager().GetRecNo(cuRecNo);
+        }
         [HttpPost]
         [Route("Create/")]
         public SpClient saveCargo([FromBody] SpClient spClient)

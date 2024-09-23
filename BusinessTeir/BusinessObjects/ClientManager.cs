@@ -239,6 +239,12 @@ namespace BusinessTeir.BusinessObjects
             }
             return spClient;
         }
+        public SpClient GetRecNo(int cuRecNo)
+        {
+            SpClient spClient = GetClientRepository().GetRecNo(cuRecNo);
+            
+            return spClient;
+        }
         public ClientListEnvelope GetDropdownList()
         {
             return GetClientRepository().GetDropdownList();
