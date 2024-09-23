@@ -5,8 +5,6 @@ using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
-using Microsoft.ReportingServices.Interfaces;
-using System.Net.NetworkInformation;
 
 namespace BusinessTeir.BusinessObjects
 {

@@ -6,6 +6,7 @@ using static System.Net.Mime.MediaTypeNames;
 using Microsoft.IdentityModel.Tokens;
 using DAOTier.UtilDtos;
 using System.Text.RegularExpressions;
+using static iTextSharp.text.pdf.AcroFields;
 
 namespace DAOTeir.Repository
 {
@@ -24,100 +25,125 @@ namespace DAOTeir.Repository
             List<SpModification> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
             foreach (SpModification record in list)
             {
-                if (record != null)
-                {
-                    SpModSrLink spModSrLink = this._ctx.SpModSrLinks.FirstOrDefault(x => x.MsMono.Equals(record.MoNo));
-                    if (spModSrLink != null)
-                    {
-                        SpSupportRequest supportRequest = this._ctx.SpSupportRequests.FirstOrDefault(x => x.SrNo.Equals(spModSrLink.MsSrno));
-                        if (supportRequest != null)
-                        {
-                            record.srNo = supportRequest.SrNo;
-                            record.srStatus = supportRequest.SrStat;
-                            SpClient clients = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(supportRequest.SrCurecno));
-                            if (clients != null)
-                            {
-                                record.Client = clients.CuNo;
-                            }
-                        }
-                    }
-                    SpSoftwareMaster softwareMaster = this._ctx.SpSoftwareMasters.FirstOrDefault(x => x.SmRecno.Equals(record.MoSmrecno));
-                    if (softwareMaster != null)
-                    {
-                        record.program = softwareMaster.SmInname;
-                        SpApplication spApplication = this._ctx.SpApplications.FirstOrDefault(x => x.AmRecno.Equals(softwareMaster.SmAmrecno));
-                        if (spApplication != null)
-                        {
-                            record.app = spApplication.AmGendesc;
-                            SpProject spProject = this._ctx.SpProjects.FirstOrDefault(x => x.PjRecno.Equals(spApplication.AmPjrecno));
-                            if (spProject != null)
-                            {
-                                record.pjno = spProject.PjNo;
 
-                            }
+                SpModSrLink spModSrLink = this._ctx.SpModSrLinks.FirstOrDefault(x => x.MsMono.Equals(record.MoNo));
+                if (spModSrLink != null)
+                {
+                    SpSupportRequest supportRequest = this._ctx.SpSupportRequests.FirstOrDefault(x => x.SrNo.Equals(spModSrLink.MsSrno));
+                    if (supportRequest != null)
+                    {
+                        record.srNo = supportRequest.SrNo;
+                        record.srStatus = supportRequest.SrStat;
+                        SpClient clients = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(supportRequest.SrCurecno));
+                        if (clients != null)
+                        {
+                            record.Client = clients.CuNo;
                         }
-                    }
-                    SpStaff assignstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoAsgsfrn));
-                    if (assignstaff != null)
-                    {
-                        record.assign = assignstaff.SfNo;
-                    }
-                    SpStaff Loggedstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoLogsfrn));
-                    if (Loggedstaff != null)
-                    {
-                        record.logged = Loggedstaff.SfNo;
-                    }
-                    SpStaff Approvedstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoAppsfrn));
-                    if (Approvedstaff != null)
-                    {
-                        record.ApprovedBy = Approvedstaff.SfNo;
-                    }
-                    SpStaff StaffInDevelopmentBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoAsgsfrn));
-                    if (StaffInDevelopmentBy != null)
-                    {
-                        record.InDevelopmentBy = StaffInDevelopmentBy.SfNo;
-                    }
-                    SpStaff StaffScheduleBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoSchsfrn));
-                    if (StaffScheduleBy != null)
-                    {
-                        record.ScheduleBy = StaffScheduleBy.SfNo;
-                    }
-                    SpStaff StaffvelidationReadyBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.ValidationReadyBy));
-                    if (StaffvelidationReadyBy != null)
-                    {
-                        record.ValidReadyBy = StaffvelidationReadyBy.SfNo;
-                    }
-                    SpStaff StaffTestedOkBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoTstsfrn));
-                    if (StaffTestedOkBy != null)
-                    {
-                        record.TestOkBy = StaffTestedOkBy.SfNo;
-                    }
-                    SpStaff StaffAssignForQaBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.AssignForQaBy));
-                    if (StaffAssignForQaBy != null)
-                    {
-                        record.AssiForQaBy = StaffAssignForQaBy.SfNo;
-                    }
-                    SpStaff StaffInQaBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.InQaBy));
-                    if (StaffInQaBy != null)
-                    {
-                        record.InQaStaffBy = StaffInQaBy.SfNo;
-                    }
-                    SpStaff StaffQaDoneBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoQasfrn));
-                    if (StaffQaDoneBy != null)
-                    {
-                        record.QaDoneBy = StaffQaDoneBy.SfNo;
-                    }
-                    SpStaff StaffCustTestBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoQasfrn));
-                    if (StaffQaDoneBy != null)
-                    {
-                        record.QaDoneBy = StaffQaDoneBy.SfNo;
-                    }
-                    SpMajorRelease majorRelease = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno.Equals(record.MoMrrecno));
-                    if (majorRelease != null)
-                    {
-                        record.relNo = majorRelease.MrRelno;
                     }
                 }
+                SpSoftwareMaster softwareMaster = this._ctx.SpSoftwareMasters.FirstOrDefault(x => x.SmRecno.Equals(record.MoSmrecno));
+                if (softwareMaster != null)
+                {
+                    record.program = softwareMaster.SmInname;
+                    SpApplication spApplication = this._ctx.SpApplications.FirstOrDefault(x => x.AmRecno.Equals(softwareMaster.SmAmrecno));
+                    if (spApplication != null)
+                    {
+                        record.app = spApplication.AmGendesc;
+                        SpProject spProject = this._ctx.SpProjects.FirstOrDefault(x => x.PjRecno.Equals(spApplication.AmPjrecno));
+                        if (spProject != null)
+                        {
+                            record.pjno = spProject.PjNo;
+
+                        }
+                    }
+                }
+                SpStaff assignstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoAsgsfrn));
+                if (assignstaff != null)
+                {
+                    record.assign = assignstaff.SfNo;
+                }
+                SpStaff Loggedstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoLogsfrn));
+                if (Loggedstaff != null)
+                {
+                    record.logged = Loggedstaff.SfNo;
+                }
+                SpStaff Approvedstaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoAppsfrn));
+                if (Approvedstaff != null)
+                {
+                    record.ApprovedBy = Approvedstaff.SfNo;
+                }
+                SpStaff StaffInDevelopmentBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoAsgsfrn));
+                if (StaffInDevelopmentBy != null)
+                {
+                    record.InDevelopmentBy = StaffInDevelopmentBy.SfNo;
+                }
+                SpStaff StaffScheduleBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoSchsfrn));
+                if (StaffScheduleBy != null)
+                {
+                    record.ScheduleBy = StaffScheduleBy.SfNo;
+                }
+                SpStaff StaffvelidationReadyBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.ValidationReadyBy));
+                if (StaffvelidationReadyBy != null)
+                {
+                    record.ValidReadyBy = StaffvelidationReadyBy.SfNo;
+                }
+                SpStaff StaffTestedOkBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoTstsfrn));
+                if (StaffTestedOkBy != null)
+                {
+                    record.TestOkBy = StaffTestedOkBy.SfNo;
+                }
+                SpStaff StaffAssignForQaBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.AssignForQaBy));
+                if (StaffAssignForQaBy != null)
+                {
+                    record.AssiForQaBy = StaffAssignForQaBy.SfNo;
+                }
+                SpStaff StaffInQaBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.InQaBy));
+                if (StaffInQaBy != null)
+                {
+                    record.InQaStaffBy = StaffInQaBy.SfNo;
+                }
+                SpStaff StaffQaDoneBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoQasfrn));
+                if (StaffQaDoneBy != null)
+                {
+                    record.QaDoneBy = StaffQaDoneBy.SfNo;
+                }
+                SpStaff StaffCustTestBy = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(record.MoQasfrn));
+                if (StaffQaDoneBy != null)
+                {
+                    record.QaDoneBy = StaffQaDoneBy.SfNo;
+                }
+                SpMajorRelease majorRelease = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno.Equals(record.MoMrrecno));
+                if (majorRelease != null)
+                {
+                    record.relNo = majorRelease.MrRelno;
+                }
+                if (!String.IsNullOrEmpty(record.MoVerscom))
+                {
+                    record.MoVerscom = record.MoVerscom.Trim();
+                }
+                if (String.IsNullOrEmpty(record.MoVerscom))
+                {
+                    record.MoVerscom = null;
+                }
+                if (!String.IsNullOrEmpty(record.MoVerstst))
+                {
+                    record.MoVerstst = record.MoVerstst.Trim();
+                }
+                if (String.IsNullOrEmpty(record.MoVerstst))
+                {
+                    record.MoVerstst = null;
+                }
+                if (String.IsNullOrEmpty(record.MoVerstst))
+                {
+                    record.MoVerstst = null;
+                }
+                /*record.MoCutst*/
+                SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == record.MoCutst);
+                if (client != null) 
+                {
+                    record.DeleverToCust= client.CuNo;
+                }
+                 
             }
             return new ModificationListEnvelope(totalRecordCount, list);
         }
@@ -126,10 +152,6 @@ namespace DAOTeir.Repository
             this.SetAdvancedGridFilters(listHelper);
             IQueryable<SpModification> query = this._ctx.SpModifications;
             var predicate = PredicateBuilder.True<SpModification>();
-            /* if (!String.IsNullOrEmpty(listHelper.MoNo) && listHelper.MoNo!="null")
-             {
-                 predicate = predicate.And(p => p.MoNo.Equals(listHelper.MoNo));
-             }*/
             if (!String.IsNullOrEmpty(listHelper.MoNoFrom) && listHelper.MoNoFrom != "null")
             {
                 predicate = predicate.And(x => string.Compare(x.MoNo.Trim(), listHelper.MoNoFrom) >= 0 &&
@@ -155,19 +177,19 @@ namespace DAOTeir.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.MoCategry) && listHelper.MoCategry != "null")
             {
-                predicate = predicate.And(p => p.MoCategry.Equals(listHelper.MoCategry));
+                predicate = predicate.And(p => p.MoCategry.Contains(listHelper.MoCategry));
             }
             if (!String.IsNullOrEmpty(listHelper.MoDegdiff) && listHelper.MoDegdiff != "null")
             {
-                predicate = predicate.And(p => p.MoDegdiff.Equals(listHelper.MoDegdiff));
+                predicate = predicate.And(p => p.MoDegdiff.Contains(listHelper.MoDegdiff));
             }
             if (!String.IsNullOrEmpty(listHelper.MoPriorty) && listHelper.MoPriorty != "null")
             {
-                predicate = predicate.And(p => p.MoPriorty.Equals(listHelper.MoPriorty));
+                predicate = predicate.And(p => p.MoPriorty.Contains(listHelper.MoPriorty));
             }
             if (!String.IsNullOrEmpty(listHelper.MoStatus) && listHelper.MoStatus != "null")
             {
-                predicate = predicate.And(p => p.MoStatus.Equals(listHelper.MoStatus));
+                predicate = predicate.And(p => p.MoStatus.Contains(listHelper.MoStatus));
             }
             if (!String.IsNullOrEmpty(listHelper.MoGendesc) && listHelper.MoGendesc != "null")
             {
@@ -175,7 +197,7 @@ namespace DAOTeir.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.MoDetdesc) && listHelper.MoDetdesc != "null")
             {
-                predicate = predicate.And(p => p.MoDetdesc.Equals(listHelper.MoDetdesc));
+                predicate = predicate.And(p => p.MoDetdesc.Contains(listHelper.MoDetdesc));
             }
             if (listHelper.startMoDatein != null && listHelper.endMoDatein != null)
             {
@@ -198,20 +220,20 @@ namespace DAOTeir.Repository
 
                 predicate = predicate.And(p => p.MoDatereq >= fromDate && p.MoDatereq <= endDate);
             }
-            
+
             if (!String.IsNullOrEmpty(listHelper.startMoDatereq) && listHelper.startMoDatereq != "null")
             {
                 predicate = predicate.And(p => p.MoDatereq >= DateTime.Parse(listHelper.startMoDatereq));
-                
+
             }
             if (!String.IsNullOrEmpty(listHelper.endMoDatereq) && listHelper.endMoDatereq != "null")
             {
                 predicate = predicate.And(p => p.MoDatereq <= DateTime.Parse(listHelper.endMoDatereq));
-          
+
             }
             if (!String.IsNullOrEmpty(listHelper.MoStatus) && listHelper.MoStatus != "null")
             {
-                predicate = predicate.And(p => p.MoStatus.Equals(listHelper.MoStatus));
+                predicate = predicate.And(p => p.MoStatus.Contains(listHelper.MoStatus));
             }
 
             if (listHelper.MoLogsfrn > 0)
@@ -222,9 +244,14 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.MoAsgsfrn.Equals(listHelper.MoAsgsfrn));
             }
+            if (!String.IsNullOrEmpty(listHelper.MoVerscomFrom) && listHelper.MoVerscomFrom != "null")
+            {
+                predicate = predicate.And(x => string.Compare(x.MoVerscom.Trim(), listHelper.MoVerscomFrom) >= 0 &&
+                string.Compare(x.MoVerscom.Trim(), listHelper.MoVerscomTo) <= 0);
+            }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.MoNo.Contains(listHelper.QuickSearch)||p.MoNo.Contains(listHelper.QuickSearch.ToLower())||p.MoGendesc.Contains(listHelper.QuickSearch) || p.MoGendesc.Contains(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.MoNo.Contains(listHelper.QuickSearch) || p.MoNo.Contains(listHelper.QuickSearch.ToLower()) || p.MoGendesc.Contains(listHelper.QuickSearch) || p.MoGendesc.Contains(listHelper.QuickSearch.ToLower()));
             }
 
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "MoUpdate" : listHelper.orderByParam, listHelper.isSortOrderDescending);
@@ -529,7 +556,7 @@ namespace DAOTeir.Repository
                     case "moStatus":
                         listHelper.MoStatus = filter.value;
                         break;
-                    
+
                     case "loggedby":
                         if (!string.IsNullOrEmpty(filter.value) && filter.value != "null")
                         {
@@ -598,7 +625,7 @@ namespace DAOTeir.Repository
                             }
                         }
                         break;
-                    
+
                     default:
                         break;
                 }
