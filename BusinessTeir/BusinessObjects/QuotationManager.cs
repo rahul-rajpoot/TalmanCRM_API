@@ -5,9 +5,6 @@ using BusinessTeir.ExportImport.Export.Invoicing;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using DAOTier.Exceptions;
-using Microsoft.CodeAnalysis.VisualBasic.Syntax;
-using System.Transactions;
-using System.Collections.Generic;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -35,19 +32,32 @@ namespace BusinessTeir.BusinessObjects
             {
                 quotation.ClientName = spClient.CuName;
             }
-            Login? login = this._ctx.Logins.FirstOrDefault(x => x.RecNo.Equals(quotation.CreatedBy));
-            if (login != null)
+            SpStaff? staff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(quotation.CreatedBy));
+            if (staff != null)
             {
-                quotation.CreatedByName = login.Name;
+                quotation.CreatedByName = staff.SfName;
             }
             SpContact? contact = this._ctx.SpContacts.FirstOrDefault(x => x.CtRecno.Equals(quotation.CuCtRecno));
             if (contact != null)
             {
                 quotation.contactName = contact.CtName;
             }
+            SpContact? acceptedBy = this._ctx.SpContacts.FirstOrDefault(x => x.CtRecno.Equals(quotation.AcceptedBy));
+            if (acceptedBy != null)
+            {
+                quotation.AccepetdByName = acceptedBy.CtName;
+            }
             List<QuoteAuditLog> list = GetQuoteAuditLogRepository().GetListByQuoteRecNo(Recno);
             if (list.Count > 0)
             {
+                foreach (QuoteAuditLog item in list)
+                {
+                    SpStaff? auditStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(item.ActionBy));
+                    if (auditStaff != null)
+                    {
+                        item.ActionByName = auditStaff.SfName;
+                    }
+                }
                 quotation.quoteAuditLogs = new List<QuoteAuditLog>();
                 quotation.quoteAuditLogs.AddRange(list);
             }

@@ -40,4 +40,6 @@ public partial class Quotation
     public string ModNo { get; set; }
     [NotMapped]
     public string ModTitle { get; set; }
+    [NotMapped]
+    public string AccepetdByName { get; set; }
 }
