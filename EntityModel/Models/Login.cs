@@ -18,4 +18,6 @@ public partial class Login
     public string AuthToken { get; set; } = null!;
 
     public string? UserType { get; set; }
+
+    public byte[]? UserImage { get; set; }
 }

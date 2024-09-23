@@ -771,6 +771,7 @@ public partial class localdbContext : DbContext
                 .IsUnicode(false)
                 .HasColumnName("password");
             entity.Property(e => e.Status).HasColumnName("status");
+            entity.Property(e => e.UserImage).HasColumnName("user_image");
             entity.Property(e => e.UserType)
                 .HasMaxLength(5)
                 .IsUnicode(false)

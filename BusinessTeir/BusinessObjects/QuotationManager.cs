@@ -180,6 +180,37 @@ namespace BusinessTeir.BusinessObjects
 
             }
         }
+        public Quotation UpdateMod(Quotation quotation)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    var db_quotation = GetQuotationRepository().Get(quotation.RecNo);
+                    if (db_quotation != null)
+                    {
+                        db_quotation.MoRecno = quotation.MoRecno;
+                        GetQuotationRepository().Update(db_quotation);
+                    }
+                   /* QuoteAuditLog quoteAuditLog = new QuoteAuditLog();
+                    quoteAuditLog.QuoteRecNo = quotation.RecNo;
+                    quoteAuditLog.Action = quotation.Status;
+                    quoteAuditLog.Message = quotation.StatusDesc(quotation.Status) + " By " + _signedInUserPrivilege.name;
+                    quoteAuditLog.ActionBy = _signedInUserPrivilege.recno;
+                    quoteAuditLog.ActionDateTime = DateTime.Now;
+                    GetQuoteAuditLogRepository().CreateQuoteAuditLog(quoteAuditLog);*/
+                    transaction.Commit();
+                    return quotation;
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating");
+                    return null;
+                }
+
+            }
+        }
         public List<Quotation> getQuotationListbyMoRecno(int moRecno)
         {
             return GetQuotationRepository().getQuotationListbyMoRecno(moRecno);

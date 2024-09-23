@@ -67,7 +67,12 @@ namespace TalmanCRMAPI.Controllers
         public Quotation UpdateStatus([FromBody] Quotation quotation)
         {
             return this._btx.GetQuotationManager().UpdateStatus(quotation);
-             ;
+        }
+        [HttpPost]
+        [Route("UpdateMod/")]
+        public Quotation UpdateMod([FromBody] Quotation quotation)
+        {
+            return this._btx.GetQuotationManager().UpdateMod(quotation);
         }
         [HttpGet("getQuotationsListByMoRecno/{moRecno}")]
         public List<Quotation> getQuotationListbyMoRecno(int moRecno)
