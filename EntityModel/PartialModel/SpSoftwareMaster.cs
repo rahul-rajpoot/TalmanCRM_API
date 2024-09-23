@@ -48,6 +48,11 @@ namespace EntityModel.Models
 
             [NotMapped]
             public int? moMrrecno { get; set; }
+        [NotMapped]
+        public string SmInNameWithDesc
+        {
+            get { return string.Format("{0} ({1})", this.SmGendesc, this.SmInname); }
+        }
 
     }
 }
