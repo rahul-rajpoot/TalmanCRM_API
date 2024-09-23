@@ -88,6 +88,7 @@ namespace BusinessTeir.BusinessObjects
                     if (spModification != null)
                     {
                         spModSrLink.ModName= spModification.MoGendesc;
+                        spModSrLink.MoRecno = spModification.MoRecno;
                     }
                     SpStaff spStaff = GetStaffRepository().Get(spModification.MoAsgsfrn);
                     if (spStaff != null)

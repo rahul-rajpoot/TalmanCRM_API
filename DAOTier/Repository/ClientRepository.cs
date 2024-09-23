@@ -97,9 +97,9 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.CuObsolF.Equals(listHelper.CuObsolF));
             }
-            if (listHelper.SystemRecno > 0 && listHelper.SystemRecno != null)
+            if (!String.IsNullOrEmpty(listHelper.SystemCode) && listHelper.SystemCode != "undefined")
             {
-                List<int> systemCurecNoList = this.GetCurecnoBasisOnSystem(listHelper.SystemRecno);
+                List<int> systemCurecNoList = this.GetCurecnoBasisOnSystem(listHelper.SystemCode);
                predicate = predicate.And(p => systemCurecNoList.Contains(p.CuRecno));
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
@@ -252,7 +252,7 @@ namespace DAOTeir.Repository
                         filter.value = filter.value == "null" ? null : filter.value;
                         if (filter.value != null)
                         {
-                            listHelper.SystemRecno = int.Parse(filter.value);
+                            listHelper.SystemCode = filter.value;
                         }
                         break;
 
@@ -321,9 +321,9 @@ namespace DAOTeir.Repository
             IQueryable<SpClient> query = GetQueryCriterion(listHelper);
             return query.OrderByDescending(x => x.CuNo).ToList();
         }
-        private List<int> GetCurecnoBasisOnSystem(int systemRecno)
+        private List<int> GetCurecnoBasisOnSystem(string SystemCode)
         {
-            var cuRecNoList = this._ctx.SpClientSystems.Where(x => x.CsRecno.Equals(systemRecno)).ToList();
+            var cuRecNoList = this._ctx.SpClientSystems.Where(x => x.CsSystype.Equals(SystemCode)).ToList();
             List<int> getCuRecno = cuRecNoList.Select(p => p.CsCurecno).ToList();
             return getCuRecno;
         }

@@ -139,7 +139,11 @@ namespace BusinessTeir.BusinessObjects
             SpModification spModification = GetModificationRepository().Get(MoRecno);
             return spModification;
         }
-
+        public SpModification GetByMoNo(string MoNo)
+        {
+            SpModification spModification = GetModificationRepository().GetByMoNo(MoNo);
+            return spModification;
+        }
         public void Delete(int MoRecno)
         {
             GetModificationRepository().Delete(MoRecno);

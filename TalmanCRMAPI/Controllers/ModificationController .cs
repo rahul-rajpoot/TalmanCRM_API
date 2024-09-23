@@ -22,6 +22,11 @@ namespace TalmanCRMAPI.Controllers
         {
             return this._btx.GetModificationManager().Get(MoRecno);
         }
+        [HttpGet("GetByMono/{MoNo}")]
+        public SpModification GeModification(string MoNo)
+        {
+            return this._btx.GetModificationManager().GetByMoNo(MoNo);
+        }
         [HttpPost]
         [Route("Create/")]
         public SpModification SaveModification([FromBody] SpModification spModification)

@@ -180,7 +180,7 @@ namespace DAOTier.ListHelpers
 
         public int ContactRecno { get; set; }
 
-        public int SystemRecno { get; set; }
+        public string? SystemCode { get; set; }
         public string QuickSearch { get; set; }
     }
 }
