@@ -343,7 +343,32 @@ namespace DAOTeir.Repository
             {
                 spModification.relNo = majorRelease.MrRelno;
             }
-
+            if (!String.IsNullOrEmpty(spModification.MoVerscom))
+            {
+                spModification.MoVerscom = spModification.MoVerscom.Trim();
+            }
+            if (String.IsNullOrEmpty(spModification.MoVerscom))
+            {
+                spModification.MoVerscom = null;
+            }
+            if (!String.IsNullOrEmpty(spModification.MoVerstst))
+            {
+                spModification.MoVerstst = spModification.MoVerstst.Trim();
+            }
+            if (String.IsNullOrEmpty(spModification.MoVerstst))
+            {
+                spModification.MoVerstst = null;
+            }
+            if (String.IsNullOrEmpty(spModification.MoVerstst))
+            {
+                spModification.MoVerstst = null;
+            }
+            /*record.MoCutst*/
+            SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == spModification.MoCutst);
+            if (client != null)
+            {
+                spModification.DeleverToCust = client.CuNo;
+            }
             return spModification;
         }
         public SpModification GetByMoNo(string MoNo)
