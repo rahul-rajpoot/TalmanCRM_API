@@ -187,5 +187,9 @@ namespace DAOTeir.Repository
             return new LoginRoleRepository(this._ctx);
         }
 
+        public EmailTemplateRepository GetEmailTemplateRepository()
+        {
+            return new EmailTemplateRepository(this._ctx);
+        }
     }
 }
