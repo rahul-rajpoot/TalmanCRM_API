@@ -155,19 +155,19 @@ namespace DAOTeir.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.MoCategry) && listHelper.MoCategry != "null")
             {
-                predicate = predicate.And(p => p.MoCategry.Contains(listHelper.MoCategry));
+                predicate = predicate.And(p => p.MoCategry.Equals(listHelper.MoCategry));
             }
             if (!String.IsNullOrEmpty(listHelper.MoDegdiff) && listHelper.MoDegdiff != "null")
             {
-                predicate = predicate.And(p => p.MoDegdiff.Contains(listHelper.MoDegdiff));
+                predicate = predicate.And(p => p.MoDegdiff.Equals(listHelper.MoDegdiff));
             }
             if (!String.IsNullOrEmpty(listHelper.MoPriorty) && listHelper.MoPriorty != "null")
             {
-                predicate = predicate.And(p => p.MoPriorty.Contains(listHelper.MoPriorty));
+                predicate = predicate.And(p => p.MoPriorty.Equals(listHelper.MoPriorty));
             }
             if (!String.IsNullOrEmpty(listHelper.MoStatus) && listHelper.MoStatus != "null")
             {
-                predicate = predicate.And(p => p.MoStatus.Contains(listHelper.MoStatus));
+                predicate = predicate.And(p => p.MoStatus.Equals(listHelper.MoStatus));
             }
             if (!String.IsNullOrEmpty(listHelper.MoGendesc) && listHelper.MoGendesc != "null")
             {
@@ -175,7 +175,7 @@ namespace DAOTeir.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.MoDetdesc) && listHelper.MoDetdesc != "null")
             {
-                predicate = predicate.And(p => p.MoDetdesc.Contains(listHelper.MoDetdesc));
+                predicate = predicate.And(p => p.MoDetdesc.Equals(listHelper.MoDetdesc));
             }
             if (listHelper.startMoDatein != null && listHelper.endMoDatein != null)
             {
@@ -211,7 +211,7 @@ namespace DAOTeir.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.MoStatus) && listHelper.MoStatus != "null")
             {
-                predicate = predicate.And(p => p.MoStatus.Contains(listHelper.MoStatus));
+                predicate = predicate.And(p => p.MoStatus.Equals(listHelper.MoStatus));
             }
 
             if (listHelper.MoLogsfrn > 0)
