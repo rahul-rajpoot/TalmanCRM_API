@@ -105,7 +105,7 @@ namespace DAOTeir.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.SrStat) && listHelper.SrStat != "null")
             {
-                predicate = predicate.And(p => p.SrStat.Equals(listHelper.SrStat));
+                predicate = predicate.And(p => p.SrStat.Trim().Equals(listHelper.SrStat));
             }
             if (!String.IsNullOrEmpty(listHelper.SrDescription) && listHelper.SrDescription != "null")
             {
