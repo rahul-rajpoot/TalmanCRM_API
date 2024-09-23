@@ -51,6 +51,18 @@ namespace BusinessTeir.BusinessObjects
                 quotation.quoteAuditLogs = new List<QuoteAuditLog>();
                 quotation.quoteAuditLogs.AddRange(list);
             }
+            SpSupportRequest? supportRequest = this._ctx.SpSupportRequests.FirstOrDefault(x => x.SrRecno.Equals(quotation.SrRecno));
+            if (supportRequest != null)
+            {
+                quotation.SRNo = supportRequest.SrNo;
+                quotation.SrTitle = supportRequest.SrGendesc;
+            }
+            SpModification? modification = this._ctx.SpModifications.FirstOrDefault(x => x.MoRecno.Equals(quotation.MoRecno));
+            if (modification != null)
+            {
+                quotation.ModNo = modification.MoNo;
+                quotation.ModTitle = modification.MoGendesc;
+            }
             return quotation;
         }
         public void Create(Quotation quotation)
