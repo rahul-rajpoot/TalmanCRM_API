@@ -32,4 +32,12 @@ public partial class Quotation
         if (status == 8) return "Expired";
         return null;
     }
+    [NotMapped]
+    public string SRNo { get; set; }
+    [NotMapped]
+    public string SrTitle { get; set; }
+    [NotMapped]
+    public string ModNo { get; set; }
+    [NotMapped]
+    public string ModTitle { get; set; }
 }

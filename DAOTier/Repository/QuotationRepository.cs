@@ -20,7 +20,6 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<Quotation> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
-
             foreach (Quotation quatation in list) {
                 SpClient? spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(quatation.CuRecNo));
                 if (spClient != null)
@@ -35,9 +34,19 @@ namespace DAOTeir.Repository
                 if (contact != null) {
                     quatation.contactName = contact.CtName;
                     quatation.ctName = contact.CtName;
-
                 }
-
+                SpSupportRequest? supportRequest = this._ctx.SpSupportRequests.FirstOrDefault(x => x.SrRecno.Equals(quatation.SrRecno));
+                if (supportRequest != null)
+                {
+                    quatation.SRNo = supportRequest.SrNo;
+                    quatation.SrTitle = supportRequest.SrGendesc;
+                }
+                SpModification? modification = this._ctx.SpModifications.FirstOrDefault(x => x.MoRecno.Equals(quatation.MoRecno));
+                if (modification != null)
+                {
+                    quatation.ModNo = modification.MoNo;
+                    quatation.ModTitle = modification.MoGendesc;
+                }
             }
             return new QuotationListEnvelope(totalRecordCount, list);
         }
