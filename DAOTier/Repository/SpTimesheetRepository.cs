@@ -31,7 +31,11 @@ namespace DAOTeir.Repository
                     if (supportRequest != null)
                     {
                         SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(supportRequest.SrCurecno));
-                        spTimesheet.ClientNo = client.CuName;
+                        if (client != null) 
+                        {
+                            spTimesheet.ClientNo = client.CuName;
+                        }
+                        
                     }
                 }
                 if (spTimesheet.TsSfrecno != null)
