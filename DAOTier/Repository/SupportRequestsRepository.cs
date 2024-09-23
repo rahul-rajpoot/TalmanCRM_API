@@ -159,10 +159,7 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.SrBugfix.Equals(listHelper.SrBugfix));
             }
-            if (listHelper.StatusNotIn != null)
-            {
-                predicate = predicate.And(p => !p.SrStat.Contains(listHelper.StatusNotIn));
-            }
+           
             if (listHelper.QuoteStatus > 0 && listHelper.QuoteStatus != null)
             {
                 List<int?> quoteSrRecnoList = this.GetSrRecnoBasisQuoteStatus(listHelper.QuoteStatus);
@@ -417,6 +414,12 @@ namespace DAOTeir.Repository
                         if (filter.value != null)
                         {
                             listHelper.InvioceNo = filter.value;
+                        }
+                        break;
+                    case "status":
+                        if (filter.value != null)
+                        {
+                            listHelper.SrStat = filter.value;
                         }
                         break;
                     default:

@@ -1,4 +1,5 @@
 ﻿
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -94,6 +95,12 @@ namespace TalmanCRMAPI.Controllers
         public void changePassword(string newPassword)
         {
             this._btx.GetSpStaffManager().changePassword(newPassword);
+        }
+        [HttpPost]
+        [Route("SaveLoggedUserImage/")]
+        public ErrorMessageException SaveLoggedUserImage([FromBody] Login login)
+        {
+            return this._btx.GetLoginManager().SaveLoggedUserImage(login);
         }
     }
 }
