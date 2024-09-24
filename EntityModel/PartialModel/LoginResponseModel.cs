@@ -29,5 +29,7 @@ namespace EntityModel.Models
         public int status { get; set; }
         public string role { get; set; }
         public int loginRecno { get; set; }
+        public byte[]? UserImage { get; set; }
+
     }
 }
