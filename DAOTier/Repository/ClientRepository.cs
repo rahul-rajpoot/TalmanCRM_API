@@ -54,6 +54,19 @@ namespace DAOTeir.Repository
                     item.SlaHrUsed /= 60;
 
                 }
+                item.validSla = "Valid";
+                if (item.TotalSlaHr == 0)
+                {
+                    item.validSla = "Invalid";
+                }
+                if (item.TotalSlaHr > 0 && item.TotalSlaHr < item.SlaHrUsed)
+                {
+                    item.validSla = "Invalid";
+                }
+                if (DateTime.Now > item.SlaToDate || DateTime.Now < item.SlaFromDate)
+                {
+                    item.validSla = "Invalid";
+                }
             }
             return new ClientListEnvelope(totalRecordCount, list);
         }

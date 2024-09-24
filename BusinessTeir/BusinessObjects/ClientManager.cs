@@ -252,6 +252,19 @@ namespace BusinessTeir.BusinessObjects
                 spClient.SlaHrUsed /= 60;
 
             }
+            spClient.validSla = "Valid";
+            if (spClient.TotalSlaHr == 0)
+            {
+                spClient.validSla = "Invalid";
+            }
+            if (spClient.TotalSlaHr > 0 && spClient.TotalSlaHr < spClient.SlaHrUsed)
+            {
+                spClient.validSla = "Invalid";
+            }
+            if (DateTime.Now > spClient.SlaToDate || DateTime.Now < spClient.SlaFromDate)
+            {
+                spClient.validSla = "Invalid";
+            }
             return spClient;
         }
         public SpClient GetRecNo(int cuRecNo)

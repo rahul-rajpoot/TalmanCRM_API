@@ -78,5 +78,8 @@ namespace EntityModel.Models
         public DateTime? FromSlaDate { get; set; }
         [NotMapped]
         public DateTime? ToSlaDate { get; set; }
+
+        [NotMapped]
+        public string? validSla { get; set; }
     }
 }

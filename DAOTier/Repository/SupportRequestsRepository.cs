@@ -47,7 +47,19 @@ namespace DAOTeir.Repository
                             }
                         }
                         item.SlaHrUsed /= 60;
-
+                    }
+                    item.validSla = "Valid";
+                    if (item.TotalSlaHr == 0)
+                    {
+                        item.validSla = "Invalid";
+                    }
+                    if (item.TotalSlaHr > 0 && item.TotalSlaHr<item.SlaHrUsed)
+                    {
+                        item.validSla = "Invalid";
+                    }
+                    if (DateTime.Now > item.ToSlaDate || DateTime.Now < item.FromSlaDate)
+                    {
+                        item.validSla = "Invalid";
                     }
                 }
 

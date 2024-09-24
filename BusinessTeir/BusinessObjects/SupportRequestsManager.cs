@@ -176,6 +176,19 @@ namespace BusinessTeir.BusinessObjects
                         }
                         spSupportRequest.SlaHrUsed /= 60;
                     }
+                    spSupportRequest.validSla = "Valid";
+                    if (spSupportRequest.TotalSlaHr == 0)
+                    {
+                        spSupportRequest.validSla = "Invalid";
+                    }
+                    if (spSupportRequest.TotalSlaHr > 0 && spSupportRequest.TotalSlaHr < spSupportRequest.SlaHrUsed)
+                    {
+                        spSupportRequest.validSla = "Invalid";
+                    }
+                    if (DateTime.Now > spSupportRequest.ToSlaDate || DateTime.Now < spSupportRequest.FromSlaDate)
+                    {
+                        spSupportRequest.validSla = "Invalid";
+                    }
                 }
 
                 SpClient spClientPhone = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(spSupportRequest.SrCurecno));
