@@ -197,7 +197,6 @@ namespace BusinessTeir.BusinessObjects
                     spUpdateClient.CuRdpuser = spClient.CuRdpuser;
                     spUpdateClient.CuPayterm = spClient.CuPayterm;
                     spUpdateClient.CuRelnote = spClient.CuRelnote;
-
                     GetClientRepository().Update(spUpdateClient);
                     transaction.Commit();
                 }
@@ -208,8 +207,6 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
-
-
 
         public void Delete(int cuRecno)
         {
