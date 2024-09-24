@@ -14,8 +14,8 @@ namespace EmailService
 
             var stagingEmailService = new StagingSupportEmailService();
 
-            SendEmailService sendEmailService = new SendEmailService();
-            sendEmailService.GetEmailList();
+           /* SendEmailService sendEmailService = new SendEmailService();
+            sendEmailService.GetEmailList();*/
 
             //var testString = "NORMAL priority mod #32643 (WP2CLASS) status was changed from SCHEDULED to ASSIGNED by SI (SR 109428)";
 

@@ -53,11 +53,11 @@ namespace DAOTeir.Repository
                     item.contractType = true;
                 }
 
-               /* SpMajorRelease spMajorReleases = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno.Equals(item.CrCurecno));
+                SpMajorRelease spMajorReleases = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno.Equals(item.CrMrrecno));
                 if (spMajorReleases != null)
                 {
                     item.MajorReleaseRelno = spMajorReleases.MrRelno;
-                }*/
+                }
 
 
 

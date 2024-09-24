@@ -42,7 +42,9 @@ namespace EntityModel.Models
         //public string sendBy { get; set; }
 
         [NotMapped]
-        public bool contractType { get; set; }       
+        public bool contractType { get; set; }
+        [NotMapped]
+        public string MajorReleaseRelno { get; set; }
 
     }
 }
