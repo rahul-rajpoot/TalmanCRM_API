@@ -75,7 +75,7 @@ namespace DAOTeir.Repository
 
         public List<SpAttachment> GetListBySrNo(int srNo)
         {
-            List<SpAttachment> SpAttachmentList = this._ctx.SpAttachments.Where(x => x.AtSrrecno == srNo).ToList();
+            List<SpAttachment> SpAttachmentList = this._ctx.SpAttachments.Where(x => x.AtSrrecno == srNo).OrderByDescending(x=>x.AtRecno).ToList();
             foreach (SpAttachment spAttachment in SpAttachmentList)
             {
                 string[] parts = spAttachment.AtFname.Split(new[] { "\\" }, StringSplitOptions.None);
@@ -89,7 +89,7 @@ namespace DAOTeir.Repository
         }
         public List<SpAttachment> GetListByTsRecno(int tsRecno)
         {
-            List<SpAttachment> SpAttachmentList = this._ctx.SpAttachments.Where(x => x.TsRecno == tsRecno).ToList();
+            List<SpAttachment> SpAttachmentList = this._ctx.SpAttachments.Where(x => x.TsRecno == tsRecno).OrderByDescending(x => x.AtRecno).ToList();
             foreach (SpAttachment spAttachment in SpAttachmentList)
             {
                 string[] parts = spAttachment.AtFname.Split(new[] { "\\" }, StringSplitOptions.None);
@@ -135,7 +135,7 @@ namespace DAOTeir.Repository
         }
         public List<SpAttachment> GetListByModRecno(int MoRecno)
         {
-            List<SpAttachment> SpAttachmentList = this._ctx.SpAttachments.Where(x => x.AtMorecno == MoRecno).ToList();
+            List<SpAttachment> SpAttachmentList = this._ctx.SpAttachments.Where(x => x.AtMorecno == MoRecno).OrderByDescending(x => x.AtRecno).ToList();
             foreach (SpAttachment spAttachment in SpAttachmentList)
             {
                 string[] parts = spAttachment.AtFname.Split(new[] { "\\" }, StringSplitOptions.None);
