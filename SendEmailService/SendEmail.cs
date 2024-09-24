@@ -1,13 +1,17 @@
-﻿using System.Net.Mail;
-using System.Net;
-using BusinessTeir.BusinessObjects;
-using NodaTime;
+﻿using BusinessTeir.BusinessObjects;
 using DAOTier.Exceptions;
 using EntityModel.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net.Mail;
+using System.Net;
+using System.Text;
+using System.Threading.Tasks;
 
-namespace EmailService
+namespace SendEmailService
 {
-    public class SendEmailService : RootManager
+    public class SendEmail:RootManager
     {
         public void GetEmailList()
         {
@@ -60,7 +64,7 @@ namespace EmailService
                             {
                                 // Send the email
                                 smtpClient.Send(mail);
-                                send.Status = 2;
+                                send.Status = 1;
                                 send.SentTime = DateTime.Now;
                                 GetEmailqueueRepository().Update(send);
                                 Console.WriteLine("-------Email Sent Successfully-------- ");

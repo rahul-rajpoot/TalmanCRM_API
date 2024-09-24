@@ -59,7 +59,7 @@ namespace DAOTeir.Repository
         }*/
         public List<Emailqueue> GetList()
         {
-            return this._ctx.Emailqueues.Where(x => x.Status == 1).ToList();
+            return this._ctx.Emailqueues.Where(x => x.Status == 0).ToList();
         }
         public Emailqueue Get(int id)
         {
