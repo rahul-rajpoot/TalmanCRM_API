@@ -61,11 +61,11 @@ namespace BusinessTeir.BusinessObjects
                     spTimesheet.TsSfrecno = (spTimesheet.TsSfrecno == 0 || spTimesheet.TsSfrecno == null) ? this._signedInUserPrivilege.recno : spTimesheet.TsSfrecno;
                     GetSpTimesheetRepository().Create(spTimesheet);
 
-                    if (spTimesheet.timeShetAttachmentList!=null && spTimesheet.timeShetAttachmentList.Count > 0)
+                    if (spTimesheet.timeShetAttachmentList != null && spTimesheet.timeShetAttachmentList.Count > 0)
                     {
                         foreach (var item in spTimesheet.timeShetAttachmentList)
                         {
-                            item.TsRecno= spTimesheet.TsRecno;
+                            item.TsRecno = spTimesheet.TsRecno;
                             this.CreateAttachment(item);
                         }
                     }
@@ -119,7 +119,7 @@ namespace BusinessTeir.BusinessObjects
                     {
                         GetAttachmentRepository().DeleteByTsRecno(item);
                     }
-                    if (spTimesheet.timeShetAttachmentList!=null) 
+                    if (spTimesheet.timeShetAttachmentList != null)
                     {
                         foreach (var item in spTimesheet.timeShetAttachmentList)
                         {
@@ -153,7 +153,7 @@ namespace BusinessTeir.BusinessObjects
         }
         public List<SpTimesheet> GetListBySrNo(int srNo, int IsAsc)
         {
-            if (IsAsc==null)
+            if (IsAsc == null)
             {
                 IsAsc = 1;
             }
@@ -290,7 +290,7 @@ namespace BusinessTeir.BusinessObjects
         }
         public List<SpTimesheet> GetListByMono(int MoRecno, int IsAsc)
         {
-            if (IsAsc==null)
+            if (IsAsc == null)
             {
                 IsAsc = 1;
             }
@@ -324,7 +324,7 @@ namespace BusinessTeir.BusinessObjects
 
         public List<SpTimesheet> GetListforDashboardByMono(int MoRecno)
         {
-            List<SpTimesheet> spTimesheetList = GetSpTimesheetRepository().GetListByMoNo(MoRecno,1);
+            List<SpTimesheet> spTimesheetList = GetSpTimesheetRepository().GetListByMoNo(MoRecno, 1);
             foreach (SpTimesheet spTimesheet in spTimesheetList)
             {
                 if (spTimesheet.TsSfrecno != null)
@@ -342,7 +342,7 @@ namespace BusinessTeir.BusinessObjects
 
         public List<SpTimesheet> GetListForDashBoardBySrNo(int srNo)
         {
-            List<SpTimesheet> spTimesheetList = GetSpTimesheetRepository().GetListBySrNo(srNo,1);
+            List<SpTimesheet> spTimesheetList = GetSpTimesheetRepository().GetListBySrNo(srNo, 1);
             foreach (SpTimesheet spTimesheet in spTimesheetList)
             {
                 spTimesheet.IsShow = 0;
@@ -409,24 +409,28 @@ namespace BusinessTeir.BusinessObjects
         public void CreateAttachment(SpAttachment spAttachment)
         {
 
-            string filePath = @"C:\SrAttachment\"; // Replace with your desired file path
-            if (!Directory.Exists(filePath))
-            {
-                // If it does not exist, create the directory
-                Directory.CreateDirectory(filePath);
-            }
+            //string filePath = @"C:\SrAttachment\"; // Replace with your desired file path
+            //if (!Directory.Exists(filePath))
+            //{
+            //    // If it does not exist, create the directory
+            //    Directory.CreateDirectory(filePath);
+            //}
+
+            string fileName = string.Format("{0}_{1}", spAttachment.AtRecno, spAttachment.AtFname);
+            string filePath = UploadFileHelper.SaveFileOnNetwork(fileName, spAttachment.AttachmentContent);
+
             spAttachment.AtUpdate = DateTime.Now;
             spAttachment.AtCrdate = DateTime.Now;
             spAttachment.AtCrsfrn = this._signedInUserPrivilege.recno;
             spAttachment.AtUpsfrn = this._signedInUserPrivilege.recno;
             GetAttachmentRepository().Create(spAttachment);
-            filePath = filePath + spAttachment.AtRecno + "_" + spAttachment.AtFname;
-            using (FileStream fileStream = new FileStream(filePath, FileMode.Create))
-            using (BinaryWriter writer = new BinaryWriter(fileStream))
-            {
-                writer.Write(spAttachment.AttachmentContent);
-            }
-            spAttachment.AtFname = filePath;           
+            //filePath = filePath + fileName;
+            //using (FileStream fileStream = new FileStream(filePath, FileMode.Create))
+            //using (BinaryWriter writer = new BinaryWriter(fileStream))
+            //{s
+            //    writer.Write(spAttachment.AttachmentContent);
+            //}
+            spAttachment.AtFname = filePath;
             GetAttachmentRepository().Update(spAttachment);
         }
     }
