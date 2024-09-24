@@ -638,6 +638,10 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.InvoiceTotalInclGst)
                 .HasColumnType("numeric(18, 0)")
                 .HasColumnName("invoice_total_incl_gst");
+            entity.Property(e => e.InvoiceType)
+                .HasMaxLength(20)
+                .IsUnicode(false)
+                .HasColumnName("invoice_type");
             entity.Property(e => e.IssueDate)
                 .HasColumnType("datetime")
                 .HasColumnName("issue_date");
@@ -1526,9 +1530,21 @@ public partial class localdbContext : DbContext
                 .HasMaxLength(20)
                 .IsUnicode(false)
                 .HasColumnName("release_install_by");
+            entity.Property(e => e.SlaFromDate)
+                .HasColumnType("datetime")
+                .HasColumnName("sla_from_date");
+            entity.Property(e => e.SlaHrUsed)
+                .HasColumnType("decimal(10, 2)")
+                .HasColumnName("sla_hr_used");
+            entity.Property(e => e.SlaToDate)
+                .HasColumnType("datetime")
+                .HasColumnName("sla_to_date");
             entity.Property(e => e.TotalDueAmount)
                 .HasColumnType("decimal(18, 0)")
                 .HasColumnName("total_due_amount");
+            entity.Property(e => e.TotalSlaHr)
+                .HasColumnType("decimal(10, 2)")
+                .HasColumnName("total_sla_hr");
         });
 
         modelBuilder.Entity<SpClientRelease>(entity =>
@@ -2185,10 +2201,24 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CoValue)
                 .HasColumnType("decimal(9, 2)")
                 .HasColumnName("co_value");
+            entity.Property(e => e.InvoiceNo)
+                .HasMaxLength(31)
+                .IsUnicode(false)
+                .HasColumnName("invoice_no");
             entity.Property(e => e.NewAdditionalDbFee)
                 .HasColumnType("decimal(10, 2)")
                 .HasColumnName("new_additional_db_fee");
             entity.Property(e => e.NewLicnDbCount).HasColumnName("new_licn_db_count");
+            entity.Property(e => e.NextInvoiceIssueDate)
+                .HasColumnType("datetime")
+                .HasColumnName("next_invoice_issue_date");
+            entity.Property(e => e.NextInvoiceNo)
+                .HasMaxLength(31)
+                .IsUnicode(false)
+                .HasColumnName("next_invoice_no");
+            entity.Property(e => e.PaidUpTo)
+                .HasColumnType("datetime")
+                .HasColumnName("paid_up_to");
         });
 
         modelBuilder.Entity<SpControl>(entity =>

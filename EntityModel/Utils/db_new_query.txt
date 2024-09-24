@@ -578,3 +578,18 @@ Update spStaff set status='3' where sf_name like '%(GONE)%'
 *********Databae is updated on 21 september and Pulish the project successfully on server**************
 
 
+alter table spClients add sla_hr_used decimal(10,2);
+alter table spClients add total_sla_hr decimal(10,2)
+alter table spClients add sla_from_date datetime;
+alter table spClients add sla_to_date datetime;
+
+
+
+alter table spContracts add invoice_no varchar(31);
+alter table spContracts add paid_up_to datetime;
+alter table spContracts add next_invoice_no varchar(31);
+alter table spContracts add next_invoice_issue_date datetime;
+
+alter table invoice add invoice_type varchar(20);
+
+
