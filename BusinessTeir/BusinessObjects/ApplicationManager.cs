@@ -77,5 +77,9 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetApplicationRepository().GetDropdownList();
         }
+        public ApplicationListEnvelope GetDropdownAppList()
+        {
+            return GetApplicationRepository().GetDropdownAppList();
+        }
     }
 }

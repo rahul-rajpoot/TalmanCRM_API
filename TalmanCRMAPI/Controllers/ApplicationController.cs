@@ -48,6 +48,12 @@ namespace TalmanCRMAPI.Controllers
             ProjectListEnvelope envelope = this._btx.GetProjectManager().GetDropdownList();
             return envelope;
         }
+        [HttpGet("All/list")]
+        public ApplicationListEnvelope ApplicationList()
+        {
+            ApplicationListEnvelope envelope = this._btx.GetApplicationManager().GetDropdownAppList();
+            return envelope;
+        }
     }
 }
 

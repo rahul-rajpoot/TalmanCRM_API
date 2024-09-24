@@ -94,5 +94,10 @@ namespace DAOTeir.Repository
             List<SpApplication> list = this._ctx.SpApplications.ToList();
             return new ApplicationListEnvelope(list.Count, list);
         }
+        public ApplicationListEnvelope GetDropdownAppList()
+        {
+            List<SpApplication> list = this._ctx.SpApplications.ToList();
+            return new ApplicationListEnvelope(list.Count, list);
+        }
     }
 }

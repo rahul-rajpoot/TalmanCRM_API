@@ -18,6 +18,10 @@ namespace EntityModel.Models
 
         [NotMapped]
         public DateTime? createamUpdate { get; set; }
-
+        [NotMapped]
+        public string nameWithcode
+        {
+            get { return string.Format("{0} ({1})", this.AmDetdesc, this.AmCode); }
+        }
     }
 }

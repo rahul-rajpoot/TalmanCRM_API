@@ -27,7 +27,7 @@ namespace BusinessTeir.BusinessObjects
                 {
                     spSystemCode.CsCrlogin = "  ";
                     spSystemCode.CsUplogin = "  ";
-
+                    spSystemCode.CsCrdate=DateTime.Now;
                     GetSystemCodeRepository().Create(spSystemCode);
                     transaction.Commit();
                 }
