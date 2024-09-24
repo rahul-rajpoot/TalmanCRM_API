@@ -6,6 +6,7 @@ using DAOTeir.ListHelpers;
 using Microsoft.EntityFrameworkCore;
 using DAOTier.UtilDtos;
 using System.Text.RegularExpressions;
+using DAOTier.Exceptions;
 
 namespace DAOTeir.Repository
 {

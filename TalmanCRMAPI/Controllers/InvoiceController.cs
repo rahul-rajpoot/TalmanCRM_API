@@ -62,5 +62,10 @@ namespace TalmanCRMAPI.Controllers
         {
             return this._btx.GetInvoiceManager().GetInvoiceListByMoRecno(moRecno);
         }
+        [HttpPost("onMarkReviewCompleted/{id}")]
+        public void onMarkReviewCompleted(string id)
+        {
+            this._btx.GetInvoiceManager().onMarkReviewCompleted(id);
+        }
     }
 }

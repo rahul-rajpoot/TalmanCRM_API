@@ -26,15 +26,6 @@ namespace BusinessTeir.BusinessObjects
             {
                 listHelper = new InvoiceListHelper();
             }
-            //if (this._signedInUserPrivilege.userType.ToString() == "C")
-            //{
-            //    SpClient client = this.GetClientRepository().GetByCuRecno(this._signedInUserPrivilege.recno);
-            //    if (client != null)
-            //    {
-            //        listHelper.CuRecNo = client.CuRecno;
-            //    }
-            //}
-
             InvoiceListEnvelope invoiceListEnvelope= GetInvoiceRepository().GetListEnvelope(listHelper);
 
             foreach (Invoice invoice in invoiceListEnvelope.results)
@@ -78,7 +69,7 @@ namespace BusinessTeir.BusinessObjects
                     GetSettingRepository().Create(setting);
                     invoice.IssueDate = DateTime.Now;
                     invoice.OutstandingAmount = invoice.InvoiceTotalInclGst - invoice.PaidAmount;
-                    invoice.Status = 0;
+                    invoice.Status = 2;
                     invoice.Currency = "$";
                     GetInvoiceRepository().Create(invoice);
                     this._ctx.Database.ExecuteSqlRaw(string.Format("delete from invoice_item where  invoice_number ='{0}'", invoice.InvoiceNumber));
@@ -155,6 +146,12 @@ namespace BusinessTeir.BusinessObjects
 
             response.success = true;
             return response;
+        }
+        public void onMarkReviewCompleted(string recno)
+        {
+            Invoice invoice = GetInvoiceRepository().Get(recno);
+            invoice.Status = 0;
+            GetInvoiceRepository().Update(invoice);
         }
     }
 }
