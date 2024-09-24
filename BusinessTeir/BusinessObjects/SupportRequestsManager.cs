@@ -156,6 +156,26 @@ namespace BusinessTeir.BusinessObjects
                 {
                     spSupportRequest.clientCuNo = spClient.CuName;
                     spSupportRequest.clientTelPhone = spClient.CuTelno;
+                    SpContract spContract = this._ctx.SpContracts.FirstOrDefault(x => x.CoCurecno.Equals(spClient.CuRecno) && x.CoType == "SLA" && x.CoActflg == true);
+                    if (spContract != null)
+                    {
+                        spSupportRequest.FromSlaDate = spContract.CoStdate;
+                        spSupportRequest.ToSlaDate = spContract.CoEndate;
+                        spSupportRequest.TotalSlaHr = spContract.CoSupphrs;
+
+                        // Assuming spContract is a variable available in your context
+                        string query1 = $@"SELECT * FROM spTimesheet WHERE ts_srrecno IN (SELECT sr_recno FROM spSupportRequests WHERE sr_curecno = {spClient.CuRecno}) AND ts_sttime >= '{spContract.CoStdate:yyyy-MM-dd HH:mm:ss}' AND ts_sttime <= '{spContract.CoEndate:yyyy-MM-dd HH:mm:ss}'";
+                        List<SpTimesheet> timeSheetList = _ctx.SpTimesheets.FromSqlRaw(query1).AsNoTracking().ToList();
+
+                        if (timeSheetList != null && timeSheetList.Count > 0)
+                        {
+                            foreach (var timesheet in timeSheetList)
+                            {
+                                spSupportRequest.SlaHrUsed = spSupportRequest.SlaHrUsed + timesheet.TsMinutes;
+                            }
+                        }
+                        spSupportRequest.SlaHrUsed /= 60;
+                    }
                 }
 
                 SpClient spClientPhone = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(spSupportRequest.SrCurecno));

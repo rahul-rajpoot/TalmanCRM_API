@@ -74,4 +74,12 @@ public partial class SpContract
     public decimal? NewAdditionalDbFee { get; set; }
 
     public int? NewLicnDbCount { get; set; }
+
+    public string? InvoiceNo { get; set; }
+
+    public DateTime? PaidUpTo { get; set; }
+
+    public string? NextInvoiceNo { get; set; }
+
+    public DateTime? NextInvoiceIssueDate { get; set; }
 }

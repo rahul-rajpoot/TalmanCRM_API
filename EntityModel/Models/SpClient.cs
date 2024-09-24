@@ -185,6 +185,14 @@ public partial class SpClient
 
     public decimal? TotalDueAmount { get; set; }
 
+    public decimal? SlaHrUsed { get; set; }
+
+    public decimal? TotalSlaHr { get; set; }
+
+    public DateTime? SlaFromDate { get; set; }
+
+    public DateTime? SlaToDate { get; set; }
+
     public virtual ICollection<SpClientSoftware> SpClientSoftwares { get; set; } = new List<SpClientSoftware>();
 
     public virtual ICollection<Spodet> Spodets { get; set; } = new List<Spodet>();

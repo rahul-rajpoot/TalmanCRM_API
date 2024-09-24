@@ -4,6 +4,7 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using DAOTier.UtilDtos;
 using System.Text.RegularExpressions;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAOTeir.Repository
 {
@@ -27,6 +28,27 @@ namespace DAOTeir.Repository
                 {
                     item.clientCuNo = spClient.CuName;
                     item.clientTelPhone = spClient.CuTelno;
+                    SpContract spContract = this._ctx.SpContracts.FirstOrDefault(x => x.CoCurecno.Equals(spClient.CuRecno) && x.CoType == "SLA" && x.CoActflg == true);
+                    if (spContract != null)
+                    {
+                        item.FromSlaDate = spContract.CoStdate;
+                        item.ToSlaDate = spContract.CoEndate;
+                        item.TotalSlaHr = spContract.CoSupphrs;
+
+                        // Assuming spContract is a variable available in your context
+                        string query1 = $@"SELECT * FROM spTimesheet WHERE ts_srrecno IN (SELECT sr_recno FROM spSupportRequests WHERE sr_curecno = {spClient.CuRecno}) AND ts_sttime >= '{spContract.CoStdate:yyyy-MM-dd HH:mm:ss}' AND ts_sttime <= '{spContract.CoEndate:yyyy-MM-dd HH:mm:ss}'";
+                        List<SpTimesheet> timeSheetList = _ctx.SpTimesheets.FromSqlRaw(query1).AsNoTracking().ToList();
+
+                        if (timeSheetList != null && timeSheetList.Count > 0)
+                        {
+                            foreach (var timesheet in timeSheetList)
+                            {
+                                item.SlaHrUsed= item.SlaHrUsed + timesheet.TsMinutes;
+                            }
+                        }
+                        item.SlaHrUsed /= 60;
+
+                    }
                 }
 
                 SpClient spClientPhone = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.SrCurecno));

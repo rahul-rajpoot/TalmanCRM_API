@@ -32,6 +32,28 @@ namespace DAOTeir.Repository
                 {
                     item.CuType = null;
                 }
+                SpContract spContract = this._ctx.SpContracts.FirstOrDefault(x => x.CoCurecno.Equals(item.CuRecno) && x.CoType == "SLA" && x.CoActflg == true);
+                if (spContract != null)
+                {
+                    item.SlaFromDate = spContract.CoStdate;
+                    item.SlaToDate = spContract.CoEndate;
+                    item.TotalSlaHr = spContract.CoSupphrs;
+
+                    // Assuming spContract is a variable available in your context
+                    string query1 = $@"SELECT * FROM spTimesheet WHERE ts_srrecno IN (SELECT sr_recno FROM spSupportRequests WHERE sr_curecno = {item.CuRecno}) AND ts_sttime >= '{spContract.CoStdate:yyyy-MM-dd HH:mm:ss}' AND ts_sttime <= '{spContract.CoEndate:yyyy-MM-dd HH:mm:ss}'";
+                    List<SpTimesheet> timeSheetList = _ctx.SpTimesheets.FromSqlRaw(query1).AsNoTracking().ToList();
+
+                    if (timeSheetList == null || timeSheetList.Count <= 0)
+                        continue;
+
+                    foreach (var timesheet in timeSheetList)
+                    {
+                        item.SlaHrUsed += timesheet.TsMinutes;
+                    }
+
+                    item.SlaHrUsed /= 60;
+
+                }
             }
             return new ClientListEnvelope(totalRecordCount, list);
         }

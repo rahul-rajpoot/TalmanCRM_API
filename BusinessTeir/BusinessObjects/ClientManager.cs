@@ -6,6 +6,7 @@ using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using Microsoft.EntityFrameworkCore;
 using static iTextSharp.text.pdf.AcroFields;
 
 namespace BusinessTeir.BusinessObjects
@@ -42,8 +43,8 @@ namespace BusinessTeir.BusinessObjects
                     spClient.CuCnfrmdt = Convert.ToDateTime("1900-01-01 00:00:00.000");
                     spClient.CuChgdate = Convert.ToDateTime("1900-01-01 00:00:00.000");
                     spClient.CuNo = "-";
-                    var client= GetClientRepository().Create(spClient);
-                    spClient.CuNo= client.CuRecno.ToString();
+                    var client = GetClientRepository().Create(spClient);
+                    spClient.CuNo = client.CuRecno.ToString();
                     GetClientRepository().Update(client);
                     transaction.Commit();
                 }
@@ -60,7 +61,7 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                   /* spClient.CuUpdate = DateTime.Now;*/
+                    /* spClient.CuUpdate = DateTime.Now;*/
                     /*spClient.CuCrdate = DateTime.Now;*/
                     if (spClient.createcuUpdate != null)
                     {
@@ -76,7 +77,7 @@ namespace BusinessTeir.BusinessObjects
                     }
                     if (spClient.createcuFmsdate != null)
                     {
-                        spClient.CuFmsdate= (DateTime)spClient.createcuFmsdate;
+                        spClient.CuFmsdate = (DateTime)spClient.createcuFmsdate;
                     }
                     if (spClient.createcuRptdate != null)
                     {
@@ -88,7 +89,7 @@ namespace BusinessTeir.BusinessObjects
                     }
                     if (spClient.createcuSftdate != null)
                     {
-                        spClient.CuSftdate= (DateTime)spClient.createcuSftdate;
+                        spClient.CuSftdate = (DateTime)spClient.createcuSftdate;
                     }
                     if (spClient.createcuCnfrmdt != null)
                     {
@@ -116,45 +117,41 @@ namespace BusinessTeir.BusinessObjects
                     if (spClient.CuLgofl == null) { spClient.CuLgofl = "        "; }
                     if (spClient.CuLogin == null) { spClient.CuLogin = "        "; }
                     if (spClient.CuModemno == null) { spClient.CuModemno = "        "; }
-                    if (spClient.CuModemty == null) { spClient.CuModemty = "        ";
+                    if (spClient.CuModemty == null){ spClient.CuModemty = "        ";}
                     if (spClient.CuNetwork == null) { spClient.CuNetwork = "        "; }
                     if (spClient.CuOpsys == null) { spClient.CuOpsys = "        "; }
                     if (spClient.CuOsverno == null) { spClient.CuOsverno = "        "; }
                     if (spClient.CuPayterm == null) { spClient.CuPayterm = "        "; }
                     if (spClient.CuPgxm == null) { spClient.CuPgxm = "        "; }
-                        if (spClient.CuPsctry == null) { spClient.CuPsctry = "        "; }
-                        if (spClient.CuPspcode == null) { spClient.CuPspcode = "        "; }
+                    if (spClient.CuPsctry == null) { spClient.CuPsctry = "        "; }
+                    if (spClient.CuPspcode == null) { spClient.CuPspcode = "        "; }
                     if (spClient.CuPsstate == null) { spClient.CuPsstate = "        "; }
                     if (spClient.CuPstown == null) { spClient.CuPstown = "        "; }
                     if (spClient.CuPxverno == null) { spClient.CuPxverno = "        "; }
                     if (spClient.CuRdpip == null) { spClient.CuRdpip = "        "; }
-                  if (spClient.CuRdppwrd == null) { spClient.CuRdppwrd = "        "; }
+                    if (spClient.CuRdppwrd == null) { spClient.CuRdppwrd = "        "; }
                     if (spClient.CuRdpuser == null) { spClient.CuRdpuser = "        "; }
-                     if (spClient.CuRelmthd == null) { spClient.CuRelmthd = "        "; }
-                   if (spClient.CuSupsw == null) { spClient.CuSupsw = "        "; }
+                    if (spClient.CuRelmthd == null) { spClient.CuRelmthd = "        "; }
+                    if (spClient.CuSupsw == null) { spClient.CuSupsw = "        "; }
                     if (spClient.CuTape == null) { spClient.CuTape = "        "; }
-
-                        if (spClient.CuDistrib == null) { spClient.CuDistrib = "        "; }
-                        if (spClient.CuPsadd1 == null) { spClient.CuPsadd1 = "        "; }
-                        if (spClient.CuPsadd2 == null) { spClient.CuPsadd2 = "        "; }
-                        if (spClient.CuSwemail == null) { spClient.CuSwemail = "        "; }
-                        if (spClient.CuVpnip == null) { spClient.CuVpnip = "        "; }
-                        if (spClient.CuVpnuser == null) { spClient.CuVpnuser = "        "; }
-                        if (spClient.CuVpnpwrd == null) { spClient.CuVpnpwrd = "        "; }
-                        if (spClient.CuUplogin == null) { spClient.CuUplogin = "        "; }
-                        if (spClient.CuCrlogin == null) { spClient.CuCrlogin = "        "; }
-                        if (spClient.CuUser1 == null) { spClient.CuUser1 = "        "; }
-                        if (spClient.CuUser2 == null) { spClient.CuUser2 = "        "; }
-                        if (spClient.CuTowncde == null) { spClient.CuTowncde = "        "; }
-                        if (spClient.CuType == null) { spClient.CuType = "        "; }
-                        if (spClient.CuIndstry == null) { spClient.CuIndstry = "        "; }
-
-
-
-                        GetClientRepository().Update(spClient);
+                    if (spClient.CuDistrib == null) { spClient.CuDistrib = "        "; }
+                    if (spClient.CuPsadd1 == null) { spClient.CuPsadd1 = "        "; }
+                    if (spClient.CuPsadd2 == null) { spClient.CuPsadd2 = "        "; }
+                    if (spClient.CuSwemail == null) { spClient.CuSwemail = "        "; }
+                    if (spClient.CuVpnip == null) { spClient.CuVpnip = "        "; }
+                    if (spClient.CuVpnuser == null) { spClient.CuVpnuser = "        "; }
+                    if (spClient.CuVpnpwrd == null) { spClient.CuVpnpwrd = "        "; }
+                    if (spClient.CuUplogin == null) { spClient.CuUplogin = "        "; }
+                    if (spClient.CuCrlogin == null) { spClient.CuCrlogin = "        "; }
+                    if (spClient.CuUser1 == null) { spClient.CuUser1 = "        "; }
+                    if (spClient.CuUser2 == null) { spClient.CuUser2 = "        "; }
+                    if (spClient.CuTowncde == null) { spClient.CuTowncde = "        "; }
+                    if (spClient.CuType == null) { spClient.CuType = "        "; }
+                    if (spClient.CuIndstry == null) { spClient.CuIndstry = "        "; }
+                    GetClientRepository().Update(spClient);
                     transaction.Commit();
-                  }
-                    }
+
+                }
                 catch (Exception e)
                 {
                     transaction.Rollback();
@@ -169,7 +166,7 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                    SpClient spUpdateClient =GetClientRepository().Get(spClient.CuNo);
+                    SpClient spUpdateClient = GetClientRepository().Get(spClient.CuNo);
                     spUpdateClient.CpiIncrement = spClient.CpiIncrement;
                     GetClientRepository().Update(spUpdateClient);
                     transaction.Commit();
@@ -200,7 +197,6 @@ namespace BusinessTeir.BusinessObjects
                     spUpdateClient.CuRdpuser = spClient.CuRdpuser;
                     spUpdateClient.CuPayterm = spClient.CuPayterm;
                     spUpdateClient.CuRelnote = spClient.CuRelnote;
-
                     GetClientRepository().Update(spUpdateClient);
                     transaction.Commit();
                 }
@@ -211,8 +207,6 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
-
-
 
         public void Delete(int cuRecno)
         {
@@ -237,12 +231,33 @@ namespace BusinessTeir.BusinessObjects
             {
                 spClient.CuIndstry = null;
             }
+            SpContract spContract = this._ctx.SpContracts.FirstOrDefault(x => x.CoCurecno.Equals(spClient.CuRecno) && x.CoType == "SLA" && x.CoActflg == true);
+            if (spContract != null)
+            {
+                spClient.SlaFromDate = spContract.CoStdate;
+                spClient.SlaToDate = spContract.CoEndate;
+                spClient.TotalSlaHr = spContract.CoSupphrs;
+
+                // Assuming spContract is a variable available in your context
+                string query1 = $@"SELECT * FROM spTimesheet WHERE ts_srrecno IN (SELECT sr_recno FROM spSupportRequests WHERE sr_curecno = {spClient.CuRecno}) AND ts_sttime >= '{spContract.CoStdate:yyyy-MM-dd HH:mm:ss}' AND ts_sttime <= '{spContract.CoEndate:yyyy-MM-dd HH:mm:ss}'";
+                List<SpTimesheet> timeSheetList = _ctx.SpTimesheets.FromSqlRaw(query1).AsNoTracking().ToList();
+
+                if (timeSheetList != null && timeSheetList.Count > 0) 
+                {
+                    foreach (var timesheet in timeSheetList)
+                    {
+                        spClient.SlaHrUsed += timesheet.TsMinutes;
+                    }
+                }
+                spClient.SlaHrUsed /= 60;
+
+            }
             return spClient;
         }
         public SpClient GetRecNo(int cuRecNo)
         {
             SpClient spClient = GetClientRepository().GetRecNo(cuRecNo);
-            
+
             return spClient;
         }
         public ClientListEnvelope GetDropdownList()
@@ -292,7 +307,7 @@ namespace BusinessTeir.BusinessObjects
             List<SpTimesheet> timeSheet = GetSpTimesheetRepository().GetTimeSheetListClientPdf(listHelper);
             if (timeSheet != null && timeSheet.Count > 0)
             {
-                response.body = new CustomerSlaTimes(this._btx, this._ctx, this._signedInUserPrivilege).PrintCustomerSlaTimesSummary(timeSheet, listHelper.StartDate, listHelper.EndDate,listHelper.CuRecno);
+                response.body = new CustomerSlaTimes(this._btx, this._ctx, this._signedInUserPrivilege).PrintCustomerSlaTimesSummary(timeSheet, listHelper.StartDate, listHelper.EndDate, listHelper.CuRecno);
 
                 response.success = true;
             }

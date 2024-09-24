@@ -1,6 +1,7 @@
 ﻿using BusinessTeir.Framework.Utils;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
+using DAOTier.UtilDtos;
 using EntityModel.Models;
 
 namespace BusinessTeir.BusinessObjects
@@ -59,19 +60,22 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 { 
-                    string filePath = @"C:\SrAttachment\"; // Replace with your desired file path
-                    if (!Directory.Exists(filePath))
-                    {
-                        // If it does not exist, create the directory
-                        Directory.CreateDirectory(filePath);
-                    }
+                    //string filePath = @"C:\SrAttachment\"; // Replace with your desired file path
+                    //if (!Directory.Exists(filePath))
+                    //{
+                    //    // If it does not exist, create the directory
+                    //    Directory.CreateDirectory(filePath);
+                    //}
                     GetAttachmentRepository().Create(spAttachment);
-                    filePath = filePath + spAttachment.AtRecno+"_"+spAttachment.AtFname ;
-                    using (FileStream fileStream = new FileStream(filePath, FileMode.Create))
-                    using (BinaryWriter writer = new BinaryWriter(fileStream))
-                    {
-                        writer.Write(spAttachment.AttachmentContent);
-                    }
+                    //filePath = filePath + spAttachment.AtRecno+"_"+spAttachment.AtFname ;
+
+                    string fileName = string.Format("{0}_{1}", spAttachment.AtRecno, spAttachment.AtFname);
+                    string filePath = UploadFileHelper.SaveFileOnNetwork(fileName, spAttachment.AttachmentContent);
+                    //using (FileStream fileStream = new FileStream(filePath, FileMode.Create))
+                    //using (BinaryWriter writer = new BinaryWriter(fileStream))
+                    //{
+                    //    writer.Write(spAttachment.AttachmentContent);
+                    //}
                     spAttachment.AtFname = filePath;
                     spAttachment.AtUpdate = DateTime.Now;
                     spAttachment.AtCrdate = DateTime.Now;

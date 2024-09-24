@@ -12,6 +12,6 @@ namespace BusinessTeir.Framework.Utils
         public String authToken { get; set; }
         public String userType { get; set; }
         public int loginRecno { get; set; }
-
+        public byte[]? UserImage { get; set; }
     }
 }

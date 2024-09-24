@@ -69,5 +69,14 @@ namespace EntityModel.Models
 
         [NotMapped]
         public string? clientTelPhone { get; set; }
+
+        [NotMapped]
+        public decimal? SlaHrUsed { get; set; }
+        [NotMapped]
+        public decimal? TotalSlaHr { get; set; }
+        [NotMapped]
+        public DateTime? FromSlaDate { get; set; }
+        [NotMapped]
+        public DateTime? ToSlaDate { get; set; }
     }
 }

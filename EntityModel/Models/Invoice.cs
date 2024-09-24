@@ -50,4 +50,6 @@ public partial class Invoice
     public string? BillPhone { get; set; }
 
     public string? BillFax { get; set; }
+
+    public string? InvoiceType { get; set; }
 }
