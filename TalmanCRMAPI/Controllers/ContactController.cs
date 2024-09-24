@@ -17,6 +17,7 @@ namespace TalmanCRMAPI.Controllers
             ContactListEnvelope envelope = this._btx.GetSpContactsManager().GetListEnvelope(listHelper);
             return envelope;
         }
+
         [HttpGet("{CtRecno}")]
         public SpContact GetContact(int CtRecno)
         {

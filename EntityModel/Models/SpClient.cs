@@ -90,7 +90,7 @@ public partial class SpClient
     public string CuPstown { get; set; } = null!;
 
     public string CuPsstate { get; set; } = null!;
-
+    
     public string CuPspcode { get; set; } = null!;
 
     public string CuPsctry { get; set; } = null!;

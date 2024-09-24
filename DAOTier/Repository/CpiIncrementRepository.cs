@@ -2,6 +2,7 @@ using DAOTeir.Framework.Utils;
 using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAOTeir.Repository
 {
@@ -55,7 +56,7 @@ namespace DAOTeir.Repository
         }
         public CpiIncrement Get(int Id)
         {
-            CpiIncrement? cpiIncreement = this._ctx.CpiIncrements.FirstOrDefault(x => x.RecNo == Id);
+            CpiIncrement? cpiIncreement = this._ctx.CpiIncrements.Where(x => x.RecNo == Id).AsNoTracking().FirstOrDefault();
             return cpiIncreement;
         }
         public CpiIncrement GetByYear(int? Year)
