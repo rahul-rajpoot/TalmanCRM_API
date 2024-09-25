@@ -70,7 +70,7 @@ namespace BusinessTeir.BusinessObjects
                         }
                     }
                     SpSupportRequest spSupportRequest = GetSupportRequestsRepository().GetbySrRecno(spTimesheet.TsSrrecno);
-                    if (spSupportRequest != null)
+                    if (spSupportRequest != null && spTimesheet.ChangeStatusSrTo!=null)
                     {
                         spSupportRequest.SrStat = spTimesheet.ChangeStatusSrTo;
                         spSupportRequest.SrUpdate = DateTime.Now;

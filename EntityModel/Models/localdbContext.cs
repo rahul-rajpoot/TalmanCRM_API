@@ -683,15 +683,15 @@ public partial class localdbContext : DbContext
                 .HasColumnType("money")
                 .HasColumnName("line_total_ex_tax");
             entity.Property(e => e.LineTotalIncTax)
-                .HasColumnType("numeric(18, 0)")
+                .HasColumnType("decimal(18, 2)")
                 .HasColumnName("line_total_inc_tax");
             entity.Property(e => e.LineType).HasColumnName("line_type");
             entity.Property(e => e.Quantity).HasColumnName("quantity");
             entity.Property(e => e.UnitPriceExTax)
-                .HasColumnType("numeric(18, 0)")
+                .HasColumnType("decimal(18, 2)")
                 .HasColumnName("unit_price_ex_tax");
             entity.Property(e => e.UnitPriceIncTax)
-                .HasColumnType("numeric(18, 0)")
+                .HasColumnType("decimal(18, 2)")
                 .HasColumnName("unit_price_inc_tax");
         });
 
