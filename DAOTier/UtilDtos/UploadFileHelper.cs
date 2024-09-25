@@ -10,7 +10,7 @@ namespace DAOTier.UtilDtos
         {
             try
             {
-                string basePath = @"\\\\dev-ts01\attachment\";
+                string basePath = "file://dev-ts01/attachments/";
                 //string basePath = @"C:\SrAttachment\";
                 string filePath = basePath + name;
 
