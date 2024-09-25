@@ -171,27 +171,69 @@ namespace DAOTeir.Repository
                 }
             }
 
+            //foreach (GridFilter filter in filters)
+            //{
+            //    switch (filter.property)
+            //    {
+            //        case "staffCode":
+            //         listHelper.SfNo = filter.value;
+            //          break;
+            //        case "staffName":
+            //            listHelper.SfName = filter.value;
+            //            break;
+            //        case "active":
+            //            listHelper.Status = null;
+            //            if (filter.value=="true")
+            //            {
+            //                listHelper.Status =1;
+            //            }
+            //            break;
+            //        default:
+            //            break;
+            //    }
+            //}
             foreach (GridFilter filter in filters)
             {
                 switch (filter.property)
                 {
                     case "staffCode":
-                     listHelper.SfNo = filter.value;
-                      break;
+                        listHelper.SfNo = filter.value;
+                        break;
                     case "staffName":
                         listHelper.SfName = filter.value;
                         break;
                     case "active":
                         listHelper.Status = null;
-                        if (filter.value=="true")
+                        if (filter.value == "true")
                         {
-                            listHelper.Status =1;
+                            listHelper.Status = 1;
                         }
                         break;
+                    case "status":
+                        if (filter.value != "null")
+                        {
+                            switch (filter.value)
+                            {
+                                case "1":
+                                    listHelper.Status = 1; // Active
+                                    break;
+                                case "2":
+                                    listHelper.Status = 2; // Suspended
+                                    break;
+                                case "3":
+                                    listHelper.Status = 3; // Gone
+                                    break;
+                                default:
+                                    listHelper.Status = 0; // Default or unknown status
+                                    break;
+                            }
+                        }
+                        break; // Add this break statement to avoid fall-through
                     default:
-                        break;
+                        break; // This can remain as is
                 }
             }
+
         }
         public StaffListEnvelope FullList(StaffListHelper listHelper)
         {
