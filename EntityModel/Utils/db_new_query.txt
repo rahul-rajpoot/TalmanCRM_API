@@ -576,7 +576,27 @@ Update spStaff set status='3' where sf_name like '%(GONE)%'
 ---------------------------------------------------------------------------------------------
 
 *********Databae is updated on 21 september and Pulish the project successfully on server**************
+---------------------------------------------------------------------------------------------
 
+ALTER TABLE Login
+ADD user_image VARBINARY(MAX);
+
+---------------------------------------------------------------------------------------------
+
+*********Databae is updated on 23 september and Pulish the project successfully on server**************
+
+---------------------------------------------------------------------------------------------
+
+UPDATE spUserTable
+SET ut_seq = 1 where ut_recno=26;
+UPDATE spUserTable
+SET ut_seq = 2 where ut_recno=27;
+UPDATE spUserTable
+SET ut_seq = 3 where ut_recno=169;
+UPDATE spUserTable
+SET ut_seq = 4 where ut_recno=25;
+UPDATE spUserTable
+SET ut_seq = 5 where ut_recno=386;
 
 alter table spClients add sla_hr_used decimal(10,2);
 alter table spClients add total_sla_hr decimal(10,2)
@@ -591,5 +611,11 @@ alter table spContracts add next_invoice_no varchar(31);
 alter table spContracts add next_invoice_issue_date datetime;
 
 alter table invoice add invoice_type varchar(20);
+
+---------------------------------------------------------------------------------------------
+
+*********Databae is updated on 24 september and Pulish the project successfully on server**************
+
+---------------------------------------------------------------------------------------------
 
 
