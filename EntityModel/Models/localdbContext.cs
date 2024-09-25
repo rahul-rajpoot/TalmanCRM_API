@@ -4008,7 +4008,7 @@ public partial class localdbContext : DbContext
 
             entity.Property(e => e.TsRecno).HasColumnName("ts_recno");
             entity.Property(e => e.CcEmail)
-                .HasMaxLength(1)
+                .HasMaxLength(100)
                 .IsUnicode(false)
                 .HasColumnName("cc_email");
             entity.Property(e => e.ChangeStatusSrTo)
@@ -4019,7 +4019,7 @@ public partial class localdbContext : DbContext
                 .IsUnicode(false)
                 .HasColumnName("comm_direction");
             entity.Property(e => e.ToEmail)
-                .HasMaxLength(1)
+                .HasMaxLength(100)
                 .IsUnicode(false)
                 .HasColumnName("to_email");
             entity.Property(e => e.TsCategry)

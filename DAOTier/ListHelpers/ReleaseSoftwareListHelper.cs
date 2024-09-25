@@ -7,7 +7,7 @@ namespace DAOTier.ListHelpers
     {
         public int RsRecno { get; set; }
 
-        public int RsMrrecno { get; set; }
+        public int? RsMrrecno { get; set; }
 
         public string RsVersno { get; set; } = null!;
 

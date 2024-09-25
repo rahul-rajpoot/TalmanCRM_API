@@ -34,7 +34,10 @@ namespace DAOTeir.Repository
         {
             IQueryable<SpReleaseSoftware> query = this._ctx.SpReleaseSoftwares;
             var predicate = PredicateBuilder.True<SpReleaseSoftware>();
-         
+            if (listHelper.RsSmrecno > 0)
+            {
+                predicate = predicate.And(p => p.RsSmrecno.Equals(listHelper.RsSmrecno));
+            }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "rsRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
         }
