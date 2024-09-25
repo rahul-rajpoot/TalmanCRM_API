@@ -632,3 +632,9 @@ GO
 alter table spApplications add status int;
 alter table spApplications add change_status_by int;
 alter table spApplications add change_status_Date datetime;
+
+---------------------------------------------------------------------------------------------
+
+*********Databae is updated on 25 september and Pulish the project successfully on server**************
+
+---------------------------------------------------------------------------------------------
