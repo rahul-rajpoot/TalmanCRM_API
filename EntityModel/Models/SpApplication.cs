@@ -48,4 +48,10 @@ public partial class SpApplication
     public DateTime AmUpdate { get; set; }
 
     public string AmCrlogin { get; set; } = null!;
+
+    public int? Status { get; set; }
+
+    public int? ChangeStatusBy { get; set; }
+
+    public DateTime? ChangeStatusDate { get; set; }
 }

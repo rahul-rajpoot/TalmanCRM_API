@@ -542,7 +542,7 @@ namespace BusinessTeir.BusinessObjects
 
             foreach (var srNo in msSrNos)
             {
-                GetSupportRequestsRepository().UpdateModCompleteStatus(modification.MoNo);
+                GetSupportRequestsRepository().UpdateModCompleteStatus(srNo);
             }
         }
     }

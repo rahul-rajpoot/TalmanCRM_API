@@ -159,6 +159,8 @@ public partial class localdbContext : DbContext
 
     public virtual DbSet<StagingSupportEmailAttachment> StagingSupportEmailAttachments { get; set; }
 
+    public virtual DbSet<SystemSetting> SystemSettings { get; set; }
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
      => optionsBuilder.UseSqlServer("Data Source=DESKTOP-5MOG0T1;Initial Catalog=TASP-CRM;Integrated Security=True;Encrypt=True;Trust Server Certificate=True");
@@ -1044,6 +1046,11 @@ public partial class localdbContext : DbContext
                 .IsFixedLength()
                 .HasColumnName("am_uplogin");
             entity.Property(e => e.AmUpsfrn).HasColumnName("am_upsfrn");
+            entity.Property(e => e.ChangeStatusBy).HasColumnName("change_status_by");
+            entity.Property(e => e.ChangeStatusDate)
+                .HasColumnType("datetime")
+                .HasColumnName("change_status_Date");
+            entity.Property(e => e.Status).HasColumnName("status");
         });
 
         modelBuilder.Entity<SpAttachment>(entity =>
@@ -5364,6 +5371,16 @@ public partial class localdbContext : DbContext
                 .HasColumnType("text")
                 .HasColumnName("outlook_message_id");
             entity.Property(e => e.StagingSupportEmailId).HasColumnName("staging_support_email_id");
+        });
+
+        modelBuilder.Entity<SystemSetting>(entity =>
+        {
+            entity.HasKey(e => e.RecNo).HasName("PK__system_s__97D3B39F5018681F");
+
+            entity.ToTable("system_setting");
+
+            entity.Property(e => e.RecNo).HasColumnName("rec_no");
+            entity.Property(e => e.IsLiveMode).HasColumnName("is_live_mode");
         });
 
         OnModelCreatingPartial(modelBuilder);

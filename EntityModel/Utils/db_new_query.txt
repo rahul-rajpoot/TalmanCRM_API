@@ -618,4 +618,17 @@ alter table invoice add invoice_type varchar(20);
 
 ---------------------------------------------------------------------------------------------
 
+CREATE TABLE system_setting(
+	[rec_no] [int] IDENTITY(1,1) NOT NULL,
+	is_live_mode bit,
+	
+PRIMARY KEY CLUSTERED 
+(
+	[rec_no] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
 
+alter table spApplications add status int;
+alter table spApplications add change_status_by int;
+alter table spApplications add change_status_Date datetime;
