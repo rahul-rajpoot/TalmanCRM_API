@@ -536,28 +536,14 @@ namespace BusinessTeir.BusinessObjects
         }
         public void ChangeSRStatus(SpModification modification)
         {
-          /*  List<SpModSrLink> ModLink = GetModSrLinkRepository().GetListByMoNo(modification.MoNo);
+            List<SpModSrLink> ModLink = GetModSrLinkRepository().GetListByMoNo(modification.MoNo);
             if (ModLink == null && ModLink.Count == 0) return;
+            var msSrNos = ModLink.Select(r => r.MsSrno).ToList();            
 
-            string 
-            SpSupportRequest request = GetSupportRequestsRepository().Get(modlink.MsSrno);
-
+            foreach (var srNo in msSrNos)
             {
-                foreach (SpModSrLink modlink in ModLink)
-                {
-
-                    if (request == null)
-                    {
-                        continue;
-                    }
-                    List<SpModSrLink> SRLink = GetModSrLinkRepository().GetListByMoNo(request.SrNo);
-                    foreach (SpModSrLink srLink in SRLink)
-                    {
-
-                    }
-
-                }
-            }*/
+                GetSupportRequestsRepository().UpdateModCompleteStatus(modification.MoNo);
+            }
         }
     }
 }

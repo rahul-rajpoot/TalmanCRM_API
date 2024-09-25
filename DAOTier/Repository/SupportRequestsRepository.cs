@@ -5,6 +5,8 @@ using DAOTier.ListHelpers;
 using DAOTier.UtilDtos;
 using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
+using System.Diagnostics.Contracts;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace DAOTeir.Repository
 {
@@ -232,6 +234,13 @@ namespace DAOTeir.Repository
             this._ctx.SpSupportRequests.Add(spSupportRequest);
             this._ctx.SaveChanges();
             return spSupportRequest;
+        }
+
+        public void UpdateModCompleteStatus(string srNo)
+        {
+            string query = string.Format("Update spSupportRequests set sr_stat=Case when ((Select Isnull(Count(mo_recno),0) from spModifications where mo_no In (Select ms_mono from spModSrLink where ms_srno='{0}') and mo_status!='COMPLETED ')>0) then sr_stat else 'MOD COMP' end where sr_recno='{0}'", srNo);
+            this._ctx.Database.ExecuteSqlRaw(query);
+            this._ctx.SaveChanges();
         }
         public SpSupportRequest Update(SpSupportRequest spSupportRequest)
         {
