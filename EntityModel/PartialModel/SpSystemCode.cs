@@ -14,5 +14,10 @@ namespace EntityModel.Models
         public string ClientCode { get; set; }
         [NotMapped]
         public string ApplicationCode { get; set; }  
+        [NotMapped]
+        public string ApplicationDesc { get; set; }
+        [NotMapped]
+        public string SystemTypeDesc { get; set; }
+
     }
 }

@@ -138,5 +138,10 @@ namespace DAOTeir.Repository
                 throw new Exception("Problem while deleting contact from DB: " + e.Message, e);
             }
         }
+        public UserListEnvelope GetDropdownTypeList()
+        {
+            List<SpUserTable> list = this._ctx.SpUserTables.ToList();
+            return new UserListEnvelope(list.Count, list);
+        }
     }
 }

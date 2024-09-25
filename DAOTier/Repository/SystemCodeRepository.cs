@@ -26,6 +26,8 @@ namespace DAOTeir.Repository
                 if (spClient != null)
                 {
                     systemCodes.ClientName = spClient.CuName;
+                    systemCodes.ClientCode = spClient.CuNo;
+
                 }
             }
 
@@ -35,10 +37,19 @@ namespace DAOTeir.Repository
                   if (spApplication != null)
                   {
                       systemCodes.ApplicationCode = spApplication.AmCode;
+                    systemCodes.ApplicationDesc = spApplication.AmGendesc;
                   }
             }
+            //foreach (SpClientSystem systemCodes in list)
+            //{
+            //    SpUserTable? user = this._ctx.SpUserTables.FirstOrDefault(x => x.UtRecno.Equals(systemCodes.CsRecno));
+            //    if (user != null)
+            //    {
+            //        systemCodes.SystemTypeDesc = user.UtDesc;
+            //    }
+            //}
 
-            return new SystemCodeListEnvelope(totalRecordCount, list);
+                return new SystemCodeListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpClientSystem> GetQueryCriterion(SystemCodeListHelper listHelper)
         {

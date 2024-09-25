@@ -89,7 +89,10 @@ namespace BusinessTeir.BusinessObjects
         {
             GetUserRepository().onActiveUserTable(UtRecno);
         }
-
+        public UserListEnvelope GetDropdownTypeList()
+        {
+            return GetUserRepository().GetDropdownTypeList();
+        }
 
     }
 }

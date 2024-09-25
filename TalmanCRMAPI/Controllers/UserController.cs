@@ -72,6 +72,12 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetSpUserTablesManager().onActiveUserTable(UtRecno);
         }
+        [HttpGet("All/list")]
+        public UserListEnvelope UserAllList()
+        {
+            UserListEnvelope envelope = this._btx.GetSpUserTablesManager().GetDropdownTypeList();
+            return envelope;
+        }
     }
 }
 
