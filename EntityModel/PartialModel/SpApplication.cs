@@ -21,7 +21,7 @@ namespace EntityModel.Models
         [NotMapped]
         public string nameWithcode
         {
-            get { return string.Format("{0} ({1})", this.AmDetdesc, this.AmCode); }
+            get { return string.Format("{0} ({1})", this.AmGendesc, this.AmCode); }
         }
     }
 }
