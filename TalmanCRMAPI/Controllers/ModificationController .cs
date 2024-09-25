@@ -117,5 +117,10 @@ namespace TalmanCRMAPI.Controllers
             ModificationListEnvelope envelope = this._btx.GetModificationManager().GetAllDropdownList();
             return envelope;
         }
+        [HttpGet("GetTestingVersion/{MoRecNo}")]
+        public string GetTestingVersion(int MoRecNo)
+        {
+            return this._btx.GetModificationManager().GetTestingVersion(MoRecNo);
+        }
     }
 }

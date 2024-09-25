@@ -5,6 +5,7 @@ using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using System;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -49,8 +50,8 @@ namespace BusinessTeir.BusinessObjects
                         spModification.MoDatereq = (DateTime)spModification.MoDatereq;
                     }
                     spModification.MoNo = "-";
-                    var modification= GetModificationRepository().Create(spModification);
-                    spModification.MoNo= modification.MoRecno.ToString();
+                    var modification = GetModificationRepository().Create(spModification);
+                    spModification.MoNo = modification.MoRecno.ToString();
 
                     GetModificationRepository().Update(modification);
                     SpModSrLink spModSrLink = new SpModSrLink();
@@ -58,7 +59,7 @@ namespace BusinessTeir.BusinessObjects
                     spModSrLink.MsSrno = modification.srNo;
                     spModSrLink.MsCrdate = DateTime.Now;
                     spModSrLink.MsChgdate = DateTime.Now;
-                    spModSrLink.MsCrsfrn=this._signedInUserPrivilege.recno;
+                    spModSrLink.MsCrsfrn = this._signedInUserPrivilege.recno;
                     GetModSrLinkRepository().Create(spModSrLink);
                     transaction.Commit();
                 }
@@ -77,7 +78,7 @@ namespace BusinessTeir.BusinessObjects
                 {
                     spModification.MoChgdate = DateTime.Now;
                     spModification.MoUpdate = DateTime.Now;
-                   
+
                     if (spModification.createmoCrdate != null)
                     {
                         spModification.MoCrdate = (DateTime)spModification.createmoCrdate;
@@ -146,7 +147,7 @@ namespace BusinessTeir.BusinessObjects
         {
             GetModificationRepository().Delete(MoRecno);
         }
-        public List<SpModification> GetAllList() 
+        public List<SpModification> GetAllList()
         {
             return GetModificationRepository().GetDropdownList();
         }
@@ -165,10 +166,11 @@ namespace BusinessTeir.BusinessObjects
                 try
                 {
                     SpModification modification = GetModificationRepository().GetbyMoRecno(spModification.MoRecno);
-                    if (spModification.isField.Equals("Description")){
+                    if (spModification.isField.Equals("Description"))
+                    {
                         if (modification != null)
                         {
-                            modification.MoChgbussrules = spModification.MoChgbussrules; 
+                            modification.MoChgbussrules = spModification.MoChgbussrules;
                         }
 
                     }
@@ -281,7 +283,7 @@ namespace BusinessTeir.BusinessObjects
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
-                { 
+                {
                     GetModificationRepository().Update(spModification);
                     transaction.Commit();
                 }
@@ -321,8 +323,8 @@ namespace BusinessTeir.BusinessObjects
                         if (modification != null)
                         {
                             modification.MoStatus = spModification.ChangeStatus;
-                            modification.MoAppdt=DateTime.Now;
-                            modification.MoAppsfrn=this._signedInUserPrivilege.recno;
+                            modification.MoAppdt = DateTime.Now;
+                            modification.MoAppsfrn = this._signedInUserPrivilege.recno;
                         }
                     }
                     if (spModification.ChangeStatus.Equals("SCHEDULED"))
@@ -332,7 +334,7 @@ namespace BusinessTeir.BusinessObjects
                             modification.MoStatus = spModification.ChangeStatus;
                             modification.MoSchdt = DateTime.Now;
                             modification.MoSchsfrn = spModification.MoSchsfrn;
-                            modification.MoSeq= spModification.MoSeq;
+                            modification.MoSeq = spModification.MoSeq;
                             if (spModification.applyIsAssign == true)
                             {
                                 modification.MoAppdt = DateTime.Now;
@@ -352,7 +354,7 @@ namespace BusinessTeir.BusinessObjects
                                 modification.MoAssdt = DateTime.Now;
                                 modification.MoAsgsfrn = this._signedInUserPrivilege.recno;
                             }
-                            else 
+                            else
                             {
                                 response.errorMsg = "Only assigned staff can change the status to In Development";
                             }
@@ -459,8 +461,9 @@ namespace BusinessTeir.BusinessObjects
                             modification.MoStatus = spModification.ChangeStatus;
                             modification.MoDatecom = DateTime.Now;
                             modification.MoComsfrn = this._signedInUserPrivilege.recno;
-                            modification.MoVerscom = spModification.MoVerscom==null?" ": spModification.MoVerscom;
+                            modification.MoVerscom = spModification.MoVerscom == null ? " " : spModification.MoVerscom;
                             this.lockRealeaseManagement(modification);
+                            this.ChangeSRStatus(modification);
                         }
                     }
                     if (spModification.ChangeStatus.Equals("CANCELLED"))
@@ -482,7 +485,7 @@ namespace BusinessTeir.BusinessObjects
                 return response;
             }
         }
-        public SpModStatusHistory addHistory(int MoRecno,string ChangeStatus,string MoStatus)
+        public SpModStatusHistory addHistory(int MoRecno, string ChangeStatus, string MoStatus)
         {
             SpModStatusHistory modStatusHistory = new SpModStatusHistory();
             modStatusHistory.ShRecno = 0;
@@ -514,6 +517,47 @@ namespace BusinessTeir.BusinessObjects
                 majorRelease. 
             }*/
 
+        }
+        public string GetTestingVersion(int Recno)
+        {
+            string testingVersion = null;
+            SpModification spModification = GetModificationRepository().GetbyMoRecno(Recno);
+            if (spModification != null)
+            {
+                SpSoftwareMaster spSoftwareMaster = GetSoftwareMasterRepository().Get(spModification.MoSmrecno);
+                if (spSoftwareMaster != null)
+                {
+                    var version = double.Parse(spSoftwareMaster.SmVersno);
+                    version = ((double)version) + 0.01;
+                    testingVersion = version.ToString();
+                }
+            }
+            return testingVersion;
+        }
+        public void ChangeSRStatus(SpModification modification)
+        {
+          /*  List<SpModSrLink> ModLink = GetModSrLinkRepository().GetListByMoNo(modification.MoNo);
+            if (ModLink == null && ModLink.Count == 0) return;
+
+            string 
+            SpSupportRequest request = GetSupportRequestsRepository().Get(modlink.MsSrno);
+
+            {
+                foreach (SpModSrLink modlink in ModLink)
+                {
+
+                    if (request == null)
+                    {
+                        continue;
+                    }
+                    List<SpModSrLink> SRLink = GetModSrLinkRepository().GetListByMoNo(request.SrNo);
+                    foreach (SpModSrLink srLink in SRLink)
+                    {
+
+                    }
+
+                }
+            }*/
         }
     }
 }
