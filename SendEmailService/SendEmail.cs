@@ -19,18 +19,25 @@ namespace SendEmailService
             {
                 try
                 {
+                    SystemSetting setting = this._ctx.SystemSettings.FirstOrDefault();
                     var sendeEmail = GetEmailqueueRepository().GetList();
                     if (sendeEmail.Count > 0)
                     {
                         foreach (var send in sendeEmail)
                         {
+                            if (send.Status == 1) { continue; }
                             var attachmentlist = _ctx.EmailqueueAttachments.Where(x => x.EmailqueueId == send.Id).ToList();
                             // Email configuration
                             string smtpServer = "mail.ozdocs.com.au"; // Replace with your SMTP server
                             int smtpPort = 587; // Replace with your SMTP port
                             string senderEmail = "dharmendra.kandu@ozdocs.com.au"; // Replace with your email
                             string senderPassword = "*NKrw+)DgJz@"; // Replace with your email password
-                            string recipientEmail = send.ToEmail; // Replace with recipient's email
+                            string recipientEmail = "arti.kumari@ozdocs.com.au";
+                            if (setting.IsLiveMode==true)
+                            {
+                               recipientEmail = send.ToEmail;
+                            }
+                            // Replace with recipient's email
 
                             // Create a new email
                             MailMessage mail = new MailMessage(senderEmail, recipientEmail);

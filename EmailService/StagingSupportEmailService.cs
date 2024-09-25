@@ -165,7 +165,7 @@ namespace EmailService
                             TsMinutes = 0,
                             TsCrdate = DateTime.Now,
                             TsChgdate = DateTime.Now,
-                            TsNotes = message?.Subject,
+                            TsNotes = " ",
                             TsGendesc = ExtractBodyContent(message.Body?.Content),
                             CommDirection = "ClientComm",
                             TsCuCtrecno = contact.CtRecno,
