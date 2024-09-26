@@ -3,11 +3,13 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using System.Diagnostics.Contracts;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace BusinessTeir.BusinessObjects
 {
     public class ContractManager : RootManager
     {
+        string[] MonthArray = { "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC" };
         public ContractManager(SignedInUserPrivilege signedInUserPrivilege)
         {
             this._signedInUserPrivilege = signedInUserPrivilege;
@@ -26,8 +28,11 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                    spContract.CoCrdate = Convert.ToDateTime("1899-12-30 00:00:00.000");
-                    spContract.CoEndate = Convert.ToDateTime("1899-12-30 00:00:00.000");
+                    spContract.CoStdate = GetContractStartDate(spContract.CoInvfreq.Trim(), spContract.CoInvmnth);
+                    spContract.CoEndate = GetContractEndDate(spContract.CoInvfreq.Trim(), spContract.CoStdate);
+
+
+                    spContract.CoCrdate = DateTime.Now;
                     spContract.CoSentd = Convert.ToDateTime("1899-12-30 00:00:00.000");
                     spContract.CoSentd = Convert.ToDateTime("1899-12-30 00:00:00.000");
                     spContract.CoUpdate = Convert.ToDateTime("1899-12-30 00:00:00.000");
@@ -54,13 +59,55 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
+
+        public DateTime GetContractStartDate(string freq, string month)
+        {
+            DateTime startDate = new DateTime();
+            int datePart = 1;
+            int monthPart = 1;
+            int yearPart = DateTime.Now.Year;
+            int index = Array.FindIndex(MonthArray, row => row == month);
+            monthPart = index + 1;
+            startDate = new DateTime(yearPart, monthPart, datePart);
+            return startDate;
+        }
+
+        public DateTime GetContractEndDate(string freq, DateTime startDate)
+        {
+            DateTime endDate = new DateTime();
+            if (freq == "MONTH")
+            {
+                int numberOfDays = DateTime.DaysInMonth(startDate.Year, startDate.Month);
+                endDate = new DateTime(startDate.Year, startDate.Month, numberOfDays);
+            }
+            if (freq == "QUARTER")
+            {
+                DateTime newDate = startDate.AddMonths(3);
+                int numberOfDays = DateTime.DaysInMonth(newDate.Year, newDate.Month);
+                endDate = new DateTime(newDate.Year, newDate.Month, numberOfDays);
+            }
+            if (freq == "6 MONTH")
+            {
+                DateTime newDate = startDate.AddMonths(6);
+                int numberOfDays = DateTime.DaysInMonth(newDate.Year, newDate.Month);
+                endDate = new DateTime(newDate.Year, newDate.Month, numberOfDays);
+            }
+            if (freq == "YEAR")
+            {
+                DateTime newDate = startDate.AddYears(1);
+                int numberOfDays = DateTime.DaysInMonth(newDate.Year, newDate.Month);
+                endDate = new DateTime(newDate.Year, newDate.Month, numberOfDays);
+            }
+            return endDate;
+        }
+
         public void Update(SpContract spContract)
         {
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
                 {
-                    SpContract? contract = this._ctx.SpContracts.FirstOrDefault(x=>x.CoRecno.Equals(spContract.CoRecno));
+                    SpContract? contract = this._ctx.SpContracts.FirstOrDefault(x => x.CoRecno.Equals(spContract.CoRecno));
                     if (spContract.createcoCrdate != null)
                     {
                         spContract.CoCrdate = (DateTime)spContract.createcoCrdate;
@@ -145,9 +192,9 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                   var contract = GetContractRepository().Get(spContract.CoRecno);
-                    contract.NewAdditionalDbFee=spContract.NewAdditionalDbFee;
-                    contract.NewLicnDbCount=spContract.NewLicnDbCount;
+                    var contract = GetContractRepository().Get(spContract.CoRecno);
+                    contract.NewAdditionalDbFee = spContract.NewAdditionalDbFee;
+                    contract.NewLicnDbCount = spContract.NewLicnDbCount;
                     GetContractRepository().Update(contract);
 
                     ClientContractAuditLog clientContractAuditLog = new ClientContractAuditLog();
