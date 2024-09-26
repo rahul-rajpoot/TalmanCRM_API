@@ -176,7 +176,7 @@ namespace DAOTeir.Repository
                 record.ContractAction = clientContractAuditLog.Actions;
 
             }
-            if (action == "InvoicePrequency")
+            if (action == "InvoiceFrequency")
             {
                 record.Action = action;
                 record.NewValue = clientContractAuditLog.NewInvoicePrequency;

@@ -105,8 +105,8 @@ namespace BusinessTeir.BusinessObjects
                     clientContractAuditLog.ActionDate = DateTime.Now;
                     clientContractAuditLog.Actions = "Update";
                     clientContractAuditLog.Entity = "CPI Increment";
-                    clientContractAuditLog.PreCpiIncrement = cpiIncrement.CpiIncrement1;
-                    clientContractAuditLog.NewCpiIncrement = cpiIncrements.CpiIncrement1;
+                    clientContractAuditLog.PreCpiIncrement = cpiIncrements.CpiIncrement1;
+                    clientContractAuditLog.NewCpiIncrement = cpiIncrement.CpiIncrement1;
                     clientContractAuditLog.ActionBy = this._signedInUserPrivilege.recno;
                     GetClientContractAuditLogRepository().Create(clientContractAuditLog);
                     GetCpiIncreementRepository().Update(cpiIncrement);
