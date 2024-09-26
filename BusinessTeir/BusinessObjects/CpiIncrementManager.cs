@@ -41,15 +41,17 @@ namespace BusinessTeir.BusinessObjects
                         var cpiincrement = GetCpiIncreementRepository().GetByYear(cpiIncreement.Years);
                         if (cpiincrement == null)
                         {
+                            GetCpiIncreementRepository().Create(cpiIncreement);
                             ClientContractAuditLog clientContractAuditLog = new ClientContractAuditLog();
                             clientContractAuditLog.RecNo = 0;
                             clientContractAuditLog.CpiIncrementRecNo = cpiIncreement.RecNo;
                             clientContractAuditLog.ActionDate = DateTime.Now;
                             clientContractAuditLog.Actions = "Create";
                             clientContractAuditLog.Entity = "CPI Increment";
+                            clientContractAuditLog.ActionBy = this._signedInUserPrivilege.recno;
+
                             clientContractAuditLog.NewCpiIncrement = cpiIncreement.CpiIncrement1;
                             GetClientContractAuditLogRepository().Create(clientContractAuditLog);
-                            GetCpiIncreementRepository().Create(cpiIncreement);
                             transaction.Commit();
                         }
                         else
@@ -62,14 +64,16 @@ namespace BusinessTeir.BusinessObjects
                         var cpiincrements = GetCpiIncreementRepository().GetByYearAndClientRecno(cpiIncreement.Years, cpiIncreement.ClientRecNo);
                         if (cpiincrements == null)
                         {
+                            GetCpiIncreementRepository().Create(cpiIncreement);
                             ClientContractAuditLog clientContractAuditLog = new ClientContractAuditLog();
                             clientContractAuditLog.RecNo = 0;
                             clientContractAuditLog.CpiIncrementRecNo = cpiIncreement.RecNo;
                             clientContractAuditLog.ActionDate = DateTime.Now;
                             clientContractAuditLog.Actions = "Create";
                             clientContractAuditLog.Entity = "CPI Increment";
+                            clientContractAuditLog.ActionBy = this._signedInUserPrivilege.recno;
                             clientContractAuditLog.NewCpiIncrement = cpiIncreement.CpiIncrement1;
-                            GetCpiIncreementRepository().Create(cpiIncreement);
+                            GetClientContractAuditLogRepository().Create(clientContractAuditLog);
                             transaction.Commit();
                         }
                         else
@@ -103,6 +107,8 @@ namespace BusinessTeir.BusinessObjects
                     clientContractAuditLog.Entity = "CPI Increment";
                     clientContractAuditLog.PreCpiIncrement = cpiIncrement.CpiIncrement1;
                     clientContractAuditLog.NewCpiIncrement = cpiIncrements.CpiIncrement1;
+                    clientContractAuditLog.ActionBy = this._signedInUserPrivilege.recno;
+                    GetClientContractAuditLogRepository().Create(clientContractAuditLog);
                     GetCpiIncreementRepository().Update(cpiIncrement);
                     transaction.Commit();
                 }

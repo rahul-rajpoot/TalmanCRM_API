@@ -118,6 +118,7 @@ namespace DAOTeir.Repository
             {
                 item.ActionByName = this.setActionByName(item);
                 item.ClientName = this.setClientName(item);
+                //item.ClientName = this.setClientNameForCPiHistory();
                 item.ActionList = new List<AuditLog>();
                 if (item.NewFee != null)
                 {
@@ -275,17 +276,51 @@ namespace DAOTeir.Repository
         }
         private string setClientName(ClientContractAuditLog item)
         {
-            SpContract contract = this._ctx.SpContracts.FirstOrDefault(x => x.CoRecno == (int?)item.RecordNo);
-            if (contract != null)
+            if (item.RecordNo != null && item.RecordNo != 0)
             {
-                SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == (int?)contract.CoCurecno);
-                if (client != null)
+                SpContract contract = this._ctx.SpContracts.FirstOrDefault(x => x.CoRecno == (int?)item.RecordNo);
+                if (contract != null)
                 {
-                    item.ClientName = client.CuName;
+                    SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == (int?)contract.CoCurecno);
+                    if (client != null)
+                    {
+                        item.ClientName = client.CuName;
+                    }
+
                 }
             }
+            else {
+                CpiIncrement cpiIncrement = this._ctx.CpiIncrements.FirstOrDefault(x => x.RecNo == (int?)item.CpiIncrementRecNo);
+                if (cpiIncrement != null)
+
+                {
+                    if (cpiIncrement.ClientRecNo!=null && cpiIncrement.ClientRecNo != 0)
+                    {
+                        SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == (int?)cpiIncrement.ClientRecNo);
+                        if (client != null)
+                        {
+                            item.ClientName = client.CuName;
+                        }                        
+                    }                   
+                }
+
+            }
+
             return item.ClientName;
         }
+        //private string setClientNameForCPiHistory(ClientContractAuditLog item)
+        //{
+        //    CpiIncrement cpiIncrement = this._ctx.CpiIncrements.FirstOrDefault(x => x.RecNo == (int?)item.RecordNo);
+        //    if (cpiIncrement != null)
+        //    {
+        //        SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == (int?)cpiIncrement.ClientRecNo);
+        //        if (client != null)
+        //        {
+        //            item.ClientName = client.CuName;
+        //        }
+        //    }
+        //    return item.ClientName;
+        //}
         private string setActionByName(ClientContractAuditLog item)
         {
             SpStaff spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno == (int?)item.ActionBy);
