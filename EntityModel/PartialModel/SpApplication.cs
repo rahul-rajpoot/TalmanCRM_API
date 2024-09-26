@@ -23,5 +23,7 @@ namespace EntityModel.Models
         {
             get { return string.Format("{0} ({1})", this.AmGendesc, this.AmCode); }
         }
+        [NotMapped]
+        public string pjName { get; set; }
     }
 }

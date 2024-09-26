@@ -54,6 +54,16 @@ namespace TalmanCRMAPI.Controllers
             ApplicationListEnvelope envelope = this._btx.GetApplicationManager().GetDropdownAppList();
             return envelope;
         }
+        [Route("MarkActive/{AmRecno}")]
+        public void onActiveApplication(int AmRecno)
+        {
+            this._btx.GetApplicationManager().onActiveApplication(AmRecno);
+        }
+        [Route("Inactive/{AmRecno}")]
+        public void onInactiveApplication(int AmRecno)
+        {
+            this._btx.GetApplicationManager().onInactiveApplication(AmRecno);
+        }
     }
 }
 

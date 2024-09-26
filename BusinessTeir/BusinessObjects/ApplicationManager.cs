@@ -27,6 +27,7 @@ namespace BusinessTeir.BusinessObjects
                 {
                     spApplication.AmChgdate = DateTime.Now;
                     spApplication.AmUpdate = DateTime.Now;
+                    spApplication.Status = 1;
                     if (spApplication.createamCrdate != null)
                     {
                         spApplication.AmCrdate = (DateTime)spApplication.createamCrdate;
@@ -80,6 +81,14 @@ namespace BusinessTeir.BusinessObjects
         public ApplicationListEnvelope GetDropdownAppList()
         {
             return GetApplicationRepository().GetDropdownAppList();
+        }
+        public void onActiveApplication(int AmRecno)
+        {
+            GetApplicationRepository().onActiveApplication(AmRecno);
+        }
+        public void onInactiveApplication(int AmRecno)
+        {
+            GetApplicationRepository().onInactiveApplication(AmRecno);
         }
     }
 }

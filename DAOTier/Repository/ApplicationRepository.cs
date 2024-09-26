@@ -3,6 +3,7 @@ using EntityModel.Models;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using static System.Net.Mime.MediaTypeNames;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAOTeir.Repository
 {
@@ -26,6 +27,7 @@ namespace DAOTeir.Repository
                 if (spProject != null)
                 {
                     application.pjno = spProject.PjNo;
+                    application.pjName = spProject.PjName;
 
                 }
 
@@ -47,8 +49,16 @@ namespace DAOTeir.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.AmCode.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.AmGendesc.ToLower().Contains(listHelper.QuickSearch.ToLower())
-                || p.AmLangtyp.ToLower().Contains(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.AmCode.Contains(listHelper.QuickSearch.ToLower()) || p.AmCode.Contains(listHelper.QuickSearch)
+                || p.AmGendesc.Contains(listHelper.QuickSearch.ToLower()) || p.AmGendesc.Contains(listHelper.QuickSearch)
+                || p.AmDetdesc.Contains(listHelper.QuickSearch.ToLower()) || p.AmDetdesc.Contains(listHelper.QuickSearch));
+
+
+                //predicate = predicate.And(p => p.CsSystype.Contains(listHelper.QuickSearch.ToLower()) || p.CsSystype.Contains(listHelper.QuickSearch) || p.CsDesc.Contains(listHelper.QuickSearch.ToLower()) || p.CsDesc.Contains(listHelper.QuickSearch));
+
+
+
+
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "AmRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
@@ -98,6 +108,42 @@ namespace DAOTeir.Repository
         {
             List<SpApplication> list = this._ctx.SpApplications.ToList();
             return new ApplicationListEnvelope(list.Count, list);
+        }
+        public void onActiveApplication(int AmRecno)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[spApplications] SET status ='{1}' WHERE am_recno = {0}", AmRecno, 1);
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
+        }
+        public void onInactiveApplication(int AmRecno)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[spApplications] SET status ='{1}' WHERE am_recno = {0}", AmRecno, 2);
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
         }
     }
 }
