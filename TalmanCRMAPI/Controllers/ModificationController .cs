@@ -122,5 +122,11 @@ namespace TalmanCRMAPI.Controllers
         {
             return this._btx.GetModificationManager().GetTestingVersion(MoRecNo);
         }
+
+        [HttpGet("EditAndUpdateData}")]
+        public EditAndUpdateData EditAndUpdateData()
+        {
+            return this._btx.GetModificationManager().editAndUpdateData();
+        }
     }
 }

@@ -93,5 +93,8 @@ namespace EntityModel.Models
         [NotMapped]
         public string? DeleverToCust { get; set; }
     }
+    public partial class EditAndUpdateData
+    {
 
+    }
 }
