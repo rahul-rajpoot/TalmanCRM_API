@@ -546,19 +546,18 @@ namespace BusinessTeir.BusinessObjects
                 GetSupportRequestsRepository().UpdateModCompleteStatus(srNo);
             }
         }
-        //public EditAndUpdateDataObject GetEditAndUpdateData(int moRecNo)
-        //{
-        //    SpModification spModifications = GetModificationRepository().GetbyMoRecno(moRecNo);
-        //    MajorReleaseListHelper majorReleaseListHelper = new MajorReleaseListHelper
-        //    {
-        //        MrRecno = spModifications.MoMrrecno
-        //    };
-
-        //    EditAndUpdateDataObject editAndUpdateDataObject = new EditAndUpdateDataObject();
-        //    editAndUpdateDataObject.spMajorReleaseList = GetMajorReleaseRepository().FullList(majorReleaseListHelper).results;
-        //    editAndUpdateDataObject.spSoftwareMasterList = GetModificationRepository().GetSPSoftwareMasterByRecNo(spModifications.MoSmrecno);
-        //    editAndUpdateDataObject.spSupportRequestList = GetSupportRequestsRepository().GetListbySrRecno(spModifications.MoSmrecno);
-        //    return editAndUpdateDataObject;
-        //}
+        public EditAndUpdateDataObject GetEditAndUpdateData(int moRecNo)
+        {
+            SpModification spModifications = GetModificationRepository().GetbyMoRecno(moRecNo);
+            MajorReleaseListHelper majorReleaseListHelper = new MajorReleaseListHelper
+            {
+                MrRecno = (spModifications != null && spModifications.MoMrrecno != null) ? Convert.ToInt16(spModifications.MoMrrecno.ToString().Trim()) : 0,
+            };
+            EditAndUpdateDataObject editAndUpdateDataObject = new EditAndUpdateDataObject();
+            editAndUpdateDataObject.spMajorReleaseList = GetMajorReleaseRepository().FullList(majorReleaseListHelper).results;
+            editAndUpdateDataObject.spSoftwareMasterList = GetModificationRepository().GetSPSoftwareMasterByRecNo(spModifications.MoSmrecno != null ? Convert.ToInt16(spModifications.MoSmrecno.ToString().Trim()) : 0);
+            editAndUpdateDataObject.spSupportRequestList = GetSupportRequestsRepository().GetListbySrRecno(spModifications.MoSmrecno != null ? Convert.ToInt16(spModifications.MoSmrecno.ToString().Trim()) : 0);
+            return editAndUpdateDataObject;
+        }
     }
 }

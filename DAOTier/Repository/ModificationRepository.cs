@@ -434,7 +434,7 @@ namespace DAOTeir.Repository
 
         public List<SpSoftwareMaster> GetSPSoftwareMasterByRecNo(int smRecNo)
         {
-            return this._ctx.SpSoftwareMasters.Where(x => x.SmRecno == smRecNo).ToList();
+            return this._ctx.SpSoftwareMasters.Where(x => Convert.ToInt16(x.SmRecno.ToString().Trim()) == smRecNo).ToList();
         }
         public ModificationListEnvelope ModificationListByReleaseNo(ModificationListHelper listHelper)
         {
