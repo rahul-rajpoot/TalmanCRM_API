@@ -229,6 +229,11 @@ namespace DAOTeir.Repository
             SpSupportRequest spSupportRequest = this._ctx.SpSupportRequests.FirstOrDefault(x => x.SrRecno == srRecno);
             return spSupportRequest;
         }
+
+        public List<SpSupportRequest> GetListbySrRecno(int? srRecno)
+        {
+            return this._ctx.SpSupportRequests.Where(x => x.SrRecno == srRecno).ToList();
+        }
         public SpSupportRequest Create(SpSupportRequest spSupportRequest)
         {
             this._ctx.SpSupportRequests.Add(spSupportRequest);
