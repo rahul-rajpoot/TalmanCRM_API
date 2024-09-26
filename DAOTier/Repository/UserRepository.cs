@@ -53,8 +53,9 @@ namespace DAOTeir.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.UtName.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.UtDesc.ToLower().Contains(listHelper.QuickSearch.ToLower())
-                || p.UtCode.ToLower().Contains(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.UtDesc.Contains(listHelper.QuickSearch.ToLower()) || p.UtDesc.Contains(listHelper.QuickSearch)
+                || p.UtCode.Contains(listHelper.QuickSearch.ToLower()) || p.UtCode.Contains(listHelper.QuickSearch));
+
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "UtRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;           
