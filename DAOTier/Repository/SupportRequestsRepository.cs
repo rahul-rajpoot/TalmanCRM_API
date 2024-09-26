@@ -45,7 +45,7 @@ namespace DAOTeir.Repository
                         {
                             foreach (var timesheet in timeSheetList)
                             {
-                                item.SlaHrUsed= item.SlaHrUsed + timesheet.TsMinutes;
+                                item.SlaHrUsed = item.SlaHrUsed + timesheet.TsMinutes;
                             }
                         }
                         item.SlaHrUsed /= 60;
@@ -55,7 +55,7 @@ namespace DAOTeir.Repository
                     {
                         item.validSla = "Invalid";
                     }
-                    if (item.TotalSlaHr > 0 && item.TotalSlaHr<item.SlaHrUsed)
+                    if (item.TotalSlaHr > 0 && item.TotalSlaHr < item.SlaHrUsed)
                     {
                         item.validSla = "Invalid";
                     }
@@ -195,7 +195,7 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.SrBugfix.Equals(listHelper.SrBugfix));
             }
-           
+
             if (listHelper.QuoteStatus > 0 && listHelper.QuoteStatus != null)
             {
                 List<int?> quoteSrRecnoList = this.GetSrRecnoBasisQuoteStatus(listHelper.QuoteStatus);
@@ -228,6 +228,11 @@ namespace DAOTeir.Repository
         {
             SpSupportRequest spSupportRequest = this._ctx.SpSupportRequests.FirstOrDefault(x => x.SrRecno == srRecno);
             return spSupportRequest;
+        }
+
+        public List<SpSupportRequest> GetListbySrRecno(int? srRecno)
+        {
+            return this._ctx.SpSupportRequests.Where(x => x.SrRecno.ToString().Trim() == srRecno.ToString()).ToList();
         }
         public SpSupportRequest Create(SpSupportRequest spSupportRequest)
         {
@@ -444,7 +449,7 @@ namespace DAOTeir.Repository
                     case "quoteStatus":
                         if (filter.value != null)
                         {
-                            listHelper.QuoteStatus = int.Parse( filter.value);
+                            listHelper.QuoteStatus = int.Parse(filter.value);
                         }
                         break;
                     case "invStatus":

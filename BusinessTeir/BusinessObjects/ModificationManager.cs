@@ -1,6 +1,7 @@
 using Business.Facade;
 using BusinessTeir.ExportImport.Export.ReleaseManagemnet;
 using BusinessTeir.Framework.Utils;
+using DAOTeir.ListHelpers;
 using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
@@ -538,12 +539,25 @@ namespace BusinessTeir.BusinessObjects
         {
             List<SpModSrLink> ModLink = GetModSrLinkRepository().GetListByMoNo(modification.MoNo);
             if (ModLink == null && ModLink.Count == 0) return;
-            var msSrNos = ModLink.Select(r => r.MsSrno).ToList();            
+            var msSrNos = ModLink.Select(r => r.MsSrno).ToList();
 
             foreach (var srNo in msSrNos)
             {
                 GetSupportRequestsRepository().UpdateModCompleteStatus(srNo);
             }
+        }
+        public EditAndUpdateDataObject GetEditAndUpdateData(int moRecNo)
+        {
+            SpModification spModifications = GetModificationRepository().GetbyMoRecno(moRecNo);
+            MajorReleaseListHelper majorReleaseListHelper = new MajorReleaseListHelper
+            {
+                MrRecno = (spModifications != null && spModifications.MoMrrecno != null) ? Convert.ToInt16(spModifications.MoMrrecno.ToString().Trim()) : 0,
+            };
+            EditAndUpdateDataObject editAndUpdateDataObject = new EditAndUpdateDataObject();
+            editAndUpdateDataObject.spMajorReleaseList = GetMajorReleaseRepository().FullList(majorReleaseListHelper).results;
+            editAndUpdateDataObject.spSoftwareMasterList = GetModificationRepository().GetSPSoftwareMasterByRecNo(spModifications.MoSmrecno != null ? Convert.ToInt16(spModifications.MoSmrecno.ToString().Trim()) : 0);
+            editAndUpdateDataObject.spSupportRequestList = GetSupportRequestsRepository().GetListbySrRecno(spModifications.MoSmrecno != null ? Convert.ToInt16(spModifications.MoSmrecno.ToString().Trim()) : 0);
+            return editAndUpdateDataObject;
         }
     }
 }

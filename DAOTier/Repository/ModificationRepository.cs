@@ -7,6 +7,7 @@ using Microsoft.IdentityModel.Tokens;
 using DAOTier.UtilDtos;
 using System.Text.RegularExpressions;
 using static iTextSharp.text.pdf.AcroFields;
+using DAOTeir.ListHelpers;
 
 namespace DAOTeir.Repository
 {
@@ -429,6 +430,11 @@ namespace DAOTeir.Repository
                                               .ToList();
             return results;
 
+        }
+
+        public List<SpSoftwareMaster> GetSPSoftwareMasterByRecNo(int smRecNo)
+        {
+            return this._ctx.SpSoftwareMasters.Where(x => Convert.ToInt16(x.SmRecno.ToString().Trim()) == smRecNo).ToList();
         }
         public ModificationListEnvelope ModificationListByReleaseNo(ModificationListHelper listHelper)
         {

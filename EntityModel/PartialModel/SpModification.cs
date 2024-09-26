@@ -94,4 +94,10 @@ namespace EntityModel.Models
         public string? DeleverToCust { get; set; }
     }
 
+    public class EditAndUpdateDataObject
+    {
+        public IEnumerable<SpMajorRelease> spMajorReleaseList { get; set; }
+        public List<SpSoftwareMaster> spSoftwareMasterList { get; set; }
+        public List<SpSupportRequest> spSupportRequestList { get; set; }
+    }
 }
