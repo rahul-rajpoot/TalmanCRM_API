@@ -65,12 +65,12 @@ namespace TalmanCRMAPI.Controllers
             return this._btx.GetClientManager().GetClientListByLoginRecNo(loginRecNo);
         }
 
-        [HttpPost]
-        [Route("delete/{cuRecno}")]
-        public void delete(int cuRecno)
-        {
-            this._btx.GetClientManager().Delete(cuRecno);
-        }
+        //[HttpPost]
+        //[Route("delete/{cuRecno}")]
+        //public void delete(int cuRecno)
+        //{
+        //    this._btx.GetClientManager().Delete(cuRecno);
+        //}
         [HttpGet("allList")]
         public  List<SpClient> ClientAllList()
         {

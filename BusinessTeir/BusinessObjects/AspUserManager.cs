@@ -5,6 +5,7 @@ using DAOTier.ListHelpers;
 using EntityModel.Models;
 using System.Diagnostics.Contracts;
 
+
 namespace BusinessTeir.BusinessObjects
 {
     public class AspUserManager : RootManager
@@ -30,8 +31,9 @@ namespace BusinessTeir.BusinessObjects
                 {
                     var contract = GetContractRepository().Get(aspUser.ContractRecNo);
                     contract.CoUsers = contract.CoUsers + 1;
-                    GetContractRepository().Update(contract);
-                    GetAspUserRepository().Create(aspUser);                    
+                    GetContractRepository().Update(contract);                   
+                    GetAspUserRepository().Create(aspUser);
+                    //aspUser.AddedBy = SignedInUserPrivilege.recno.ToString;
                     transaction.Commit();
                 }
                 catch (Exception e)
