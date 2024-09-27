@@ -112,6 +112,12 @@ namespace BusinessTeir.BusinessObjects
                 }
             }
         }
+
+        public void UpdateQuoteWithMod(UpdateQuoteWithModObject obj)
+        {
+            GetQuotationRepository().UpdateQuoteWithMod(obj);
+        }
+
         public ErrorMessageException PrintQuote(QuotationListHelper listHelper)
         {
             ErrorMessageException response = new ErrorMessageException();
@@ -214,6 +220,11 @@ namespace BusinessTeir.BusinessObjects
         public List<Quotation> getQuotationListbyMoRecno(int moRecno)
         {
             return GetQuotationRepository().getQuotationListbyMoRecno(moRecno);
+        }
+
+        public void ResetQuotationMod(int moRecno)
+        {
+            GetQuotationRepository().ResetQuotationMod(moRecno);
         }
     }
 }

@@ -92,6 +92,21 @@ namespace DAOTeir.Repository
             this._ctx.Quotations.Update(quotation);
             this._ctx.SaveChanges();
         }
+
+        public void UpdateQuoteWithMod(UpdateQuoteWithModObject obj)
+        {
+            string querys = String.Format("Update Quotations set mo_recno={0} where rec_no={1}", obj.modRecNo, obj.quotRecNo);
+            this._ctx.Database.ExecuteSqlRaw(querys);
+            this._ctx.SaveChanges();
+        }
+
+        public void ResetQuotationMod(int moRecno)
+        {
+            string querys = String.Format("Update Quotations set mo_recno=null where rec_no={0}", moRecno);
+            this._ctx.Database.ExecuteSqlRaw(querys);
+            this._ctx.SaveChanges();
+        }
+
         public void CreateQuoteAuditLog(QuoteAuditLog quoteAuditLog)
         {
             this._ctx.QuoteAuditLogs.Add(quoteAuditLog);

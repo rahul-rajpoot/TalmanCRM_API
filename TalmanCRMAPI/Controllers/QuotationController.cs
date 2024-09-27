@@ -74,10 +74,24 @@ namespace TalmanCRMAPI.Controllers
         {
             return this._btx.GetQuotationManager().UpdateMod(quotation);
         }
+
         [HttpGet("getQuotationsListByMoRecno/{moRecno}")]
         public List<Quotation> getQuotationListbyMoRecno(int moRecno)
         {
             return this._btx.GetQuotationManager().getQuotationListbyMoRecno(moRecno);
+        }
+
+        [HttpPost]
+        [Route("UpdateQuoteWithMod/")]
+        public void UpdateQuoteWithMod([FromBody] UpdateQuoteWithModObject obj)
+        {
+            this._btx.GetQuotationManager().UpdateQuoteWithMod(obj);
+        }
+
+        [HttpGet("ResetQuotationMod/{moRecno}")]
+        public void ResetQuotationMod(int moRecno)
+        {
+            this._btx.GetQuotationManager().ResetQuotationMod(moRecno);
         }
     }
 }
