@@ -19,15 +19,22 @@ namespace TalmanCRMAPI.Controllers
             return envelope;
         }
         [HttpGet("{Id}")]
-        public Emailtemplate GetEmailTemplateListByid(int id)
+        public Emailtemplate GetEmailTemplateListByid(int Id)
         {
-            return this._btx.GetEmailTemplateManager().Get(id);
+            return this._btx.GetEmailTemplateManager().Get(Id);
         }
         [HttpPost]
         [Route("Create/")]
         public Emailtemplate saveEmailTemplate([FromBody] Emailtemplate emailtemplate)
         {
             this._btx.GetEmailTemplateManager().Create(emailtemplate);
+            return emailtemplate;
+        }
+        [HttpPost]
+        [Route("Update/")]
+        public Emailtemplate updateEmailTemplate([FromBody] Emailtemplate emailtemplate)
+        {
+            this._btx.GetEmailTemplateManager().Update(emailtemplate);
             return emailtemplate;
         }
 
@@ -37,6 +44,11 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetEmailTemplateManager().Delete(id);
         }
+        //[HttpGet("{RsRecno}")]
+        //public Emailtemplate GetEmailtemplate(int RsRecno)
+        //{
+        //    return this._btx.GetEmailTemplateManager().Get(RsRecno);
+        //}
     }
 }
 

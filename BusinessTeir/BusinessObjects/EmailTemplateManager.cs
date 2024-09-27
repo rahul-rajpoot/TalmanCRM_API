@@ -45,9 +45,9 @@ namespace BusinessTeir.BusinessObjects
             }
         }
 
-        public Emailtemplate Get(int id)
+        public Emailtemplate Get(int Id)
         {
-            Emailtemplate emailtemplate = GetEmailTemplateRepository().Get(id);
+            Emailtemplate emailtemplate = GetEmailTemplateRepository().Get(Id);
             /*if (!String.IsNullOrEmpty(spClient.CuType))
             {
                 spClient.CuType = spClient.CuType.Trim();

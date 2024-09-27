@@ -54,9 +54,9 @@ namespace DAOTeir.Repository
             return query;
 
         }
-        public Emailtemplate Get(int id)
+        public Emailtemplate Get(int Id)
         {
-            Emailtemplate emailtemplate = this._ctx.Emailtemplates.FirstOrDefault(x => x.Id == id);
+            Emailtemplate emailtemplate = this._ctx.Emailtemplates.FirstOrDefault(x => x.Id == Id);
             return emailtemplate;
         }
 
