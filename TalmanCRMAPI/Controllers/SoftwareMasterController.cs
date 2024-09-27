@@ -1,4 +1,4 @@
-﻿ using DAOTier.ListEnvelopes;
+﻿using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -88,8 +88,6 @@ namespace TalmanCRMAPI.Controllers
             List<SpSoftwareMaster> list = this._btx.GetSoftwareMasterManager().GetprogramList(releaseNo);
             return list;
         }
-
-
 
         [HttpGet("programList")]
         public SoftwareMasterListEnvelope SoftwareMasterListForProgram([FromQuery] SoftwareMasterListHelper listHelper)
