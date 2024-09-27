@@ -20,18 +20,21 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<Quotation> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
-            foreach (Quotation quatation in list) {
+            foreach (Quotation quatation in list)
+            {
                 SpClient? spClient = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(quatation.CuRecNo));
                 if (spClient != null)
                 {
                     quatation.ClientName = spClient.CuName;
                 }
                 SpStaff? staff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(quatation.CreatedBy));
-                if (staff != null) {
-                    quatation.CreatedByName= staff.SfName;
+                if (staff != null)
+                {
+                    quatation.CreatedByName = staff.SfName;
                 }
-                SpContact? contact= this._ctx.SpContacts.FirstOrDefault(x=>x.CtRecno.Equals(quatation.CuCtRecno));
-                if (contact != null) {
+                SpContact? contact = this._ctx.SpContacts.FirstOrDefault(x => x.CtRecno.Equals(quatation.CuCtRecno));
+                if (contact != null)
+                {
                     quatation.contactName = contact.CtName;
                     quatation.ctName = contact.CtName;
                 }
@@ -54,22 +57,22 @@ namespace DAOTeir.Repository
         {
             IQueryable<Quotation> query = this._ctx.Quotations;
             var predicate = PredicateBuilder.True<Quotation>();
-            if (listHelper.RecNo>0)
+            if (listHelper.RecNo > 0)
             {
                 predicate = predicate.And(p => p.RecNo.Equals(listHelper.RecNo));
             }
-            if (listHelper.CuRecNo > 0 && listHelper.CuRecNo!=null)
+            if (listHelper.CuRecNo > 0 && listHelper.CuRecNo != null)
             {
                 predicate = predicate.And(p => p.CuRecNo.Equals(listHelper.CuRecNo));
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.QuoteNo.ToLower().Contains(listHelper.QuickSearch.ToLower()) 
+                predicate = predicate.And(p => p.QuoteNo.ToLower().Contains(listHelper.QuickSearch.ToLower())
                 || p.Title.ToLower().Contains(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "RecNo" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
-            
+
         }
         public Quotation Get(int Id)
         {
@@ -133,11 +136,11 @@ namespace DAOTeir.Repository
 
         public List<Quotation> GetQuotationListBySrRecno(int srRecno)
         {
-            return this._ctx.Quotations.Where(x=>x.SrRecno.Equals(srRecno)).ToList();
+            return this._ctx.Quotations.Where(x => x.SrRecno.Equals(srRecno)).ToList();
         }
         public List<Quotation> getQuotationListbyMoRecno(int moRecno)
         {
-            return null; /*this._ctx.Quotations.Where(x => x.MoRecno.Equals(moRecno)).ToList();*/
+            return this._ctx.Quotations.Where(x => x.MoRecno.ToString().Trim() == moRecno.ToString().Trim()).ToList();
         }
     }
 }
