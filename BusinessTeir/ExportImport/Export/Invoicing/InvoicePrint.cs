@@ -173,9 +173,9 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             _headerTable1.AddCell(cellHeader5);
 
             Phrase phrase = new Phrase();
-            phrase.Add(new Chunk(invoice.BillBuildingName + " ", font2));
+            phrase.Add(new Chunk(invoice.BillBuildingName + " " ?? " ", font2));
             //phrase.Add(new Chunk(invoice.BillState + "  ", font2));
-            phrase.Add(new Chunk(invoice.BillStreetName, font2));
+            phrase.Add(new Chunk(invoice.BillStreetName ?? " ", font2));
 
 
             PdfPCell cellHeader6 = new PdfPCell(phrase);
@@ -184,7 +184,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             //cellHeader6.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
             _headerTable1.AddCell(cellHeader6);
 
-            PdfPCell cellHeader7 = new PdfPCell(new Phrase(invoice.InvoiceNumber, font2));
+            PdfPCell cellHeader7 = new PdfPCell(new Phrase(invoice.InvoiceNumber ?? " ", font2));
             cellHeader7.Border = 0;
             //cellHeader7.PaddingTop = 20;
             cellHeader7.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
@@ -206,9 +206,9 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
 
 
             Phrase phrase1 = new Phrase();
-            phrase1.Add(new Chunk(invoice.BillCountry + "  ", font2));
-            phrase1.Add(new Chunk(invoice.BillState + "  ", font2));
-            phrase1.Add(new Chunk(invoice.BillPostcode, font2));    
+            phrase1.Add(new Chunk(invoice.BillCountry + "  " ?? " ", font2));
+            phrase1.Add(new Chunk(invoice.BillState + "  " ?? " ", font2));
+            phrase1.Add(new Chunk(invoice.BillPostcode ?? " ", font2));    
 
             // Create the cell with the formatted phrase
             PdfPCell cellHeader10 = new PdfPCell(phrase1);
@@ -223,7 +223,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             ////cellHeader10.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
             //_headerTable1.AddCell(cellHeader10);
 
-            PdfPCell cellHeader11 = new PdfPCell(new Phrase((invoice.DueDate).ToString("dd/MM/yyyy"), font2));
+            PdfPCell cellHeader11 = new PdfPCell(new Phrase((invoice.DueDate).ToString("dd/MM/yyyy") ?? " ", font2));
             cellHeader11.Border = 0;
             //cellHeader11.PaddingTop = 20;
             cellHeader11.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
@@ -251,14 +251,14 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             //cellHeader14.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
             _headerTable1.AddCell(cellHeader14);
 
-            PdfPCell cellHeader15 = new PdfPCell(new Phrase("$" + (invoice.InvoiceTotalInclGst), font2));
+            PdfPCell cellHeader15 = new PdfPCell(new Phrase("$" + (invoice.InvoiceTotalInclGst) ?? " ", font2));
             cellHeader15.Border = 0;
             //cellHeader15.PaddingTop = 20;
             cellHeader15.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
             _headerTable1.AddCell(cellHeader15);
 
 
-            PdfPCell cellHeader16 = new PdfPCell(new Phrase("Date " + (invoice.InvoiceDate).ToString("dd/MM/yyyy"), font2));
+            PdfPCell cellHeader16 = new PdfPCell(new Phrase("Date " + (invoice.InvoiceDate).ToString("dd/MM/yyyy") ?? " ", font2));
             cellHeader16.Border = 0;
             //cellHeader16.PaddingTop = -14;
             //cellHeader16.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
@@ -360,7 +360,7 @@ namespace BusinessTeir.ExportImport.Export.Invoicing
             {
 
 
-                PdfPCell cellHeader27 = new PdfPCell(new Phrase("This invoice is payable   " + (invoice.DueDate).ToString("dd/MM/yyyy"), font8));
+                PdfPCell cellHeader27 = new PdfPCell(new Phrase("This invoice is payable   " + (invoice.DueDate).ToString("dd/MM/yyyy") ?? " ", font8));
                 cellHeader27.Border = 0;
                 cellHeader27.PaddingTop = 35;
                 //cellHeader27.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
