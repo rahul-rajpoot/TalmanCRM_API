@@ -60,22 +60,9 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 { 
-                    //string filePath = @"C:\SrAttachment\"; // Replace with your desired file path
-                    //if (!Directory.Exists(filePath))
-                    //{
-                    //    // If it does not exist, create the directory
-                    //    Directory.CreateDirectory(filePath);
-                    //}
                     GetAttachmentRepository().Create(spAttachment);
-                    //filePath = filePath + spAttachment.AtRecno+"_"+spAttachment.AtFname ;
-
                     string fileName = string.Format("{0}_{1}", spAttachment.AtRecno, spAttachment.AtFname);
                     string filePath = UploadFileHelper.SaveFileOnNetwork(fileName, spAttachment.AttachmentContent);
-                    //using (FileStream fileStream = new FileStream(filePath, FileMode.Create))
-                    //using (BinaryWriter writer = new BinaryWriter(fileStream))
-                    //{
-                    //    writer.Write(spAttachment.AttachmentContent);
-                    //}
                     spAttachment.AtFname = filePath;
                     spAttachment.AtUpdate = DateTime.Now;
                     spAttachment.AtCrdate = DateTime.Now;
@@ -98,19 +85,9 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-                    string filePath = @"C:\ModAttachment\"; // Replace with your desired file path
-                    if (!Directory.Exists(filePath))
-                    {
-                        // If it does not exist, create the directory
-                        Directory.CreateDirectory(filePath);
-                    }
                     GetAttachmentRepository().Create(spAttachment);
-                    filePath = filePath + spAttachment.AtRecno + "_" + spAttachment.AtFname;
-                    using (FileStream fileStream = new FileStream(filePath, FileMode.Create))
-                    using (BinaryWriter writer = new BinaryWriter(fileStream))
-                    {
-                        writer.Write(spAttachment.AttachmentContent);
-                    }
+                    string fileName = string.Format("{0}_{1}", spAttachment.AtRecno, spAttachment.AtFname);
+                    string filePath = UploadFileHelper.SaveFileOnNetwork(fileName, spAttachment.AttachmentContent);
                     spAttachment.AtUpdate = DateTime.Now;
                     spAttachment.AtCrdate = DateTime.Now;
                     spAttachment.AtCrsfrn = this._signedInUserPrivilege.recno;
