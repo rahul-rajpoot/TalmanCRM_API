@@ -33,23 +33,29 @@ namespace DAOTeir.Repository
             
             IQueryable<Emailtemplate> query = this._ctx.Emailtemplates;
             var predicate = PredicateBuilder.True<Emailtemplate>();
-           /* if (!String.IsNullOrEmpty(listHelper.CuName))
+            if (!String.IsNullOrEmpty(listHelper.Name))
             {
-                predicate = predicate.And(p => p.CuName.Equals(listHelper.CuName));
+                predicate = predicate.And(p => p.Name.Contains(listHelper.Name));
+            }
+            if (!String.IsNullOrEmpty(listHelper.TemplateType))
+            {
+                predicate = predicate.And(p => p.TemplateType.Contains(listHelper.TemplateType));
+            }
+            if (!String.IsNullOrEmpty(listHelper.Subject))
+            {
+                predicate = predicate.And(p => p.Subject.Contains(listHelper.Subject));
+            }
+            if (!String.IsNullOrEmpty(listHelper.Events))
+            {
+                predicate = predicate.And(p => p.Events.Contains(listHelper.Events));
             }
 
-           
-            if (listHelper.StartDate != null && listHelper.EndDate != null)
+            if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                DateTime StartDate = listHelper.StartDate == null ? DateTime.Now : DateTime.Parse(listHelper.StartDate);
-                DateTime EndDate = listHelper.EndDate == null ? DateTime.Now : DateTime.Parse(listHelper.EndDate);
-                predicate = predicate.And(p => p.CuCrdate >= StartDate && p.CuCrdate <= EndDate);
-            }*/
-           
-            /*if (!String.IsNullOrEmpty(listHelper.QuickSearch))
-            {
-                predicate = predicate.And(p => p.CuName.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.CuAdd1.ToLower().StartsWith(listHelper.QuickSearch.ToLower()) || p.CuAdd2.StartsWith(listHelper.QuickSearch) || p.CuTown.StartsWith(listHelper.QuickSearch) || p.CuNo.StartsWith(listHelper.QuickSearch));
-            }*/
+                predicate = predicate.And(p => p.Name.Contains(listHelper.QuickSearch.ToLower()) || p.Name.Contains(listHelper.QuickSearch)
+                 || p.TemplateType.Contains(listHelper.QuickSearch.ToLower()) || p.TemplateType.Contains(listHelper.QuickSearch)
+                 || p.Subject.Contains(listHelper.QuickSearch.ToLower()) || p.Subject.Contains(listHelper.QuickSearch));
+            }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "Id" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
 
@@ -93,6 +99,59 @@ namespace DAOTeir.Repository
                 throw new Exception("Problem while deleting Client from DB: " + e.Message, e);
             }
         }
-
+        public void onMarkEnableEmailTemplate(int Id)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[Emailtemplate] SET is_enable ='{1}' WHERE id = {0}", Id, 1);
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
+        }
+        public void onMarkDisabledEmailTemplate(int Id)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[Emailtemplate] SET is_enable ='{1}' WHERE id = {0}", Id, 0);
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
+        }
+        public void onMarkDefaultEmailTemplate(int Id)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[Emailtemplate] SET is_default ='{1}' WHERE id = {0}", Id, 1);
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
+        }       
     }
 }

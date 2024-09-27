@@ -44,11 +44,21 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetEmailTemplateManager().Delete(id);
         }
-        //[HttpGet("{RsRecno}")]
-        //public Emailtemplate GetEmailtemplate(int RsRecno)
-        //{
-        //    return this._btx.GetEmailTemplateManager().Get(RsRecno);
-        //}
+        [Route("MarkEnable/{Id}")]
+        public void onMarkEnableEmailTemplate(int Id)
+        {
+            this._btx.GetEmailTemplateManager().onMarkEnableEmailTemplate(Id);
+        }
+        [Route("MarkDisabled/{Id}")]
+        public void onMarkDisabledEmailTemplate(int Id)
+        {
+            this._btx.GetEmailTemplateManager().onMarkDisabledEmailTemplate(Id);
+        }
+        [Route("MarkDefault/{Id}")]
+        public void onMarkDefaultEmailTemplate(int Id)
+        {
+            this._btx.GetEmailTemplateManager().onMarkDefaultEmailTemplate(Id);
+        }
     }
 }
 

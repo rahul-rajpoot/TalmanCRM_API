@@ -7,6 +7,7 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using static iTextSharp.text.pdf.AcroFields;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -32,8 +33,7 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
-
-
+                    emailtemplate.IsEnable = true;
                     GetEmailTemplateRepository().Create(emailtemplate);
                     transaction.Commit();
                 }
@@ -92,7 +92,18 @@ namespace BusinessTeir.BusinessObjects
             GetEmailTemplateRepository().Delete(id);
         }
 
-
+        public void onMarkEnableEmailTemplate(int Id)
+        {
+            GetEmailTemplateRepository().onMarkEnableEmailTemplate(Id);
+        }
+        public void onMarkDisabledEmailTemplate(int Id)
+        {
+            GetEmailTemplateRepository().onMarkDisabledEmailTemplate(Id);
+        }
+        public void onMarkDefaultEmailTemplate(int Id)
+        {
+            GetEmailTemplateRepository().onMarkDefaultEmailTemplate(Id);
+        }
 
     }
 }
