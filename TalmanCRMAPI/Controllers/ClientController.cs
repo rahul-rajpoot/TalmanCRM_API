@@ -115,6 +115,12 @@ namespace TalmanCRMAPI.Controllers
             ClientListEnvelope envelope = this._btx.GetClientManager().GetDropdownList();
             return envelope;
         }
+        [HttpPost]
+        [Route("onClientStatusChange/{CuRecno}/{Status}")]
+        public void ChangeStatus(int cuRecno, bool status)
+        {
+            this._btx.GetClientManager().OnClientStatusChange(cuRecno, status);
+        }
     }
 }
 

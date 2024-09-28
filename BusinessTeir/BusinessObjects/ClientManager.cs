@@ -331,5 +331,14 @@ namespace BusinessTeir.BusinessObjects
             }
             return response;
         }
+
+        public void OnClientStatusChange(int cuRecno, bool status)
+        {
+            SpClient spClient = GetClientRepository().GetRecNo(cuRecno);
+            if (spClient != null) { 
+                spClient.CuObsolF = status;
+                GetClientRepository().Update(spClient);
+            }
+        }
     }
 }
