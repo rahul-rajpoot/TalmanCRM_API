@@ -78,7 +78,8 @@ namespace BusinessTeir.BusinessObjects
                         }
                         else
                         {
-                            response.errorMsg = "Record all ready exist for this year -" + cpiIncreement.Years + " and customer -" + cpiIncreement.ClientRecNo;
+                            SpClient client = GetClientRepository().GetRecNo(cpiIncreement.ClientRecNo);
+                            response.errorMsg = "Record all ready exist for this year -" + cpiIncreement.Years + " and customer -" + client.clientNameWithNo;
                         }
                     }
 
