@@ -68,7 +68,18 @@ namespace TalmanCRMAPI.Controllers
             ContactListEnvelope envelope = this._btx.GetSpContactsManager().GetAllDropdownList();
             return envelope;
         }
-
+        [HttpPost]
+        [Route("ChangeStatus/{CtRecno}/{Status}")]
+        public void ChangeStatus(int ctRecno, bool status)
+        {
+            this._btx.GetSpContactsManager().ChangeStatus(ctRecno, status);
+        }
+        [HttpPost]
+        [Route("DetailConfirm/{CtRecno}")]
+        public void DetailConfirm(int ctRecno)
+        {
+            this._btx.GetSpContactsManager().DetailConfirm(ctRecno);
+        }
     }
 }
 

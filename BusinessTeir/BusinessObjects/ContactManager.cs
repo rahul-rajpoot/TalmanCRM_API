@@ -20,7 +20,7 @@ namespace BusinessTeir.BusinessObjects
             return GetContactRepository().GetListEnvelope(listHelper);
         }
         public void Create(SpContact spContact)
-        {   
+        {
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
@@ -40,9 +40,7 @@ namespace BusinessTeir.BusinessObjects
                             LoginId = spContact.CtCrmlogid,
                             Password = spContact.CtCrmpaswrd,
                             UserType = "C",
-                            Name = spContact.CtName,
-                            Status = 1,
-                            AuthToken = Guid.NewGuid().ToString()
+                            Name = spContact.CtName
                         };
                         login = GetLoginRepository().Create(createLogin);
                     }
@@ -158,6 +156,18 @@ namespace BusinessTeir.BusinessObjects
         public ContactListEnvelope GetAllDropdownList()
         {
             return GetContactRepository().GetAllDropdownList();
+        }
+
+        public void ChangeStatus(int ctRecno, bool status)
+        {
+            GetContactRepository().ChangeStatus(ctRecno, status);
+        }
+
+        public void DetailConfirm(int ctRecno)
+        {
+            SpContact spContact = GetContactRepository().Get(ctRecno);
+            spContact.CtCnfrmdt = DateTime.Now;
+            GetContactRepository().Update(spContact);
         }
     }
 }

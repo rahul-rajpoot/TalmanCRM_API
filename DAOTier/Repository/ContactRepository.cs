@@ -5,6 +5,7 @@ using DAOTier.ListHelpers;
 using Microsoft.EntityFrameworkCore;
 using DAOTier.UtilDtos;
 using System.Text.RegularExpressions;
+using NodaTime;
 
 namespace DAOTeir.Repository
 {
@@ -158,15 +159,11 @@ namespace DAOTeir.Repository
                     case "ctCurecno":
                         filter.value = filter.value == "null" ? null : filter.value;
                         if (filter.value != null)
-                        {                          
+                        {
                             listHelper.CtCurecno = int.Parse(filter.value);
                         }
-                        break;
 
-                    case "cuType":
-                        listHelper.CuType = filter.value == "null" ? null : filter.value;
                         break;
-
                     case "ctState":
                         listHelper.CtState = filter.value == "null" ? null : filter.value;
                         break;
@@ -187,5 +184,20 @@ namespace DAOTeir.Repository
             return spContact;
         }
 
+        public void ChangeStatus(int ctRecno, bool status)
+        {
+            if (status == true)
+            {
+                String query = String.Format("UPDATE spContacts SET ct_obsol_f='{0}'WHERE ct_recno={1} ", status, ctRecno);
+                this._ctx.Database.ExecuteSqlRaw(query);
+                this._ctx.SaveChanges();
+            }
+            if (status == false)
+            {
+                String query = String.Format("UPDATE spContacts SET ct_obsol_f='{0}' WHERE ct_recno={1} ", status, ctRecno);
+                this._ctx.Database.ExecuteSqlRaw(query);
+                this._ctx.SaveChanges();
+            }
+        }
     }
 }
