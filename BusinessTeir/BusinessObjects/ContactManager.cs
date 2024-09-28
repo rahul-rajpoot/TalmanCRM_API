@@ -31,16 +31,18 @@ namespace BusinessTeir.BusinessObjects
                     spContact.CtBirthdt = DateTime.Now;
                     spContact.CtChgdate = DateTime.Now;
                     spContact.CtCnfrmdt = DateTime.Now;
+                    spContact.CtCrmlogid = spContact.CtEmail;
                     GetContactRepository().Create(spContact);
                     Login login = GetLoginRepository().GetByLoginId(spContact.CtCrmlogid);
                     if (login == null && spContact.CtCrmstatusf == true)
                     {
                         Login createLogin = new Login
                         {
-                            LoginId = spContact.CtCrmlogid,
+                            LoginId = spContact.CtEmail,
                             Password = spContact.CtCrmpaswrd,
                             UserType = "C",
-                            Name = spContact.CtName
+                            Name = spContact.CtName,
+                            AuthToken = new Guid().ToString(),
                         };
                         login = GetLoginRepository().Create(createLogin);
                     }
