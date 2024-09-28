@@ -1,4 +1,5 @@
 ﻿
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -24,10 +25,9 @@ namespace TalmanCRMAPI.Controllers
         }
         [HttpPost]
         [Route("Create/")]
-        public SpProject SaveProject([FromBody] SpProject PjRecno)
+        public ErrorMessageException SaveProject([FromBody] SpProject PjRecno)
         {
-            this._btx.GetProjectManager().Create(PjRecno);
-            return PjRecno;
+            return this._btx.GetProjectManager().Create(PjRecno);
         }
         [HttpPost]
         [Route("Update/")]

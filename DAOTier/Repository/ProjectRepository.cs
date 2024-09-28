@@ -219,5 +219,10 @@ namespace DAOTeir.Repository
                 }
             }
         }
+        public SpProject GetByPjNo(string? pjNo)
+        {
+            SpProject? spProject = this._ctx.SpProjects.FirstOrDefault(x => x.PjNo == pjNo);
+            return spProject;
+        }
     }
 }

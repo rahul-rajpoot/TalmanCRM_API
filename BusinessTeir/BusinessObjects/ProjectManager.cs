@@ -1,7 +1,9 @@
 ﻿using BusinessTeir.Framework.Utils;
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -19,24 +21,35 @@ namespace BusinessTeir.BusinessObjects
             }
             return GetProjectRepository().GetListEnvelope(listHelper);
         }
-        public void Create(SpProject spProject)
+        public ErrorMessageException Create(SpProject spProject)
         {
+            ErrorMessageException response = new ErrorMessageException();
+
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
                 {
-                    spProject.PjCrlogin = "  ";
-                    spProject.PjUplogin = "  ";
+                    var projNo = GetProjectRepository().GetByPjNo(spProject.PjNo);
+                    if (projNo == null)
+                    {
+                        spProject.PjCrlogin = "  ";
+                        spProject.PjUplogin = "  ";
 
-                    GetProjectRepository().Create(spProject);
-                    transaction.Commit();
+                        GetProjectRepository().Create(spProject);
+                        transaction.Commit();
+                    }
+                    else {
+                        response.errorMsg = "Project No " + spProject.PjNo + "  is Already Exists. ";
+                    }
                 }
                 catch (Exception e)
                 {
                     transaction.Rollback();
                     throw new Exception("Problem while creating project it's dependents in DB: " + e.StackTrace);
+                    response.errorMsg = e.Message;
                 }
             }
+            return response;
         }
         public void Update(SpProject spProject)
         {
