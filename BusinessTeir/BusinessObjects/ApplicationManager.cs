@@ -1,4 +1,5 @@
 ﻿using BusinessTeir.Framework.Utils;
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -19,28 +20,40 @@ namespace BusinessTeir.BusinessObjects
             }
             return GetApplicationRepository().GetListEnvelope(listHelper);
         }
-        public void Create(SpApplication spApplication)
+        public ErrorMessageException Create(SpApplication spApplication)
         {
+            ErrorMessageException response = new ErrorMessageException();
+
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
                 {
-                    spApplication.AmChgdate = DateTime.Now;
-                    spApplication.AmUpdate = DateTime.Now;
-                    spApplication.Status = 1;
-                    if (spApplication.createamCrdate != null)
+                    var appCode = GetApplicationRepository().GetByCode(spApplication.AmCode);
+                    if (appCode == null)
                     {
-                        spApplication.AmCrdate = (DateTime)spApplication.createamCrdate;
+                        spApplication.AmChgdate = DateTime.Now;
+                        spApplication.AmUpdate = DateTime.Now;
+                        spApplication.Status = 1;
+                        if (spApplication.createamCrdate != null)
+                        {
+                            spApplication.AmCrdate = (DateTime)spApplication.createamCrdate;
+                        }
+                        GetApplicationRepository().Create(spApplication);
+                        transaction.Commit();
                     }
-                    GetApplicationRepository().Create(spApplication);                    
-                    transaction.Commit();
+                    else
+                    {
+                        response.errorMsg = "Application Code "+ spApplication.AmCode + "  is Already Exists. ";
+                    }
                 }
                 catch (Exception e)
                 {
                     transaction.Rollback();
                     throw new Exception("Problem while creating Aplication it's dependents in DB: " + e.StackTrace);
+                    response.errorMsg = e.Message;
                 }
             }
+            return response;
         }
         public void Update(SpApplication spApplication)
         {

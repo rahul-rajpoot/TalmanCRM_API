@@ -145,5 +145,10 @@ namespace DAOTeir.Repository
                 }
             }
         }
+        public SpApplication GetByCode(string? Code)
+        {
+            SpApplication? application = this._ctx.SpApplications.FirstOrDefault(x => x.AmCode == Code);
+            return application;
+        }
     }
 }

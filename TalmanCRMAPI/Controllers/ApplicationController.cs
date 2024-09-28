@@ -1,4 +1,5 @@
 ﻿
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -24,10 +25,9 @@ namespace TalmanCRMAPI.Controllers
         }
         [HttpPost]
         [Route("Create/")]
-        public SpApplication SaveApplication([FromBody] SpApplication spApplication)
+        public ErrorMessageException SaveApplication([FromBody] SpApplication spApplication)
         {
-            this._btx.GetApplicationManager().Create(spApplication);
-            return spApplication;
+            return this._btx.GetApplicationManager().Create(spApplication);
         }
         [HttpPost]
         [Route("Update/")]
