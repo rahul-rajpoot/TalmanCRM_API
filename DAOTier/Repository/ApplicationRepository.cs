@@ -52,13 +52,6 @@ namespace DAOTeir.Repository
                 predicate = predicate.And(p => p.AmCode.Contains(listHelper.QuickSearch.ToLower()) || p.AmCode.Contains(listHelper.QuickSearch)
                 || p.AmGendesc.Contains(listHelper.QuickSearch.ToLower()) || p.AmGendesc.Contains(listHelper.QuickSearch)
                 || p.AmDetdesc.Contains(listHelper.QuickSearch.ToLower()) || p.AmDetdesc.Contains(listHelper.QuickSearch));
-
-
-                //predicate = predicate.And(p => p.CsSystype.Contains(listHelper.QuickSearch.ToLower()) || p.CsSystype.Contains(listHelper.QuickSearch) || p.CsDesc.Contains(listHelper.QuickSearch.ToLower()) || p.CsDesc.Contains(listHelper.QuickSearch));
-
-
-
-
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "AmRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;

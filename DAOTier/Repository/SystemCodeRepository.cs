@@ -118,5 +118,10 @@ namespace DAOTeir.Repository
         {
             throw new NotImplementedException();
         }
+        public SpClientSystem GetBySysCode(string? Code)
+        {
+            SpClientSystem? spClientSystem = this._ctx.SpClientSystems.FirstOrDefault(x => x.CsSystem == Code);
+            return spClientSystem;
+        }
     }
 }

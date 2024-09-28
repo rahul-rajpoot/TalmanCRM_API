@@ -1,4 +1,5 @@
 ﻿
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -24,10 +25,9 @@ namespace TalmanCRMAPI.Controllers
         }
         [HttpPost]
         [Route("Create/")]
-        public SpClientSystem SaveSystemCode([FromBody] SpClientSystem CsRecno)
+        public ErrorMessageException SaveSystemCode([FromBody] SpClientSystem CsRecno)
         {
-            this._btx.GetSystemCodeManager().Create(CsRecno);
-            return CsRecno;
+            return this._btx.GetSystemCodeManager().Create(CsRecno);             
         }
         [HttpPost]
         [Route("Update/")]

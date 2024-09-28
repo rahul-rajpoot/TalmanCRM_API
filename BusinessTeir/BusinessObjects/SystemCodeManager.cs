@@ -1,7 +1,9 @@
 ﻿using BusinessTeir.Framework.Utils;
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -19,24 +21,37 @@ namespace BusinessTeir.BusinessObjects
             }
             return GetSystemCodeRepository().GetListEnvelope(listHelper);
         }
-        public void Create(SpClientSystem spSystemCode)
+        public ErrorMessageException Create(SpClientSystem spSystemCode)
         {
+            ErrorMessageException response = new ErrorMessageException();
+
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
                 {
-                    spSystemCode.CsCrlogin = "  ";
-                    spSystemCode.CsUplogin = "  ";
-                    spSystemCode.CsCrdate=DateTime.Now;
-                    GetSystemCodeRepository().Create(spSystemCode);
-                    transaction.Commit();
+                    var SysCode = GetSystemCodeRepository().GetBySysCode(spSystemCode.CsSystem);
+                    if (SysCode == null)
+                    {
+                        spSystemCode.CsCrlogin = "  ";
+                        spSystemCode.CsUplogin = "  ";
+                        spSystemCode.CsCrdate = DateTime.Now;
+                        spSystemCode.CsUpdate = DateTime.Now;
+                        spSystemCode.CsChgdate = DateTime.Now;
+                        GetSystemCodeRepository().Create(spSystemCode);
+                        transaction.Commit();
+                    }
+                    else {
+                        response.errorMsg = "System Code " + spSystemCode.CsSystem + "  is Already Exists. ";
+                    }
                 }
                 catch (Exception e)
                 {
                     transaction.Rollback();
                     throw new Exception("Problem while creating System Codes it's dependents in DB: " + e.StackTrace);
+                    response.errorMsg = e.Message;
                 }
             }
+            return response;
         }
         public void Update(SpClientSystem spSystemCode)
         {
