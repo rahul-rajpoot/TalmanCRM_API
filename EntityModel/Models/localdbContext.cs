@@ -3404,6 +3404,7 @@ public partial class localdbContext : DbContext
                 .HasDefaultValue("")
                 .IsFixedLength()
                 .HasColumnName("sm_versno");
+            entity.Property(e => e.Status).HasColumnName("status");
         });
 
         modelBuilder.Entity<SpSrbudgetHour>(entity =>

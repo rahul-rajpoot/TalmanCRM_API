@@ -121,6 +121,8 @@ public partial class SpSoftwareMaster
 
     public bool SmVdfstat { get; set; }
 
+    public int? Status { get; set; }
+
     public virtual ICollection<SpClientSoftware> SpClientSoftwares { get; set; } = new List<SpClientSoftware>();
 
     public virtual ICollection<SpZip> SpZips { get; set; } = new List<SpZip>();
