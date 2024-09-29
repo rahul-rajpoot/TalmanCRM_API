@@ -40,17 +40,20 @@ namespace BusinessTeir.BusinessObjects
                         }
                         GetApplicationRepository().Create(spApplication);
                         transaction.Commit();
+                        response.success = true;
                     }
                     else
                     {
+                        response.success = false;
                         response.errorMsg = "Application Code "+ spApplication.AmCode + "  is Already Exists. ";
                     }
                 }
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while creating Aplication it's dependents in DB: " + e.StackTrace);
+                    response.success = false;
                     response.errorMsg = e.Message;
+                    throw new Exception("Problem while creating Aplication it's dependents in DB: " + e.StackTrace);
                 }
             }
             return response;

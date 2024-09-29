@@ -1,7 +1,9 @@
 using BusinessTeir.Framework.Utils;
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace BusinessTeir.BusinessObjects
 {
@@ -24,19 +26,40 @@ namespace BusinessTeir.BusinessObjects
         {
             return GetItemRepository().Get(RecNo);
         }
-        public void Create(Item item)
+        public ErrorMessageException Create(Item item)
         {
+            ErrorMessageException response = new ErrorMessageException();
+
             if (item.RecNo > 0)
             {
-                this.Update(item);
-                return;
+                var itemCode1 = GetItemRepository().GetByCodeFilter(item.Code);
+                if (itemCode1 == null)
+                {
+
+                    this.Update(item);
+                    return response;
+                }
+                else
+                {
+                    response.errorMsg = "Item Code " + item.Code + "  is Already Exists. ";
+                }
             }
-            GetItemRepository().Create(item);
+            var itemCode = GetItemRepository().GetByCodeFilter(item.Code);
+            if (itemCode == null)
+            {
+                GetItemRepository().Create(item);
+            }
+            else
+            {
+                response.errorMsg = "Item Code " + item.Code + "  is Already Exists. ";
+            }
+
+            return response;
         }
-       /* public void Update(Item item)
-        {
-            GetItemRepository().Update(item);
-        }*/
+        /* public void Update(Item item)
+         {
+             GetItemRepository().Update(item);
+         }*/
 
         public void DeleteItem(int RecNo)
         {
@@ -50,6 +73,14 @@ namespace BusinessTeir.BusinessObjects
         public ItemListEnvelope AllItemList(ItemListHelper listHelper)
         {
           return  GetItemRepository().AllItemList(listHelper);
+        }
+        public void onMarkAvailableItems(int RecNo)
+        {
+            GetItemRepository().onMarkAvailableItems(RecNo);
+        }
+        public void onMarkUnavailableItems(int RecNo)
+        {
+            GetItemRepository().onMarkUnavailableItems(RecNo);
         }
     }
 }

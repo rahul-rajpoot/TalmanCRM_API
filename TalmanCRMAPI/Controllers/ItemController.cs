@@ -1,4 +1,5 @@
 
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -30,9 +31,9 @@ namespace TalmanCRMAPI.Controllers
         }
 
         [HttpPost("Create")]
-        public void CreateItem([FromBody] Item item)
+        public ErrorMessageException CreateItem([FromBody] Item item)
         {
-            this._btx.GetItemManager().Create(item);
+            return this._btx.GetItemManager().Create(item);
         }
         [HttpPost("Update/")]
         public Item UpdateItem([FromBody] Item item)
@@ -45,7 +46,16 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetItemManager().DeleteItem(id);
         }
-
+        [Route("MarkAvailable/{RecNo}")]
+        public void onMarkAvailableItems(int RecNo)
+        {
+            this._btx.GetItemManager().onMarkAvailableItems(RecNo);
+        }
+        [Route("MarkUnavailable/{RecNo}")]
+        public void onMarkUnavailableItems(int RecNo)
+        {
+            this._btx.GetItemManager().onMarkUnavailableItems(RecNo);
+        }
     }
 }
 

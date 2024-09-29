@@ -183,5 +183,46 @@ namespace DAOTeir.Repository
             List<Item> list = query.ToList();
             return new ItemListEnvelope(totalRecordCount, list);
         }
+        public void onMarkAvailableItems(int RecNo)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[item] SET status ='{1}' WHERE rec_no = {0}", RecNo, 1);
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
+        }
+        public void onMarkUnavailableItems(int RecNo)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[item] SET status ='{1}' WHERE rec_no = {0}", RecNo, 2);
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
+        }
+        public Item GetByCodeFilter(string? Code)
+        {
+            Item? item = this._ctx.Items.FirstOrDefault(x => x.Code == Code);
+            return item;
+        }
     }
 }
