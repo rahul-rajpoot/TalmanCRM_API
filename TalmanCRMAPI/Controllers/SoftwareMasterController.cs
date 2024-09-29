@@ -102,7 +102,16 @@ namespace TalmanCRMAPI.Controllers
             this._btx.GetSoftwareMasterManager().saveExcludeModifications(spSoftwareMaster);
             return spSoftwareMaster;
         }
-
+        [Route("MarkActive/{SmRecno}")]
+        public void onActive(int SmRecno)
+        {
+            this._btx.GetSoftwareMasterManager().onActive(SmRecno);
+        }
+        [Route("MarkInActive/{SmRecno}")]
+        public void onInactive(int SmRecno)
+        {
+            this._btx.GetSoftwareMasterManager().onInactive(SmRecno);
+        }
     }
 }
 

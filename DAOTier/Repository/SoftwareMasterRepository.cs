@@ -197,6 +197,41 @@ namespace DAOTeir.Repository
             List<SpSoftwareMaster> list = this._ctx.SpSoftwareMasters.FromSqlRaw<SpSoftwareMaster>(query).ToList();
             return list;
         }
-
+        public void onActive(int SmRecno)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[spSoftwareMaster] SET status ='{1}' WHERE sm_recno = {0}", SmRecno, 1);
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
+        }
+        public void onInactive(int SmRecno)
+        {
+            using (var transaction = this._ctx.Database.BeginTransaction())
+            {
+                try
+                {
+                    string query = string.Format("UPDATE [dbo].[spSoftwareMaster] SET status ='{1}' WHERE sm_recno = {0}", SmRecno, 2);
+                    this._ctx.Database.ExecuteSqlRaw(query);
+                    this._ctx.SaveChanges();
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Problem while updating status in DB: " + e.StackTrace);
+                }
+            }
+        }
     }
 }

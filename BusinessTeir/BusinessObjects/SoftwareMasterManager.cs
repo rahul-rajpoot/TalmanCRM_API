@@ -151,5 +151,13 @@ namespace BusinessTeir.BusinessObjects
             }
            
         }
+        public void onActive(int SmRecno)
+        {
+            GetSoftwareMasterRepository().onActive(SmRecno);
+        }
+        public void onInactive(int SmRecno)
+        {
+            GetSoftwareMasterRepository().onInactive(SmRecno);
+        }
     }
 }
