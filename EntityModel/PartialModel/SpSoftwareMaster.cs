@@ -9,6 +9,10 @@ namespace EntityModel.Models
     {
             [NotMapped] 
             public string? ff_include { get; set; }
+            [NotMapped]
+            public string? applicationGenDesc { get; set; }
+            [NotMapped]
+            public string? type { get; set; }
             [NotMapped] 
             public string? smCode { get; set; }
             [NotMapped]

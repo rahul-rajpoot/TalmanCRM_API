@@ -29,13 +29,19 @@ namespace DAOTeir.Repository
                 if (spApplication != null)
                 {
                     softwaremasters.smCode = spApplication.AmCode;
+                    softwaremasters.applicationGenDesc = spApplication.AmGendesc;
+
                 }
                 SpStaff? spStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(softwaremasters.SmOwnsfrn));
                 if (spStaff != null)
                 {
                     softwaremasters.tfOwnsfrn = spStaff.SfNo;
                 }
-
+                SpUserTable? spUserTable = this._ctx.SpUserTables.FirstOrDefault(x => x.UtCode.Equals(softwaremasters.SmType));
+                if (spUserTable != null)
+                {
+                    softwaremasters.type = spUserTable.UtCode;
+                }
                 SpStaff? spStaff1 = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(softwaremasters.SmLcksfrn));
                 if (spStaff1 != null)
                 {
@@ -59,12 +65,13 @@ namespace DAOTeir.Repository
             }
             if (!string.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                var search = listHelper.QuickSearch.ToLower();
-                predicate = predicate.And(p =>
-                    p.SmGendesc.ToLower().Contains(search) ||
-                    p.SmType.ToLower().Contains(search) ||
-                    p.SmVersno.ToLower().Contains(search) ||
-                    p.SmInloc.ToLower().Contains(search));
+                var search = listHelper.QuickSearch.ToLower();              
+
+                predicate = predicate.And(p => p.SmGendesc.Contains(listHelper.QuickSearch.ToLower()) || p.SmGendesc.Contains(listHelper.QuickSearch)
+               || p.SmType.Contains(listHelper.QuickSearch.ToLower()) || p.SmType.Contains(listHelper.QuickSearch)
+               || p.SmVersno.Contains(listHelper.QuickSearch.ToLower()) || p.SmVersno.Contains(listHelper.QuickSearch)
+               || p.SmDetdesc.Contains(listHelper.QuickSearch.ToLower()) || p.SmDetdesc.Contains(listHelper.QuickSearch)
+               || p.SmInname.Contains(listHelper.QuickSearch.ToLower()) || p.SmInname.Contains(listHelper.QuickSearch));
             }
 
             query = OrderByExt.OrderBy(query.Where(predicate), string.IsNullOrEmpty(listHelper.orderByParam) ? "SmRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
