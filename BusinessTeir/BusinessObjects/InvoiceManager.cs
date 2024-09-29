@@ -80,6 +80,11 @@ namespace BusinessTeir.BusinessObjects
                         GetInvoiceItemRepository().Create(item);
                     }
                     InvoiceItem invoiceItem = GetInvoiceItemRepository().Get(invoice.InvoiceNumber);
+
+                    SpClient spClient = GetClientRepository().GetByCuRecno(invoice.CuRecNo);
+                    spClient.TotalDueAmount = (spClient.TotalDueAmount == null ? 0 : spClient.TotalDueAmount) + invoice.InvoiceTotalInclGst;
+                    GetClientRepository().Update(spClient);
+
                     SpStaff spStaff = GetStaffRepository().Get(this._signedInUserPrivilege.recno);
                     Emailqueue emailqueue = new Emailqueue();
 
@@ -109,7 +114,15 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    Invoice detail = GetInvoiceRepository().Get(invoice.InvoiceNumber);
+                    SpClient spClient = GetClientRepository().GetByCuRecno(invoice.CuRecNo);
+
+                    spClient.TotalDueAmount = (spClient.TotalDueAmount == null ? 0 : spClient.TotalDueAmount) - detail.InvoiceTotalInclGst;
+                    invoice.OutstandingAmount = invoice.InvoiceTotalInclGst - invoice.PaidAmount;
                     GetInvoiceRepository().Update(invoice);
+
+                    spClient.TotalDueAmount = (spClient.TotalDueAmount == null ? 0 : spClient.TotalDueAmount) + invoice.InvoiceTotalInclGst;
+                    GetClientRepository().Update(spClient);
                     this._ctx.Database.ExecuteSqlRaw(string.Format("delete from invoice_item where  invoice_number ='{0}'", invoice.InvoiceNumber));
                     this._ctx.SaveChanges();
                     foreach (InvoiceItem item in invoice.invoiceItemList)

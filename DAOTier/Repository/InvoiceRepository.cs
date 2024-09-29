@@ -164,7 +164,7 @@ namespace DAOTeir.Repository
         public Invoice Get(string InvoiceNumber)
         {
 
-            Invoice invoice = this._ctx.Invoices.FirstOrDefault(x => x.InvoiceNumber == InvoiceNumber);
+            Invoice invoice = this._ctx.Invoices.Where(x => x.InvoiceNumber == InvoiceNumber).AsNoTracking().FirstOrDefault();
 
             return invoice;
         }
