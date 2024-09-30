@@ -1,4 +1,5 @@
 ﻿
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -28,10 +29,10 @@ namespace TalmanCRMAPI.Controllers
         }
         [HttpPost]
         [Route("Create/")]
-        public SpMajorRelease SaveMajorRelease([FromBody] SpMajorRelease MrRelno)
+        public ErrorMessageException SaveMajorRelease([FromBody] SpMajorRelease MrRelno)
         {
-            this._btx.GetMajorReleaseManager().Create(MrRelno);
-            return MrRelno;
+            return this._btx.GetMajorReleaseManager().Create(MrRelno);
+             
         }
         [HttpPost]
         [Route("Update/")]

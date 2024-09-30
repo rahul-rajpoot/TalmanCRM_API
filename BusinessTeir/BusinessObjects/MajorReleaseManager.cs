@@ -1,4 +1,5 @@
 ﻿using BusinessTeir.Framework.Utils;
+using DAOTier.Exceptions;
 using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
@@ -19,12 +20,19 @@ namespace BusinessTeir.BusinessObjects
             }
             return GetMajorReleaseRepository().GetListEnvelope(listHelper);
         }
-        public void Create(SpMajorRelease spMajorRelease)
+        public ErrorMessageException Create(SpMajorRelease spMajorRelease)
         {
+            ErrorMessageException responce = new ErrorMessageException();
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
                 try
                 {
+                    SpMajorRelease majorrelease = GetMajorReleaseRepository().GetRealNo(spMajorRelease.MrRelno);
+                    if (majorrelease != null) 
+                    {
+                        responce.errorMsg = "Release No :- "+ majorrelease.MrRelno+ "Allready Exist";
+                        return responce;
+                    }
                     spMajorRelease.MrCrdate = DateTime.Now;
                     spMajorRelease.Status = 1;
                     spMajorRelease.MrCrlogin = this._signedInUserPrivilege.loginId;
@@ -37,6 +45,7 @@ namespace BusinessTeir.BusinessObjects
                     throw new Exception("Problem while creating Major Release it's dependents in DB: " + e.StackTrace);
                 }
             }
+            return responce;
         }
         public void Update(SpMajorRelease spMajorRelease)
         {

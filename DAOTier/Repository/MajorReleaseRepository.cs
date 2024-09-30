@@ -76,6 +76,11 @@ namespace DAOTeir.Repository
             SpMajorRelease spMajorRelease = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRecno == Id);
             return spMajorRelease;
         }
+        public SpMajorRelease GetRealNo(string RealNo)
+        {
+            SpMajorRelease spMajorRelease = this._ctx.SpMajorReleases.FirstOrDefault(x => x.MrRelno == RealNo);
+            return spMajorRelease;
+        }
         public SpMajorRelease Create(SpMajorRelease spMajorRelease)
         {
             this._ctx.SpMajorReleases.Add(spMajorRelease);
@@ -94,6 +99,7 @@ namespace DAOTeir.Repository
             if (result != null)
             {
                 result.FinalizeTinFile = fileName;
+                result.Status = 3;
                 this._ctx.Entry(result).State = EntityState.Modified;
                 this._ctx.Entry(result).Property(e => e.MrRecno).IsModified = false;
                 this._ctx.SaveChanges();
