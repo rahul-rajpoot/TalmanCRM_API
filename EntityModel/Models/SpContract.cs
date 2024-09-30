@@ -9,7 +9,7 @@ public partial class SpContract
 
     public int CoCurecno { get; set; }
 
-    public string CoName { get; set; } = null!;
+    public string? CoName { get; set; }
 
     public DateTime CoStdate { get; set; }
 
@@ -19,7 +19,7 @@ public partial class SpContract
 
     public decimal CoValue { get; set; }
 
-    public string CoCurr { get; set; } = null!;
+    public string? CoCurr { get; set; }
 
     public bool CoGstflag { get; set; }
 
@@ -29,7 +29,7 @@ public partial class SpContract
 
     public string CoInvmnth { get; set; } = null!;
 
-    public string CoRvwmnth { get; set; } = null!;
+    public string? CoRvwmnth { get; set; }
 
     public decimal CoRvwrate { get; set; }
 
