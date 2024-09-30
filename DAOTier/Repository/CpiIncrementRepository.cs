@@ -61,7 +61,7 @@ namespace DAOTeir.Repository
         }
         public CpiIncrement GetByYear(int? Year)
         {
-            CpiIncrement? cpiIncreement = this._ctx.CpiIncrements.FirstOrDefault(x => x.Years == Year);
+            CpiIncrement? cpiIncreement = this._ctx.CpiIncrements.FirstOrDefault(x => x.Years == Year && (x.ClientRecNo==0 || x.ClientRecNo == null));
             return cpiIncreement;
         }
         public CpiIncrement GetByYearAndClientRecno(int? Year, int? clientRecno)

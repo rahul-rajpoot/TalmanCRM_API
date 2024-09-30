@@ -48,18 +48,6 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetCpiIncreementManager().Delete(RecNo);
         }
-        /*[HttpGet("User/list")]
-        public UserListEnvelope ReasonList()
-        {
-            UserListEnvelope envelope = this._btx.GetSpUserTablesManager().GetDropdownList();
-            return envelope;
-        }
-        [HttpGet("budgetTupeList")]
-        public UserListEnvelope budgetTupeList()
-        {
-            UserListEnvelope envelope = this._btx.GetSpUserTablesManager().GetBudgetTupeList();
-            return envelope;
-        }*/
     }
 }
 
