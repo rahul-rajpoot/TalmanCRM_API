@@ -54,6 +54,14 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.CtObsolF.Equals(listHelper.SearchCtObsolF));
             }
+            if (listHelper.CtCrmstatusf == false)
+            {
+                predicate = predicate.And(p => p.CtCrmstatusf.Equals(listHelper.CtCrmstatusf) || p.CtCrmstatusf == null);
+            }
+            if (listHelper.CtCrmstatusf == true)
+            {
+                predicate = predicate.And(p => p.CtCrmstatusf.Equals(listHelper.CtCrmstatusf));
+            }
             if (!String.IsNullOrEmpty(listHelper.CtName))
             {
                 predicate = predicate.And(p => p.CtName.Equals(listHelper.CtName));

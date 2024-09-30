@@ -101,10 +101,11 @@ namespace BusinessTeir.BusinessObjects
                             {
                                 Login createLogin = new Login
                                 {
-                                    LoginId = spContact.CtCrmlogid,
+                                    LoginId = spContact.CtEmail,
                                     Password = spContact.CtCrmpaswrd,
                                     UserType = "C",
-                                    Name = spContact.CtName
+                                    Name = spContact.CtName,
+                                    AuthToken = new Guid().ToString(),
                                 };
                                 login = GetLoginRepository().Create(createLogin);
                             }
