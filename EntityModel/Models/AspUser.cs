@@ -21,13 +21,13 @@ public partial class AspUser
 
     public DateTime? DateAdded { get; set; }
 
-    public string? AddedBy { get; set; }
+    public int? AddedBy { get; set; }
 
     public string? InvoiceNumber { get; set; }
 
     public DateTime? DateDeleted { get; set; }
 
-    public string? DeletedBy { get; set; }
+    public int? DeletedBy { get; set; }
 
     public int? CreditNoteNumber { get; set; }
 }

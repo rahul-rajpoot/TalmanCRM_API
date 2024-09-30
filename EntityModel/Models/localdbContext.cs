@@ -164,7 +164,6 @@ public partial class localdbContext : DbContext
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
           => optionsBuilder.UseSqlServer("Data Source=DESKTOP-5MOG0T1;Initial Catalog=TASP-DB;Integrated Security=True;Encrypt=True;Trust Server Certificate=True");
-    //=> optionsBuilder.UseSqlServer("Data Source=sql-ts01; Initial Catalog=TASP-CRM;Trust Server Certificate=True;uid=ozroot;password=12345678;");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -175,10 +174,7 @@ public partial class localdbContext : DbContext
             entity.ToTable("AspUser");
 
             entity.Property(e => e.RecNo).HasColumnName("recNo");
-            entity.Property(e => e.AddedBy)
-                .HasMaxLength(50)
-                .IsUnicode(false)
-                .HasColumnName("addedBy");
+            entity.Property(e => e.AddedBy).HasColumnName("addedBy");
             entity.Property(e => e.ClientRecNo).HasColumnName("clientRecNo");
             entity.Property(e => e.ContractRecNo).HasColumnName("contractRecNo");
             entity.Property(e => e.CreditNoteNumber).HasColumnName("creditNoteNumber");
@@ -188,10 +184,7 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.DateDeleted)
                 .HasColumnType("datetime")
                 .HasColumnName("dateDeleted");
-            entity.Property(e => e.DeletedBy)
-                .HasMaxLength(30)
-                .IsUnicode(false)
-                .HasColumnName("deletedBy");
+            entity.Property(e => e.DeletedBy).HasColumnName("deletedBy");
             entity.Property(e => e.Email)
                 .HasColumnType("text")
                 .HasColumnName("email");

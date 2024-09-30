@@ -33,7 +33,7 @@ namespace BusinessTeir.BusinessObjects
                     contract.CoUsers = contract.CoUsers + 1;
                     GetContractRepository().Update(contract);                   
                     GetAspUserRepository().Create(aspUser);
-                    //aspUser.AddedBy = SignedInUserPrivilege.recno.ToString;
+                    aspUser.AddedBy = this._signedInUserPrivilege.recno;
                     transaction.Commit();
                 }
                 catch (Exception e)
@@ -75,7 +75,7 @@ namespace BusinessTeir.BusinessObjects
         }
         public void changeStatusDeleted(int recNo)
         {
-            GetAspUserRepository().changeStatusDeleted(recNo);
+            GetAspUserRepository().changeStatusDeleted(recNo, this._signedInUserPrivilege.recno);
         }
         public void CreateMultipleUser(SpContract contracts)
         {
@@ -84,11 +84,13 @@ namespace BusinessTeir.BusinessObjects
                 try
                 {
                     var contractuserCount = 0;
-                    foreach (AspUser usrer in contracts.licencUserList)
+                    foreach (AspUser user in contracts.licencUserList)
                     {
                         contractuserCount = contractuserCount + 1;
-                        usrer.DateAdded=DateTime.Now;
-                        GetAspUserRepository().Create(usrer);
+                        user.DateAdded=DateTime.Now;
+                        user.Status = "In Setup";
+                        user.AddedBy = this._signedInUserPrivilege.recno;
+                        GetAspUserRepository().Create(user);
                     }
                     var contract = GetContractRepository().Get(contracts.CoRecno);
                     var prevCount = contract.CoUsers;

@@ -193,9 +193,6 @@ namespace BusinessTeir.BusinessObjects
                 try
                 {
                     var contract = GetContractRepository().Get(spContract.CoRecno);
-                    contract.NewAdditionalDbFee = spContract.NewAdditionalDbFee;
-                    contract.NewLicnDbCount = spContract.NewLicnDbCount;
-                    GetContractRepository().Update(contract);
 
                     ClientContractAuditLog clientContractAuditLog = new ClientContractAuditLog();
                     clientContractAuditLog.RecNo = 0;
@@ -204,17 +201,23 @@ namespace BusinessTeir.BusinessObjects
                     clientContractAuditLog.ActionBy = this._signedInUserPrivilege.recno;
                     clientContractAuditLog.Actions = "Update";
                     clientContractAuditLog.Entity = "Contract";
-                    if (spContract.CoDbs != contract.CoDbs)
+                    spContract.NewLicnDbCount = spContract.NewLicnDbCount == null ? 0 : spContract.NewLicnDbCount;
+                    spContract.NewAdditionalDbFee = spContract.NewAdditionalDbFee == null ? 0 : spContract.NewAdditionalDbFee;
+                    if (spContract.NewLicnDbCount != contract.CoDbs)
                     {
                         clientContractAuditLog.PrevLicencedDbs = contract.CoDbs;
-                        clientContractAuditLog.NewLicencedDbs = spContract.CoDbs;
+                        clientContractAuditLog.NewLicencedDbs = spContract.NewLicnDbCount;
                     }
-                    if (spContract.CoUserfee != contract.CoUserfee)
+                    if (spContract.NewAdditionalDbFee != contract.CoDbfee)
                     {
-                        clientContractAuditLog.PrevFee = contract.CoUserfee;
-                        clientContractAuditLog.NewFee = spContract.CoUserfee;
+                        clientContractAuditLog.PrevFee = contract.CoDbfee;
+                        clientContractAuditLog.NewFee = spContract.NewAdditionalDbFee;
                     }
                     GetClientContractAuditLogRepository().Create(clientContractAuditLog);
+
+                    contract.CoDbfee = (decimal)spContract.NewAdditionalDbFee;
+                    contract.CoDbs = (int)spContract.NewLicnDbCount;
+                    GetContractRepository().Update(contract);
                     transaction.Commit();
                 }
                 catch (Exception e)

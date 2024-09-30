@@ -7,7 +7,7 @@ public partial class SpApplication
 {
     public string AmCode { get; set; } = null!;
 
-    public string AmGendesc { get; set; } = null!;
+    public string? AmGendesc { get; set; }
 
     public string AmDetdesc { get; set; } = null!;
 

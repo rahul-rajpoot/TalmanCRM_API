@@ -20,7 +20,14 @@ namespace DAOTeir.Repository
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
             List<AspUser> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);
+            foreach (var item in list) 
+            {
+                SpStaff AddedByStaff = this._ctx.SpStaffs.FirstOrDefault(x=>x.SfRecno.Equals(item.AddedBy));
+                if (AddedByStaff != null) { item.AddedByName = AddedByStaff.SfName; };
+                SpStaff DeletedByStaff = this._ctx.SpStaffs.FirstOrDefault(x => x.SfRecno.Equals(item.DeletedBy));
+                if (DeletedByStaff != null) { item.DeletedByName = DeletedByStaff.SfName; };
 
+            }
             return new AspUserListEnvelope(totalRecordCount, list);
         }
         private IQueryable<AspUser> GetQueryCriterion(AspUserListHelper listHelper)
@@ -114,7 +121,7 @@ namespace DAOTeir.Repository
                 }
             }
         }
-        public void changeStatusDeleted(int recNo)
+        public void changeStatusDeleted(int recNo,int userRecno)
         {
             using (var transaction = this._ctx.Database.BeginTransaction())
             {
@@ -125,6 +132,7 @@ namespace DAOTeir.Repository
                     {
                         user.Status = "Deleted";
                         user.DateDeleted = DateTime.Now;
+                        user.DeletedBy = userRecno;
                         this.Update(user);
                     }
                     this._ctx.SaveChanges();
