@@ -5,11 +5,11 @@ namespace EntityModel.Models;
 
 public partial class SpContact
 {
-    public string CtSalut { get; set; } = null!;
+    public string? CtSalut { get; set; }
 
     public string CtName { get; set; } = null!;
 
-    public string CtPostn { get; set; } = null!;
+    public string? CtPostn { get; set; }
 
     public bool CtMainF { get; set; }
 
@@ -19,29 +19,29 @@ public partial class SpContact
 
     public string CtEmail { get; set; } = null!;
 
-    public string CtEmail2 { get; set; } = null!;
+    public string? CtEmail2 { get; set; }
 
-    public string CtMobile { get; set; } = null!;
+    public string? CtMobile { get; set; }
 
-    public string CtFax { get; set; } = null!;
+    public string? CtFax { get; set; }
 
-    public string CtAdd1 { get; set; } = null!;
+    public string? CtAdd1 { get; set; }
 
-    public string CtAdd2 { get; set; } = null!;
+    public string? CtAdd2 { get; set; }
 
-    public string CtTown { get; set; } = null!;
+    public string? CtTown { get; set; }
 
-    public string CtState { get; set; } = null!;
+    public string? CtState { get; set; }
 
-    public string CtPostcde { get; set; } = null!;
+    public string? CtPostcde { get; set; }
 
-    public string CtCtry { get; set; } = null!;
+    public string? CtCtry { get; set; }
 
     public bool CtPaddflg { get; set; }
 
     public string CtComment { get; set; } = null!;
 
-    public string CtTelno { get; set; } = null!;
+    public string? CtTelno { get; set; }
 
     public bool CtMangmt { get; set; }
 
@@ -55,7 +55,7 @@ public partial class SpContact
 
     public string CtItemid { get; set; } = null!;
 
-    public string CtCrm { get; set; } = null!;
+    public string? CtCrm { get; set; }
 
     public DateTime CtCnfrmdt { get; set; }
 
@@ -63,7 +63,7 @@ public partial class SpContact
 
     public bool CtAccflg { get; set; }
 
-    public string CtUplogin { get; set; } = null!;
+    public string? CtUplogin { get; set; }
 
     public int CtUpsfrn { get; set; }
 
@@ -73,13 +73,21 @@ public partial class SpContact
 
     public DateTime CtUpdate { get; set; }
 
-    public string CtCrlogin { get; set; } = null!;
+    public string? CtCrlogin { get; set; }
 
-    public string CtWebdnn { get; set; } = null!;
+    public string? CtWebdnn { get; set; }
 
     public bool CtManflg { get; set; }
 
+    public string? CtCrmlogid { get; set; }
+
+    public string? CtCrmpaswrd { get; set; }
+
     public int? CtCrmstatus { get; set; }
+
+    public string? CtTalmanlogid { get; set; }
+
+    public string? CtTalmanpaswrd { get; set; }
 
     public int? CtTalmanstatus { get; set; }
 
@@ -98,14 +106,6 @@ public partial class SpContact
     public bool? CtCrmstatusf { get; set; }
 
     public bool? CtTalmanstatusf { get; set; }
-
-    public string? CtCrmlogid { get; set; }
-
-    public string? CtCrmpaswrd { get; set; }
-
-    public string? CtTalmanlogid { get; set; }
-
-    public string? CtTalmanpaswrd { get; set; }
 
     public virtual ICollection<SpReportsEmailList> SpReportsEmailLists { get; set; } = new List<SpReportsEmailList>();
 }

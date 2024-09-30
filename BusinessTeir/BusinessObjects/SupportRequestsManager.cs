@@ -51,8 +51,7 @@ namespace BusinessTeir.BusinessObjects
                     {
                         spSupportRequest.SrStat = "AWT MO ACT";
                     }
-                    spSupportRequest.SrInvno = "        ";
-                    spSupportRequest.SrNo = " ";
+                    spSupportRequest.SrNo = "-";
                     if (spSupportRequest.SrCreateSR == true)
                     {
                         string query = string.Format("UPDATE [dbo].[StagingSupportEmail] SET status ={1} , action_at =  SYSDATETIME()  WHERE id = {0}", spSupportRequest.StagingId, spSupportRequest.StagingStatus);
@@ -63,7 +62,7 @@ namespace BusinessTeir.BusinessObjects
                     GetSupportRequestsRepository().Update(supportRequests);
                     SpClient spClient = GetClientRepository().GetByRecNo(supportRequests.SrCurecno);
                     Emailqueue emailqueue = new Emailqueue();
-                    emailqueue.FromEmail = "tcc@talman.com.au"; ;
+                    emailqueue.FromEmail = "tcc@talman.com.au";
                     emailqueue.ToEmail = null;
                     emailqueue.CcEmail = null;
                     emailqueue.BccEmail = null;
@@ -129,9 +128,10 @@ namespace BusinessTeir.BusinessObjects
                     {
                         spSupportRequest.SrChgdate = (DateTime)spSupportRequest.createSrChgdate;
                     }
-                    if (spSupportRequest.SrInvno == null) { spSupportRequest.SrInvno = "        "; }
+                   
                     spSupportRequest.SrUpsfrn = this._signedInUserPrivilege.recno;
-                    if (spSupportRequest.SrBugfix == null) { spSupportRequest.SrBugfix = "        "; }
+                    spSupportRequest.SrBugfix = "N";
+                    if (spSupportRequest.SrType == 2) {  spSupportRequest.SrBugfix = "Y";}
                     if (spSupportRequest.ModAwaitingStatusFlag == true)
                     {
                         spSupportRequest.SrStat = "AWT MO ACT";

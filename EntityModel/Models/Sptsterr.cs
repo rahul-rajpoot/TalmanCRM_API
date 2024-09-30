@@ -21,11 +21,11 @@ public partial class Sptsterr
 
     public DateTime TeUpdate { get; set; }
 
-    public string TeUplogin { get; set; } = null!;
+    public string? TeUplogin { get; set; }
 
     public DateTime TeCrdate { get; set; }
 
-    public string TeCrlogin { get; set; } = null!;
+    public string? TeCrlogin { get; set; }
 
     public int TeCrsfrn { get; set; }
 

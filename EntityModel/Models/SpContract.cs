@@ -47,11 +47,11 @@ public partial class SpContract
 
     public DateTime CoUpdate { get; set; }
 
-    public string CoUplogin { get; set; } = null!;
+    public string? CoUplogin { get; set; }
 
     public DateTime CoCrdate { get; set; }
 
-    public string CoCrlogin { get; set; } = null!;
+    public string? CoCrlogin { get; set; }
 
     public int CoCrsfrn { get; set; }
 
@@ -71,9 +71,9 @@ public partial class SpContract
 
     public bool? CoActflg { get; set; }
 
-    public decimal? NewAdditionalDbFee { get; set; }
-
     public int? NewLicnDbCount { get; set; }
+
+    public decimal? NewAdditionalDbFee { get; set; }
 
     public string? InvoiceNo { get; set; }
 

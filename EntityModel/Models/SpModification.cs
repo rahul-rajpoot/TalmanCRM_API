@@ -17,7 +17,7 @@ public partial class SpModification
 
     public string MoDetdesc { get; set; } = null!;
 
-    public string MoDegdiff { get; set; } = null!;
+    public string? MoDegdiff { get; set; }
 
     public string MoCategry { get; set; } = null!;
 
@@ -27,7 +27,7 @@ public partial class SpModification
 
     public DateTime MoDatecom { get; set; }
 
-    public string MoVerscom { get; set; } = null!;
+    public string? MoVerscom { get; set; }
 
     public string MoRelinfo { get; set; } = null!;
 
@@ -75,7 +75,7 @@ public partial class SpModification
 
     public DateTime MoAvadate { get; set; }
 
-    public string MoVerstst { get; set; } = null!;
+    public string? MoVerstst { get; set; }
 
     public int MoTmrrec { get; set; }
 
@@ -99,7 +99,7 @@ public partial class SpModification
 
     public int MoCutstsf { get; set; }
 
-    public string MoUplogin { get; set; } = null!;
+    public string? MoUplogin { get; set; }
 
     public int MoUpsfrn { get; set; }
 
@@ -107,7 +107,7 @@ public partial class SpModification
 
     public DateTime MoCrdate { get; set; }
 
-    public string MoCrlogin { get; set; } = null!;
+    public string? MoCrlogin { get; set; }
 
     public DateTime MoUpdate { get; set; }
 
@@ -116,8 +116,6 @@ public partial class SpModification
     public string? MoHlpdoco { get; set; }
 
     public bool MoVdfstat { get; set; }
-
-    public string? MoChgbussrules { get; set; }
 
     public string? MoUsertblset { get; set; }
 
@@ -160,6 +158,8 @@ public partial class SpModification
     public int? MoCutoksf { get; set; }
 
     public DateTime? MoCutokdt { get; set; }
+
+    public string? MoChgbussrules { get; set; }
 
     public virtual ICollection<Sptstlog> Sptstlogs { get; set; } = new List<Sptstlog>();
 

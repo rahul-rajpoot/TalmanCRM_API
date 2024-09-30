@@ -19,7 +19,7 @@ public partial class SpClientRelease
 
     public DateTime CrAldate { get; set; }
 
-    public string CrGendesc { get; set; } = null!;
+    public string? CrGendesc { get; set; }
 
     public string CrNotes { get; set; } = null!;
 
@@ -27,11 +27,11 @@ public partial class SpClientRelease
 
     public int CrUsrsfrn { get; set; }
 
-    public string CrLogin { get; set; } = null!;
+    public string? CrLogin { get; set; }
 
     public DateTime CrChgdate { get; set; }
 
-    public string CrUplogin { get; set; } = null!;
+    public string? CrUplogin { get; set; }
 
     public int CrUpsfrn { get; set; }
 
@@ -41,7 +41,7 @@ public partial class SpClientRelease
 
     public DateTime CrCrdate { get; set; }
 
-    public string CrCrlogin { get; set; } = null!;
+    public string? CrCrlogin { get; set; }
 
     public bool? IsSend { get; set; }
 

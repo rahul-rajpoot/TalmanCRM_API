@@ -39,11 +39,11 @@ public partial class Spodet
 
     public int OdUpsfrn { get; set; }
 
-    public string OdUplogin { get; set; } = null!;
+    public string? OdUplogin { get; set; }
 
     public int OdCrsfrn { get; set; }
 
-    public string OdCrlogin { get; set; } = null!;
+    public string? OdCrlogin { get; set; }
 
     public DateTime OdUpdate { get; set; }
 

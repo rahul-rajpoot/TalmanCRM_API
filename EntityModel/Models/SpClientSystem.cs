@@ -19,7 +19,7 @@ public partial class SpClientSystem
 
     public DateTime CsChgdate { get; set; }
 
-    public string CsUplogin { get; set; } = null!;
+    public string? CsUplogin { get; set; }
 
     public int CsUpsfrn { get; set; }
 
@@ -29,5 +29,5 @@ public partial class SpClientSystem
 
     public DateTime CsCrdate { get; set; }
 
-    public string CsCrlogin { get; set; } = null!;
+    public string? CsCrlogin { get; set; }
 }

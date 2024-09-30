@@ -17,11 +17,11 @@ public partial class Sptest
 
     public DateTime TtUpdate { get; set; }
 
-    public string TtUplogin { get; set; } = null!;
+    public string? TtUplogin { get; set; }
 
     public DateTime TtCrdate { get; set; }
 
-    public string TtCrlogin { get; set; } = null!;
+    public string? TtCrlogin { get; set; }
 
     public int TtCrsfrn { get; set; }
 

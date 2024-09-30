@@ -9,13 +9,13 @@ public partial class SpStaff
 
     public string SfName { get; set; } = null!;
 
-    public string SfDept { get; set; } = null!;
+    public string? SfDept { get; set; }
 
     public decimal SfCost { get; set; }
 
     public decimal SfRdcost { get; set; }
 
-    public string SfDefdir { get; set; } = null!;
+    public string? SfDefdir { get; set; }
 
     public int SfRecno { get; set; }
 
@@ -25,9 +25,9 @@ public partial class SpStaff
 
     public DateTime SfBrthday { get; set; }
 
-    public string SfPhone { get; set; } = null!;
+    public string? SfPhone { get; set; }
 
-    public string SfMobile { get; set; } = null!;
+    public string? SfMobile { get; set; }
 
     public string SfEmail { get; set; } = null!;
 
@@ -35,7 +35,7 @@ public partial class SpStaff
 
     public DateTime SfCrdate { get; set; }
 
-    public string SfTccrole { get; set; } = null!;
+    public string? SfTccrole { get; set; }
 
     public bool SfSndalrt { get; set; }
 
@@ -43,9 +43,9 @@ public partial class SpStaff
 
     public bool SfLogts { get; set; }
 
-    public string SfSwdir { get; set; } = null!;
+    public string? SfSwdir { get; set; }
 
-    public string SfTelext { get; set; } = null!;
+    public string? SfTelext { get; set; }
 
     public int SfSfrecno { get; set; }
 
@@ -53,13 +53,13 @@ public partial class SpStaff
 
     public int SfUpsfrn { get; set; }
 
-    public string SfUplogin { get; set; } = null!;
+    public string? SfUplogin { get; set; }
 
     public int SfCrsfrn { get; set; }
 
-    public string SfCrlogin { get; set; } = null!;
+    public string? SfCrlogin { get; set; }
 
-    public string SfIp { get; set; } = null!;
+    public string? SfIp { get; set; }
 
     public string? Password { get; set; }
 

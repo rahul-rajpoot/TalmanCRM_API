@@ -11,9 +11,9 @@ public partial class SpMajorRelease
 
     public DateTime MrReldate { get; set; }
 
-    public string MrType { get; set; } = null!;
+    public string? MrType { get; set; }
 
-    public string MrGendesc { get; set; } = null!;
+    public string? MrGendesc { get; set; }
 
     public string MrNotes { get; set; } = null!;
 
@@ -25,7 +25,7 @@ public partial class SpMajorRelease
 
     public DateTime MrChgdate { get; set; }
 
-    public string MrUplogin { get; set; } = null!;
+    public string? MrUplogin { get; set; }
 
     public int MrUpsfrn { get; set; }
 
@@ -35,7 +35,7 @@ public partial class SpMajorRelease
 
     public DateTime MrCrdate { get; set; }
 
-    public string MrCrlogin { get; set; } = null!;
+    public string? MrCrlogin { get; set; }
 
     public int? Status { get; set; }
 

@@ -15,11 +15,11 @@ public partial class SpSrbudgetHour
 
     public DateTime SbUpdate { get; set; }
 
-    public string SbUplogin { get; set; } = null!;
+    public string? SbUplogin { get; set; }
 
     public DateTime SbCrdate { get; set; }
 
-    public string SbCrlogin { get; set; } = null!;
+    public string? SbCrlogin { get; set; }
 
     public int SbCrsfrn { get; set; }
 

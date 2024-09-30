@@ -9,7 +9,7 @@ public partial class SpUserTable
 
     public decimal UtSeq { get; set; }
 
-    public string UtCode { get; set; } = null!;
+    public string? UtCode { get; set; }
 
     public string UtDesc { get; set; } = null!;
 
@@ -17,15 +17,15 @@ public partial class SpUserTable
 
     public decimal UtValue2 { get; set; }
 
-    public string UtText1 { get; set; } = null!;
+    public string? UtText1 { get; set; }
 
-    public string UtText2 { get; set; } = null!;
+    public string? UtText2 { get; set; }
 
-    public string UtText3 { get; set; } = null!;
+    public string? UtText3 { get; set; }
 
-    public string UtText4 { get; set; } = null!;
+    public string? UtText4 { get; set; }
 
-    public string UtDocode { get; set; } = null!;
+    public string? UtDocode { get; set; }
 
     public decimal UtValue3 { get; set; }
 
@@ -33,7 +33,7 @@ public partial class SpUserTable
 
     public DateTime UtChgdate { get; set; }
 
-    public string UtChguser { get; set; } = null!;
+    public string? UtChguser { get; set; }
 
     public string UtMemo1 { get; set; } = null!;
 
@@ -45,7 +45,7 @@ public partial class SpUserTable
 
     public int UtRecno { get; set; }
 
-    public string UtUplogin { get; set; } = null!;
+    public string? UtUplogin { get; set; }
 
     public int UtUpsfrn { get; set; }
 
@@ -55,7 +55,7 @@ public partial class SpUserTable
 
     public DateTime UtCrdate { get; set; }
 
-    public string UtCrlogin { get; set; } = null!;
+    public string? UtCrlogin { get; set; }
 
     public int? UtType { get; set; }
 

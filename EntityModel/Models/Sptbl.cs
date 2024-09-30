@@ -13,11 +13,11 @@ public partial class Sptbl
 
     public DateTime TbUpdate { get; set; }
 
-    public string TbUplogin { get; set; } = null!;
+    public string? TbUplogin { get; set; }
 
     public DateTime TbCrdate { get; set; }
 
-    public string TbCrlogin { get; set; } = null!;
+    public string? TbCrlogin { get; set; }
 
     public int TbCrsfrn { get; set; }
 

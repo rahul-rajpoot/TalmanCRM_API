@@ -13,7 +13,7 @@ public partial class SpModStatusHistory
 
     public string ShNewstat { get; set; } = null!;
 
-    public string ShCat { get; set; } = null!;
+    public string? ShCat { get; set; }
 
     public string ShNotes { get; set; } = null!;
 
@@ -23,7 +23,7 @@ public partial class SpModStatusHistory
 
     public int ShAsgsfrn { get; set; }
 
-    public string ShUplogin { get; set; } = null!;
+    public string? ShUplogin { get; set; }
 
     public int ShUpsfrn { get; set; }
 
@@ -33,5 +33,5 @@ public partial class SpModStatusHistory
 
     public DateTime ShUpdate { get; set; }
 
-    public string ShCrlogin { get; set; } = null!;
+    public string? ShCrlogin { get; set; }
 }

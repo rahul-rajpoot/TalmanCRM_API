@@ -170,7 +170,7 @@ public partial class localdbContext : DbContext
     {
         modelBuilder.Entity<AspUser>(entity =>
         {
-            entity.HasKey(e => e.RecNo).HasName("PK__AspUser__1B431FB1941B7DCF");
+            entity.HasKey(e => e.RecNo).HasName("PK__AspUser__1B431FB1A5AFD41C");
 
             entity.ToTable("AspUser");
 
@@ -293,8 +293,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CvCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("cv_crlogin");
             entity.Property(e => e.CvName)
                 .HasMaxLength(50)
@@ -303,8 +301,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CvType)
                 .HasMaxLength(100)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cv_type");
             entity.Property(e => e.CvUpdate)
                 .HasDefaultValueSql("(getdate())")
@@ -313,13 +309,10 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CvUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("cv_uplogin");
             entity.Property(e => e.CvVersion)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .IsFixedLength()
                 .HasColumnName("cv_version");
         });
 
@@ -426,7 +419,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<Emailqueue>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Emailque__3213E83F50192EFF");
+            entity.HasKey(e => e.Id).HasName("PK__Emailque__3213E83F6248FEF1");
 
             entity.ToTable("Emailqueue");
 
@@ -493,7 +486,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<EmailqueueAttachment>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Emailque__3213E83F04804C09");
+            entity.HasKey(e => e.Id).HasName("PK__Emailque__3213E83FAB1AA155");
 
             entity.ToTable("Emailqueue_Attachment");
 
@@ -510,7 +503,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<Emailtemplate>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__emailtem__3213E83F52BFC8C9");
+            entity.HasKey(e => e.Id).HasName("PK__emailtem__3213E83F2A8C415C");
 
             entity.ToTable("emailtemplate");
 
@@ -559,7 +552,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<EmailtemplateVariable>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__emailtem__3213E83FA7463614");
+            entity.HasKey(e => e.Id).HasName("PK__emailtem__3213E83FED3D38E0");
 
             entity.ToTable("emailtemplate_variable");
 
@@ -580,7 +573,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<Invoice>(entity =>
         {
-            entity.HasKey(e => e.InvoiceNumber).HasName("PK__invoice__8081A63BE922188F");
+            entity.HasKey(e => e.InvoiceNumber).HasName("PK__invoice__8081A63B68D7F393");
 
             entity.ToTable("invoice");
 
@@ -632,13 +625,13 @@ public partial class localdbContext : DbContext
                 .HasColumnType("datetime")
                 .HasColumnName("invoice_date");
             entity.Property(e => e.InvoiceGst)
-                .HasColumnType("numeric(18, 0)")
+                .HasColumnType("decimal(18, 2)")
                 .HasColumnName("invoice_gst");
             entity.Property(e => e.InvoiceTotalExGst)
-                .HasColumnType("numeric(18, 0)")
+                .HasColumnType("decimal(18, 2)")
                 .HasColumnName("invoice_total_ex_gst");
             entity.Property(e => e.InvoiceTotalInclGst)
-                .HasColumnType("numeric(18, 0)")
+                .HasColumnType("decimal(18, 2)")
                 .HasColumnName("invoice_total_incl_gst");
             entity.Property(e => e.InvoiceType)
                 .HasMaxLength(20)
@@ -648,22 +641,22 @@ public partial class localdbContext : DbContext
                 .HasColumnType("datetime")
                 .HasColumnName("issue_date");
             entity.Property(e => e.OutstandingAmount)
-                .HasColumnType("numeric(18, 0)")
+                .HasColumnType("decimal(18, 2)")
                 .HasColumnName("outstanding_amount");
             entity.Property(e => e.PaidAmount)
-                .HasColumnType("numeric(18, 0)")
+                .HasColumnType("decimal(18, 2)")
                 .HasColumnName("paid_amount");
             entity.Property(e => e.QuoteRecNo).HasColumnName("quote_rec_no");
             entity.Property(e => e.SrRecNo).HasColumnName("sr_rec_no");
             entity.Property(e => e.Status).HasColumnName("status");
             entity.Property(e => e.TotalCreditAmount)
-                .HasColumnType("numeric(18, 0)")
+                .HasColumnType("decimal(18, 2)")
                 .HasColumnName("total_credit_amount");
         });
 
         modelBuilder.Entity<InvoiceItem>(entity =>
         {
-            entity.HasKey(e => e.RecNo).HasName("PK__invoice___97D3B39F57F79AE7");
+            entity.HasKey(e => e.RecNo).HasName("PK__invoice___97D3B39F63D092B0");
 
             entity.ToTable("invoice_item");
 
@@ -730,7 +723,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<Item>(entity =>
         {
-            entity.HasKey(e => e.RecNo).HasName("PK__item__97D3B39F101FB646");
+            entity.HasKey(e => e.RecNo).HasName("PK__item__97D3B39FD8265CE9");
 
             entity.ToTable("item");
 
@@ -859,7 +852,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<Quotation>(entity =>
         {
-            entity.HasKey(e => e.RecNo).HasName("PK__Quotatio__97D3B39F6D5363E5");
+            entity.HasKey(e => e.RecNo).HasName("PK__Quotatio__97D3B39F9554363E");
 
             entity.Property(e => e.RecNo).HasColumnName("rec_no");
             entity.Property(e => e.AcceptedBy).HasColumnName("accepted_by");
@@ -891,10 +884,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.ResponceRecordedOn)
                 .HasColumnType("datetime")
                 .HasColumnName("responce_recorded_on");
-            entity.Property(e => e.ReviewBy).HasColumnName("review_by");
-            entity.Property(e => e.ReviewDate)
-                .HasColumnType("datetime")
-                .HasColumnName("review_date");
             entity.Property(e => e.SendDate)
                 .HasColumnType("datetime")
                 .HasColumnName("send_date");
@@ -908,7 +897,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<QuoteAuditLog>(entity =>
         {
-            entity.HasKey(e => e.RecNo).HasName("PK__quote_au__97D3B39F1164C1FD");
+            entity.HasKey(e => e.RecNo).HasName("PK__quote_au__97D3B39FFF7BA72F");
 
             entity.ToTable("quote_audit_log");
 
@@ -926,7 +915,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<Setting>(entity =>
         {
-            entity.HasKey(e => e.RecNo).HasName("PK__setting__97D3B39F02D1387F");
+            entity.HasKey(e => e.RecNo).HasName("PK__setting__97D3B39FABB78A7C");
 
             entity.ToTable("setting");
 
@@ -965,21 +954,15 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.AmCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("am_crlogin");
             entity.Property(e => e.AmCrsfrn).HasColumnName("am_crsfrn");
             entity.Property(e => e.AmCusmloc)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("am_cusmloc");
             entity.Property(e => e.AmCusrloc)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("am_cusrloc");
             entity.Property(e => e.AmDetdesc)
                 .HasDefaultValue("")
@@ -988,51 +971,35 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.AmGendesc)
                 .HasMaxLength(40)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("am_gendesc");
             entity.Property(e => e.AmHoldF).HasColumnName("am_hold_f");
             entity.Property(e => e.AmInext)
                 .HasMaxLength(3)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("am_inext");
             entity.Property(e => e.AmInloc)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("am_inloc");
             entity.Property(e => e.AmLangtyp)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("am_langtyp");
             entity.Property(e => e.AmOutmext)
                 .HasMaxLength(3)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("am_outmext");
             entity.Property(e => e.AmOutmloc)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("am_outmloc");
             entity.Property(e => e.AmOutrext)
                 .HasMaxLength(4)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("am_outrext");
             entity.Property(e => e.AmOutrloc)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("am_outrloc");
             entity.Property(e => e.AmPjrecno).HasColumnName("am_pjrecno");
             entity.Property(e => e.AmUpdate)
@@ -1042,8 +1009,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.AmUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("am_uplogin");
             entity.Property(e => e.AmUpsfrn).HasColumnName("am_upsfrn");
             entity.Property(e => e.ChangeStatusBy).HasColumnName("change_status_by");
@@ -1075,8 +1040,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.AtCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("at_crlogin");
             entity.Property(e => e.AtCrsfrn).HasColumnName("at_crsfrn");
             entity.Property(e => e.AtDate)
@@ -1086,8 +1049,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.AtDesc)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("at_desc");
             entity.Property(e => e.AtFname)
                 .HasDefaultValue("")
@@ -1106,8 +1067,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.AtUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("at_uplogin");
             entity.Property(e => e.AtUpsfrn).HasColumnName("at_upsfrn");
             entity.Property(e => e.TsRecno).HasColumnName("ts_recno");
@@ -1123,12 +1082,6 @@ public partial class localdbContext : DbContext
 
             entity.HasIndex(e => e.CuCurecno, "CU_CURECNO");
 
-            entity.HasIndex(e => e.CuName, "CU_NAME");
-
-            entity.HasIndex(e => e.CuNo, "CU_OBSOL_F");
-
-            entity.HasIndex(e => e.CuNo, "uix_CU_NO").IsUnique();
-
             entity.Property(e => e.CuRecno).HasColumnName("cu_recno");
             entity.Property(e => e.CpiIncrement)
                 .HasColumnType("decimal(20, 2)")
@@ -1139,21 +1092,15 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CuAbvdial)
                 .HasMaxLength(5)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_abvdial");
             entity.Property(e => e.CuAccsfrn).HasColumnName("cu_accsfrn");
             entity.Property(e => e.CuAdd1)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_add1");
             entity.Property(e => e.CuAdd2)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_add2");
             entity.Property(e => e.CuBckupdt)
                 .HasDefaultValueSql("('')")
@@ -1162,8 +1109,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CuBckupro)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_bckupro");
             entity.Property(e => e.CuChgdate)
                 .HasDefaultValueSql("(getdate())")
@@ -1180,59 +1125,41 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CuCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("cu_crlogin");
             entity.Property(e => e.CuCrm)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_crm");
             entity.Property(e => e.CuCrmflg).HasColumnName("cu_crmflg");
             entity.Property(e => e.CuCrsfrn).HasColumnName("cu_crsfrn");
             entity.Property(e => e.CuCtrxip)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_ctrxip");
             entity.Property(e => e.CuCtrxpw)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_ctrxpw");
             entity.Property(e => e.CuCtrxusr)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_ctrxusr");
             entity.Property(e => e.CuCtry)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_ctry");
             entity.Property(e => e.CuCurecno).HasColumnName("cu_curecno");
             entity.Property(e => e.CuDisk)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_disk");
             entity.Property(e => e.CuDistrib)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_distrib");
             entity.Property(e => e.CuFaxno)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_faxno");
             entity.Property(e => e.CuFmsdate)
                 .HasDefaultValueSql("('')")
@@ -1246,8 +1173,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CuIndstry)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_indstry");
             entity.Property(e => e.CuIntcomm)
                 .HasDefaultValue("")
@@ -1256,26 +1181,18 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CuIntpwd)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_intpwd");
             entity.Property(e => e.CuIntsec)
                 .HasMaxLength(2)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_intsec");
             entity.Property(e => e.CuLgofl)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_lgofl");
             entity.Property(e => e.CuLogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_login");
             entity.Property(e => e.CuLupdate)
                 .HasDefaultValueSql("('')")
@@ -1285,136 +1202,92 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CuModemno)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_modemno");
             entity.Property(e => e.CuModemty)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_modemty");
             entity.Property(e => e.CuName)
                 .HasMaxLength(40)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_name");
             entity.Property(e => e.CuNetwork)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_network");
             entity.Property(e => e.CuNo)
                 .HasMaxLength(8)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_no");
             entity.Property(e => e.CuObsolF).HasColumnName("cu_obsol_f");
             entity.Property(e => e.CuOnweb).HasColumnName("cu_onweb");
             entity.Property(e => e.CuOpsys)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_opsys");
             entity.Property(e => e.CuOsverno)
                 .HasMaxLength(5)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_osverno");
             entity.Property(e => e.CuPayterm)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_payterm");
             entity.Property(e => e.CuPgxm)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_pgxm");
             entity.Property(e => e.CuPostcde)
                 .HasMaxLength(4)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_postcde");
             entity.Property(e => e.CuPsadd1)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_psadd1");
             entity.Property(e => e.CuPsadd2)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_psadd2");
             entity.Property(e => e.CuPsctry)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_psctry");
             entity.Property(e => e.CuPspcode)
                 .HasMaxLength(4)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_pspcode");
             entity.Property(e => e.CuPsstate)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_psstate");
             entity.Property(e => e.CuPstown)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_pstown");
             entity.Property(e => e.CuPxverno)
                 .HasMaxLength(5)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_pxverno");
             entity.Property(e => e.CuRdpip)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_rdpip");
             entity.Property(e => e.CuRdppwrd)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_rdppwrd");
             entity.Property(e => e.CuRdpuser)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_rdpuser");
             entity.Property(e => e.CuRegncde)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_regncde");
             entity.Property(e => e.CuRelmthd)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_relmthd");
             entity.Property(e => e.CuRelnote)
                 .HasDefaultValue("")
@@ -1431,15 +1304,11 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CuState)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_state");
             entity.Property(e => e.CuSuphold).HasColumnName("cu_suphold");
             entity.Property(e => e.CuSupsw)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_supsw");
             entity.Property(e => e.CuSwemail)
                 .HasDefaultValue("")
@@ -1448,14 +1317,10 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CuTape)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_tape");
             entity.Property(e => e.CuTelno)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_telno");
             entity.Property(e => e.CuTestsys).HasColumnName("cu_testsys");
             entity.Property(e => e.CuTmF).HasColumnName("cu_tm_f");
@@ -1469,20 +1334,14 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CuTown)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_town");
             entity.Property(e => e.CuTowncde)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_towncde");
             entity.Property(e => e.CuType)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_type");
             entity.Property(e => e.CuUpdate)
                 .HasDefaultValueSql("(getdate())")
@@ -1491,46 +1350,32 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CuUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("cu_uplogin");
             entity.Property(e => e.CuUpsfrn).HasColumnName("cu_upsfrn");
             entity.Property(e => e.CuUser1)
                 .HasMaxLength(25)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_user1");
             entity.Property(e => e.CuUser2)
                 .HasMaxLength(25)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_user2");
             entity.Property(e => e.CuUsrsfrn).HasColumnName("cu_usrsfrn");
             entity.Property(e => e.CuVpnip)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_vpnip");
             entity.Property(e => e.CuVpnpwrd)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_vpnpwrd");
             entity.Property(e => e.CuVpnuser)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_vpnuser");
             entity.Property(e => e.CuWebaddr)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cu_webaddr");
             entity.Property(e => e.OverrideCpiIncr).HasColumnName("override_Cpi_Incr");
             entity.Property(e => e.ReleaseInstallBy)
@@ -1584,8 +1429,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CrCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("cr_crlogin");
             entity.Property(e => e.CrCrsfrn).HasColumnName("cr_crsfrn");
             entity.Property(e => e.CrCurecno).HasColumnName("cr_curecno");
@@ -1600,14 +1443,10 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CrGendesc)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cr_gendesc");
             entity.Property(e => e.CrLogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cr_login");
             entity.Property(e => e.CrMrrecno).HasColumnName("cr_mrrecno");
             entity.Property(e => e.CrNotes)
@@ -1622,8 +1461,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CrUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("cr_uplogin");
             entity.Property(e => e.CrUpsfrn).HasColumnName("cr_upsfrn");
             entity.Property(e => e.CrUsrsfrn).HasColumnName("cr_usrsfrn");
@@ -1656,28 +1493,20 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CwCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("cw_crlogin");
             entity.Property(e => e.CwCrsfrn).HasColumnName("cw_crsfrn");
             entity.Property(e => e.CwCurecno).HasColumnName("cw_curecno");
             entity.Property(e => e.CwCusfext)
                 .HasMaxLength(3)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cw_cusfext");
             entity.Property(e => e.CwCusfloc)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cw_cusfloc");
             entity.Property(e => e.CwCusfnam)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cw_cusfnam");
             entity.Property(e => e.CwDateins)
                 .HasDefaultValueSql("('')")
@@ -1722,27 +1551,19 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CwUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("cw_uplogin");
             entity.Property(e => e.CwUpsfrn).HasColumnName("cw_upsfrn");
             entity.Property(e => e.CwVersins)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cw_versins");
             entity.Property(e => e.CwVersprv)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cw_versprv");
             entity.Property(e => e.CwVerssnd)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cw_verssnd");
 
             entity.HasOne(d => d.CwCurecnoNavigation).WithMany(p => p.SpClientSoftwares)
@@ -1764,8 +1585,6 @@ public partial class localdbContext : DbContext
 
             entity.HasIndex(e => e.CsChgdate, "CS_CHGDATE");
 
-            entity.HasIndex(e => e.CsSystype, "CS_SYSTYPE");
-
             entity.Property(e => e.CsRecno).HasColumnName("cs_recno");
             entity.Property(e => e.CsAmrecno).HasColumnName("cs_amrecno");
             entity.Property(e => e.CsChgdate)
@@ -1779,28 +1598,20 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CsCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("cs_crlogin");
             entity.Property(e => e.CsCrsfrn).HasColumnName("cs_crsfrn");
             entity.Property(e => e.CsCurecno).HasColumnName("cs_curecno");
             entity.Property(e => e.CsDesc)
                 .HasMaxLength(40)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cs_desc");
             entity.Property(e => e.CsSystem)
                 .HasMaxLength(2)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cs_system");
             entity.Property(e => e.CsSystype)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cs_systype");
             entity.Property(e => e.CsUpdate)
                 .HasDefaultValueSql("(getdate())")
@@ -1809,8 +1620,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CsUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("cs_uplogin");
             entity.Property(e => e.CsUpsfrn).HasColumnName("cs_upsfrn");
         });
@@ -1872,21 +1681,15 @@ public partial class localdbContext : DbContext
 
             entity.HasIndex(e => e.CtChgdate, "CT_CHGDATE");
 
-            entity.HasIndex(e => e.CtName, "CT_NAME");
-
             entity.Property(e => e.CtRecno).HasColumnName("ct_recno");
             entity.Property(e => e.CtAccflg).HasColumnName("ct_accflg");
             entity.Property(e => e.CtAdd1)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ct_add1");
             entity.Property(e => e.CtAdd2)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ct_add2");
             entity.Property(e => e.CtBirthdt)
                 .HasDefaultValueSql("('')")
@@ -1911,14 +1714,10 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CtCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("ct_crlogin");
             entity.Property(e => e.CtCrm)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ct_crm");
             entity.Property(e => e.CtCrmlogid)
                 .HasMaxLength(50)
@@ -1934,8 +1733,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CtCtry)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ct_ctry");
             entity.Property(e => e.CtCurecno).HasColumnName("ct_curecno");
             entity.Property(e => e.CtDiscby)
@@ -1951,20 +1748,14 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CtEmail)
                 .HasMaxLength(75)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ct_email");
             entity.Property(e => e.CtEmail2)
                 .HasMaxLength(75)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ct_email2");
             entity.Property(e => e.CtFax)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ct_fax");
             entity.Property(e => e.CtGrantby)
                 .HasMaxLength(50)
@@ -1981,14 +1772,10 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CtMobile)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ct_mobile");
             entity.Property(e => e.CtName)
                 .HasMaxLength(45)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ct_name");
             entity.Property(e => e.CtNewsltr).HasColumnName("ct_newsltr");
             entity.Property(e => e.CtObsolF).HasColumnName("ct_obsol_f");
@@ -1996,26 +1783,18 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CtPostcde)
                 .HasMaxLength(4)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ct_postcde");
             entity.Property(e => e.CtPostn)
                 .HasMaxLength(35)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ct_postn");
             entity.Property(e => e.CtSalut)
                 .HasMaxLength(6)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ct_salut");
             entity.Property(e => e.CtState)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ct_state");
             entity.Property(e => e.CtTalmanlogid)
                 .HasMaxLength(50)
@@ -2030,14 +1809,10 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CtTelno)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ct_telno");
             entity.Property(e => e.CtTown)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ct_town");
             entity.Property(e => e.CtUpdate)
                 .HasDefaultValueSql("(getdate())")
@@ -2046,15 +1821,11 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CtUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("ct_uplogin");
             entity.Property(e => e.CtUpsfrn).HasColumnName("ct_upsfrn");
             entity.Property(e => e.CtWebdnn)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ct_webdnn");
             entity.Property(e => e.CtXmasflg).HasColumnName("ct_xmasflg");
         });
@@ -2104,16 +1875,12 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CoCrlogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("co_crlogin");
             entity.Property(e => e.CoCrsfrn).HasColumnName("co_crsfrn");
             entity.Property(e => e.CoCurecno).HasColumnName("co_curecno");
             entity.Property(e => e.CoCurr)
                 .HasMaxLength(3)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("co_curr");
             entity.Property(e => e.CoDbfee)
                 .HasDefaultValueSql("('0')")
@@ -2137,14 +1904,10 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CoInvfreq)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("co_invfreq");
             entity.Property(e => e.CoInvmnth)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("co_invmnth");
             entity.Property(e => e.CoInvtext)
                 .HasDefaultValue("")
@@ -2157,14 +1920,10 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CoName)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("co_name");
             entity.Property(e => e.CoRvwmnth)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("co_rvwmnth");
             entity.Property(e => e.CoRvwrate)
                 .HasColumnType("decimal(5, 2)")
@@ -2183,8 +1942,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CoType)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("co_type");
             entity.Property(e => e.CoUpdate)
                 .HasDefaultValueSql("(getdate())")
@@ -2193,8 +1950,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CoUplogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("co_uplogin");
             entity.Property(e => e.CoUpsfrn).HasColumnName("co_upsfrn");
             entity.Property(e => e.CoUserfee)
@@ -2242,32 +1997,22 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CnAdd1)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cn_add1");
             entity.Property(e => e.CnAdd2)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cn_add2");
             entity.Property(e => e.CnAdd3)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cn_add3");
             entity.Property(e => e.CnAdd4)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cn_add4");
             entity.Property(e => e.CnAdd5)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cn_add5");
             entity.Property(e => e.CnAdmrate)
                 .HasColumnType("decimal(7, 2)")
@@ -2285,8 +2030,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CnCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("cn_crlogin");
             entity.Property(e => e.CnCrsfrn).HasColumnName("cn_crsfrn");
             entity.Property(e => e.CnCsrecno)
@@ -2318,14 +2061,10 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CnName)
                 .HasMaxLength(40)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cn_name");
             entity.Property(e => e.CnPdmloc)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("cn_pdmloc");
             entity.Property(e => e.CnPrgrate)
                 .HasColumnType("decimal(7, 2)")
@@ -2343,8 +2082,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.CnUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("cn_uplogin");
             entity.Property(e => e.CnUpsfrn).HasColumnName("cn_upsfrn");
             entity.Property(e => e.CnUtrecno).HasColumnName("cn_utrecno");
@@ -2368,8 +2105,6 @@ public partial class localdbContext : DbContext
 
             entity.HasIndex(e => e.InChgdate, "IN_CHGDATE");
 
-            entity.HasIndex(e => e.InNo, "IN_NO");
-
             entity.HasIndex(e => e.InSfrecno, "IN_SFRECNO");
 
             entity.Property(e => e.InRecno).HasColumnName("in_recno");
@@ -2387,8 +2122,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.InCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("in_crlogin");
             entity.Property(e => e.InCrsfrn).HasColumnName("in_crsfrn");
             entity.Property(e => e.InDate)
@@ -2402,8 +2135,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.InGendesc)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("in_gendesc");
             entity.Property(e => e.InInvfile)
                 .HasDefaultValue("")
@@ -2412,16 +2143,12 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.InNo)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("in_no");
             entity.Property(e => e.InSfrecno).HasColumnName("in_sfrecno");
             entity.Property(e => e.InSrrecno).HasColumnName("in_srrecno");
             entity.Property(e => e.InStatus)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("in_status");
             entity.Property(e => e.InUpdate)
                 .HasDefaultValueSql("(getdate())")
@@ -2430,8 +2157,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.InUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("in_uplogin");
             entity.Property(e => e.InUpsfrn).HasColumnName("in_upsfrn");
         });
@@ -2443,8 +2168,6 @@ public partial class localdbContext : DbContext
             entity.ToTable("spMajorReleases");
 
             entity.HasIndex(e => e.MrChgdate, "MR_CHGDATE");
-
-            entity.HasIndex(e => e.MrRelno, "uix_MR_RELNO").IsUnique();
 
             entity.Property(e => e.MrRecno).HasColumnName("mr_recno");
             entity.Property(e => e.FinalizeTinFile).HasColumnName("finalize_tin_file");
@@ -2463,8 +2186,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.MrCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("mr_crlogin");
             entity.Property(e => e.MrCrsfrn).HasColumnName("mr_crsfrn");
             entity.Property(e => e.MrFile)
@@ -2474,8 +2195,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.MrGendesc)
                 .HasMaxLength(40)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("mr_gendesc");
             entity.Property(e => e.MrNotes)
                 .HasDefaultValue("")
@@ -2486,10 +2205,8 @@ public partial class localdbContext : DbContext
                 .HasColumnType("datetime")
                 .HasColumnName("mr_reldate");
             entity.Property(e => e.MrRelno)
-                .HasMaxLength(10)
+                .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("mr_relno");
             entity.Property(e => e.MrRelnote)
                 .HasDefaultValue("")
@@ -2498,8 +2215,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.MrType)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("mr_type");
             entity.Property(e => e.MrUpdate)
                 .HasDefaultValueSql("(getdate())")
@@ -2508,8 +2223,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.MrUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("mr_uplogin");
             entity.Property(e => e.MrUpsfrn).HasColumnName("mr_upsfrn");
             entity.Property(e => e.Status).HasColumnName("status");
@@ -2529,8 +2242,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.MbCrlogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("mb_crlogin");
             entity.Property(e => e.MbCrsfrn).HasColumnName("mb_crsfrn");
             entity.Property(e => e.MbHours)
@@ -2540,8 +2251,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.MbType)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("mb_type");
             entity.Property(e => e.MbUpdate)
                 .HasDefaultValueSql("(getdate())")
@@ -2550,8 +2259,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.MbUplogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("mb_uplogin");
             entity.Property(e => e.MbUpsfrn).HasColumnName("mb_upsfrn");
         });
@@ -2563,10 +2270,6 @@ public partial class localdbContext : DbContext
             entity.ToTable("spModSrLink");
 
             entity.HasIndex(e => e.MsChgdate, "MS_CHGDATE");
-
-            entity.HasIndex(e => e.MsMono, "MS_MONO");
-
-            entity.HasIndex(e => e.MsSrno, "MS_SRNO");
 
             entity.Property(e => e.MsRecno).HasColumnName("ms_recno");
             entity.Property(e => e.MsChgdate)
@@ -2580,21 +2283,15 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.MsCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("ms_crlogin");
             entity.Property(e => e.MsCrsfrn).HasColumnName("ms_crsfrn");
             entity.Property(e => e.MsMono)
                 .HasMaxLength(6)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ms_mono");
             entity.Property(e => e.MsSrno)
                 .HasMaxLength(8)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ms_srno");
             entity.Property(e => e.MsUpdate)
                 .HasDefaultValueSql("(getdate())")
@@ -2603,8 +2300,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.MsUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("ms_uplogin");
             entity.Property(e => e.MsUpsfrn).HasColumnName("ms_upsfrn");
         });
@@ -2622,8 +2317,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.ShCat)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sh_cat");
             entity.Property(e => e.ShChgdate)
                 .HasDefaultValueSql("(getdate())")
@@ -2636,8 +2329,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.ShCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("sh_crlogin");
             entity.Property(e => e.ShCrsfrn).HasColumnName("sh_crsfrn");
             entity.Property(e => e.ShDate)
@@ -2648,8 +2339,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.ShNewstat)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sh_newstat");
             entity.Property(e => e.ShNotes)
                 .HasDefaultValue("")
@@ -2658,8 +2347,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.ShOldstat)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sh_oldstat");
             entity.Property(e => e.ShUpdate)
                 .HasDefaultValueSql("(getdate())")
@@ -2668,8 +2355,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.ShUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("sh_uplogin");
             entity.Property(e => e.ShUpsfrn).HasColumnName("sh_upsfrn");
         });
@@ -2689,10 +2374,6 @@ public partial class localdbContext : DbContext
             entity.HasIndex(e => e.MoLogsfrn, "MO_LOGSFRN");
 
             entity.HasIndex(e => e.MoMrrecno, "MO_MRRECNO");
-
-            entity.HasIndex(e => e.MoNo, "MO_NO");
-
-            entity.HasIndex(e => e.MoPriorty, "MO_PRIORTY");
 
             entity.Property(e => e.MoRecno).HasColumnName("mo_recno");
             entity.Property(e => e.AssignForQaBy).HasColumnName("assign_for_qa_by");
@@ -2741,8 +2422,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.MoCategry)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("mo_categry");
             entity.Property(e => e.MoChgbussrules)
                 .HasColumnType("text")
@@ -2759,8 +2438,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.MoCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("mo_crlogin");
             entity.Property(e => e.MoCrsfrn).HasColumnName("mo_crsfrn");
             entity.Property(e => e.MoCutokdt)
@@ -2791,8 +2468,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.MoDegdiff)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("mo_degdiff");
             entity.Property(e => e.MoDetdesc)
                 .HasDefaultValue("")
@@ -2804,8 +2479,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.MoGendesc)
                 .HasMaxLength(40)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("mo_gendesc");
             entity.Property(e => e.MoGlobalchg)
                 .HasColumnType("text")
@@ -2827,8 +2500,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.MoNo)
                 .HasMaxLength(6)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("mo_no");
             entity.Property(e => e.MoOanalhr)
                 .HasColumnType("decimal(6, 0)")
@@ -2855,8 +2526,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.MoPriorty)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("mo_priorty");
             entity.Property(e => e.MoQadt)
                 .HasDefaultValueSql("('')")
@@ -2886,8 +2555,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.MoStatus)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("mo_status");
             entity.Property(e => e.MoTestreq)
                 .HasColumnType("text")
@@ -2913,8 +2580,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.MoUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("mo_uplogin");
             entity.Property(e => e.MoUpsfrn).HasColumnName("mo_upsfrn");
             entity.Property(e => e.MoUsertblset)
@@ -2924,14 +2589,10 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.MoVerscom)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("mo_verscom");
             entity.Property(e => e.MoVerstst)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("mo_verstst");
             entity.Property(e => e.ValidationReadyBy).HasColumnName("validation_ready_by");
             entity.Property(e => e.ValidationReadyDate)
@@ -2947,8 +2608,6 @@ public partial class localdbContext : DbContext
 
             entity.HasIndex(e => e.PjChgdate, "PJ_CHGDATE");
 
-            entity.HasIndex(e => e.PjNo, "uix_PJ_NO").IsUnique();
-
             entity.Property(e => e.PjRecno).HasColumnName("pj_recno");
             entity.Property(e => e.PjChgdate)
                 .HasDefaultValueSql("(getdate())")
@@ -2961,8 +2620,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.PjCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("pj_crlogin");
             entity.Property(e => e.PjCrsfrn).HasColumnName("pj_crsfrn");
             entity.Property(e => e.PjDefault).HasColumnName("pj_default");
@@ -2977,14 +2634,10 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.PjName)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("pj_name");
             entity.Property(e => e.PjNo)
                 .HasMaxLength(8)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("pj_no");
             entity.Property(e => e.PjRdF).HasColumnName("pj_rd_f");
             entity.Property(e => e.PjStatus)
@@ -3002,8 +2655,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.PjUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("pj_uplogin");
             entity.Property(e => e.PjUpsfrn).HasColumnName("pj_upsfrn");
         });
@@ -3022,8 +2673,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.PhCrlogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("ph_crlogin");
             entity.Property(e => e.PhCrsfrn).HasColumnName("ph_crsfrn");
             entity.Property(e => e.PhDate)
@@ -3033,8 +2682,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.PhDesc)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ph_desc");
             entity.Property(e => e.PhUpdate)
                 .HasDefaultValueSql("(getdate())")
@@ -3043,8 +2690,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.PhUplogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("ph_uplogin");
             entity.Property(e => e.PhUpsfrn).HasColumnName("ph_upsfrn");
         });
@@ -3069,8 +2714,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.RsCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("rs_crlogin");
             entity.Property(e => e.RsCrsfrn).HasColumnName("rs_crsfrn");
             entity.Property(e => e.RsFile)
@@ -3090,15 +2733,11 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.RsUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("rs_uplogin");
             entity.Property(e => e.RsUpsfrn).HasColumnName("rs_upsfrn");
             entity.Property(e => e.RsVersno)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("rs_versno");
         });
 
@@ -3147,8 +2786,6 @@ public partial class localdbContext : DbContext
 
             entity.HasIndex(e => e.SmChgdate, "SM_CHGDATE");
 
-            entity.HasIndex(e => new { e.SmInname, e.SmInext }, "SM_NAMEXT");
-
             entity.Property(e => e.SmRecno).HasColumnName("sm_recno");
             entity.Property(e => e.SmAmrecno).HasColumnName("sm_amrecno");
             entity.Property(e => e.SmChgdate)
@@ -3162,15 +2799,11 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SmCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("sm_crlogin");
             entity.Property(e => e.SmCrsfrn).HasColumnName("sm_crsfrn");
             entity.Property(e => e.SmCusmext)
                 .HasMaxLength(3)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_cusmext");
             entity.Property(e => e.SmCusmloc)
                 .HasMaxLength(254)
@@ -3180,26 +2813,18 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SmCusmnam)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_cusmnam");
             entity.Property(e => e.SmCusrext)
                 .HasMaxLength(4)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_cusrext");
             entity.Property(e => e.SmCusrloc)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_cusrloc");
             entity.Property(e => e.SmCusrnam)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_cusrnam");
             entity.Property(e => e.SmDateadd)
                 .HasDefaultValueSql("('')")
@@ -3239,15 +2864,11 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SmGendesc)
                 .HasMaxLength(40)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_gendesc");
             entity.Property(e => e.SmHoldF).HasColumnName("sm_hold_f");
             entity.Property(e => e.SmInext)
                 .HasMaxLength(3)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_inext");
             entity.Property(e => e.SmInloc)
                 .HasMaxLength(254)
@@ -3257,83 +2878,57 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SmInname)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_inname");
             entity.Property(e => e.SmLangtyp)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_langtyp");
             entity.Property(e => e.SmLcksfrn).HasColumnName("sm_lcksfrn");
             entity.Property(e => e.SmLinkex1)
                 .HasMaxLength(3)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_linkex1");
             entity.Property(e => e.SmLinkex2)
                 .HasMaxLength(3)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_linkex2");
             entity.Property(e => e.SmLinkex3)
                 .HasMaxLength(3)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_linkex3");
             entity.Property(e => e.SmLinkex4)
                 .HasMaxLength(3)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_linkex4");
             entity.Property(e => e.SmLinkex5)
                 .HasMaxLength(3)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_linkex5");
             entity.Property(e => e.SmLinkna1)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_linkna1");
             entity.Property(e => e.SmLinkna2)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_linkna2");
             entity.Property(e => e.SmLinkna3)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_linkna3");
             entity.Property(e => e.SmLinkna4)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_linkna4");
             entity.Property(e => e.SmLinkna5)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_linkna5");
             entity.Property(e => e.SmModsfrn).HasColumnName("sm_modsfrn");
             entity.Property(e => e.SmMrrecno).HasColumnName("sm_mrrecno");
             entity.Property(e => e.SmOutmext)
                 .HasMaxLength(3)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_outmext");
             entity.Property(e => e.SmOutmloc)
                 .HasMaxLength(254)
@@ -3343,26 +2938,18 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SmOutmnam)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_outmnam");
             entity.Property(e => e.SmOutrext)
                 .HasMaxLength(4)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_outrext");
             entity.Property(e => e.SmOutrloc)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_outrloc");
             entity.Property(e => e.SmOutrnam)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_outrnam");
             entity.Property(e => e.SmOwnsfrn).HasColumnName("sm_ownsfrn");
             entity.Property(e => e.SmRelcmd)
@@ -3372,15 +2959,11 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SmRelease)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_release");
             entity.Property(e => e.SmSendF).HasColumnName("sm_send_f");
             entity.Property(e => e.SmType)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_type");
             entity.Property(e => e.SmUpdate)
                 .HasDefaultValueSql("(getdate())")
@@ -3393,16 +2976,12 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SmUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("sm_uplogin");
             entity.Property(e => e.SmUpsfrn).HasColumnName("sm_upsfrn");
             entity.Property(e => e.SmVdfstat).HasColumnName("SM_VDFSTAT");
             entity.Property(e => e.SmVersno)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sm_versno");
             entity.Property(e => e.Status).HasColumnName("status");
         });
@@ -3421,8 +3000,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SbCrlogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("sb_crlogin");
             entity.Property(e => e.SbCrsfrn).HasColumnName("sb_crsfrn");
             entity.Property(e => e.SbHours)
@@ -3432,8 +3009,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SbType)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sb_type");
             entity.Property(e => e.SbUpdate)
                 .HasDefaultValueSql("(getdate())")
@@ -3442,8 +3017,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SbUplogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("sb_uplogin");
             entity.Property(e => e.SbUpsfrn).HasColumnName("sb_upsfrn");
 
@@ -3469,18 +3042,14 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SsCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("ss_crlogin");
             entity.Property(e => e.SsNewstat)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .IsFixedLength()
                 .HasColumnName("ss_newstat");
             entity.Property(e => e.SsOldstat)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .IsFixedLength()
                 .HasColumnName("ss_oldstat");
             entity.Property(e => e.SsSrrecno).HasColumnName("ss_srrecno");
             entity.Property(e => e.SsUpdate)
@@ -3490,8 +3059,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SsUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("ss_uplogin");
 
             entity.HasOne(d => d.SsSrrecnoNavigation).WithMany(p => p.SpSrstatusHistories)
@@ -3509,8 +3076,6 @@ public partial class localdbContext : DbContext
             entity.HasIndex(e => e.SfChgdate, "SF_CHGDATE");
 
             entity.HasIndex(e => e.SfSfrecno, "SF_SFRECNO");
-
-            entity.HasIndex(e => e.SfNo, "uix_SF_NO").IsUnique();
 
             entity.Property(e => e.SfRecno).HasColumnName("sf_recno");
             entity.Property(e => e.AuthToken)
@@ -3539,27 +3104,19 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SfCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("sf_crlogin");
             entity.Property(e => e.SfCrsfrn).HasColumnName("sf_crsfrn");
             entity.Property(e => e.SfDefdir)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sf_defdir");
             entity.Property(e => e.SfDept)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sf_dept");
             entity.Property(e => e.SfEmail)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sf_email");
             entity.Property(e => e.SfEndate)
                 .HasDefaultValueSql("('')")
@@ -3568,33 +3125,23 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SfIp)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sf_ip");
             entity.Property(e => e.SfLogts).HasColumnName("sf_logts");
             entity.Property(e => e.SfMobile)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sf_mobile");
             entity.Property(e => e.SfName)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sf_name");
             entity.Property(e => e.SfNo)
                 .HasMaxLength(8)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sf_no");
             entity.Property(e => e.SfPhone)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sf_phone");
             entity.Property(e => e.SfRcvalrt).HasColumnName("sf_rcvalrt");
             entity.Property(e => e.SfRdcost)
@@ -3609,20 +3156,14 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SfSwdir)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sf_swdir");
             entity.Property(e => e.SfTccrole)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sf_tccrole");
             entity.Property(e => e.SfTelext)
                 .HasMaxLength(3)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sf_telext");
             entity.Property(e => e.SfUpdate)
                 .HasDefaultValueSql("(getdate())")
@@ -3631,8 +3172,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SfUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("sf_uplogin");
             entity.Property(e => e.SfUpsfrn).HasColumnName("sf_upsfrn");
             entity.Property(e => e.Status)
@@ -3642,7 +3181,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<SpStaffrole>(entity =>
         {
-            entity.HasKey(e => e.FrRecno).HasName("PK__spStaffr__57359D78048F3001");
+            entity.HasKey(e => e.FrRecno).HasName("PK__spStaffr__57359D7803C24A97");
 
             entity.ToTable("spStaffroles");
 
@@ -3682,8 +3221,6 @@ public partial class localdbContext : DbContext
 
             entity.HasIndex(e => e.SrLogsfrn, "SR_LOGSFRN");
 
-            entity.HasIndex(e => e.SrNo, "SR_NO");
-
             entity.HasIndex(e => e.SrOutdate, "SR_OUTDATE");
 
             entity.HasIndex(e => e.SrPjrecno, "SR_PJRECNO");
@@ -3704,8 +3241,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SrCatg)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sr_catg");
             entity.Property(e => e.SrChance)
                 .HasColumnType("decimal(5, 0)")
@@ -3717,8 +3252,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SrContact)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sr_contact");
             entity.Property(e => e.SrCostamt)
                 .HasColumnType("decimal(9, 2)")
@@ -3726,8 +3259,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SrCosttyp)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sr_costtyp");
             entity.Property(e => e.SrCrdate)
                 .HasDefaultValueSql("(getdate())")
@@ -3736,8 +3267,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SrCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("sr_crlogin");
             entity.Property(e => e.SrCrsfrn).HasColumnName("sr_crsfrn");
             entity.Property(e => e.SrCurecno).HasColumnName("sr_curecno");
@@ -3755,8 +3284,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SrDepinv)
                 .HasMaxLength(8)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sr_depinv");
             entity.Property(e => e.SrDescription)
                 .HasColumnType("text")
@@ -3771,10 +3298,8 @@ public partial class localdbContext : DbContext
                 .HasColumnName("sr_edelvd");
             entity.Property(e => e.SrExcrate).HasColumnName("sr_excrate");
             entity.Property(e => e.SrGendesc)
-                .HasMaxLength(40)
+                .HasMaxLength(250)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sr_gendesc");
             entity.Property(e => e.SrIndate)
                 .HasDefaultValueSql("('')")
@@ -3783,8 +3308,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SrInstat)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sr_instat");
             entity.Property(e => e.SrIntcomm)
                 .HasDefaultValue("")
@@ -3797,8 +3320,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SrInvno)
                 .HasMaxLength(8)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sr_invno");
             entity.Property(e => e.SrLogsfrn).HasColumnName("sr_logsfrn");
             entity.Property(e => e.SrLogupd).HasColumnName("sr_logupd");
@@ -3810,8 +3331,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SrNo)
                 .HasMaxLength(8)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sr_no");
             entity.Property(e => e.SrOutdate)
                 .HasDefaultValueSql("('')")
@@ -3820,27 +3339,19 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SrPayterm)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sr_payterm");
             entity.Property(e => e.SrPjrecno).HasColumnName("sr_pjrecno");
             entity.Property(e => e.SrPrty)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sr_prty");
             entity.Property(e => e.SrQuostat)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sr_quostat");
             entity.Property(e => e.SrQuotno)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sr_quotno");
             entity.Property(e => e.SrReqdate)
                 .HasDefaultValueSql("('')")
@@ -3855,14 +3366,10 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SrStat)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sr_stat");
             entity.Property(e => e.SrTimeupd)
                 .HasMaxLength(8)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("sr_timeupd");
             entity.Property(e => e.SrTmF).HasColumnName("sr_tm_f");
             entity.Property(e => e.SrType).HasColumnName("sr_type");
@@ -3873,8 +3380,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SrUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("sr_uplogin");
             entity.Property(e => e.SrUpsfrn).HasColumnName("sr_upsfrn");
         });
@@ -3895,8 +3400,6 @@ public partial class localdbContext : DbContext
 
             entity.HasIndex(e => e.SyName, "SY_NAME");
 
-            entity.HasIndex(e => new { e.SyName, e.SyCode, e.SyDesc, e.SyText1 }, "SY_PRIMARY");
-
             entity.HasIndex(e => new { e.SyName, e.SyCode }, "SY_UNAMCOD");
 
             entity.HasIndex(e => new { e.SyName, e.SyCode, e.SyText1 }, "SY_UNIQUE");
@@ -3909,7 +3412,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SyChguser)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
                 .IsFixedLength()
                 .HasColumnName("sy_chguser");
             entity.Property(e => e.SyCode)
@@ -3925,14 +3427,12 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SyCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
                 .IsFixedLength()
                 .HasColumnName("sy_crlogin");
             entity.Property(e => e.SyCrsfrn).HasColumnName("sy_crsfrn");
             entity.Property(e => e.SyDesc)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
                 .IsFixedLength()
                 .HasColumnName("sy_desc");
             entity.Property(e => e.SyName)
@@ -3959,13 +3459,11 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SyText3)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
                 .IsFixedLength()
                 .HasColumnName("sy_text3");
             entity.Property(e => e.SyText4)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
                 .IsFixedLength()
                 .HasColumnName("sy_text4");
             entity.Property(e => e.SyUpdate)
@@ -3975,7 +3473,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SyUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
                 .IsFixedLength()
                 .HasColumnName("sy_uplogin");
             entity.Property(e => e.SyUpsfrn).HasColumnName("sy_upsfrn");
@@ -4014,6 +3511,7 @@ public partial class localdbContext : DbContext
                 .HasColumnName("cc_email");
             entity.Property(e => e.ChangeStatusSrTo)
                 .HasMaxLength(10)
+                .IsUnicode(false)
                 .HasColumnName("change_status_sr_to");
             entity.Property(e => e.CommDirection)
                 .HasMaxLength(30)
@@ -4026,8 +3524,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.TsCategry)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ts_categry");
             entity.Property(e => e.TsChgdate)
                 .HasDefaultValueSql("(getdate())")
@@ -4042,16 +3538,12 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.TsCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("ts_crlogin");
             entity.Property(e => e.TsCrsfrn).HasColumnName("ts_crsfrn");
             entity.Property(e => e.TsCuCtrecno).HasColumnName("ts_cu_ctrecno");
             entity.Property(e => e.TsGendesc)
-                .HasMaxLength(40)
+                .HasMaxLength(100)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ts_gendesc");
             entity.Property(e => e.TsInrecno).HasColumnName("ts_inrecno");
             entity.Property(e => e.TsInternalOnly).HasColumnName("ts_internal_only");
@@ -4084,8 +3576,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.TsUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("ts_uplogin");
             entity.Property(e => e.TsUpsfrn).HasColumnName("ts_upsfrn");
         });
@@ -4098,24 +3588,6 @@ public partial class localdbContext : DbContext
 
             entity.HasIndex(e => e.UtChgdate, "UT_CHGDATE");
 
-            entity.HasIndex(e => e.UtCode, "UT_CODE");
-
-            entity.HasIndex(e => new { e.UtDocode, e.UtName, e.UtCode }, "UT_DNAMCOD");
-
-            entity.HasIndex(e => e.UtDocode, "UT_DOCODE");
-
-            entity.HasIndex(e => new { e.UtName, e.UtSeq, e.UtCode }, "UT_GRID");
-
-            entity.HasIndex(e => new { e.UtName, e.UtSeq, e.UtCode }, "UT_NAMCODE");
-
-            entity.HasIndex(e => e.UtName, "UT_NAME");
-
-            entity.HasIndex(e => new { e.UtDocode, e.UtName, e.UtCode, e.UtDesc, e.UtText1 }, "UT_PRIMARY");
-
-            entity.HasIndex(e => new { e.UtName, e.UtCode }, "UT_UNAMCOD");
-
-            entity.HasIndex(e => new { e.UtDocode, e.UtName, e.UtCode, e.UtText1 }, "UT_UNIQUE");
-
             entity.Property(e => e.UtRecno).HasColumnName("ut_recno");
             entity.Property(e => e.UtChgdate)
                 .HasDefaultValueSql("(getdate())")
@@ -4124,14 +3596,10 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.UtChguser)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ut_chguser");
             entity.Property(e => e.UtCode)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ut_code");
             entity.Property(e => e.UtCrdate)
                 .HasDefaultValueSql("(getdate())")
@@ -4140,21 +3608,15 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.UtCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("ut_crlogin");
             entity.Property(e => e.UtCrsfrn).HasColumnName("ut_crsfrn");
             entity.Property(e => e.UtDesc)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ut_desc");
             entity.Property(e => e.UtDocode)
                 .HasMaxLength(5)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ut_docode");
             entity.Property(e => e.UtMemo1)
                 .HasDefaultValue("")
@@ -4175,8 +3637,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.UtName)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ut_name");
             entity.Property(e => e.UtSeq)
                 .HasColumnType("decimal(5, 0)")
@@ -4188,26 +3648,18 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.UtText1)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ut_text1");
             entity.Property(e => e.UtText2)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ut_text2");
             entity.Property(e => e.UtText3)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ut_text3");
             entity.Property(e => e.UtText4)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("ut_text4");
             entity.Property(e => e.UtType).HasColumnName("ut_type");
             entity.Property(e => e.UtUpdate)
@@ -4217,8 +3669,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.UtUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("ut_uplogin");
             entity.Property(e => e.UtUpsfrn).HasColumnName("ut_upsfrn");
             entity.Property(e => e.UtValue1)
@@ -4299,7 +3749,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.DlCrlogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .IsFixedLength()
                 .HasColumnName("dl_crlogin");
             entity.Property(e => e.DlCrsfrn).HasColumnName("dl_crsfrn");
             entity.Property(e => e.DlNotes)
@@ -4318,7 +3767,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.DlUplogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .IsFixedLength()
                 .HasColumnName("dl_uplogin");
             entity.Property(e => e.DlUpsfrn).HasColumnName("dl_upsfrn");
 
@@ -4340,8 +3788,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.DpChfile)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("dp_chfile");
             entity.Property(e => e.DpChgdate)
                 .HasDefaultValueSql("(getdate())")
@@ -4354,8 +3800,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.DpCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("dp_crlogin");
             entity.Property(e => e.DpCrsfrn).HasColumnName("dp_crsfrn");
             entity.Property(e => e.DpSmrecch).HasColumnName("dp_smrecch");
@@ -4367,15 +3811,11 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.DpUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("dp_uplogin");
             entity.Property(e => e.DpUpsfrn).HasColumnName("dp_upsfrn");
             entity.Property(e => e.DpVersno)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("dp_versno");
         });
 
@@ -4393,19 +3833,15 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.FlCrlogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("fl_crlogin");
             entity.Property(e => e.FlCrsfrn).HasColumnName("fl_crsfrn");
             entity.Property(e => e.FlGendesc)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .IsFixedLength()
                 .HasColumnName("fl_gendesc");
             entity.Property(e => e.FlName)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .IsFixedLength()
                 .HasColumnName("fl_name");
             entity.Property(e => e.FlTbrecno).HasColumnName("fl_tbrecno");
             entity.Property(e => e.FlUpdate)
@@ -4415,8 +3851,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.FlUplogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("fl_uplogin");
             entity.Property(e => e.FlUpsfrn).HasColumnName("fl_upsfrn");
 
@@ -4439,7 +3873,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.HoCountry)
                 .HasMaxLength(2)
                 .IsUnicode(false)
-                .IsFixedLength()
                 .HasColumnName("ho_country");
             entity.Property(e => e.HoCrdate)
                 .HasDefaultValueSql("(getdate())")
@@ -4448,13 +3881,11 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.HoCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .IsFixedLength()
                 .HasColumnName("ho_crlogin");
             entity.Property(e => e.HoCrsfrn).HasColumnName("ho_crsfrn");
             entity.Property(e => e.HoGendesc)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .IsFixedLength()
                 .HasColumnName("ho_gendesc");
             entity.Property(e => e.HoItemid)
                 .HasColumnType("text")
@@ -4462,7 +3893,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.HoLogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .IsFixedLength()
                 .HasColumnName("ho_login");
             entity.Property(e => e.HoSfrecno).HasColumnName("ho_sfrecno");
             entity.Property(e => e.HoTsrecno).HasColumnName("ho_tsrecno");
@@ -4473,7 +3903,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.HoUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .IsFixedLength()
                 .HasColumnName("ho_uplogin");
             entity.Property(e => e.HoUpsfrn).HasColumnName("ho_upsfrn");
             entity.Property(e => e.HoUsrsfrn).HasColumnName("ho_usrsfrn");
@@ -4515,15 +3944,11 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.MeCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("me_crlogin");
             entity.Property(e => e.MeCrsfrn).HasColumnName("me_crsfrn");
             entity.Property(e => e.MeName)
                 .HasMaxLength(40)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("me_name");
             entity.Property(e => e.MeUpdate)
                 .HasDefaultValueSql("(getdate())")
@@ -4532,8 +3957,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.MeUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("me_uplogin");
             entity.Property(e => e.MeUpsfrn).HasColumnName("me_upsfrn");
         });
@@ -4552,8 +3975,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.NuCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("nu_crlogin");
             entity.Property(e => e.NuCrsfrn).HasColumnName("nu_crsfrn");
             entity.Property(e => e.NuUpdate)
@@ -4563,8 +3984,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.NuUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("nu_uplogin");
             entity.Property(e => e.NuUpsfrn).HasColumnName("nu_upsfrn");
         });
@@ -4591,8 +4010,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.OdCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("od_crlogin");
             entity.Property(e => e.OdCrsfrn).HasColumnName("od_crsfrn");
             entity.Property(e => e.OdCurecno).HasColumnName("od_curecno");
@@ -4617,8 +4034,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.OdGendesc)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("od_gendesc");
             entity.Property(e => e.OdGstin)
                 .HasColumnType("decimal(4, 2)")
@@ -4626,8 +4041,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.OdIninvno)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("od_ininvno");
             entity.Property(e => e.OdInrecno).HasColumnName("od_inrecno");
             entity.Property(e => e.OdOrrecno).HasColumnName("od_orrecno");
@@ -4639,8 +4052,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.OdUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("od_uplogin");
             entity.Property(e => e.OdUpsfrn).HasColumnName("od_upsfrn");
 
@@ -4679,8 +4090,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.OrCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("or_crlogin");
             entity.Property(e => e.OrCrsfrn).HasColumnName("or_crsfrn");
             entity.Property(e => e.OrDate)
@@ -4697,8 +4106,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.OrGendesc)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("or_gendesc");
             entity.Property(e => e.OrSurecno).HasColumnName("or_surecno");
             entity.Property(e => e.OrUpdate)
@@ -4708,8 +4115,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.OrUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("or_uplogin");
             entity.Property(e => e.OrUpsfrn).HasColumnName("or_upsfrn");
 
@@ -4798,14 +4203,10 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SuAccno)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("su_accno");
             entity.Property(e => e.SuContact)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("su_contact");
             entity.Property(e => e.SuCrdate)
                 .HasDefaultValueSql("(getdate())")
@@ -4814,8 +4215,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SuCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("su_crlogin");
             entity.Property(e => e.SuCrsfrn).HasColumnName("su_crsfrn");
             entity.Property(e => e.SuDeliv)
@@ -4828,20 +4227,14 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SuFax)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("su_fax");
             entity.Property(e => e.SuName)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("su_name");
             entity.Property(e => e.SuPhone)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("su_phone");
             entity.Property(e => e.SuUpdate)
                 .HasDefaultValueSql("(getdate())")
@@ -4850,8 +4243,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SuUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("su_uplogin");
             entity.Property(e => e.SuUpsfrn).HasColumnName("su_upsfrn");
             entity.Property(e => e.SuUrl)
@@ -4861,8 +4252,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.SuUserno)
                 .HasMaxLength(25)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("su_userno");
         });
 
@@ -4880,19 +4269,15 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.TbCrlogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("tb_crlogin");
             entity.Property(e => e.TbCrsfrn).HasColumnName("tb_crsfrn");
             entity.Property(e => e.TbGendesc)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .IsFixedLength()
                 .HasColumnName("tb_gendesc");
             entity.Property(e => e.TbName)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .IsFixedLength()
                 .HasColumnName("tb_name");
             entity.Property(e => e.TbUpdate)
                 .HasDefaultValueSql("(getdate())")
@@ -4901,8 +4286,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.TbUplogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("tb_uplogin");
             entity.Property(e => e.TbUpsfrn).HasColumnName("tb_upsfrn");
         });
@@ -4921,19 +4304,15 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.TtCrlogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("tt_crlogin");
             entity.Property(e => e.TtCrsfrn).HasColumnName("tt_crsfrn");
             entity.Property(e => e.TtGendesc)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .IsFixedLength()
                 .HasColumnName("tt_gendesc");
             entity.Property(e => e.TtName)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .IsFixedLength()
                 .HasColumnName("tt_name");
             entity.Property(e => e.TtNotes)
                 .HasDefaultValue("")
@@ -4947,8 +4326,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.TtUplogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("tt_uplogin");
             entity.Property(e => e.TtUpsfrn).HasColumnName("tt_upsfrn");
 
@@ -4972,14 +4349,11 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.TdCrlogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("td_crlogin");
             entity.Property(e => e.TdCrsfrn).HasColumnName("td_crsfrn");
             entity.Property(e => e.TdName)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .IsFixedLength()
                 .HasColumnName("td_name");
             entity.Property(e => e.TdNotes)
                 .HasColumnType("text")
@@ -5010,8 +4384,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.TdUplogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("td_uplogin");
             entity.Property(e => e.TdUpsfrn).HasColumnName("td_upsfrn");
 
@@ -5035,27 +4407,19 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.TeCrlogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("te_crlogin");
             entity.Property(e => e.TeCrsfrn).HasColumnName("te_crsfrn");
             entity.Property(e => e.TeError)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("te_error");
             entity.Property(e => e.TeField)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("te_field");
             entity.Property(e => e.TeFile)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("te_file");
             entity.Property(e => e.TeSource)
                 .HasDefaultValue("")
@@ -5073,8 +4437,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.TeUplogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("te_uplogin");
             entity.Property(e => e.TeUpsfrn).HasColumnName("te_upsfrn");
 
@@ -5098,8 +4460,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.TfCrlogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("tf_crlogin");
             entity.Property(e => e.TfCrsfrn).HasColumnName("tf_crsfrn");
             entity.Property(e => e.TfExpres)
@@ -5119,8 +4479,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.TfUplogin)
                 .HasMaxLength(50)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("tf_uplogin");
             entity.Property(e => e.TfUpsfrn).HasColumnName("tf_upsfrn");
             entity.Property(e => e.TfValue)
@@ -5200,8 +4558,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.UsCode)
                 .HasMaxLength(10)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("us_code");
             entity.Property(e => e.UsComment)
                 .HasDefaultValue("")
@@ -5214,16 +4570,12 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.UsCrlogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("us_crlogin");
             entity.Property(e => e.UsCrsfrn).HasColumnName("us_crsfrn");
             entity.Property(e => e.UsCurecno).HasColumnName("us_curecno");
             entity.Property(e => e.UsDesc)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("us_desc");
             entity.Property(e => e.UsMemo1)
                 .HasDefaultValue("")
@@ -5245,32 +4597,22 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.UsName)
                 .HasMaxLength(15)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("us_name");
             entity.Property(e => e.UsText1)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("us_text1");
             entity.Property(e => e.UsText2)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("us_text2");
             entity.Property(e => e.UsText3)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("us_text3");
             entity.Property(e => e.UsText4)
                 .HasMaxLength(30)
                 .IsUnicode(false)
-                .HasDefaultValue("")
-                .IsFixedLength()
                 .HasColumnName("us_text4");
             entity.Property(e => e.UsUpdate)
                 .HasDefaultValueSql("(getdate())")
@@ -5279,8 +4621,6 @@ public partial class localdbContext : DbContext
             entity.Property(e => e.UsUplogin)
                 .HasMaxLength(20)
                 .IsUnicode(false)
-                .HasDefaultValueSql("(user_name())")
-                .IsFixedLength()
                 .HasColumnName("us_uplogin");
             entity.Property(e => e.UsUpsfrn).HasColumnName("us_upsfrn");
             entity.Property(e => e.UsValue1)
@@ -5309,7 +4649,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<StagingSupportEmail>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__StagingS__3213E83F1F8719ED");
+            entity.HasKey(e => e.Id).HasName("PK__StagingS__3213E83FC30BF026");
 
             entity.ToTable("StagingSupportEmail");
 
@@ -5353,7 +4693,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<StagingSupportEmailAttachment>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__StagingS__3213E83FDC8DFE3A");
+            entity.HasKey(e => e.Id).HasName("PK__StagingS__3213E83FD23446FE");
 
             entity.ToTable("StagingSupportEmail_Attachment");
 
@@ -5376,7 +4716,7 @@ public partial class localdbContext : DbContext
 
         modelBuilder.Entity<SystemSetting>(entity =>
         {
-            entity.HasKey(e => e.RecNo).HasName("PK__system_s__97D3B39F5018681F");
+            entity.HasKey(e => e.RecNo).HasName("PK__system_s__97D3B39FACDDD8BB");
 
             entity.ToTable("system_setting");
 

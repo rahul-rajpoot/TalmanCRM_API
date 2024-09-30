@@ -27,11 +27,11 @@ public partial class Sptstdf
 
     public DateTime TdUpdate { get; set; }
 
-    public string TdUplogin { get; set; } = null!;
+    public string? TdUplogin { get; set; }
 
     public DateTime TdCrdate { get; set; }
 
-    public string TdCrlogin { get; set; } = null!;
+    public string? TdCrlogin { get; set; }
 
     public int TdCrsfrn { get; set; }
 

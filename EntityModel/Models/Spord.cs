@@ -19,11 +19,11 @@ public partial class Spord
 
     public int OrUpsfrn { get; set; }
 
-    public string OrUplogin { get; set; } = null!;
+    public string? OrUplogin { get; set; }
 
     public int OrCrsfrn { get; set; }
 
-    public string OrCrlogin { get; set; } = null!;
+    public string? OrCrlogin { get; set; }
 
     public DateTime OrUpdate { get; set; }
 

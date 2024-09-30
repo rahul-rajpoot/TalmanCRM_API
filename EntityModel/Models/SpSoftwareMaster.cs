@@ -7,43 +7,43 @@ public partial class SpSoftwareMaster
 {
     public string SmInname { get; set; } = null!;
 
-    public string SmInext { get; set; } = null!;
+    public string? SmInext { get; set; }
 
     public string SmInloc { get; set; } = null!;
 
-    public string SmOutmnam { get; set; } = null!;
+    public string? SmOutmnam { get; set; }
 
-    public string SmOutmext { get; set; } = null!;
+    public string? SmOutmext { get; set; }
 
     public string SmOutmloc { get; set; } = null!;
 
-    public string SmOutrnam { get; set; } = null!;
+    public string? SmOutrnam { get; set; }
 
-    public string SmOutrext { get; set; } = null!;
+    public string? SmOutrext { get; set; }
 
-    public string SmOutrloc { get; set; } = null!;
+    public string? SmOutrloc { get; set; }
 
-    public string SmCusmnam { get; set; } = null!;
+    public string? SmCusmnam { get; set; }
 
-    public string SmCusmext { get; set; } = null!;
+    public string? SmCusmext { get; set; }
 
     public string SmCusmloc { get; set; } = null!;
 
-    public string SmCusrnam { get; set; } = null!;
+    public string? SmCusrnam { get; set; }
 
-    public string SmCusrext { get; set; } = null!;
+    public string? SmCusrext { get; set; }
 
-    public string SmCusrloc { get; set; } = null!;
+    public string? SmCusrloc { get; set; }
 
-    public string SmGendesc { get; set; } = null!;
+    public string? SmGendesc { get; set; }
 
     public string SmDetdesc { get; set; } = null!;
 
-    public string SmType { get; set; } = null!;
+    public string? SmType { get; set; }
 
     public DateTime SmDateadd { get; set; }
 
-    public string SmVersno { get; set; } = null!;
+    public string? SmVersno { get; set; }
 
     public DateTime SmDatevup { get; set; }
 
@@ -59,25 +59,25 @@ public partial class SpSoftwareMaster
 
     public bool SmSendF { get; set; }
 
-    public string SmLinkna1 { get; set; } = null!;
+    public string? SmLinkna1 { get; set; }
 
-    public string SmLinkex1 { get; set; } = null!;
+    public string? SmLinkex1 { get; set; }
 
-    public string SmLinkna2 { get; set; } = null!;
+    public string? SmLinkna2 { get; set; }
 
-    public string SmLinkex2 { get; set; } = null!;
+    public string? SmLinkex2 { get; set; }
 
-    public string SmLinkna3 { get; set; } = null!;
+    public string? SmLinkna3 { get; set; }
 
-    public string SmLinkex3 { get; set; } = null!;
+    public string? SmLinkex3 { get; set; }
 
-    public string SmLinkna4 { get; set; } = null!;
+    public string? SmLinkna4 { get; set; }
 
-    public string SmLinkex4 { get; set; } = null!;
+    public string? SmLinkex4 { get; set; }
 
-    public string SmLinkna5 { get; set; } = null!;
+    public string? SmLinkna5 { get; set; }
 
-    public string SmLinkex5 { get; set; } = null!;
+    public string? SmLinkex5 { get; set; }
 
     public decimal SmFilesz { get; set; }
 
@@ -95,7 +95,7 @@ public partial class SpSoftwareMaster
 
     public int SmAmrecno { get; set; }
 
-    public string SmLangtyp { get; set; } = null!;
+    public string? SmLangtyp { get; set; }
 
     public int SmMrrecno { get; set; }
 
@@ -105,9 +105,9 @@ public partial class SpSoftwareMaster
 
     public int SmModsfrn { get; set; }
 
-    public string SmRelease { get; set; } = null!;
+    public string? SmRelease { get; set; }
 
-    public string SmUplogin { get; set; } = null!;
+    public string? SmUplogin { get; set; }
 
     public int SmUpsfrn { get; set; }
 
@@ -117,7 +117,7 @@ public partial class SpSoftwareMaster
 
     public DateTime SmUpdate { get; set; }
 
-    public string SmCrlogin { get; set; } = null!;
+    public string? SmCrlogin { get; set; }
 
     public bool SmVdfstat { get; set; }
 

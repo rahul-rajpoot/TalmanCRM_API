@@ -13,7 +13,7 @@ public partial class SpPublicHoliday
 
     public int PhUpsfrn { get; set; }
 
-    public string PhUplogin { get; set; } = null!;
+    public string? PhUplogin { get; set; }
 
     public int PhCrsfrn { get; set; }
 
@@ -21,5 +21,5 @@ public partial class SpPublicHoliday
 
     public DateTime PhCrdate { get; set; }
 
-    public string PhCrlogin { get; set; } = null!;
+    public string? PhCrlogin { get; set; }
 }

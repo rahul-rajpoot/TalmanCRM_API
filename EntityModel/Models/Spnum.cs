@@ -9,7 +9,7 @@ public partial class Spnum
 
     public DateTime NuUpdate { get; set; }
 
-    public string NuUplogin { get; set; } = null!;
+    public string? NuUplogin { get; set; }
 
     public int NuUpsfrn { get; set; }
 
@@ -17,5 +17,5 @@ public partial class Spnum
 
     public DateTime NuCrdate { get; set; }
 
-    public string NuCrlogin { get; set; } = null!;
+    public string? NuCrlogin { get; set; }
 }

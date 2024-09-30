@@ -129,7 +129,7 @@ namespace BusinessTeir.BusinessObjects
                         }
                     }
                     SpSupportRequest spSupportRequest = GetSupportRequestsRepository().GetbySrRecno(spTimesheet.TsSrrecno);
-                    if (spSupportRequest != null)
+                    if (spSupportRequest != null && spTimesheet.ChangeStatusSrTo!=null)
                     {
                         spSupportRequest.SrStat = spTimesheet.ChangeStatusSrTo;
                         spSupportRequest.SrUpdate = DateTime.Now;
@@ -142,7 +142,7 @@ namespace BusinessTeir.BusinessObjects
                 catch (Exception e)
                 {
                     transaction.Rollback();
-                    throw new Exception("Problem while Update Staff it's dependents in DB: " + e.StackTrace);
+                    throw new Exception("Problem while Update Time Sheet it's dependents in DB: " + e.StackTrace);
                 }
             }
         }

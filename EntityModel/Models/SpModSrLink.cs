@@ -13,7 +13,7 @@ public partial class SpModSrLink
 
     public int MsRecno { get; set; }
 
-    public string MsUplogin { get; set; } = null!;
+    public string? MsUplogin { get; set; }
 
     public int MsUpsfrn { get; set; }
 
@@ -23,5 +23,5 @@ public partial class SpModSrLink
 
     public DateTime MsCrdate { get; set; }
 
-    public string MsCrlogin { get; set; } = null!;
+    public string? MsCrlogin { get; set; }
 }

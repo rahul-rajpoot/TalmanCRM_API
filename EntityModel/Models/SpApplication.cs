@@ -11,23 +11,23 @@ public partial class SpApplication
 
     public string AmDetdesc { get; set; } = null!;
 
-    public string AmLangtyp { get; set; } = null!;
+    public string? AmLangtyp { get; set; }
 
-    public string AmInext { get; set; } = null!;
+    public string? AmInext { get; set; }
 
-    public string AmInloc { get; set; } = null!;
+    public string? AmInloc { get; set; }
 
-    public string AmOutmext { get; set; } = null!;
+    public string? AmOutmext { get; set; }
 
-    public string AmOutmloc { get; set; } = null!;
+    public string? AmOutmloc { get; set; }
 
-    public string AmOutrext { get; set; } = null!;
+    public string? AmOutrext { get; set; }
 
-    public string AmOutrloc { get; set; } = null!;
+    public string? AmOutrloc { get; set; }
 
-    public string AmCusmloc { get; set; } = null!;
+    public string? AmCusmloc { get; set; }
 
-    public string AmCusrloc { get; set; } = null!;
+    public string? AmCusrloc { get; set; }
 
     public bool AmHoldF { get; set; }
 
@@ -37,7 +37,7 @@ public partial class SpApplication
 
     public DateTime AmChgdate { get; set; }
 
-    public string AmUplogin { get; set; } = null!;
+    public string? AmUplogin { get; set; }
 
     public int AmUpsfrn { get; set; }
 
@@ -47,7 +47,7 @@ public partial class SpApplication
 
     public DateTime AmUpdate { get; set; }
 
-    public string AmCrlogin { get; set; } = null!;
+    public string? AmCrlogin { get; set; }
 
     public int? Status { get; set; }
 

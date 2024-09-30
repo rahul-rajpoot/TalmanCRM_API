@@ -44,7 +44,7 @@ namespace BusinessTeir.BusinessObjects
                     spModification.MoSchdt = Convert.ToDateTime("1753-1-1 12:00:00.000");
                     spModification.MoQadt = Convert.ToDateTime("1753-1-1 12:00:00.000");
                     spModification.MoDatein = DateTime.Now;
-                    spModification.MoStatus = "LOGGED    ";
+                    spModification.MoStatus = "LOGGED";
                     spModification.MoLogsfrn = this._signedInUserPrivilege.recno;
                     if (spModification.MoDatereq != null)
                     {
@@ -340,8 +340,8 @@ namespace BusinessTeir.BusinessObjects
                             {
                                 modification.MoAppdt = DateTime.Now;
                                 modification.MoAppsfrn = this._signedInUserPrivilege.recno;
-                                this.addHistory(modification.MoRecno, "APPROVED  ", oldStatus);
-                                oldStatus = "APPROVED  ";
+                                this.addHistory(modification.MoRecno, "APPROVED", oldStatus);
+                                oldStatus = "APPROVED";
                             }
                         }
                     }
@@ -495,9 +495,9 @@ namespace BusinessTeir.BusinessObjects
             modStatusHistory.ShMorecno = MoRecno;
             modStatusHistory.ShOldstat = MoStatus;
             modStatusHistory.ShNewstat = ChangeStatus;
-            if (ChangeStatus.Equals("SCHEDULED "))
+            if (ChangeStatus.Equals("SCHEDULED"))
             {
-                modStatusHistory.ShNewstat = "ASSIGNED  ";
+                modStatusHistory.ShNewstat = "ASSIGNED";
             }
             modStatusHistory.ShUpdate = DateTime.Now;
             modStatusHistory.ShChgdate = DateTime.Now;

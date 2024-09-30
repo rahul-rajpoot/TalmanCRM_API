@@ -19,7 +19,7 @@ public partial class SpReleaseSoftware
 
     public string RsNotes { get; set; } = null!;
 
-    public string RsUplogin { get; set; } = null!;
+    public string? RsUplogin { get; set; }
 
     public int RsUpsfrn { get; set; }
 
@@ -29,5 +29,5 @@ public partial class SpReleaseSoftware
 
     public DateTime RsUpdate { get; set; }
 
-    public string RsCrlogin { get; set; } = null!;
+    public string? RsCrlogin { get; set; }
 }

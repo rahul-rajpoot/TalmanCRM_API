@@ -31,7 +31,7 @@ public partial class SpTimesheet
 
     public string TsItemid { get; set; } = null!;
 
-    public string TsUplogin { get; set; } = null!;
+    public string? TsUplogin { get; set; }
 
     public int TsUpsfrn { get; set; }
 
@@ -41,17 +41,17 @@ public partial class SpTimesheet
 
     public DateTime TsCrdate { get; set; }
 
-    public string TsCrlogin { get; set; } = null!;
+    public string? TsCrlogin { get; set; }
 
     public string TsGendesc { get; set; } = null!;
+
+    public bool TsInternalOnly { get; set; }
 
     public string? TsSource { get; set; }
 
     public string? CommDirection { get; set; }
 
     public int? TsCuCtrecno { get; set; }
-
-    public bool TsInternalOnly { get; set; }
 
     public string? ToEmail { get; set; }
 

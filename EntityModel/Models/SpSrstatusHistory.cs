@@ -17,9 +17,9 @@ public partial class SpSrstatusHistory
 
     public DateTime SsUpdate { get; set; }
 
-    public string SsUplogin { get; set; } = null!;
+    public string? SsUplogin { get; set; }
 
-    public string SsCrlogin { get; set; } = null!;
+    public string? SsCrlogin { get; set; }
 
     public virtual SpSupportRequest SsSrrecnoNavigation { get; set; } = null!;
 }

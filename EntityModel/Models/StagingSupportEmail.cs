@@ -25,9 +25,9 @@ public partial class StagingSupportEmail
 
     public bool? IsHtmlContent { get; set; }
 
-    public string OutlookMessageId { get; set; } = null!;
-
     public int? ActionBy { get; set; }
 
     public DateTime? ActionAt { get; set; }
+
+    public string OutlookMessageId { get; set; } = null!;
 }

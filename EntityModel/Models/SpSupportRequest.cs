@@ -17,7 +17,7 @@ public partial class SpSupportRequest
 
     public DateTime SrDateupd { get; set; }
 
-    public string SrTimeupd { get; set; } = null!;
+    public string? SrTimeupd { get; set; }
 
     public string SrGendesc { get; set; } = null!;
 
@@ -33,15 +33,15 @@ public partial class SpSupportRequest
 
     public bool SrTmF { get; set; }
 
-    public string SrQuostat { get; set; } = null!;
+    public string? SrQuostat { get; set; }
 
-    public string SrQuotno { get; set; } = null!;
+    public string? SrQuotno { get; set; }
 
-    public string SrInvno { get; set; } = null!;
+    public string? SrInvno { get; set; }
 
     public DateTime SrInvdate { get; set; }
 
-    public string SrCosttyp { get; set; } = null!;
+    public string? SrCosttyp { get; set; }
 
     public decimal SrCostamt { get; set; }
 
@@ -49,11 +49,11 @@ public partial class SpSupportRequest
 
     public decimal SrBudhour { get; set; }
 
-    public string SrPayterm { get; set; } = null!;
+    public string? SrPayterm { get; set; }
 
     public decimal SrDepamt { get; set; }
 
-    public string SrDepinv { get; set; } = null!;
+    public string? SrDepinv { get; set; }
 
     public DateTime SrDepdate { get; set; }
 
@@ -73,7 +73,7 @@ public partial class SpSupportRequest
 
     public int SrAsgsfrn { get; set; }
 
-    public string SrInstat { get; set; } = null!;
+    public string? SrInstat { get; set; }
 
     public bool SrLogupd { get; set; }
 
@@ -81,11 +81,11 @@ public partial class SpSupportRequest
 
     public DateTime SrUpdate { get; set; }
 
-    public string SrUplogin { get; set; } = null!;
+    public string? SrUplogin { get; set; }
 
     public int SrUpsfrn { get; set; }
 
-    public string SrCrlogin { get; set; } = null!;
+    public string? SrCrlogin { get; set; }
 
     public int SrCrsfrn { get; set; }
 
@@ -101,9 +101,9 @@ public partial class SpSupportRequest
 
     public int SrSgrecno { get; set; }
 
-    public int? SrType { get; set; }
-
     public string? SrDescription { get; set; }
+
+    public int? SrType { get; set; }
 
     public string? SrSource { get; set; }
 

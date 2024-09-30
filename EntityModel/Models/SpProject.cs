@@ -21,7 +21,7 @@ public partial class SpProject
 
     public DateTime PjChgdate { get; set; }
 
-    public string PjUplogin { get; set; } = null!;
+    public string? PjUplogin { get; set; }
 
     public int PjUpsfrn { get; set; }
 
@@ -31,7 +31,7 @@ public partial class SpProject
 
     public DateTime PjUpdate { get; set; }
 
-    public string PjCrlogin { get; set; } = null!;
+    public string? PjCrlogin { get; set; }
 
     public string? PjStatus { get; set; }
 
