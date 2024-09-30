@@ -650,3 +650,16 @@ ALTER COLUMN line_total_inc_tax decimal(18,2);
 *********Databae is updated on 25 september and Pulish the project successfully on server**************
 
 ---------------------------------------------------------------------------------------------
+
+UPDATE spMajorReleases
+SET status = 3 where status  is null;
+
+---------------------------------------------------------------------------------------------
+*********Databae is updated on 26,27,28 september and Pulish the project successfully on server**************
+---------------------------------------------------------------------------------------------
+
+Alter Table spSoftwareMaster ADD status int
+
+---------------------------------------------------------------------------------------------
+*********Databae is updated on 25 september and Pulish the project successfully on server**************
+---------------------------------------------------------------------------------------------
