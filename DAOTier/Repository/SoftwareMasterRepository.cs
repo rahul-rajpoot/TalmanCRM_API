@@ -71,7 +71,7 @@ namespace DAOTeir.Repository
                || p.SmType.Contains(listHelper.QuickSearch.ToLower()) || p.SmType.Contains(listHelper.QuickSearch)
                || p.SmVersno.Contains(listHelper.QuickSearch.ToLower()) || p.SmVersno.Contains(listHelper.QuickSearch)
                || p.SmDetdesc.Contains(listHelper.QuickSearch.ToLower()) || p.SmDetdesc.Contains(listHelper.QuickSearch)
-               || p.SmInname.Contains(listHelper.QuickSearch.ToLower()) || p.SmInname.Contains(listHelper.QuickSearch));
+               || p.SmAmrecno.ToString().Contains(listHelper.QuickSearch.ToString()));
             }
 
             query = OrderByExt.OrderBy(query.Where(predicate), string.IsNullOrEmpty(listHelper.orderByParam) ? "SmRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);

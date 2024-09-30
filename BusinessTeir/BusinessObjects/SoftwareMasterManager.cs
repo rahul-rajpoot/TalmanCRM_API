@@ -79,7 +79,7 @@ namespace BusinessTeir.BusinessObjects
                     {
                         spSoftwareMaster.SmDatevup = (DateTime)spSoftwareMaster.createSmDatevup;
                     }
-
+                    spSoftwareMaster.Status = 1;
                     GetSoftwareMasterRepository().Create(spSoftwareMaster);
                     transaction.Commit();
                 }

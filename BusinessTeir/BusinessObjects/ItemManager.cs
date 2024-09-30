@@ -47,6 +47,7 @@ namespace BusinessTeir.BusinessObjects
             var itemCode = GetItemRepository().GetByCodeFilter(item.Code);
             if (itemCode == null)
             {
+                item.Status = 1;
                 GetItemRepository().Create(item);
             }
             else
