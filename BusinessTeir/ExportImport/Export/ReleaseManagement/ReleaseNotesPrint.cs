@@ -67,15 +67,15 @@ namespace BusinessTeir.ExportImport.Export.ReleaseManagemnet
 
             PdfPCell cellImg = new PdfPCell();
             // Retrieve the document print template from the repository
-            DocumentPrintTemplate documentPrintTemplate = this._btx.GetDocumentPrintTemplatesManager().GetDocumentPrintTemplatesRepository().getDetails("ReleaseNotesWorldLogo");
-            Image companyLogo = Image.GetInstance(documentPrintTemplate.TemplateFileBody);
+            //DocumentPrintTemplate documentPrintTemplate = this._btx.GetDocumentPrintTemplatesManager().GetDocumentPrintTemplatesRepository().getDetails("ReleaseNotesWorldLogo");
+            //Image companyLogo = Image.GetInstance(documentPrintTemplate.TemplateFileBody);
 
-            cellImg.BackgroundColor = new BaseColor(67, 67, 67);
-            cellImg.PaddingLeft = 11;
-            cellImg.PaddingTop = 8;
-            cellImg.Border = 0;
-            cellImg.AddElement(companyLogo);
-            _pdfTableHeader.AddCell(cellImg);
+            //cellImg.BackgroundColor = new BaseColor(67, 67, 67);
+            //cellImg.PaddingLeft = 11;
+            //cellImg.PaddingTop = 8;
+            //cellImg.Border = 0;
+            //cellImg.AddElement(companyLogo);
+            //_pdfTableHeader.AddCell(cellImg);
 
             PdfPCell cell = new PdfPCell(new Phrase("Talman Modification Release Notes - " + majorReleases.MrRelno, font1));
             cell.BackgroundColor = new BaseColor(67, 67, 67);
