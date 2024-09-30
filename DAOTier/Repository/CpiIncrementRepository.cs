@@ -27,7 +27,11 @@ namespace DAOTeir.Repository
                     item.name = spClient.CuName;
                 }
             }
-                return new CpiIncrementListEnvelope(totalRecordCount, list);
+            if (listHelper.orderByParam == "clientRecNo")
+            {
+                list = listHelper.isSortOrderDescending == true ? list.OrderByDescending(x => x.name).ToList() : list.OrderBy(x => x.name).ToList();
+            }
+            return new CpiIncrementListEnvelope(totalRecordCount, list);
         }
         public CpiIncrementListEnvelope GetAllList(CpiIncrementListHelper listHelper)
         {
@@ -45,14 +49,14 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.RecNo.Equals(listHelper.RecNo));
             }
-          /*  if (!String.IsNullOrEmpty(listHelper.QuickSearch))
-            {
-                predicate = predicate.And(p => p.RecNo.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.RecNo.ToLower().Contains(listHelper.QuickSearch.ToLower())
-                || p.RecNo.ToLower().Contains(listHelper.QuickSearch.ToLower()));
-            }*/
+            /*  if (!String.IsNullOrEmpty(listHelper.QuickSearch))
+              {
+                  predicate = predicate.And(p => p.RecNo.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.RecNo.ToLower().Contains(listHelper.QuickSearch.ToLower())
+                  || p.RecNo.ToLower().Contains(listHelper.QuickSearch.ToLower()));
+              }*/
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "RecNo" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;
-            
+
         }
         public CpiIncrement Get(int Id)
         {
@@ -61,7 +65,7 @@ namespace DAOTeir.Repository
         }
         public CpiIncrement GetByYear(int? Year)
         {
-            CpiIncrement? cpiIncreement = this._ctx.CpiIncrements.FirstOrDefault(x => x.Years == Year && (x.ClientRecNo==0 || x.ClientRecNo == null));
+            CpiIncrement? cpiIncreement = this._ctx.CpiIncrements.FirstOrDefault(x => x.Years == Year && (x.ClientRecNo == 0 || x.ClientRecNo == null));
             return cpiIncreement;
         }
         public CpiIncrement GetByYearAndClientRecno(int? Year, int? clientRecno)
