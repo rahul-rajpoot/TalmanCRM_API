@@ -48,6 +48,8 @@ namespace EntityModel.Models
         {
             get { return string.Format("{0} ({1})", this.Title, this.QuoteNo); }
         }
+        [NotMapped]
+        public string? Confirm { get; set; }
     }
 
     public class UpdateQuoteWithModObject

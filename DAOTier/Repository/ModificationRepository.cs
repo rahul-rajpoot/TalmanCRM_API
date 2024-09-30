@@ -252,7 +252,7 @@ namespace DAOTeir.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.MoNo.Contains(listHelper.QuickSearch) || p.MoNo.Contains(listHelper.QuickSearch.ToLower()) || p.MoGendesc.Contains(listHelper.QuickSearch) || p.MoGendesc.Contains(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.MoRecno.ToString().Contains(listHelper.QuickSearch) || p.MoNo.Contains(listHelper.QuickSearch) || p.MoNo.Contains(listHelper.QuickSearch.ToLower()) || p.MoGendesc.Contains(listHelper.QuickSearch) || p.MoGendesc.Contains(listHelper.QuickSearch.ToLower()));
             }
 
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "MoUpdate" : listHelper.orderByParam, listHelper.isSortOrderDescending);

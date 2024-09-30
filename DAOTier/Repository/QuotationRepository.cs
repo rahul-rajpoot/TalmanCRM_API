@@ -100,9 +100,15 @@ namespace DAOTeir.Repository
             this._ctx.SaveChanges();
         }
 
-        public void ResetQuotationMod(int moRecno)
+        public void ResetQuotationMod(int? moRecno)
         {
             string querys = String.Format("Update Quotations set mo_recno=null where rec_no={0}", moRecno);
+            this._ctx.Database.ExecuteSqlRaw(querys);
+            this._ctx.SaveChanges();
+        }
+        public void ResetQuotationModByModNo(int? moRecno)
+        {
+            string querys = String.Format("Update Quotations set mo_recno=null where mo_recno={0}", moRecno);
             this._ctx.Database.ExecuteSqlRaw(querys);
             this._ctx.SaveChanges();
         }
@@ -154,6 +160,10 @@ namespace DAOTeir.Repository
             return this._ctx.Quotations.Where(x => x.SrRecno.Equals(srRecno)).ToList();
         }
         public List<Quotation> getQuotationListbyMoRecno(int moRecno)
+        {
+            return this._ctx.Quotations.Where(x => x.MoRecno.ToString().Trim() == moRecno.ToString().Trim()).ToList();
+        }
+        public List<Quotation> GetCheckModification(int moRecno)
         {
             return this._ctx.Quotations.Where(x => x.MoRecno.ToString().Trim() == moRecno.ToString().Trim()).ToList();
         }

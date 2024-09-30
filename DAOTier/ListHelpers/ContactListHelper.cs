@@ -81,5 +81,6 @@ namespace DAOTier.ListHelpers
         public bool CtManflg { get; set; }
 
         public string QuickSearch { get; set; }
+        public bool? SearchCtObsolF { get; set; }
     }
 }

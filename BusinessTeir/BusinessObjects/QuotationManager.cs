@@ -84,6 +84,10 @@ namespace BusinessTeir.BusinessObjects
                     quotation.QuotationDate = DateTime.Now;
                     quotation.CreatedBy = this._signedInUserPrivilege.recno;
                     quotation.Status = 1;
+                    if (quotation.Confirm == "confirmed")
+                    {
+                        GetQuotationRepository().ResetQuotationModByModNo(quotation.MoRecno);
+                    }
                     GetQuotationRepository().Create(quotation);
                     quotation.QuoteNo = "Q" + quotation.RecNo.ToString();
                     GetQuotationRepository().Update(quotation);
@@ -102,6 +106,10 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    if (quotation.Confirm == "confirmed")
+                    {
+                        GetQuotationRepository().ResetQuotationModByModNo(quotation.MoRecno);
+                    }
                     GetQuotationRepository().Update(quotation);
                     transaction.Commit();
                 }
@@ -195,6 +203,10 @@ namespace BusinessTeir.BusinessObjects
                     var db_quotation = GetQuotationRepository().Get(quotation.RecNo);
                     if (db_quotation != null)
                     {
+                        if (quotation.Confirm == "confirmed")
+                        {
+                            GetQuotationRepository().ResetQuotationModByModNo(quotation.MoRecno);
+                        }
                         db_quotation.MoRecno = quotation.MoRecno;
                         GetQuotationRepository().Update(db_quotation);
                     }
@@ -225,6 +237,21 @@ namespace BusinessTeir.BusinessObjects
         public void ResetQuotationMod(int moRecno)
         {
             GetQuotationRepository().ResetQuotationMod(moRecno);
+        }
+
+        public ErrorMessageException GetCheckModification(int moRecno)
+        {
+            ErrorMessageException response = new ErrorMessageException();
+            List<Quotation> quotations = GetQuotationRepository().GetCheckModification(moRecno);
+            if (quotations.Count > 0)
+            {
+                response.success = false;
+            }
+            else
+            {
+                response.success = true;
+            }
+            return response;
         }
     }
 }

@@ -50,6 +50,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.CtCurecno.Equals(listHelper.CtCurecno));
             }
+            if (listHelper.SearchCtObsolF != null)
+            {
+                predicate = predicate.And(p => p.CtObsolF.Equals(listHelper.SearchCtObsolF));
+            }
             if (!String.IsNullOrEmpty(listHelper.CtName))
             {
                 predicate = predicate.And(p => p.CtName.Equals(listHelper.CtName));
@@ -68,7 +72,7 @@ namespace DAOTeir.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.CtName.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.CtPostn.ToLower().Contains(listHelper.QuickSearch.ToLower())
+                predicate = predicate.And(p => p.CtRecno.ToString().Equals(listHelper.QuickSearch) || p.CtName.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.CtPostn.ToLower().Contains(listHelper.QuickSearch.ToLower())
                 || p.CtEmail.ToLower().Contains(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "CtRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);

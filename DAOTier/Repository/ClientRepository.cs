@@ -139,7 +139,7 @@ namespace DAOTeir.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.CuRecno.ToString().Contains(listHelper.QuickSearch.ToString()) || p.CuName.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.CuAdd1.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.CuAdd2.Contains(listHelper.QuickSearch) || p.CuTown.Contains(listHelper.QuickSearch) || p.CuNo.ToLower().Contains(listHelper.QuickSearch.ToLower()));
+                predicate = predicate.And(p => p.CuRecno.ToString().Equals(listHelper.QuickSearch.ToString()) || p.CuName.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.CuAdd1.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.CuAdd2.Contains(listHelper.QuickSearch) || p.CuTown.Contains(listHelper.QuickSearch) || p.CuNo.ToLower().Contains(listHelper.QuickSearch.ToLower()));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "CuNo" : listHelper.orderByParam, listHelper.isSortOrderDescending);
             return query;

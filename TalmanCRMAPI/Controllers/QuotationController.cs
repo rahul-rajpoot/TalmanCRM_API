@@ -93,5 +93,10 @@ namespace TalmanCRMAPI.Controllers
         {
             this._btx.GetQuotationManager().ResetQuotationMod(moRecno);
         }
+        [HttpGet("CheckModification/{MoRecno}")]
+        public ErrorMessageException GetCheckModification(int MoRecno)
+        {
+            return this._btx.GetQuotationManager().GetCheckModification(MoRecno);
+        }
     }
 }
