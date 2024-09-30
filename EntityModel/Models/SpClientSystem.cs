@@ -5,11 +5,11 @@ namespace EntityModel.Models;
 
 public partial class SpClientSystem
 {
-    public string CsSystem { get; set; } = null!;
+    public string? CsSystem { get; set; }
 
-    public string CsDesc { get; set; } = null!;
+    public string? CsDesc { get; set; }
 
-    public string CsSystype { get; set; } = null!;
+    public string? CsSystype { get; set; }
 
     public int CsRecno { get; set; }
 
