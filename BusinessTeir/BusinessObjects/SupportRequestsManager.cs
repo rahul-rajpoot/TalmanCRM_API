@@ -3,12 +3,8 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.EntityFrameworkCore;
-using static iTextSharp.text.pdf.AcroFields;
-using NodaTime;
-using NPOI.XWPF.UserModel;
 using DAOTier.Exceptions;
 using Newtonsoft.Json.Linq;
-using Microsoft.ReportingServices.ReportProcessing.ReportObjectModel;
 
 
 namespace BusinessTeir.BusinessObjects
@@ -35,13 +31,13 @@ namespace BusinessTeir.BusinessObjects
                 {
                     spSupportRequest.SrIndate = DateTime.Now;
                     spSupportRequest.SrDateupd = DateTime.Now;
-                    spSupportRequest.SrDepdate = DateTime.Now;
-                    spSupportRequest.SrInvdate = DateTime.Now;
+                    spSupportRequest.SrDepdate = Convert.ToDateTime("1753-1-1 12:00:00.000");
+                    spSupportRequest.SrInvdate = Convert.ToDateTime("1753-1-1 12:00:00.000");
                     spSupportRequest.SrCrdate = DateTime.Now;
                     spSupportRequest.SrChgdate = DateTime.Now;
-                    spSupportRequest.SrOutdate = DateTime.Now;
+                    spSupportRequest.SrOutdate = Convert.ToDateTime("1753-1-1 12:00:00.000");
                     spSupportRequest.SrReqdate = DateTime.Now;
-                    spSupportRequest.SrEdelvd = DateTime.Now;
+                    spSupportRequest.SrEdelvd = Convert.ToDateTime("1753-1-1 12:00:00.000");
                     spSupportRequest.SrLogsfrn = this._signedInUserPrivilege.recno;
                     if (spSupportRequest.createSrNactd != null)
                     {

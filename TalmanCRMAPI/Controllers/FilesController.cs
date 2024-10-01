@@ -6,7 +6,7 @@ using System.Linq;
 
 namespace TalmanCRMAPI.Controllers
 {
-    [Route("TalmanCrm24/api/file")]
+    [Route("TalmanCrm24/Api/file")]
     [ApiController]
     public class FilesController : ControllerBase
     {
@@ -15,13 +15,13 @@ namespace TalmanCRMAPI.Controllers
 
         }
 
-        [HttpGet("all-files")]
-        public IActionResult GetAllFiles(string folderPath)
+        [HttpGet("all-files/{filePath}")]
+        public IActionResult GetAllFiles(string filePath)
         {
             List<string> fileList = new List<string>();
             try
             {
-                string[] files = Directory.GetFiles(folderPath);
+                string[] files = Directory.GetFiles(filePath);
                 var keywords = new[] { "MX", "COREMETA", "DBCXREG", "SDTMETA", "SDTUSER" };
                 var filteredFiles = files.Where(file => keywords.Any(keyword => file.Contains(keyword))).ToArray();
 

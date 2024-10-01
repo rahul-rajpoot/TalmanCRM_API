@@ -275,9 +275,7 @@ namespace DAOTeir.Repository
                     {
                         spModification.Client = clients.CuNo;
                     }
-
                 }
-
             }
             SpSoftwareMaster softwareMaster = this._ctx.SpSoftwareMasters.FirstOrDefault(x => x.SmRecno.Equals(spModification.MoSmrecno));
             if (softwareMaster != null)
@@ -344,27 +342,6 @@ namespace DAOTeir.Repository
             {
                 spModification.relNo = majorRelease.MrRelno;
             }
-            if (!String.IsNullOrEmpty(spModification.MoVerscom))
-            {
-                spModification.MoVerscom = spModification.MoVerscom.Trim();
-            }
-            if (String.IsNullOrEmpty(spModification.MoVerscom))
-            {
-                spModification.MoVerscom = null;
-            }
-            if (!String.IsNullOrEmpty(spModification.MoVerstst))
-            {
-                spModification.MoVerstst = spModification.MoVerstst.Trim();
-            }
-            if (String.IsNullOrEmpty(spModification.MoVerstst))
-            {
-                spModification.MoVerstst = null;
-            }
-            if (String.IsNullOrEmpty(spModification.MoVerstst))
-            {
-                spModification.MoVerstst = null;
-            }
-            /*record.MoCutst*/
             SpClient client = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno == spModification.MoCutst);
             if (client != null)
             {
@@ -421,13 +398,9 @@ namespace DAOTeir.Repository
                             SoftwareMaster = sm,
                             /*Application = app*/
                         };
-
             var queryResults = query.ToList();
-
             // Now, if you want to return a list of SpSoftwareMaster objects:
-            List<SpSoftwareMaster> results = queryResults
-                                              .Select(result => result.SoftwareMaster)
-                                              .ToList();
+            List<SpSoftwareMaster> results = queryResults.Select(result => result.SoftwareMaster).ToList();
             return results;
 
         }
@@ -456,9 +429,7 @@ namespace DAOTeir.Repository
                             {
                                 record.Client = clients.CuNo;
                             }
-
                         }
-
                     }
                     SpSoftwareMaster softwareMaster = this._ctx.SpSoftwareMasters.FirstOrDefault(x => x.SmRecno.Equals(record.MoSmrecno));
                     if (softwareMaster != null)
@@ -507,7 +478,6 @@ namespace DAOTeir.Repository
                         if (supportRequest != null)
                         {
                             record.srNo = supportRequest.SrNo;
-
                         }
                     }
                     SpSoftwareMaster softwareMaster = this._ctx.SpSoftwareMasters.FirstOrDefault(x => x.SmRecno.Equals(record.MoSmrecno));
@@ -553,9 +523,7 @@ namespace DAOTeir.Repository
                         listHelper.MoNo = filter.value;
                         break;
                     case "modNoFrom":
-                        /*  this._ctx.SpModifications.Add();*/
                         listHelper.MoNoFrom = filter.value;
-                        /*listHelper.MoNoFrom = int.Parse(filter.value);*/
                         break;
                     case "modNoTo":
                         listHelper.MoNoTo = filter.value;
@@ -587,7 +555,9 @@ namespace DAOTeir.Repository
                     case "moStatus":
                         listHelper.MoStatus = filter.value;
                         break;
-
+                    case "modProject":
+                        listHelper.MoPrgname = filter.value;
+                        break;
                     case "loggedby":
                         if (!string.IsNullOrEmpty(filter.value) && filter.value != "null")
                         {

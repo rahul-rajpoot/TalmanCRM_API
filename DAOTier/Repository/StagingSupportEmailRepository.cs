@@ -38,8 +38,9 @@ namespace DAOTier.Repository
 
             if (!String.IsNullOrEmpty(listHelper.FromEmail))
             {
-                predicate = predicate.And(p => p.FromEmail.Contains(listHelper.FromEmail));
+                predicate = predicate.And(p => p.FromEmail.Contains(listHelper.FromEmail) || p.FromName.Contains(listHelper.FromEmail));
             }
+           
             if (!String.IsNullOrEmpty(listHelper.ToEmail))
             {
                 predicate = predicate.And(p => p.ToEmail.Contains(listHelper.ToEmail));
@@ -89,6 +90,7 @@ namespace DAOTier.Repository
                         if (filter.value != null)
                         {
                             listHelper.FromEmail = filter.value;
+                            listHelper.FromName = filter.value;
                         }
                         break;
 

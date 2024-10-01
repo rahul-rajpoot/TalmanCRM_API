@@ -29,5 +29,7 @@ namespace EntityModel.Models
         public DateTime? createCtCnfrmdt { get; set; }
         [NotMapped]
         public DateTime? createCtBirthdt { get; set; }
+        [NotMapped]
+        public bool? ClientStatus { get; set; }
     }
 }

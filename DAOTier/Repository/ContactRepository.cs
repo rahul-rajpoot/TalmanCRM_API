@@ -29,6 +29,7 @@ namespace DAOTeir.Repository
                 {
                     contacts.clientName = client.CuName;
                     contacts.ClientNo = client.CuNo;
+                    contacts.ClientStatus = client.CuObsolF;
                 }
             }
             return new ContactListEnvelope(totalRecordCount, list);
