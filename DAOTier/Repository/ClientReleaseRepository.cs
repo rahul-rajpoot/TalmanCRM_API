@@ -20,7 +20,8 @@ namespace DAOTeir.Repository
         {
             var query = GetQueryCriterion(listHelper);
             int totalRecordCount = query.Count();
-            List<SpClientRelease> list = query.ToList();
+            List<SpClientRelease> list = query.ToPageList(listHelper.pageNumber, listHelper.pageSize);           
+
             foreach (var item in list)
             {             
                 SpClient spClients = this._ctx.SpClients.FirstOrDefault(x => x.CuRecno.Equals(item.CrCurecno));
