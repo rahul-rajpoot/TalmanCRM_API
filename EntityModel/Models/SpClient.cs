@@ -13,7 +13,7 @@ public partial class SpClient
 
     public string CuAdd1 { get; set; } = null!;
 
-    public string CuAdd2 { get; set; } = null!;
+    public string? CuAdd2 { get; set; }
 
     public string? CuTown { get; set; }
 
