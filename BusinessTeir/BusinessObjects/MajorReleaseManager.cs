@@ -30,7 +30,7 @@ namespace BusinessTeir.BusinessObjects
                     SpMajorRelease majorrelease = GetMajorReleaseRepository().GetRealNo(spMajorRelease.MrRelno);
                     if (majorrelease != null) 
                     {
-                        responce.errorMsg = "Release No :- "+ majorrelease.MrRelno+ "Allready Exist";
+                        responce.errorMsg = "Release No :- "+ majorrelease.MrRelno+ " already exists.";
                         return responce;
                     }
                     spMajorRelease.MrCrdate = DateTime.Now;
