@@ -8,6 +8,7 @@ using DAOTier.UtilDtos;
 using System.Text.RegularExpressions;
 using static iTextSharp.text.pdf.AcroFields;
 using DAOTeir.ListHelpers;
+using System.Linq;
 
 namespace DAOTeir.Repository
 {
@@ -245,10 +246,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.MoAsgsfrn.Equals(listHelper.MoAsgsfrn));
             }
-            if (!String.IsNullOrEmpty(listHelper.MoVerscomFrom) && listHelper.MoVerscomFrom != "null")
+            if (!String.IsNullOrEmpty(listHelper.MoProject) && listHelper.MoProject != "undefined" && listHelper.MoProject != "null")
             {
-                predicate = predicate.And(x => string.Compare(x.MoVerscom.Trim(), listHelper.MoVerscomFrom) >= 0 &&
-                string.Compare(x.MoVerscom.Trim(), listHelper.MoVerscomTo) <= 0);
+                List<int> softwareMasterNoList = this.GetmoSmRecnoBasisOnMoProject(listHelper.MoProject);
+                predicate = predicate.And(p => softwareMasterNoList.Contains(p.MoSmrecno));
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
@@ -556,7 +557,7 @@ namespace DAOTeir.Repository
                         listHelper.MoStatus = filter.value;
                         break;
                     case "modProject":
-                        listHelper.MoPrgname = filter.value;
+                        listHelper.MoProject = filter.value;
                         break;
                     case "loggedby":
                         if (!string.IsNullOrEmpty(filter.value) && filter.value != "null")
@@ -641,6 +642,13 @@ namespace DAOTeir.Repository
         {
             List<SpModification> list = this._ctx.SpModifications.ToList();
             return new ModificationListEnvelope(list.Count, list);
+        }
+        private List<int> GetmoSmRecnoBasisOnMoProject(string MoProject)
+        {
+            var applicationNoList = this._ctx.SpApplications.Where(x => x.AmPjrecno.Equals(int.Parse(MoProject))).ToList();
+            List<int> getapplicationRecno = applicationNoList.Select(p => p.AmRecno).ToList();
+            List<int>smRecnoList =this._ctx.SpSoftwareMasters.Where(s=> getapplicationRecno.Contains(s.SmAmrecno)).Select(y=>y.SmRecno).ToList();
+            return smRecnoList;
         }
     }
 }
