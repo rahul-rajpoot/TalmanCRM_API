@@ -57,6 +57,8 @@ public partial class localdbContext : DbContext
 
     public virtual DbSet<QuoteAuditLog> QuoteAuditLogs { get; set; }
 
+    public virtual DbSet<ServiceConfig> ServiceConfigs { get; set; }
+
     public virtual DbSet<Setting> Settings { get; set; }
 
     public virtual DbSet<SpApplication> SpApplications { get; set; }
@@ -905,6 +907,37 @@ public partial class localdbContext : DbContext
                 .HasColumnType("text")
                 .HasColumnName("message");
             entity.Property(e => e.QuoteRecNo).HasColumnName("quote_rec_no");
+        });
+
+        modelBuilder.Entity<ServiceConfig>(entity =>
+        {
+            entity.HasKey(e => e.RecNo).HasName("PK__service___1B431FB117A5F156");
+
+            entity.ToTable("service_config");
+
+            entity.Property(e => e.RecNo).HasColumnName("recNo");
+            entity.Property(e => e.CertificatePath)
+                .HasMaxLength(100)
+                .IsUnicode(false)
+                .HasColumnName("certificate_path");
+            entity.Property(e => e.ClientId)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("client_id");
+            entity.Property(e => e.LastRunDate)
+                .HasColumnType("datetime")
+                .HasColumnName("last_run_date");
+            entity.Property(e => e.LastSuccessDate)
+                .HasColumnType("datetime")
+                .HasColumnName("last_success_date");
+            entity.Property(e => e.ServiceType)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("service_type");
+            entity.Property(e => e.Users)
+                .HasMaxLength(100)
+                .IsUnicode(false)
+                .HasColumnName("users");
         });
 
         modelBuilder.Entity<Setting>(entity =>

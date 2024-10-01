@@ -658,7 +658,7 @@ SET status = 3 where status  is null;
 *********Databae is updated on 26,27,28 september and Pulish the project successfully on server**************
 ---------------------------------------------------------------------------------------------
 
-Alter Table spSoftwareMaster ADD status int
+Alter Table spSoftwareMaster ADD status int;
 
 ---------------------------------------------------------------------------------------------
 *********Databae is updated on 29 september and Pulish the project successfully on server**************
@@ -676,6 +676,13 @@ ADD outlook_message_id text not null Default('');
 
 ALTER TABLE StagingSupportEmail_Attachment
 ALTER COLUMN attachment_content VARBINARY(MAX)
+
+ALTER TABLE spClientVisits
+DROP CONSTRAINT fk_vs_sfrecno_sf_recno;
+
+ALTER TABLE spClientVisits
+DROP CONSTRAINT fk_vs_curecno_cu_recno;
+
 
 
 UPDATE spMajorReleases
@@ -793,3 +800,15 @@ WHERE recNo = 2380;
 ---------------------------------------------------------------------------------------------
 *********Databae is updated on 30 september and Pulish the project successfully on server**************
 ---------------------------------------------------------------------------------------------
+
+
+CREATE TABLE service_config(
+	recNo int IDENTITY(1,1) PRIMARY KEY NOT NULL,
+	service_type varchar(50) not null,
+	client_id varchar(50),
+	certificate_path varchar(100),
+	users varchar(100),
+	last_run_date datetime,
+	last_success_date datetime
+
+);
