@@ -812,3 +812,9 @@ CREATE TABLE service_config(
 	last_success_date datetime
 
 );
+
+ALTER TABLE AspUser
+ALTER COLUMN addedBy int;
+ALTER TABLE AspUser
+ALTER COLUMN deletedBy int;
+

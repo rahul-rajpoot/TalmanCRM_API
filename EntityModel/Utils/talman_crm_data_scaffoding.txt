@@ -1,0 +1,4 @@
+1=>Open Tool<< Nugetpackage Manager<< package console manager
+2=> Choose the relative project from default project selection Box
+
+Scaffold-DbContext "Data Source=DESKTOP-5MOG0T1;Initial Catalog=TASP-DB;Integrated Security=True;Encrypt=True;Trust Server Certificate=True" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models -context "localdbContext" -f -Verbose
