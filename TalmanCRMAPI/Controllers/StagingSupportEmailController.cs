@@ -3,8 +3,6 @@ using DAOTier.ListEnvelopes;
 using DAOTier.ListHelpers;
 using EntityModel.Models;
 using Microsoft.AspNetCore.Mvc;
-using NPOI.SS.Formula.Functions;
-using TalmanCRMAPI.Controllers;
 
 namespace TalmanCRMAPI.Controllers
 {

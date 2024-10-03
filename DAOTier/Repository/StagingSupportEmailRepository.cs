@@ -35,12 +35,14 @@ namespace DAOTier.Repository
             this.SetAdvancedGridFilters(listHelper);
             IQueryable<StagingSupportEmail> query = this._ctx.StagingSupportEmails;
             var predicate = PredicateBuilder.True<StagingSupportEmail>();
-
+            if (!String.IsNullOrEmpty(listHelper.Subject))
+            {
+                predicate = predicate.And(p => p.Subject.Contains(listHelper.Subject));
+            }
             if (!String.IsNullOrEmpty(listHelper.FromEmail))
             {
                 predicate = predicate.And(p => p.FromEmail.Contains(listHelper.FromEmail) || p.FromName.Contains(listHelper.FromEmail));
             }
-           
             if (!String.IsNullOrEmpty(listHelper.ToEmail))
             {
                 predicate = predicate.And(p => p.ToEmail.Contains(listHelper.ToEmail));
@@ -52,6 +54,13 @@ namespace DAOTier.Repository
             if (listHelper.Status >= 0)
             {
                 predicate = predicate.And(p => p.Status.Equals(listHelper.Status));
+            }
+            if (listHelper.StagingTimeFromDate != null && listHelper.StagingTimeEndDate != null)
+            {
+                DateTime fromDate = DateTime.Parse(listHelper.StagingTimeFromDate);
+                DateTime endDate = DateTime.Parse(listHelper.StagingTimeEndDate);
+
+                predicate = predicate.And(p => p.StagingTime >= fromDate && p.StagingTime <= endDate);
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
@@ -93,6 +102,12 @@ namespace DAOTier.Repository
                             listHelper.FromName = filter.value;
                         }
                         break;
+                    case "subject":
+                        if (filter.value != null)
+                        {
+                            listHelper.Subject = filter.value;
+                        }
+                        break;
 
                     case "toEmail":
                         if (filter.value != null)
@@ -110,6 +125,21 @@ namespace DAOTier.Repository
                         if (filter.value != null)
                         {
                             listHelper.Status = int.Parse(filter.value);
+                        }
+                        break;
+                    case "stagingTime":
+
+                        if (filter.value != null)
+                        {
+                            string[] dates = filter.value.Split('-');
+                            if (dates.Length == 2)
+                            {
+                                string startDate = dates[0];
+                                string endDate = dates[1];
+
+                                listHelper.StagingTimeFromDate = startDate;
+                                listHelper.StagingTimeEndDate = endDate;
+                            }
                         }
                         break;
                     default:

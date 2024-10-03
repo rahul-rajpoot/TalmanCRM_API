@@ -80,6 +80,10 @@ namespace BusinessTeir.BusinessObjects
             {
                 try
                 {
+                    if (spSupportRequest.createSrNactd == null)
+                    {
+                        spSupportRequest.SrNactd = Convert.ToDateTime("1753-1-1 12:00:00.000");
+                    }
                     if (spSupportRequest.createSrIndate != null)
                     {
                         spSupportRequest.SrIndate = (DateTime)spSupportRequest.createSrIndate;

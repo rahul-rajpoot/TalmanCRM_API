@@ -84,6 +84,10 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.CuCtry.Contains(listHelper.CuCtry));
             }
+            if (!String.IsNullOrEmpty(listHelper.CuAbvdial))
+            {
+                predicate = predicate.And(p => p.CuAbvdial.Contains(listHelper.CuAbvdial));
+            }
             if (!String.IsNullOrEmpty(listHelper.CuRegncde))
             {
                 predicate = predicate.And(p => p.CuRegncde.Contains(listHelper.CuRegncde));
@@ -274,7 +278,7 @@ namespace DAOTeir.Repository
                         listHelper.CuRegncde = filter.value == "null" ? null : filter.value;
                         break;
                     case "cuCtry":
-                        listHelper.CuCtry = filter.value == "null" ? null : filter.value;
+                        listHelper.CuCtry = filter.value == "null" ? null : filter.value.Trim();
                         break;
                     case "cuType":
                         listHelper.CuType = filter.value == "null" ? null : filter.value;
@@ -301,8 +305,6 @@ namespace DAOTeir.Repository
                             listHelper.CuObsolF = true;
                         }
                         break;
-
-
                     case "ctRecno":
                         filter.value = filter.value == "null" ? null : filter.value;
                         if (filter.value != null)
@@ -316,11 +318,11 @@ namespace DAOTeir.Repository
                             {
                                 listHelper.ContactRecno = 0;
                             }
-
                         }
-
                         break;
-
+                    case "cuAbvdial":
+                        listHelper.CuAbvdial = filter.value == "null" ? null : filter.value;
+                        break;
                     default:
                         break;
                 }

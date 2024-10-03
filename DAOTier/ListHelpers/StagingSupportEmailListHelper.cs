@@ -28,6 +28,9 @@ namespace DAOTier.ListHelpers
         public bool? IsHtmlContent { get; set; }
 
         public string? QuickSearch { get; set; }
+        public string? StagingTimeFromDate { get; set; }
+
+        public string? StagingTimeEndDate { get; set; }
 
     }
 }
