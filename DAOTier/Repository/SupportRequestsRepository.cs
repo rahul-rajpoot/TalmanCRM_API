@@ -189,7 +189,7 @@ namespace DAOTeir.Repository
                 DateTime fromDate = DateTime.Parse(listHelper.NextActionFromDate);
                 DateTime endDate = DateTime.Parse(listHelper.NextActionEndDate);
 
-                predicate = predicate.And(p => p.SrReqdate >= fromDate && p.SrReqdate <= endDate);
+                predicate = predicate.And(p => p.SrNactd >= fromDate && p.SrNactd <= endDate);
             }
             if (!String.IsNullOrEmpty(listHelper.SrBugfix) && listHelper.SrBugfix != "null")
             {
