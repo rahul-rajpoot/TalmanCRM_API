@@ -271,7 +271,7 @@ namespace DAOTeir.Repository
                     case "cuName":
                         listHelper.CuName = filter.value == "null" ? null : filter.value;
                         break;
-                    case "cuTown":
+                    case "cuCity":
                         listHelper.CuTown = filter.value == "null" ? null : filter.value;
                         break;
                     case "cuRegncde":
