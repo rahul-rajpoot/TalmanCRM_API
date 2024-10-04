@@ -33,12 +33,16 @@ namespace DAOTeir.Repository
 
             foreach (SpClientSystem systemCodes in list)
             {
-                  SpApplication? spApplication = this._ctx.SpApplications.FirstOrDefault(x => x.AmRecno.Equals(systemCodes.CsAmrecno));
-                  if (spApplication != null)
-                  {
-                      systemCodes.ApplicationCode = spApplication.AmCode;
+                SpApplication? spApplication = this._ctx.SpApplications.FirstOrDefault(x => x.AmRecno.Equals(systemCodes.CsAmrecno));
+                if (spApplication != null)
+                {
+                    systemCodes.ApplicationCode = spApplication.AmCode;
                     systemCodes.ApplicationDesc = spApplication.AmGendesc;
-                  }
+                }
+            }
+            if (listHelper.orderByParam == "csRecno")
+            {
+                list = listHelper.isSortOrderDescending == true ? list.OrderByDescending(x => x.ClientName).ToList() : list.OrderBy(x => x.ClientName).ToList();
             }
             //foreach (SpClientSystem systemCodes in list)
             //{
@@ -49,7 +53,7 @@ namespace DAOTeir.Repository
             //    }
             //}
 
-                return new SystemCodeListEnvelope(totalRecordCount, list);
+            return new SystemCodeListEnvelope(totalRecordCount, list);
         }
         private IQueryable<SpClientSystem> GetQueryCriterion(SystemCodeListHelper listHelper)
         {
@@ -65,7 +69,7 @@ namespace DAOTeir.Repository
             }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
-                predicate = predicate.And(p => p.CsSystype.Contains(listHelper.QuickSearch.ToLower())|| p.CsSystype.Contains(listHelper.QuickSearch)|| p.CsDesc.Contains(listHelper.QuickSearch.ToLower()) || p.CsDesc.Contains(listHelper.QuickSearch)
+                predicate = predicate.And(p => p.CsSystype.Contains(listHelper.QuickSearch.ToLower()) || p.CsSystype.Contains(listHelper.QuickSearch) || p.CsDesc.Contains(listHelper.QuickSearch.ToLower()) || p.CsDesc.Contains(listHelper.QuickSearch)
                 || p.CsSystem.Contains(listHelper.QuickSearch.ToLower()) || p.CsSystem.Contains(listHelper.QuickSearch));
             }
             query = OrderByExt.OrderBy(query.Where(predicate), String.IsNullOrEmpty(listHelper.orderByParam) ? "CsRecno" : listHelper.orderByParam, listHelper.isSortOrderDescending);
@@ -76,7 +80,7 @@ namespace DAOTeir.Repository
         {
 
             SpClientSystem spClientSystem = this._ctx.SpClientSystems.FirstOrDefault(x => x.CsSystem == Id);
-            
+
             return spClientSystem;
         }
         public SpClientSystem Create(SpClientSystem spClientSystem)
