@@ -79,6 +79,11 @@ namespace DAOTeir.Repository
             {
                 predicate = predicate.And(p => p.CtState.Equals(listHelper.CtState));
             }
+            if (!String.IsNullOrEmpty(listHelper.CuType) && listHelper.CuType != "undefined")
+            {
+                List<int> systemCurecNoList = this.GetCurecnoBasisOnCuType(listHelper.CuType);
+                predicate = predicate.And(p => systemCurecNoList.Contains(p.CtCurecno));
+            }
             if (!String.IsNullOrEmpty(listHelper.QuickSearch))
             {
                 predicate = predicate.And(p => p.CtRecno.ToString().Equals(listHelper.QuickSearch) || p.CtName.ToLower().Contains(listHelper.QuickSearch.ToLower()) || p.CtPostn.ToLower().Contains(listHelper.QuickSearch.ToLower())
@@ -159,7 +164,6 @@ namespace DAOTeir.Repository
             {
                 switch (filter.property)
                 {
-                  
                     case "ctName":
                         listHelper.CtName = filter.value == "null" ? null : filter.value;
                         break;
@@ -168,6 +172,9 @@ namespace DAOTeir.Repository
                         break;
                     case "ctEmail":
                         listHelper.CtEmail = filter.value == "null" ? null : filter.value;
+                        break;
+                    case "cuType":
+                        listHelper.CuType = filter.value == "null" ? null : filter.value;
                         break;
                     case "ctCurecno":
                         filter.value = filter.value == "null" ? null : filter.value;
@@ -211,6 +218,12 @@ namespace DAOTeir.Repository
                 this._ctx.Database.ExecuteSqlRaw(query);
                 this._ctx.SaveChanges();
             }
+        }
+        private List<int> GetCurecnoBasisOnCuType(string cuType)
+        {
+            var cuRecNoList = this._ctx.SpClients.Where(x => x.CuType.Equals(cuType)).ToList();
+            List<int> getCuRecno = cuRecNoList.Select(p => p.CuRecno).ToList();
+            return getCuRecno;
         }
     }
 }
