@@ -20,7 +20,7 @@ namespace TalmanCRMAPI.Controllers
             StaffListEnvelope envelope = this._btx.GetSpStaffManager().GetListEnvelope(listHelper);
             return envelope;
         }
-        [HttpGet("{sfRecno}")]
+        [HttpGet("{sfRecno}")]                                                                                                                                                                                                                                                                                                                                                                                                          
         public SpStaff GetStaff(int SfRecno)
         {
             return this._btx.GetSpStaffManager().Get(SfRecno);

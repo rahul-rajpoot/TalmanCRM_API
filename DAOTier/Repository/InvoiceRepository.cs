@@ -179,7 +179,7 @@ namespace DAOTeir.Repository
             this._ctx.Invoices.Update(invoice);
             this._ctx.SaveChanges();
         }
-        public List<Invoice> GetInvoiceList(InvoiceListHelper listHelper)
+        public List<Invoice>  (InvoiceListHelper listHelper)
         {
             IQueryable<Invoice> query = GetQueryCriterion(listHelper);
             return query.OrderByDescending(x => x.InvoiceNumber).ToList();
@@ -189,6 +189,11 @@ namespace DAOTeir.Repository
             var query = string.Format("select * from invoice where sr_rec_no in (select sr_recno from spSupportRequests where sr_no in(SELECT ms_srno FROM spModSrLink WHERE ms_mono in(SELECT mo_no FROM spModifications WHERE mo_no like '%{0}')));", Morecno);
             List<Invoice> list = this._ctx.Invoices.FromSqlRaw<Invoice>(query).ToList();
             return list;
+        }
+
+        public List<Invoice> GetInvoiceList(InvoiceListHelper listHelper)
+        {
+            throw new NotImplementedException();
         }
     }
 }
